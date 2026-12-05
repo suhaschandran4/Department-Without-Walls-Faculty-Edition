@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Department Builder | DWW Faculty</title>
+<meta name="description" content="An annual academic programme and roster, teaching with few resources, workload, lost teaching, the department's memory, meeting packs, shared expectations, small improvements, a position on AI and a self-check.">
+<meta name="theme-color" content="#14524f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space)}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=0.3">
+<style>
+.refs{padding-left:22px;overflow-wrap:anywhere}
+.refs li{margin-bottom:8px;font-size:15.5px}
+ol.steps{padding-left:22px}
+ol.steps li{margin-bottom:12px}
+ul.plain{list-style:none;padding:0;margin:0}
+ul.plain li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
+ul.plain li:first-child{border-top:0}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) 124px;gap:6px 12px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.arow input{grid-column:1/-1;min-height:38px;font-size:15px}
+.agrp{margin:14px 0 2px;font-size:16px;color:var(--plan2)}
+.stage{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px;background:var(--panel)}
+.stage h4{margin:0 0 6px}
+.stage ul{margin:0;padding-left:20px}
+.cu-urgent{border-left:5px solid var(--accent)}
+.dq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.dq:first-of-type{border-top:0}
+.dq .opts{display:flex;gap:6px}
+.dq .opts button{min-height:38px;padding:5px 10px;font-size:14px}
+.dq .opts button[aria-pressed=true]{background:var(--plan2);border-color:var(--plan2);color:var(--bg)}
+.gcard{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:14px 16px;background:var(--panel);margin-bottom:12px}
+.gcard.p{border-left-color:var(--gold)}
+.gcard h4{margin:0 0 6px}.gcard p{margin:.35em 0}
+.lead2{font-size:17px;color:var(--muted);max-width:70ch}
+@media(max-width:700px){.dq{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="initbar"><div class="wrap">
+<a class="lg" href="https://www.stjohns.in/medicalcollege/departments-details/psychiatry" target="_blank" rel="noopener" title="Department of Psychiatry, St. John's Medical College"><img src="stjohns.png" alt="St. John's Medical College logo" width="32" height="32"></a>
+<a class="lg" href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener" title="Indian Teachers of Psychiatry"><img src="itop.png" alt="Indian Teachers of Psychiatry logo" width="32" height="32"></a>
+<p><span class="lng">An initiative of the <b>Department of Psychiatry, St. John's Medical College, Bengaluru</b>, and the <b>Indian Teachers of Psychiatry (IToP)</b></span><span class="sht">An initiative of the <b>Department of Psychiatry, St. John's Medical College</b> and <b>IToP</b></span></p>
+</div></div>
+
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls<span class="edition">Faculty Edition</span></a>
+<nav class="nav" aria-label="Rooms"><a href="tools.html">Tools</a><a href="teaching.html">Teaching</a><a href="supervision.html">Supervision</a><a href="assessment.html">Assessment</a><a href="mentoring.html">Mentoring</a><a href="department.html" aria-current="page">Department</a><a href="learning.html">Learning</a><a href="about.html">About</a></nav>
+</div></header>
+<main class="wrap">
+<div class="pagehead">
+<div class="doorplate"><i></i>The department</div>
+<h1>Department Builder</h1>
+<p class="lead">Build and run a training programme that does not depend on one or two people, and that improves every year.</p>
+</div>
+
+<nav class="tabs" id="tabs" aria-label="Department Builder sections"><a href="#programme">The year's programme</a><a href="#resources">Few resources</a><a href="#workload">Workload</a><a href="#lost">Lost teaching</a><a href="#memory">Memory</a><a href="#meetings">Meetings</a><a href="#consensus">When teachers disagree</a><a href="#improve">Improvements</a><a href="#ai">AI</a><a href="#check">Self-check</a></nav>
+
+<section id="programme">
+<h2>An academic programme for the year</h2>
+<p class="lead2">Enter your teachers, residents and the time you have. You get a year's plan: what happens every week, what each month adds, when the reviews and mock examinations fall, and a rough idea of the teaching load. Then make a dated roster with names.</p>
+<div id="apBox"></div>
+<div class="note" style="margin-top:12px"><p><b>Programmes differ.</b> MD, DNB after MBBS, DNB after a diploma and diploma courses have different lengths, curricula, logbooks and assessments, and universities differ too. Take each requirement from your regulator's or university's current documents, note their date, and add them to the plan. Nothing here assumes one programme.</p></div>
+<h3 style="margin-top:30px">A dated roster with names</h3>
+<p class="muted" style="max-width:76ch">Type your residents' names once and get a dated roster for the term, with a presenter and a chair for every session. The names stay on this device.</p>
+<p class="muted" style="max-width:76ch">Type your residents' names once and get a dated roster for the term, with a presenter and a chair for every session. The names stay on this device.</p>
+<div class="grid2" style="align-items:start">
+<div class="panel">
+<div class="field"><label for="roNames">Residents, one name on each line<span class="hint">Put seniors first if they should present first.</span></label><textarea id="roNames" style="min-height:140px"></textarea></div>
+<div class="field"><label for="roTeach">Teachers who chair, one on each line<span class="hint">Optional. If you leave it empty, residents chair in turn.</span></label><textarea id="roTeach" style="min-height:70px"></textarea></div>
+<div class="fields">
+<div class="field"><label for="roStart">First session</label><input type="date" id="roStart"></div>
+<div class="field"><label for="roMonths">For</label><select id="roMonths"><option value="3">3 months</option><option value="6" selected>6 months</option><option value="12">12 months</option></select></div>
+<div class="field"><label for="roFrom">Start the kit calendar at</label><select id="roFrom"></select></div>
+<div class="field"><label for="roCase">Case conference</label><select id="roCase"><option value="1">Every week, as a second session</option><option value="0">Not on this roster</option></select></div>
+</div>
+<div class="field"><label for="roSkip">Dates with no session<span class="hint">Holidays and examinations: the dates of the sessions themselves, one on each line, as 26/01/2027</span></label><textarea id="roSkip" style="min-height:60px"></textarea></div>
+<p class="small" id="roMsg" role="status" style="min-height:1.3em;margin:0 0 8px"></p>
+<button type="button" class="primary" id="roMake">Make the roster</button>
+</div>
+<div class="panel"><h3 style="margin-top:0">How the weeks are filled</h3>
+<ul>
+<li>One main session a week. In each block of four weeks, three are seminars from that month of the kit calendar and the fourth is the journal club.</li>
+<li>The skills hour falls in week two and the research forum in week three. They are shown as a note, for you to place.</li>
+<li>Presenters rotate in the order you typed. With teachers listed, they chair in turn; otherwise the next resident chairs.</li>
+<li>A mixed group of first, second and third years can share one roster. The calendar repeats every 36 months, so every resident meets every topic once.</li>
+<li>A date with no session is shown as such, and the calendar moves on a week, so no topic is lost.</li>
+<li>Change anything after you download it. The roster is a start, and your department's own plan comes first.</li>
+</ul></div>
+</div>
+<div id="roOut" style="margin-top:18px"></div>
+<h3 style="margin-top:30px">A teaching week in a small department</h3>
+<div class="grid2" style="align-items:start">
+<ol class="steps">
+<li><b>Set the calendar.</b> In Seminar in a Box, choose Department cycle and a start date. Every seminar, journal club, case conference and skills hour then has a ready kit. <a class="pg" href="https://suhaschandran4.github.io/Department-without-walls/academics.html" target="_blank" rel="noopener">Open the calendar</a>, or make a roster with names below.</li>
+<li><b>Fix the week.</b> Seminars in weeks one to three, a case conference every week, a skills hour in week two, a research forum in week three and a journal club in week four. Add a weekly psychotherapy tutorial and a joint conference with another department each semester, as the IPS Task Force (2013) suggests. <a class="pg" href="https://suhaschandran4.github.io/Department-without-walls/academics.html#formats" target="_blank" rel="noopener">Session plans</a></li>
+<li><b>Share the roles.</b> A convenor each month; a presenter, chair, timekeeper and scribe each week. A prepared group of residents can run a session when no teacher is free. Whoever chairs can use the <a href="teaching.html#teach">facilitator guide</a> for that kit.</li>
+<li><b>Give every resident a mentor</b> within 8 to 12 weeks of joining, the same one for three years, with protected one-to-one time (IPS and IToP consensus, 2026).</li>
+<li><b>Appraise every quarter</b> with the NMC form in the Assessment Lab, and discuss it with the resident. <a href="assessment.html#review">Appraisal form</a></li>
+<li><b>Hold a research forum or Thesis Clinic every month</b>, and use the guide's checklist at each stage. <a href="research.html#stages">Checklist by stage</a></li>
+<li><b>Run two mock exams</b>, about four months and six weeks before the final. <a class="pg" href="https://suhaschandran4.github.io/Department-without-walls/cases.html#mock" target="_blank" rel="noopener">Mock exam rubric</a></li>
+<li><b>Psychotherapy:</b> no more than 6 to 8 residents to a supervisor. If you have no trained therapist, arrange supervision from another institution (IPS and IToP consensus, 2025). <a class="pg" href="https://suhaschandran4.github.io/Department-without-walls/cases.html#therapy" target="_blank" rel="noopener">Psychotherapy log</a></li>
+</ol>
+<div class="stack">
+<div class="panel planb"><h3 style="margin-top:0">Is this spoon-feeding?</h3>
+<p>A fair question. The toolkit gives residents what a good department gives: a timetable, a reading list, questions and a way to be heard. It does not give notes, chapter summaries or model answers, and most of its questions have no key. What it removes is the hunt for structure, not the work of learning.</p>
+<p style="margin-bottom:6px"><b>To keep the effort with the resident:</b></p>
+<ul>
+<li>Ask for the answer before anyone opens the key points.</li>
+<li>Give the kit a week ahead, and ask its questions without warning.</li>
+<li>Have the formulation written before the group discusses the case.</li>
+<li>Use the Challenge view in discussion. None of it has a key.</li>
+<li>Withdraw it by year. A first-year gets the kit; a third-year gets the title, builds the kit and sends it in through <a href="exchange.html#contribute">Contribute</a>.</li>
+</ul>
+<p class="small muted" style="margin-bottom:0">If a part does a resident's thinking for them, report it from that page. That is one of the five questions on the review sheet.</p></div>
+<div class="panel"><h3 style="margin-top:0">For the head of department</h3><ul>
+<li>Nothing a resident enters is sent to IToP, the NMC, a university or anyone else. The toolkit ranks no resident, no teacher and no college.</li>
+<li>Where it differs from your department, every page tells the resident to follow the department.</li>
+<li>The training map and the early signals are a resident's private notes. They are written to help a resident ask their own teachers for something, not to report on them.</li>
+<li>You can use one part and leave the rest. A calendar and the appraisal form are a reasonable start.</li>
+</ul></div>
+<div class="panel"><h3 style="margin-top:0">What it asks of each teacher</h3><p>A rough guide: two to three hours a week. Chair one session (an hour), meet one mentee (half an hour) and read one resident's thesis work (an hour). Add about twenty minutes per resident each quarter for the appraisal.</p></div>
+<div class="panel"><h3 style="margin-top:0">IToP for teachers</h3><ul>
+<li><a href="https://indianteachersofpsychiatry.com/scolarship/" target="_blank" rel="noopener">STEPS</a>: a scholarship for teaching skills.</li>
+<li><a href="https://indianteachersofpsychiatry.com/must-2/" target="_blank" rel="noopener">MUST</a>: grants for research in psychiatry education.</li>
+<li><a href="https://indianteachersofpsychiatry.com/itop-spss/" target="_blank" rel="noopener">SPSS</a>: supervised psychotherapy sessions for faculty and senior residents.</li>
+<li><a href="https://indianteachersofpsychiatry.com/awards/" target="_blank" rel="noopener">IToP Award</a>: for the best UG or PG training initiative; proposals before 30 November each year.</li>
+<li><a href="https://indianteachersofpsychiatry.com/wp-content/uploads/2025/02/Psy-PG-Teacher-Training-workshop-outline-converted-1.pdf" target="_blank" rel="noopener">Art of training postgraduates: bedside clinic and beyond</a>, an ANCIPS workshop outline.</li>
+<li><a href="https://link.springer.com/book/10.1007/978-981-95-1845-6" target="_blank" rel="noopener">Teaching and Training in Psychiatry in South Asia</a> (Springer, 2026), with chapters on assessment and on reflection and feedback.</li>
+</ul><a class="btn small" href="https://indianteachersofpsychiatry.com/subscribe/" target="_blank" rel="noopener">Register with IToP</a></div>
+</div>
+</div>
+<div data-stamp="department.programme" data-what="An academic programme for the year"></div>
+</section>
+
+<section id="resources" hidden>
+<h2>Teaching with few resources</h2>
+<p class="lead2">Many departments have one or two consultants, no clinical psychologist or psychiatric social worker, and no child, addiction or geriatric service. Residents there can still be trained well. These are ways that teachers in such departments manage.</p>
+<div class="grid2" style="align-items:start">
+<div class="panel"><h3 style="margin-top:0">If you are the only consultant</h3>
+<ul>
+<li>Protect two fixed teaching hours a week, and treat them like an outpatient clinic.</li>
+<li>Use the kits. A prepared resident can run a seminar or a journal club while you chair.</li>
+<li>Let senior residents teach junior ones, and give them feedback on how they taught.</li>
+<li>Join a nearby department for a monthly joint conference, online if travel is hard.</li>
+<li>Write down what you cannot provide, and plan for it, rather than hoping it will not matter.</li>
+</ul></div>
+<div class="panel"><h3 style="margin-top:0">If there is no psychologist or social worker</h3>
+<ul>
+<li>Teach the basics of psychological assessment and psychotherapy yourself, from the kits and a manual, and say where your own training stops.</li>
+<li>Invite a psychologist or social worker from another institution for a monthly session, online if need be.</li>
+<li>Arrange a short observership where these services exist, with the letter below.</li>
+<li>Teach residents to work with what the district has: community health workers, the District Mental Health Programme and Tele MANAS.</li>
+</ul></div>
+</div>
+<div class="grid2" style="align-items:start;margin-top:14px">
+<div class="panel"><h3 style="margin-top:0">If a specialty service is missing</h3>
+<ul>
+<li>Arrange an observership at a department that has the service. A letter from one head of department to another often opens the door.</li>
+<li>Teach what residents cannot see with composite and invented cases, and say plainly that this is not clinical exposure.</li>
+<li>Residents have a plan B for each missing posting in the <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/postings.html">posting guides</a>.</li>
+</ul></div>
+<div class="panel"><h3 style="margin-top:0">If you are teaching outside your own training</h3>
+<ul>
+<li>Say so to the residents. It shows them how to be honest about the limits of what one knows.</li>
+<li>Learn with them, from a guideline or a standard textbook you all read.</li>
+<li>Invite someone with the expertise for one session a term.</li>
+<li>Record the gap in the <a href="#check">department self-check</a>, so that the department can plan for it.</li>
+</ul></div>
+</div>
+<h3 style="margin-top:28px">Two models of a teaching department</h3>
+<div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">A small department</h3><p class="small muted" style="margin-top:0">Few teachers, few services</p><ul><li>Short, frequent clinical teaching in the OPD and on the ward</li><li>Shared preparation: one teacher prepares, all use the kit</li><li>Structured supervision, every week</li><li>Teaching shared with another college</li><li>Protected time, defended like a clinic</li></ul></div><div class="panel"><h3 style="margin-top:0">An established department</h3><p class="small muted" style="margin-top:0">More teachers, more services</p><ul><li>Teaching pathways in subspecialties</li><li>Simulation, including OSCE stations</li><li>Teachers' portfolios and peer observation</li><li>Fuller workplace assessment</li><li>Research on its own teaching</li></ul></div></div>
+<p class="small muted">Planning models to choose from, not accreditation standards. They do not replace the faculty strength and services the regulations require.</p>
+<h3 style="margin-top:28px">What can we offer, and what can we not?</h3><div data-form="oppmap"></div>
+<h3 style="margin-top:28px">An observership request</h3>
+<p class="muted" style="max-width:75ch">From your head of department to another. Fill in the details, then copy the letter, or save it as a Word file to print on letterhead.</p>
+<div id="obsBox"></div>
+<div data-stamp="department.resources" data-what="Teaching with few resources"></div>
+</section>
+
+<section id="workload" hidden>
+<h2>Who carries the teaching?</h2>
+<p class="lead2">In many departments two or three teachers carry most of the teaching. Make the distribution visible, then share it more realistically.</p>
+<div id="wlBox"></div>
+<div class="note" style="margin-top:14px"><p>Hours are not the same as value or difficulty: one thesis in trouble can take more than ten seminars. Use this to start a conversation about protected time, seniority and clinical load, not to judge anyone. It stays on this device.</p></div>
+<div data-stamp="department.workload" data-what="Who carries the teaching?"></div>
+</section>
+
+<section id="lost" hidden>
+<h2>The education lost register</h2>
+<p class="lead2">Departments record what was taught. Few record what was lost: cancelled sessions, missed supervision, postponed assessments. Month by month, the register shows what keeps falling.</p>
+<div id="lrBox"></div>
+<div data-stamp="department.lost" data-what="The education lost register"></div>
+</section>
+
+<section id="memory" hidden>
+<h2>The department's memory</h2>
+<p class="lead2">Every year new residents arrive, timetables are rebuilt and good material leaves with the teachers who made it. A little record-keeping lets a department improve year on year instead of starting again.</p>
+<h3>Where things are kept</h3><div data-form="deptmemory"></div>
+<h3 style="margin-top:26px">The year's learning report</h3><div data-form="annualreport"></div>
+<h3 style="margin-top:26px">When a teacher leaves or goes on long leave</h3><div data-form="continuity"></div>
+<div data-stamp="department.memory" data-what="The department's memory"></div>
+</section>
+
+<section id="meetings" hidden>
+<h2>Meeting packs and the action register</h2>
+<p class="lead2">Seven meetings a department needs, each with an agenda. Every meeting ends with actions: what, who, and by when. The register keeps them in one place until they are done.</p>
+<div id="mpBox"></div>
+<h3 style="margin-top:26px">Minutes</h3><div data-form="minutes"></div>
+<div data-stamp="department.meetings" data-what="Meeting packs and the action register"></div>
+</section>
+
+<section id="consensus" hidden>
+<h2>When teachers disagree</h2>
+<p class="lead2">Residents often get different instructions from different consultants. Some differences are legitimate; some are inconsistency that residents pay for. Tell them apart, and agree a shared minimum.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Kind of disagreement</th><th>What helps</th></tr></thead><tbody><tr><td data-l="Kind of disagreement">Different acceptable clinical styles</td><td data-l="What helps">Teach residents why both can be defensible.</td></tr><tr><td data-l="Kind of disagreement">Different theoretical orientations</td><td data-l="What helps">Discuss the assumptions and limits of each, openly.</td></tr><tr><td data-l="Kind of disagreement">Inconsistent assessment expectations</td><td data-l="What helps">Agree a shared minimum, below.</td></tr><tr><td data-l="Kind of disagreement">A disagreement about the evidence</td><td data-l="What helps">Review the evidence together.</td></tr><tr><td data-l="Kind of disagreement">Contradictory instructions about a patient</td><td data-l="What helps">Clarify who is responsible for the patient, and tell the resident.</td></tr><tr><td data-l="Kind of disagreement">A real safety concern</td><td data-l="What helps">Escalate through the usual clinical route.</td></tr><tr><td data-l="Kind of disagreement">A personal disagreement between teachers</td><td data-l="What helps">Settle it between the teachers, without involving residents.</td></tr></tbody></table></div>
+<h3 style="margin-top:26px">Our shared expectations</h3>
+<p class="muted" style="max-width:75ch">For each activity, what every teacher expects at a minimum, and where teachers may legitimately differ. The aim is not to remove different ways of thinking, but to stop residents being marked down for learning from different teachers.</p><div data-form="consensus"></div>
+<div data-stamp="department.consensus" data-what="When teachers disagree"></div>
+</section>
+
+<section id="improve" hidden>
+<h2>Small improvements</h2>
+<p class="lead2">Choose one educational problem, measure it, try a small change, and see what happens. Then keep it, change it or stop it.</p>
+<div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Problems worth starting with</h3><ul><li>Too little feedback after observed work</li><li>Residents silent at journal club</li><li>Academic sessions cancelled for service</li><li>Thesis meetings that drift</li><li>No structured mentoring</li><li>Assessments that differ between teachers</li><li>No peer observation of teaching</li><li>Phenomenology taught as a list of terms</li></ul></div><div class="panel"><h3 style="margin-top:0">The steps</h3><ol class="steps"><li>Name the problem.</li><li>Measure where you are now.</li><li>Design one small change.</li><li>Try it, and check it happened.</li><li>Measure again.</li><li>Look for unintended effects.</li><li>Keep, change or stop.</li></ol></div></div>
+<div class="note" style="margin-top:12px"><p>If you may publish the results, ask your ethics committee before you collect data. A department's improvement can become useful Indian medical education research.</p></div>
+<h3 style="margin-top:24px">An improvement project</h3><div data-form="improve"></div>
+<div data-stamp="department.improve" data-what="Small improvements"></div>
+</section>
+
+<section id="ai" hidden>
+<h2>Artificial intelligence: agreeing what is acceptable</h2>
+<p class="lead2">Residents and teachers already use AI chatbots to draft case write-ups, summarise papers and polish thesis chapters. A department that says nothing leaves each resident to guess what is allowed. Agree a position, write it down, and review it each year.</p>
+<div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">What is already settled</h3><ul><li>Identifiable patient information does not go into public AI tools. India's Digital Personal Data Protection Act, 2023 governs digital personal data, and the ICMR's 2023 guidelines set ethical principles for AI in biomedical research and healthcare.</li><li>AI tools cannot be authors. Authors disclose how they used them, and remain responsible for everything they submit.</li><li>Chatbots can reproduce sources inaccurately. Every reference is checked against the original.</li><li>Clinical decisions remain the clinician's. The WHO's 2024 guidance on large multi-modal models sets out more than 40 recommendations for governments, developers and health care providers.</li></ul></div><div class="panel"><h3 style="margin-top:0">Assessment that still works</h3><ul><li>Observed interviews and the <a href="assessment.html#observe">two-minute card</a></li><li>Case-based discussions and vivas, in person</li><li>OSCE stations</li><li>Written work discussed with the resident afterwards: ask them to explain it</li></ul><p class="small muted" style="margin-bottom:0">For a thesis where undisclosed use is suspected, see <a href="research.html#integrity">research integrity</a>.</p></div></div>
+<h3 style="margin-top:24px">What each department needs to decide</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Area</th><th>Questions to settle</th></tr></thead><tbody><tr><td data-l="Area">Case write-ups and presentations</td><td data-l="Questions to settle">Is AI help allowed for language and structure? Must it be disclosed? Are the history, examination and formulation always the resident's own?</td></tr><tr><td data-l="Area">Theses and papers</td><td data-l="Questions to settle">Language editing, summarising papers the resident has read, drafting: which are allowed, and what is disclosed to the guide and in the thesis?</td></tr><tr><td data-l="Area">Assessments</td><td data-l="Questions to settle">Which are done without AI, and how is written work checked in person?</td></tr><tr><td data-l="Area">Teachers' own use</td><td data-l="Questions to settle">May teachers draft questions or session plans with AI? Who checks every fact and reference before use?</td></tr><tr><td data-l="Area">Residents' work and data</td><td data-l="Questions to settle">Teachers do not upload residents' work, assessments or personal information without consent.</td></tr><tr><td data-l="Area">Learning to use it well</td><td data-l="Questions to settle">One session a year on what these tools do well and badly, invented references and confidentiality.</td></tr></tbody></table></div>
+<h3 style="margin-top:24px">Our position</h3><div data-form="aipolicy"></div>
+<p class="small muted">This toolkit itself uses no AI. Its checkers are simple text rules.</p><p class="small muted">Sources: International Committee of Medical Journal Editors. Recommendations. Updated May 2023. Stanbrook MB, Weinhold M, Kelsall D. CMAJ. 2023;195(28):E958-9. World Health Organization. Ethics and governance of artificial intelligence for health: guidance on large multi-modal models. Geneva: WHO; 2024. Indian Council of Medical Research. Ethical guidelines for application of artificial intelligence in biomedical research and healthcare. New Delhi: ICMR; 2023. The Digital Personal Data Protection Act, 2023 (Act No. 22 of 2023).</p>
+<div data-stamp="department.ai" data-what="Artificial intelligence: agreeing what is acceptable"></div>
+</section>
+
+<section id="check" hidden>
+<h2>Department self-check</h2>
+<p class="muted" style="max-width:76ch">Twelve things a training department should provide, drawn from the NMC curriculum, PGMER-2023, the IPS Task Force guidelines (2013) and the IPS and IToP consensus documents. This is a private check for your own planning. It is not a rating, and it stays on this device.</p>
+<div class="grid2" style="align-items:start">
+<div class="panel" id="dcQs"></div>
+<div id="dcOut"></div>
+</div>
+<div class="panel" style="margin-top:18px;max-width:900px"><h3 style="margin-top:0">Reading for departments</h3><p style="margin-top:0">The September 2024 issue of the Indian Journal of Psychological Medicine (volume 46, issue 5) collects Indian work on psychiatry training. Page numbers are given after each title.</p><ul><li><b>Narasimha VL, Suhas S, Kishor M, Dixit A, Murthy P. Advances in psychiatry training and faculty development in India. 391-9.</b> Training at every level, its challenges, faculty development programmes, and the gap between senior residency and a faculty post.</li><li><b>Kumar A, Singh LK, Somani A, Laxmi Nirisha P. Formative assessment practices of psychiatry postgraduate residency from a general hospital psychiatry unit in India. 466-70.</b> A semester-by-semester model of formative assessment, summarised under Quarterly appraisal.</li><li><b>Serrao S, Keerthana LT, Vibha KV, Chandran S, Kishor M. Summative assessments in psychiatry postgraduation in India: a teacher's perspective on current situation and the way forward. 485-8.</b> Problems with the mandatory thesis and the final examination, with proposals for both.</li><li><b>Verma N, Gupta S, Shatadal P. Research in psychiatry medical education through the MUST Enrich grant: a scoping review. 382-90.</b> Eleven education research projects funded by IToP since 2020, most led by junior faculty.</li><li><b>Pal A, Parmar A, Nath S, Chawla N, Gupta S, Vinay HR, Kishor M. Survey of felt needs among teachers of psychiatry in institutes of national importance. 439-44.</b> Teachers want training in teaching, and residents want it as much as faculty do.</li><li><b>Allison J, DeSousa A, Howlett P, Engward H. So why do they not engage? Medical students and undergraduate psychiatry education in India. 408-16.</b> Interns want psychiatry skills, and disengage when the skills are not taught.</li><li><b>Sethuraman B, Chari U, Perugu S, Salazar LJ, Sreedaran P. Students' perspectives of competency-based medical education in undergraduate psychiatry clinical training. 400-7.</b> Students ask for skills to be shown with patients rather than in theory classes.</li><li><b>Perugu S, Sreedaran P, Chari U, Sethuraman B, Salazar LJ. An evaluation of the first clinical posting in psychiatry of the CBME curriculum. 452-8.</b> How one college evaluated its posting: skills, knowledge, attitudes, confidence and satisfaction.</li><li><b>Kumar A, Gupta S, Jain J, Ghosh S, Basera D, Pakhre A, Modak T. Perceived learning and feedback of students following the competency-based clinical rotation in psychiatry. 429-38.</b> Students' learning and feedback after a CBME-informed rotation.</li><li><b>Murthy V, Mohanram A. From dependent to self-directed learning in medical education: can online modular intervention facilitate the transition? 459-65.</b> Online modules were feasible, but did not make students more self-directed in the short term.</li><li><b>Singh A, Kishor M, Kar SK. A survey among psychiatrists to assess the need for psychiatry sub/super-specialization courses in India. 425-8.</b> Need rated highest for child and adolescent psychiatry, addiction psychiatry and psychotherapy.</li><li><b>Ganjekar S, Arasappa R, Reddy PV and colleagues. Women's mental health post-doctoral fellowship program. 489-93.</b> A one-year fellowship model, and the areas where young psychiatrists report gaps in training.</li></ul></div>
+<div data-stamp="department.check" data-what="Department self-check"></div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and fellows, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.3, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
+</div></footer>
+<a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
+
+<script src="config.js?v=0.3"></script>
+<script src="core.js?v=0.3"></script>
+<script src="shell.js?v=0.3"></script>
+<script src="learn.js?v=0.3"></script>
+<script src="curriculum.js?v=0.3"></script>
+<script src="clinical.js?v=0.3"></script>
+<script src="fdata1.js?v=0.3"></script>
+<script src="fdata4.js?v=0.3"></script>
+<script src="fdata5.js?v=0.3"></script>
+<script src="faculty.js?v=0.3"></script>
+<script src="faculty2.js?v=0.3"></script>
+<script src="faculty3.js?v=0.3"></script>
+<script src="faculty4.js?v=0.3"></script>
+<script src="faculty5.js?v=0.3"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Supervision Room | DWW Faculty</title>
+<meta name="description" content="Supervision agreements, what residents may do alone, the weekly hour, night calls, handover between postings and the competency passport.">
+<meta name="theme-color" content="#14524f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space)}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=0.3">
+<style>
+.refs{padding-left:22px;overflow-wrap:anywhere}
+.refs li{margin-bottom:8px;font-size:15.5px}
+ol.steps{padding-left:22px}
+ol.steps li{margin-bottom:12px}
+ul.plain{list-style:none;padding:0;margin:0}
+ul.plain li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
+ul.plain li:first-child{border-top:0}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) 124px;gap:6px 12px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.arow input{grid-column:1/-1;min-height:38px;font-size:15px}
+.agrp{margin:14px 0 2px;font-size:16px;color:var(--plan2)}
+.stage{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px;background:var(--panel)}
+.stage h4{margin:0 0 6px}
+.stage ul{margin:0;padding-left:20px}
+.cu-urgent{border-left:5px solid var(--accent)}
+.dq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.dq:first-of-type{border-top:0}
+.dq .opts{display:flex;gap:6px}
+.dq .opts button{min-height:38px;padding:5px 10px;font-size:14px}
+.dq .opts button[aria-pressed=true]{background:var(--plan2);border-color:var(--plan2);color:var(--bg)}
+.gcard{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:14px 16px;background:var(--panel);margin-bottom:12px}
+.gcard.p{border-left-color:var(--gold)}
+.gcard h4{margin:0 0 6px}.gcard p{margin:.35em 0}
+.lead2{font-size:17px;color:var(--muted);max-width:70ch}
+@media(max-width:700px){.dq{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="initbar"><div class="wrap">
+<a class="lg" href="https://www.stjohns.in/medicalcollege/departments-details/psychiatry" target="_blank" rel="noopener" title="Department of Psychiatry, St. John's Medical College"><img src="stjohns.png" alt="St. John's Medical College logo" width="32" height="32"></a>
+<a class="lg" href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener" title="Indian Teachers of Psychiatry"><img src="itop.png" alt="Indian Teachers of Psychiatry logo" width="32" height="32"></a>
+<p><span class="lng">An initiative of the <b>Department of Psychiatry, St. John's Medical College, Bengaluru</b>, and the <b>Indian Teachers of Psychiatry (IToP)</b></span><span class="sht">An initiative of the <b>Department of Psychiatry, St. John's Medical College</b> and <b>IToP</b></span></p>
+</div></div>
+
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls<span class="edition">Faculty Edition</span></a>
+<nav class="nav" aria-label="Rooms"><a href="tools.html">Tools</a><a href="teaching.html">Teaching</a><a href="supervision.html" aria-current="page">Supervision</a><a href="assessment.html">Assessment</a><a href="mentoring.html">Mentoring</a><a href="department.html">Department</a><a href="learning.html">Learning</a><a href="about.html">About</a></nav>
+</div></header>
+<main class="wrap">
+<div class="pagehead">
+<div class="doorplate"><i></i>Clinical teaching</div>
+<h1>Supervision Room</h1>
+<p class="lead">Supervise clinical work safely, and teach while you do it. The decisions are always yours and your department's; the tools help you write them down.</p>
+</div>
+
+<nav class="tabs" id="tabs" aria-label="Supervision Room sections"><a href="#agreement">Agreement</a><a href="#matrix">What residents may do alone</a><a href="#log">Day to day</a><a href="#calls">Night calls</a><a href="#handover">Handover</a><a href="#passport">The passport</a></nav>
+
+<section id="agreement">
+<h2>Start each posting with an agreement</h2>
+<p class="lead2">Ten minutes at the start of a posting saves weeks of confusion: what the resident wants to learn, what they may do, when to call, how feedback will happen and what goes into the formal record.</p>
+<div data-form="supagree"></div>
+<h3 style="margin-top:28px">The first week of a posting</h3><div data-form="inductpack"></div>
+<p class="small muted" style="margin-top:12px">Keep mentoring conversations, health and personal matters out of the agreement and out of formal records. See <a href="mentoring.html#boundaries">Mentoring boundaries</a>.</p>
+<div data-stamp="supervision.agreement" data-what="Supervision agreement"></div>
+</section>
+
+<section id="matrix" hidden>
+<h2>What residents may do alone</h2>
+<p class="lead2">The year of training guides what is usual. It should never decide, on its own, what a particular resident may do unsupervised. A second-year resident who has never worked in an emergency may need more supervision there than a first-year resident who has.</p>
+<h3 style="margin-top:6px">The department's usual expectations, by year</h3>
+<p style="max-width:75ch">Every department should decide this and write it down, so that a first-year resident at night and a consultant at home work to the same rule. Choose a code for each task and year, then print the table for the duty room. The year is a guide to what is usual, not a rule for any one resident. The Mental Healthcare Act 2017 and your hospital's rules come first.</p>
+<div id="grtBox"></div>
+<div class="row" style="margin-top:12px"><button type="button" class="primary" id="grtWord">Download Word file</button><button type="button" id="grtCopy">Copy</button><button type="button" id="grtClear">Clear</button></div>
+
+<h3 style="margin-top:30px">One resident's plan</h3>
+<p style="max-width:76ch">For each activity, the supervising consultant decides the level of supervision for now, from what they have seen, the complexity of the work, patient safety and the department's rules, and sets a date to look again. Saved on this device by initials.</p>
+<div id="smBox"></div>
+<div class="grid2" style="align-items:start;margin-top:18px"><div class="panel"><h3 style="margin-top:0">The levels</h3><ul><li><b>Watches:</b> the resident watches the supervisor do it.</li><li><b>Direct:</b> the supervisor is present throughout.</li><li><b>Indirect, immediately available:</b> the supervisor is on site and can come at once.</li><li><b>Indirect, by phone:</b> the supervisor is reachable and comes in when asked.</li><li><b>Oversight:</b> the resident acts, and the supervisor reviews it afterwards.</li></ul><p class="small muted" style="margin-bottom:0">These follow the supervision categories in the ACGME's common programme requirements in the United States: an educational precedent, not an Indian rule.</p></div><div class="panel"><h3 style="margin-top:0">What this plan is not</h3><ul><li>It does not grant clinical privileges or permit unsupervised practice. The website never declares anyone competent.</li><li>It does not replace the hospital's rules, the Mental Healthcare Act 2017 or the university's requirements.</li><li>It is not a rating of the resident. It records a decision about supervision, with the evidence for it, and a date to look again.</li></ul></div></div><p class="small muted">Sources: Accreditation Council for Graduate Medical Education. Common Program Requirements (Residency), section VI.A.2. Chicago: ACGME; 2022. ten Cate O. Med Educ. 2005;39(12):1176-7.</p>
+<div data-stamp="supervision.matrix" data-what="What residents may do alone"></div>
+</section>
+
+<section id="log" hidden>
+<h2>Supervising day to day</h2>
+<p class="lead2">One protected hour a week teaches more than many hurried answers in the corridor. Residents learn most from talking through what they actually did.</p>
+<div class="grid2" style="align-items:start">
+<div class="panel"><h3 style="margin-top:0">A weekly hour</h3>
+<ol class="steps">
+<li><b>Ten minutes: what is worrying you?</b> Any patient the resident is unsure about. Decide together what happens next.</li>
+<li><b>Twenty-five minutes: one case in depth.</b> The resident presents a case from this week. Ask what they thought at each point, and why, before you say what you think. Use the <a href="tools.html#f:cbd">case-based discussion form</a> if you want a record.</li>
+<li><b>Fifteen minutes: learning.</b> Something from the logbook, the thesis or the posting. What would help next week?</li>
+<li><b>Five minutes: agree.</b> Who does what, by when. Note it in the log below.</li>
+</ol>
+<p class="small muted" style="margin-bottom:0">Cancel only if a patient needs you, and set the new time before you leave.</p></div>
+<div class="panel"><h3 style="margin-top:0">Habits that help</h3>
+<ul>
+<li>Ask before you tell: "What do you think is going on?" Then: "What would you do next?"</li>
+<li>Think aloud when you see a patient together. Say what you noticed, what you are unsure of, and why you chose what you did.</li>
+<li>Let residents do the work they are ready for, with you nearby. Watching is not doing.</li>
+<li>Thank a resident who asks for help. A resident who is afraid to call is a risk to patients.</li>
+<li>Give one piece of feedback after every patient you see together. The <a href="assessment.html#observe">two-minute card</a> takes two.</li>
+</ul></div>
+</div>
+
+<h3 style="margin-top:26px">Before, during and after an observed encounter</h3>
+<div class="grid4" style="align-items:start"><div class="panel"><h4 style="margin-top:0">1. Before</h4><p style="margin-bottom:0">Agree what the resident will practise and what your role will be. Ask the patient's agreement to being seen by two doctors for teaching.</p></div><div class="panel"><h4 style="margin-top:0">2. During</h4><p style="margin-bottom:0">Watch the skill you agreed. Step in when the patient needs it; patient care comes first.</p></div><div class="panel"><h4 style="margin-top:0">3. Straight after</h4><p style="margin-bottom:0">Ask how the resident thinks it went. Name one strength and one specific change.</p></div><div class="panel"><h4 style="margin-top:0">4. Next time</h4><p style="margin-bottom:0">Watch again, looking for the change you agreed. Feedback without a chance to show improvement does little.</p></div></div>
+<h3 style="margin-top:28px">Supervision log</h3>
+<p class="muted">A private record of what you discussed and agreed with each resident, kept on this device only.</p>
+<div id="slBox"></div>
+<h3 style="margin-top:28px">Check your own supervision</h3><div data-form="supaudit"></div>
+<div data-stamp="supervision.log" data-what="Supervising day to day"></div>
+</section>
+
+<section id="calls" hidden>
+<h2>When a resident calls you</h2>
+<p class="lead2">Residents are taught to call with a short structured summary: who the patient is, what is happening now, the background, what they think, and what they need from you. Whether they call at all depends on how the last call went.</p>
+<div class="grid2" style="align-items:start">
+<div class="panel"><h3 style="margin-top:0">On the call</h3>
+<ol class="steps">
+<li>Answer, or call back within minutes.</li>
+<li>Let the resident finish before you ask questions.</li>
+<li>Ask: "What do you think is happening, and what would you like to do?"</li>
+<li>Decide together what happens now, and who does it. Say it back in one sentence.</li>
+<li>Say when you want to hear again, and what should make them call sooner.</li>
+<li>End with thanks. Never make a resident regret a call.</li>
+</ol></div>
+<div class="panel"><h3 style="margin-top:0">When to come in</h3>
+<p style="margin-top:0">Agree your department's own list, with <a href="#matrix">what a resident may do alone</a>. Most departments would want a consultant to see the patient when:</p>
+<ul>
+<li>the resident is still worried or unsure after talking it through;</li>
+<li>someone may be at high risk of harming themselves or others;</li>
+<li>restraint or seclusion is being used or considered;</li>
+<li>a decision under the Mental Healthcare Act cannot wait;</li>
+<li>a patient may be medically unwell, for example confused, febrile or newly rigid after a change of medicines;</li>
+<li>the police, a court or the media are involved;</li>
+<li>a patient or family is very angry, or wants to leave against advice.</li>
+</ul></div>
+</div>
+<div class="panel" style="margin-top:14px"><h3 style="margin-top:0">The next day</h3>
+<p style="margin-bottom:0">Spend five minutes on any call that was hard: what went well, what the resident would do differently, and anything the department should change. If a patient came to harm, see <a href="safe.html#errors">Learning from a clinical error</a>. If the resident is shaken, see <a href="safe.html#distress">A resident in distress</a>.</p></div>
+<p class="small muted" style="margin-top:12px">What residents learn about calling: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/practice.html#calls">Calls to a senior</a>, in the PG version.</p>
+<h3 style="margin-top:28px">The night-call agreement</h3>
+<p class="muted" style="max-width:75ch">Agree it before the first night. Keep phone numbers on the duty-room list, not in this form.</p><div data-form="callagree"></div>
+<h3 style="margin-top:28px">Practise: four calls</h3>
+<p class="muted" style="max-width:75ch">Fictional calls, with responses that help and responses that do not. They are about how a supervisor responds, not a substitute for your hospital's emergency protocols.</p>
+<div data-scen="calls"></div>
+<h3 style="margin-top:28px">The next-day debrief</h3><div data-form="postcall"></div>
+<div data-stamp="supervision.calls" data-what="When a resident calls you"></div>
+</section>
+
+<section id="handover" hidden>
+<h2>Handover between postings</h2>
+<p class="lead2">When a resident moves on, what they learned, what is still open and what the posting could not offer should move with them, through your department's usual channel. Only educational information travels.</p>
+<div class="rule"><b>What stays out.</b> Anything said in mentoring, health and family matters, and complaints about colleagues. Show the resident the handover before it goes.</div>
+<h3 style="margin-top:22px">At the end of a posting</h3><div data-form="postend"></div>
+<h3 style="margin-top:28px">Educational handover to the next supervisor</h3><div data-form="handover"></div>
+<div data-stamp="supervision.handover" data-what="Handover between postings"></div>
+</section>
+
+<section id="passport" hidden>
+<h2>Reviewing a resident's competency passport</h2>
+<p class="lead2">In the PG version, residents keep a private passport for ten everyday tasks, such as a complete assessment, a suicide risk assessment, assessing capacity and leading a family meeting. They tick five steps themselves, from understanding the principles to acting on feedback, and may ask a supervisor to add a review. They may bring you the Word file to sign.</p>
+<div class="grid2" style="align-items:start">
+<div class="panel"><h3 style="margin-top:0">Before you sign</h3>
+<ul>
+<li>Sign only for what you saw yourself. If you did not watch it, say so, and arrange to.</li>
+<li>Write what you saw, where, and how much help was needed: "Led a family meeting on the ward with me present; needed no prompting." Not "competent".</li>
+<li>Add one thing to work on. A review with nothing to improve helps no one.</li>
+<li>Date it. A review from the first year says little about the third.</li>
+</ul></div>
+<div class="panel"><h3 style="margin-top:0">What a signature does not mean</h3>
+<ul>
+<li>It is not a certificate. The toolkit never declares anyone competent, and one observation cannot.</li>
+<li>It does not replace the university's logbook, assessments or examinations.</li>
+<li>It does not let a resident do more than your department allows: see <a href="#matrix">what a resident may do alone</a>.</li>
+</ul></div>
+</div>
+<div class="panel" style="margin-top:14px"><h3 style="margin-top:0">If you see it differently from the resident</h3>
+<p style="margin-bottom:0">Talk about it. The ticks are the resident's view of their own progress. A gap between their view and yours is worth a conversation, not a correction on paper. Agree the next step, and a date to look again.</p></div>
+<p class="small muted" style="margin-top:12px">The passport residents use: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/record.html#passport">My record</a>, in the PG version. For a structured record of what you saw, use the <a href="assessment.html#observe">observation forms</a>.</p>
+<div data-stamp="supervision.passport" data-what="Reviewing a resident's competency passport"></div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and fellows, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.3, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
+</div></footer>
+<a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
+
+<script src="config.js?v=0.3"></script>
+<script src="core.js?v=0.3"></script>
+<script src="shell.js?v=0.3"></script>
+<script src="fdata1.js?v=0.3"></script>
+<script src="fdata2.js?v=0.3"></script>
+<script src="fdata4.js?v=0.3"></script>
+<script src="faculty.js?v=0.3"></script>
+<script src="faculty2.js?v=0.3"></script>
+<script src="faculty3.js?v=0.3"></script>
+<script src="faculty4.js?v=0.3"></script>
+<script src="faculty5.js?v=0.3"></script>
+</body>
+</html>

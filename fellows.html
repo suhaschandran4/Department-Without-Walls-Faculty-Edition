@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fellows' Room | DWW Faculty</title>
+<meta name="description" content="Supervising DM residents and post-doctoral fellows: designing a fellowship, supervising a near-colleague, the fellow as supervisor, assessment, research and what comes after.">
+<meta name="theme-color" content="#14524f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space)}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=0.3">
+<style>
+.refs{padding-left:22px;overflow-wrap:anywhere}
+.refs li{margin-bottom:8px;font-size:15.5px}
+ol.steps{padding-left:22px}
+ol.steps li{margin-bottom:12px}
+ul.plain{list-style:none;padding:0;margin:0}
+ul.plain li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
+ul.plain li:first-child{border-top:0}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) 124px;gap:6px 12px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.arow input{grid-column:1/-1;min-height:38px;font-size:15px}
+.agrp{margin:14px 0 2px;font-size:16px;color:var(--plan2)}
+.stage{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px;background:var(--panel)}
+.stage h4{margin:0 0 6px}
+.stage ul{margin:0;padding-left:20px}
+.cu-urgent{border-left:5px solid var(--accent)}
+.dq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.dq:first-of-type{border-top:0}
+.dq .opts{display:flex;gap:6px}
+.dq .opts button{min-height:38px;padding:5px 10px;font-size:14px}
+.dq .opts button[aria-pressed=true]{background:var(--plan2);border-color:var(--plan2);color:var(--bg)}
+.gcard{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:14px 16px;background:var(--panel);margin-bottom:12px}
+.gcard.p{border-left-color:var(--gold)}
+.gcard h4{margin:0 0 6px}.gcard p{margin:.35em 0}
+.lead2{font-size:17px;color:var(--muted);max-width:70ch}
+@media(max-width:700px){.dq{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="initbar"><div class="wrap">
+<a class="lg" href="https://www.stjohns.in/medicalcollege/departments-details/psychiatry" target="_blank" rel="noopener" title="Department of Psychiatry, St. John's Medical College"><img src="stjohns.png" alt="St. John's Medical College logo" width="32" height="32"></a>
+<a class="lg" href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener" title="Indian Teachers of Psychiatry"><img src="itop.png" alt="Indian Teachers of Psychiatry logo" width="32" height="32"></a>
+<p><span class="lng">An initiative of the <b>Department of Psychiatry, St. John's Medical College, Bengaluru</b>, and the <b>Indian Teachers of Psychiatry (IToP)</b></span><span class="sht">An initiative of the <b>Department of Psychiatry, St. John's Medical College</b> and <b>IToP</b></span></p>
+</div></div>
+
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><path d="M15 2v10M2 15h9M19 15h9M15 19v9" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 3"/><circle cx="15" cy="15" r="2.8" fill="#d07069"/></svg>Department Without Walls<span class="edition">Faculty Edition</span></a>
+<nav class="nav" aria-label="Rooms"><a href="tools.html">Tools</a><a href="teaching.html">Teaching</a><a href="supervision.html">Supervision</a><a href="assessment.html">Assessment</a><a href="mentoring.html">Mentoring</a><a href="department.html">Department</a><a href="learning.html">Learning</a><a href="about.html">About</a></nav>
+</div></header>
+<main class="wrap">
+<div class="pagehead">
+<div class="doorplate"><i></i>Residents and fellows</div>
+<h1>Fellows' Room</h1>
+<p class="lead">For teachers of DM residents and post-doctoral fellows. Fellows are psychiatrists already: teaching them well means trusting more, watching differently, and preparing them to lead services and teach others.</p>
+</div>
+
+<nav class="tabs" id="tabs" aria-label="Fellows' Room sections"><a href="#who">Who fellows are</a><a href="#design">Design a fellowship</a><a href="#supervise">A near-colleague</a><a href="#layered">Fellow as supervisor</a><a href="#assess">Assessment</a><a href="#research">Research</a><a href="#after">After the fellowship</a><a href="#scenarios">Situations</a></nav>
+
+<section id="who">
+<h2>Who fellows are, and what is different</h2>
+<p class="lead2">This room is for teachers of psychiatrists who have finished MD or DNB and are training further: DM residents, and post-doctoral fellows in programmes that institutions run. Here they are all called fellows.</p>
+<div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">The programmes</h3><ul><li>DM courses in child and adolescent psychiatry, addiction psychiatry and geriatric mental health are three-year super-speciality courses. For child and adolescent psychiatry and geriatric mental health, and for forensic psychiatry at NIMHANS, the feeder qualification is MD or DNB in psychiatry.</li><li>The NMC has published competency-based guidelines for some DM courses, such as geriatric mental health (2021). Institutions publish curricula for others. Read your own course's curriculum first.</li><li>Post-doctoral fellowships are run by institutions, for example in child and adolescent psychiatry, addiction medicine, and acute care and emergency psychiatry at NIMHANS, and at other colleges. Their length, rules and examinations differ.</li><li>Elsewhere the shape is similar. In the United Kingdom, higher training in child and adolescent psychiatry runs for an indicative 36 months after core training and the membership examination.</li></ul><p class="small muted" style="margin-bottom:0">Rules change. Your institution, university and the NMC come first.</p></div><div class="panel"><h3 style="margin-top:0">What fellows bring</h3><ul><li>A full psychiatry training, and sometimes years of independent practice.</li><li>Knowledge that may be more current than yours in their subspecialty.</li><li>Their own patients, residents and families waiting for them after the fellowship.</li><li>Often, a move away from home, and family and financial pressures.</li></ul><p style="margin-bottom:0">Ask at the first meeting what they bring, and use it.</p></div></div>
+<h3 style="margin-top:24px">How teaching a fellow differs</h3>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>MD resident</th><th>Fellow</th></tr></thead><tbody><tr><td data-l="">Standing</td><td data-l="MD resident">A doctor training to become a psychiatrist</td><td data-l="Fellow">A qualified psychiatrist training in a subspecialty, working under supervision in your service</td></tr><tr><td data-l="">Supervision</td><td data-l="MD resident">Directive at first, then graded</td><td data-l="Fellow">Consultative: thinking together, while you stay responsible for the service</td></tr><tr><td data-l="">What they need from you</td><td data-l="MD resident">Core skills and exposure</td><td data-l="Fellow">Depth, judgement in complex and rare situations, leadership, teaching, research and service design</td></tr><tr><td data-l="">With MD residents</td><td data-l="MD resident">A learner</td><td data-l="Fellow">A supervisor and teacher, under your oversight</td></tr><tr><td data-l="">The usual risk</td><td data-l="MD resident">Being left alone too early</td><td data-l="Fellow">Being used as a pair of hands, or never trusted with more</td></tr><tr><td data-l="">After training</td><td data-l="MD resident">A junior consultant</td><td data-l="Fellow">Often the first such specialist in a district or a state, who must build a service and teach others</td></tr></tbody></table></div><p class="small muted">Sources: Medical Dialogues. NEET SS 2026: feeder qualification for DM Child and Adolescent Psychiatry. National Medical Commission. Guidelines for competency based postgraduate training programme for DM in Geriatric Mental Health. 2021. AIIMS. Feeder qualifications for INI-SS DM courses. NIMHANS. Prospectus. Royal College of Psychiatrists. Child and adolescent psychiatry higher specialty curriculum. 2022.</p>
+<div data-stamp="fellows.who" data-what="Who fellows are, and what is different"></div>
+</section>
+
+<section id="design" hidden>
+<h2>Designing or reviewing a fellowship</h2>
+<p class="lead2">Whether you run a long-established DM course or are starting a one-year fellowship, the same twelve questions decide whether it trains people well. Use them to design a programme, or to review one each year with the fellows.</p>
+<div class="grid3" style="align-items:start"><div class="panel"><h4 style="margin-top:0">1. What a graduate can do</h4><p style="margin-bottom:0">What should a graduate be able to do without supervision on the first day of their next job? Write ten or twelve of these as activities: assess, lead, manage, supervise, teach, build.</p></div><div class="panel"><h4 style="margin-top:0">2. Case mix</h4><p style="margin-bottom:0">Will every fellow see enough of each kind of case? Map it with the <a href="tools.html#f:oppmap">opportunity map</a>, and fill gaps with postings elsewhere.</p></div><div class="panel"><h4 style="margin-top:0">3. Graded responsibility</h4><p style="margin-bottom:0">When does a fellow run a clinic, take referrals, supervise residents or cover a ward, and what must they show first?</p></div><div class="panel"><h4 style="margin-top:0">4. Supervision</h4><p style="margin-bottom:0">Who is each fellow's named supervisor? How often do they meet? Who is available out of hours?</p></div><div class="panel"><h4 style="margin-top:0">5. Teaching</h4><p style="margin-bottom:0">What will fellows teach, to whom, and who will watch them teach?</p></div><div class="panel"><h4 style="margin-top:0">6. Research</h4><p style="margin-bottom:0">What can be finished in the time? Who guides it, and when is it due?</p></div><div class="panel"><h4 style="margin-top:0">7. Protected learning</h4><p style="margin-bottom:0">How many hours a week are protected from service, and what are they for?</p></div><div class="panel"><h4 style="margin-top:0">8. Assessment</h4><p style="margin-bottom:0">What is observed, how often and by whom? How do fellows hear how they are doing?</p></div><div class="panel"><h4 style="margin-top:0">9. Service and training</h4><p style="margin-bottom:0">How much of a fellow's week is service that teaches them nothing new? Who checks?</p></div><div class="panel"><h4 style="margin-top:0">10. Workload and leave</h4><p style="margin-bottom:0">Nights, leave and limits. Whom can a fellow go to if supervision is not working?</p></div><div class="panel"><h4 style="margin-top:0">11. Readiness</h4><p style="margin-bottom:0">How do you judge that a fellow is ready, and what do they receive in writing?</p></div><div class="panel"><h4 style="margin-top:0">12. Review</h4><p style="margin-bottom:0">How do fellows give feedback on the programme, safely, and hear what changed?</p></div></div>
+<div class="note" style="margin-top:14px"><p>Writing outcomes as activities that a graduate can be trusted to do follows the idea of entrustable professional activities. A programme still decides who is ready through its own assessments; nothing here certifies anyone.</p></div>
+<h3 style="margin-top:24px">The twelve questions, as a form</h3><div data-form="fellowdesign"></div><p class="small muted">Sources: ten Cate O. Med Educ. 2005;39(12):1176-7.</p>
+<div data-stamp="fellows.design" data-what="Designing or reviewing a fellowship"></div>
+</section>
+
+<section id="supervise" hidden>
+<h2>Supervising a near-colleague</h2>
+<p class="lead2">A fellow can already do most of what you do. Supervision moves from telling to thinking together, while you stay responsible for the patients in your service.</p>
+<div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Principles</h3><ul><li>Agree at the start what the fellow decides alone, what they discuss first, and what they always call you about.</li><li>Talk about reasoning, not only decisions. Ask before you tell.</li><li>Disagree in private, decide in public. If you change a fellow's plan, explain why to the fellow, and agree how the family will hear it.</li><li>Where the risk is low, let them decide and discuss afterwards, rather than overruling at once.</li><li>Watch them work sometimes: a new assessment, a family meeting, a difficult telephone call. Fellows are rarely observed after MD.</li><li>Feedback is still feedback: specific, about what you saw, with a next step. Ask for theirs on your supervision too.</li></ul></div><div class="panel"><h3 style="margin-top:0">What always involves the consultant</h3><p style="margin-top:0">However experienced the fellow, agree that some decisions always involve you, at any hour. For example:</p><ul><li>Safety and safeguarding concerns</li><li>Restraint and seclusion</li><li>Decisions under the Mental Healthcare Act, 2017</li><li>Serious adverse events and complaints</li><li>Contact with the police or the media</li></ul><p class="small muted" style="margin-bottom:0">Adapt the list to your service and write it into the agreement.</p></div></div>
+<h3 style="margin-top:24px">Supervision agreement</h3><div data-form="fellowagree"></div>
+<h3 style="margin-top:24px">When a fellow struggles</h3>
+<p class="muted" style="max-width:75ch">Fellows struggle too, and may hide it more, because they are expected to be competent already. The same principles apply as for residents: understand before acting, say what you have seen, and help them reach care outside the reporting line if they are unwell. In addition: involve the programme head early, with the fellow's knowledge; keep support separate from any decision about employment or examinations; and remember that they may be supervising residents at night. See <a href="development.html#stalls">when progress stalls</a> and <a href="safe.html#distress">a resident in distress</a>.</p>
+<div data-stamp="fellows.supervise" data-what="Supervising a near-colleague"></div>
+</section>
+
+<section id="layered" hidden>
+<h2>The fellow as supervisor</h2>
+<p class="lead2">In many departments fellows supervise MD residents from day to day. That is good training for both, as long as everyone knows who is responsible for what.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Who</th><th>Is responsible for</th></tr></thead><tbody><tr><td data-l="Who">Consultant</td><td data-l="Is responsible for">The patients in the service and both learners; setting what each may do alone; being available when needed.</td></tr><tr><td data-l="Who">Fellow</td><td data-l="Is responsible for">Supervising residents within the limits agreed with the consultant; involving the consultant in anything beyond them; teaching.</td></tr><tr><td data-l="Who">MD resident</td><td data-l="Is responsible for">Knowing whom to call first, and knowing that they may always call the consultant directly.</td></tr></tbody></table></div>
+<div class="note warn" style="margin-top:14px"><p><b>A resident must always be able to call the consultant directly,</b> without going through the fellow and without being criticised for it. Say this to every resident, every posting.</p></div>
+<div class="grid2" style="align-items:start;margin-top:16px"><div class="panel"><h3 style="margin-top:0">Supervising the supervisor</h3><ol class="steps"><li>Once a term, watch the fellow supervise: a case discussion, feedback after an observed interview, or a night-call telephone conversation if both agree.</li><li>Ask the fellow first what they were trying to achieve.</li><li>Give feedback on the supervision, not on the case.</li><li>Ask residents, through someone else, how supervision by fellows is working, and protect them when they answer.</li></ol></div><div class="panel"><h3 style="margin-top:0">Fellows as teachers</h3><p style="margin-top:0">Give fellows teaching that grows over the year: a bedside skill, a case conference, supervising a resident's formulation, chairing a journal club, examining in a mock OSCE. Watch at least one, and use the <a href="tools.html#f:teachassess">assessment of teaching</a>.</p><p style="margin-bottom:0">Programmes that teach residents to teach are common, but many published ones are described without measured outcomes. Watching a fellow teach, and talking about it afterwards, is a simple way to know whether it is working.</p></div></div>
+<h3 style="margin-top:24px">Observing a fellow supervise</h3><div data-form="supobs"></div><p class="small muted">Sources: Post RE, Quattlebaum RG, Benich JJ. Acad Med. 2009;84(3):374-80.</p>
+<div data-stamp="fellows.layered" data-what="The fellow as supervisor"></div>
+</section>
+
+<section id="assess" hidden>
+<h2>Assessing fellows</h2>
+<p class="lead2">Fellows need assessment that matches their level: complex cases, judgement under uncertainty, leadership, teaching and supervision. The same tools work, used differently.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Method</th><th>At fellowship level, use it for</th></tr></thead><tbody><tr><td data-l="Method"><a href="tools.html#f:ace">Observed full assessment</a></td><td data-l="At fellowship level, use it for">Complex presentations: neurodevelopmental conditions with co-occurring problems, delirium with depression in an older adult, substance use with psychosis; and family meetings.</td></tr><tr><td data-l="Method"><a href="tools.html#f:cbd">Case-based discussion</a></td><td data-l="At fellowship level, use it for">Decisions under uncertainty: risk, capacity, the law and ethics.</td></tr><tr><td data-l="Method"><a href="tools.html#f:msf">Multisource feedback</a></td><td data-l="At fellowship level, use it for">Leadership, teamwork and supervision, from nurses, residents, psychologists and social workers.</td></tr><tr><td data-l="Method"><a href="tools.html#f:teachassess">Assessment of teaching</a></td><td data-l="At fellowship level, use it for">Sessions the fellow teaches.</td></tr><tr><td data-l="Method"><a href="tools.html#f:supobs">Observing supervision</a></td><td data-l="At fellowship level, use it for">The fellow supervising residents.</td></tr><tr><td data-l="Method"><a href="tools.html#f:improve">An improvement project</a></td><td data-l="At fellowship level, use it for">Leading change in the service.</td></tr><tr><td data-l="Method"><a href="tools.html#f:portreview">Portfolio review</a></td><td data-l="At fellowship level, use it for">The whole picture, once a term.</td></tr></tbody></table></div>
+<h3 style="margin-top:24px">A termly review</h3><div data-form="fellowreview"></div>
+<div class="note warn" style="margin-top:14px"><p>No form here declares a fellow competent or fit to practise independently. Those decisions belong to the programme, the institution and the examining body.</p></div>
+<div data-stamp="fellows.assess" data-what="Assessing fellows"></div>
+</section>
+
+<section id="research" hidden>
+<h2>Research in a short fellowship</h2>
+<p class="lead2">A one- or two-year fellowship leaves little time for a study that needs approval, recruitment and follow-up. Plan something that can be finished and published, and that strengthens the service.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Month</th><th>In a one-year fellowship</th></tr></thead><tbody><tr><td data-l="Month">1</td><td data-l="In a one-year fellowship">Choose the question and the guide. Check feasibility: numbers, records, time.</td></tr><tr><td data-l="Month">2 to 3</td><td data-l="In a one-year fellowship">Write the protocol. Scientific and ethics committee review.</td></tr><tr><td data-l="Month">3 to 9</td><td data-l="In a one-year fellowship">Collect the data.</td></tr><tr><td data-l="Month">10 to 11</td><td data-l="In a one-year fellowship">Analyse and write.</td></tr><tr><td data-l="Month">12</td><td data-l="In a one-year fellowship">Submit, with authorship agreed at the start.</td></tr></tbody></table></div>
+<div class="grid2" style="align-items:start;margin-top:16px"><div class="panel"><h3 style="margin-top:0">Designs that fit</h3><ul><li>An audit of the service against a standard</li><li>A record review, with ethics approval</li><li>A case series of an uncommon presentation</li><li>Translating or adapting a clinical tool</li><li>A systematic review</li><li>A quality improvement project</li><li>An education study: see the <a href="edresearch.html#question">Education Research Desk</a></li></ul></div><div class="panel"><h3 style="margin-top:0">Before anyone starts</h3><ul><li>Agree authorship, in writing, by the ICMJE criteria: the <a href="tools.html#f:contrib">contribution agreement</a>.</li><li>Decide who will finish the work if the fellow leaves before it is published.</li><li>For DM residents, check your institution's thesis or research requirements.</li><li>See the <a href="research.html#stages">Research Guides' Desk</a> for supervision stage by stage.</li></ul></div></div>
+<div data-stamp="fellows.research" data-what="Research in a short fellowship"></div>
+</section>
+
+<section id="after" hidden>
+<h2>After the fellowship</h2>
+<p class="lead2">Many fellows will be the only specialist of their kind in a city, a district or a state. The last months of a fellowship should prepare them for that.</p>
+<div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">What to leave with</h3><ul><li>Protocols they wrote or adapted</li><li>A list of people to refer to and to call</li><li>Their own teaching materials</li><li>A mentor they can call about a difficult case</li><li>One piece of research submitted</li><li>A plan for the first year</li></ul></div><div class="panel"><h3 style="margin-top:0">Building a service where there is none</h3><ol class="steps"><li>Find out what exists: who sees these patients now, where they go, what is missing.</li><li>Start small: one clinic a week, done well.</li><li>Write down the referral criteria.</li><li>Teach those who refer: paediatricians, physicians, nurses, counsellors, teachers.</li><li>Count from the first day: patients seen, waiting time, who referred them.</li><li>Find allies, inside and outside the hospital.</li><li>Ask for what you need, with numbers.</li><li>Keep your own supervision going.</li></ol></div></div>
+<h3 style="margin-top:24px">A first-year plan</h3><div data-form="servicestart"></div>
+<div class="note" style="margin-top:14px"><p><b>A consultant still needs a consultant.</b> Offer fellows a monthly call in their first year. Peer coaching with a colleague (see the <a href="commons.html#coach">Faculty Commons</a>), case discussion with former teachers and an online circle of people in the same subspecialty all help.</p></div>
+<div data-stamp="fellows.after" data-what="After the fellowship"></div>
+</section>
+
+<section id="scenarios" hidden>
+<h2>Fellows: situations to practise</h2>
+<p class="lead2">Eight situations with DM residents and fellows. Choose a response and see why it might help or not.</p>
+<div data-scen="fellow"></div>
+<div data-stamp="fellows.scenarios" data-what="Fellows: situations to practise"></div>
+</section>
+</main>
+
+<footer class="foot"><div class="wrap">
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and fellows, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.3, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
+</div></footer>
+<a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
+
+<script src="config.js?v=0.3"></script>
+<script src="core.js?v=0.3"></script>
+<script src="shell.js?v=0.3"></script>
+<script src="fdata1.js?v=0.3"></script>
+<script src="fdata5.js?v=0.3"></script>
+<script src="faculty.js?v=0.3"></script>
+<script src="faculty2.js?v=0.3"></script>
+<script src="faculty3.js?v=0.3"></script>
+<script src="faculty4.js?v=0.3"></script>
+<script src="faculty5.js?v=0.3"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+/* Offline use for the Faculty Edition: fresh from the network when online, from the saved copy when not.
+   Its saved copy is named dwwf-v...; it never touches the PG version's copy (dww-v...) or any other site's. */
+var V = '0.3';   /* keep in step with version in config.js and the ?v= on every page */
+var CACHE = 'dwwf-v' + V;
+var PAGES = ['./', 'index.html', 'tools.html', 'teaching.html', 'supervision.html', 'therapy.html', 'assessment.html', 'exams.html', 'mentoring.html', 'development.html', 'research.html', 'fellows.html', 'department.html', 'safe.html', 'commons.html', 'exchange.html', 'academy.html', 'learning.html', 'lab.html', 'edresearch.html', 'about.html'];
+var CODE = ['styles.css', 'config.js', 'core.js', 'shell.js', 'curriculum.js', 'clinical.js', 'learn.js', 'faculty.js', 'faculty2.js', 'faculty3.js', 'faculty4.js', 'faculty5.js', 'fdata1.js', 'fdata2.js', 'fdata3.js', 'fdata4.js', 'fdata5.js'];
+var OTHER = ['fonts/barlow400.woff2', 'fonts/barlow500.woff2', 'fonts/barlow600.woff2', 'fonts/barlow700.woff2', 'fonts/barlowcondensed600.woff2', 'fonts/barlowcondensed700.woff2',
+  'stjohns.png', 'itop.png', 'icon-192.png', 'icon-512.png', 'manifest.json'];
+var FILES = PAGES.concat(CODE.map(function (f) { return f + '?v=' + V; }), OTHER);
+function precache() {
+  /* 'reload' skips the browser's own short-term copy, so the saved set is all from this release */
+  return caches.open(CACHE).then(function (c) { return Promise.all(FILES.map(function (f) { return c.add(new Request(f, { cache: 'reload' })).catch(function () {}); })); });
+}
+self.addEventListener('install', function (e) { e.waitUntil(precache().then(function () { return self.skipWaiting(); })); });
+self.addEventListener('activate', function (e) {
+  /* remove only this site's older copies */
+  e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf('dwwf-v') === 0 && k !== CACHE; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));
+});
+self.addEventListener('fetch', function (e) {
+  var r = e.request; if (r.method !== 'GET') return;
+  var u = new URL(r.url); if (u.origin !== location.origin) return;
+  /* pages are always checked with the server, so a page never pairs with code from another release */
+  /* another site on the same address can clear every saved copy; if ours has gone, fill it again in the background */
+  if (r.mode === 'navigate') e.waitUntil(caches.has(CACHE).then(function (has) { return has ? null : precache(); }));
+  var net = r.mode === 'navigate' ? fetch(r.url, { cache: 'no-cache', credentials: 'same-origin', redirect: 'manual' }) : fetch(r);
+  e.respondWith(net.then(function (res) {
+    if (res && res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(r, copy); }); }
+    return res;
+  }).catch(function () {
+    return caches.open(CACHE).then(function (c) {
+      return c.match(r).then(function (m) { return m || c.match(r, { ignoreSearch: true }); }).then(function (m) { return m || c.match('index.html'); });
+    });
+  }));
+});
