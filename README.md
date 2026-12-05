@@ -1,6 +1,6 @@
 # Department Without Walls: Faculty Edition
 
-Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and post-doctoral fellows, including in small departments with few teachers and missing services. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.3, a draft for review.
+Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and post-doctoral fellows, including in small departments with few teachers and missing services. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.4, a draft for review.
 
 Residents use the PG version, at https://suhaschandran4.github.io/Department-without-walls/. This edition links to it wherever a teacher needs to see what residents see, or wants to send a resident something to practise. The two are kept apart so that each has a version written for it. This is not access control: both are on the open web, so write every page as if a resident will read it.
 
@@ -10,17 +10,17 @@ Nineteen rooms in six wings, and a home page that starts from the task in hand.
 
 | File | Room | What it holds |
 | --- | --- | --- |
-| index.html | Home | What do you need to do? Fourteen common tasks, the rooms by wing, ground rules, what residents see |
-| tools.html | Tools desk | Every form, letter and builder, searchable by word or group; fifteen tasks that take less time here. A form opens at tools.html#f: followed by its name |
-| teaching.html | Teaching Studio | Plan a session, learning objectives, nine ward and OPD teaching cards, teaching in a crowded OPD, teaching across languages, chairing (with rescuing a session), session kits, twelve methods beyond slides, one session reused eight ways, teaching with other professions, rehearsing an explanation |
+| index.html | Home | What do you need to do? Eighteen common tasks, the rooms by wing, ground rules, what residents see |
+| tools.html | Tools desk | Every form, letter and builder, searchable by word or group; eighteen tasks that take less time here. A form opens at tools.html#f: followed by its name |
+| teaching.html | Teaching Studio | Plan a session, learning objectives, nine ward and OPD teaching cards, teaching in a crowded OPD, teaching across languages, chairing and moderating seminars, journal clubs and case conferences (with a chair's card and rescuing a session), session kits, twelve methods beyond slides, one session reused eight ways, teaching with other professions, rehearsing an explanation |
 | supervision.html | Supervision Room | Agreements and induction, what residents may do alone (the department's table and one resident's plan), supervising day to day, night calls (with four practice calls), handover between postings, the passport |
 | therapy.html | Psychotherapy supervision | Setting up, micro-skills, a fictional session to read together, alliance and ruptures, the limits of your training, learning to supervise |
 | assessment.html | Assessment Lab | Thirteen workplace methods compared, the two-minute card and four full forms, rating calibration (11 fictional cases), feedback that helps (with a checker), the quarterly review, the learning loop with the PG version |
-| exams.html | Examiner's Room | Blueprint and paper coverage, better questions (with a checker and a marking guide), OSCE stations, examiner calibration (6 fictional answers), mock examinations and an OSCE circuit, item analysis |
+| exams.html | Examiner's Room | Blueprint and paper coverage, better questions (with a checker and a marking guide), OSCE stations, the structured long case (OSLER, with a mark sheet), stations without a patient (OSPE), examiner calibration (6 fictional answers), mock examinations and an OSCE circuit, being an examiner (six situations to practise), organising the examination (a convenor's checklist), item analysis |
 | mentoring.html | Mentoring Room | Starting well, three years of meetings, matching, nine conversations to practise, mentor's notes, groups and peers, boundaries |
 | development.html | Resident Development | When progress stalls, educational plans, a resident ready for more, confidence and ability, mixed results |
 | fellows.html | Fellows' Room | For teachers of DM residents and post-doctoral fellows: who they are, designing or reviewing a fellowship, supervising a near-colleague, the fellow as supervisor, assessment, research in a short fellowship, after the fellowship, eight situations to practise |
-| research.html | Research Guides' Desk | Your first thesis student, checks at each stage, meeting agendas and records, ten problems worked through, how much a guide should do, integrity and AI, four rubrics |
+| research.html | Research Guides' Desk | Your first thesis student, being a co-guide, checks at each stage, meeting agendas and records, ten problems worked through, how much a guide should do, integrity and AI, four rubrics |
 | department.html | Department Builder | The year's programme and a dated roster, teaching with few resources, workload, lost teaching, the department's memory, meeting packs and actions, when teachers disagree, small improvements, a position on artificial intelligence, the self-check |
 | safe.html | Safe Learning | A private self-check, the hidden curriculum, a resident in distress, learning from errors, repairing a relationship, equity of opportunity, a charter |
 | commons.html | Faculty Commons | Teachers helping teachers: a faculty circle (twelve meetings), peer coaching, a new colleague, the only teacher in a college, a colleague in difficulty, when teachers disagree, looking after yourselves, eight situations to practise |
@@ -42,7 +42,7 @@ Nineteen rooms in six wings, and a home page that starts from the task in hand.
 | fdata2.js | 45 scenarios from 0.2 and 17 calibration cases |
 | fdata3.js | Knowledge-check questions and the 52 weeks |
 | fdata4.js | Templates for the builders, the learning loop, thesis agendas and meeting packs |
-| fdata5.js | Added in 0.3: 19 more forms (93 in all), 22 more scenarios (67 in all) and new tool entries. Generated from the build script, so edit the source rather than this file |
+| fdata5.js | Added in 0.3 and 0.4: 24 more forms (98 in all), 32 more scenarios (77 in all) and new tool entries. Generated from the build script, so edit the source rather than this file |
 | curriculum.js, clinical.js, learn.js | Shared with the PG version, unchanged: session kits and viva cards for the facilitator guides |
 | styles.css, core.js, shell.js | Design and helpers; the floor plan, search, draft line, review stamps and held content |
 | manifest.json, sw.js, icon-192.png, icon-512.png | Lets the site be added to a phone's home screen and used offline |
@@ -58,11 +58,11 @@ Use a new repository in the same GitHub account, so that the two versions sit si
 3. Open Settings, then Pages. Under "Build and deployment", choose "Deploy from a branch", pick main and / (root), and save.
 4. After a minute or two the site is at https://suhaschandran4.github.io/Department-without-walls-faculty/.
 
-To update from 0.1 or 0.2, upload every file again, replacing the old ones. Nothing saved on teachers' devices is lost: thesis meeting records from 0.1 move into the new thesis meeting form the first time the Research Guides' Desk opens.
+To update from an earlier version, upload every file again, replacing the old ones. Nothing saved on teachers' devices is lost: thesis meeting records from 0.1 move into the new thesis meeting form the first time the Research Guides' Desk opens.
 
 ## Two versions on one address
 
-Both versions live under suhaschandran4.github.io, so one browser treats them as one site. They are kept apart by name: the Faculty Edition saves under dwwf. and keeps its offline copy as dwwf-v0.3, and the PG version uses dww. and dww-v. A backup from one is refused by the other, and erasing one leaves the other alone.
+Both versions live under suhaschandran4.github.io, so one browser treats them as one site. They are kept apart by name: the Faculty Edition saves under dwwf. and keeps its offline copy as dwwf-v0.4, and the PG version uses dww. and dww-v. A backup from one is refused by the other, and erasing one leaves the other alone.
 
 One known gap: when the PG version (0.12) updates its offline copy, it clears every offline copy on the address, the Faculty Edition's included. Nothing typed is lost, and the Faculty Edition saves its offline copy again on the next visit. PG 0.13 fixes this.
 
@@ -86,7 +86,7 @@ The facilitator guides show draft key points from the PG version's viva cards, l
 
 1. In config.js, change version and updated.
 2. In sw.js, change V to the same version.
-3. In every page, replace ?v=0.3 with the new version.
+3. In every page, replace ?v=0.4 with the new version.
 4. Add a "What changed in version" entry on the About page.
 5. Upload every file.
 
