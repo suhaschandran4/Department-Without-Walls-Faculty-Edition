@@ -11,7 +11,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space)}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.5">
+<link rel="stylesheet" href="styles.css?v=0.6">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -57,7 +57,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead">Build and run a training programme that does not depend on one or two people, and that improves every year.</p>
 </div>
 
-<nav class="tabs" id="tabs" aria-label="Department Builder sections"><a href="#programme">The year's programme</a><a href="#induction">Induction</a><a href="#resources">Few resources</a><a href="#workload">Workload</a><a href="#lost">Lost teaching</a><a href="#memory">Memory</a><a href="#evidence">Evidence folder</a><a href="#meetings">Meetings</a><a href="#consensus">When teachers disagree</a><a href="#improve">Improvements</a><a href="#ai">AI</a><a href="#check">Self-check</a></nav>
+<nav class="tabs" id="tabs" aria-label="Department Builder sections"><a href="#programme">The year's programme</a><a href="#induction">Induction</a><a href="#resources">Few resources</a><a href="#workload">Workload</a><a href="#lost">Lost teaching</a><a href="#memory">Memory</a><a href="#evidence">Evidence folder</a><a href="#meetings">Meetings</a><a href="#consensus">When teachers disagree</a><a href="#improve">Improvements</a><a href="#upward">Feedback from residents</a><a href="#ai">AI</a><a href="#check">Self-check</a></nav>
 
 <section id="programme">
 <h2>An academic programme for the year</h2>
@@ -277,6 +277,41 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="department.improve" data-what="Small improvements"></div>
 </section>
 
+<section id="upward" hidden>
+<h2>Feedback from residents</h2>
+<p class="lead2">How to ask residents about their training so that they can answer honestly, and how to show them what changed.</p>
+<p>Residents depend on their teachers for marks, references and signatures. A form handed out by the head of department and collected by a consultant will not be answered honestly. The arrangements matter more than the questions.</p>
+<h3>Decide these before you ask</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Decision</th><th>A workable answer</th></tr></thead><tbody><tr><td data-l="Decision">Who collects it</td><td data-l="A workable answer">Someone outside the reporting line: a teacher from another department, the medical education unit, or the PG representative bringing one reply from the batch.</td></tr><tr><td data-l="Decision">Who sees individual replies</td><td data-l="A workable answer">Nobody in the department. Teachers see the summary only.</td></tr><tr><td data-l="Decision">What is asked</td><td data-l="A workable answer">The programme: teaching, supervision, postings and workload. Not individuals.</td></tr><tr><td data-l="Decision">Smallest group reported</td><td data-l="A workable answer">Choose a number, such as five. Below it, pool the years or report nothing.</td></tr><tr><td data-l="Decision">Written comments</td><td data-l="A workable answer">Summarised by the collector in their own words. Handwriting and turns of phrase identify people.</td></tr><tr><td data-l="Decision">How often</td><td data-l="A workable answer">Once or twice a year, at the same times each year.</td></tr><tr><td data-l="Decision">The reply</td><td data-l="A workable answer">In writing, within a month: what residents said, what will change, and what cannot change and why.</td></tr></tbody></table></div>
+<div class="grid2" style="align-items:start;margin-top:16px"><div class="panel"><h3 style="margin-top:0">In a small department</h3><ul><li>With six residents nobody is anonymous. Say so.</li><li>Use a group conversation led by someone from outside, who reports themes only.</li><li>Or ask for one reply from the batch, through the PG representative.</li><li>Or pool replies with a neighbouring department that asks the same questions.</li><li>Ask about the past twelve months, so that one event cannot be traced to one person.</li></ul></div><div class="panel"><h3 style="margin-top:0">How teachers receive it</h3><ul><li>Do not try to work out who said what.</li><li>Do not ask a resident to confirm or explain a comment.</li><li>Thank the batch, and reply to the batch.</li><li>Change one thing visibly before the next round.</li><li>Nobody is worse off for having spoken.</li></ul></div></div>
+<div class="note  warn"><p>This exercise is about the programme. Harassment, discrimination, safety and misconduct go to your institution's own channels, such as the internal complaints committee and the anti-ragging committee. They are not collected here. Do not ask about anyone's health.</p></div>
+<h3 style="margin-top:22px">Eight questions and two lines</h3>
+<div class="panel" id="upQs">
+<p><b>Feedback on our training programme</b></p>
+<p>Do not write your name, and do not name anyone. For each line, tick one: almost always, often, sometimes, rarely.</p>
+<ol>
+<li>Teaching sessions take place as scheduled.</li>
+<li>A teacher is present at seminars, journal clubs and case conferences.</li>
+<li>I am watched with patients, and told what to work on.</li>
+<li>I know whom to call at night, and I am supported when I call.</li>
+<li>My thesis guide meets me as often as we agreed.</li>
+<li>I have psychotherapy cases under supervision.</li>
+<li>My postings give me the patients and the teaching they are meant to.</li>
+<li>I can ask a question, or say that I do not know, without being humiliated.</li>
+</ol>
+<p>One thing the department should keep doing:</p>
+<p>One thing the department should change first:</p>
+<p>Concerns about harassment, safety or misconduct do not go on this sheet. They go to: ________</p>
+</div>
+<div class="row noprint" style="margin-top:10px"><button type="button" class="small" data-print data-of="upQs">Print</button><button type="button" class="small" data-copy data-of="upQs">Copy</button><button type="button" class="small" data-word="Feedback on our training programme" data-of="upQs">Download Word file</button></div>
+<h3 style="margin-top:22px">Our arrangements</h3>
+<div data-form="upward"></div>
+<h3 style="margin-top:22px">The reply</h3>
+<p>Residents need to see that speaking had a result other than risk. One page, sent to the whole batch, does it.</p>
+<div data-form="yousaid"></div><p class="small muted">Residents will find their side in the PG edition: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/common.html#voice">Common room: Feedback to your department</a>.</p>
+<div data-stamp="department.upward" data-what="Feedback from residents"></div>
+</section>
+
 <section id="ai" hidden>
 <h2>Artificial intelligence: agreeing what is acceptable</h2>
 <p class="lead2">Residents and teachers already use AI chatbots to draft case write-ups, summarise papers and polish thesis chapters. A department that says nothing leaves each resident to guess what is allowed. Agree a position, write it down, and review it each year.</p>
@@ -301,25 +336,25 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and fellows, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.5, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and fellows, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.6, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.5"></script>
-<script src="core.js?v=0.5"></script>
-<script src="shell.js?v=0.5"></script>
-<script src="learn.js?v=0.5"></script>
-<script src="curriculum.js?v=0.5"></script>
-<script src="clinical.js?v=0.5"></script>
-<script src="fdata1.js?v=0.5"></script>
-<script src="fdata4.js?v=0.5"></script>
-<script src="fdata5.js?v=0.5"></script>
-<script src="fdata6.js?v=0.5"></script>
-<script src="faculty.js?v=0.5"></script>
-<script src="faculty2.js?v=0.5"></script>
-<script src="faculty3.js?v=0.5"></script>
-<script src="faculty4.js?v=0.5"></script>
-<script src="faculty5.js?v=0.5"></script>
+<script src="config.js?v=0.6"></script>
+<script src="core.js?v=0.6"></script>
+<script src="shell.js?v=0.6"></script>
+<script src="learn.js?v=0.6"></script>
+<script src="curriculum.js?v=0.6"></script>
+<script src="clinical.js?v=0.6"></script>
+<script src="fdata1.js?v=0.6"></script>
+<script src="fdata4.js?v=0.6"></script>
+<script src="fdata5.js?v=0.6"></script>
+<script src="fdata6.js?v=0.6"></script>
+<script src="faculty.js?v=0.6"></script>
+<script src="faculty2.js?v=0.6"></script>
+<script src="faculty3.js?v=0.6"></script>
+<script src="faculty4.js?v=0.6"></script>
+<script src="faculty5.js?v=0.6"></script>
 </body>
 </html>
