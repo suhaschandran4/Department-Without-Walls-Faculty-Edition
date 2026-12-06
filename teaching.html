@@ -11,7 +11,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space)}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.4">
+<link rel="stylesheet" href="styles.css?v=0.5">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -57,7 +57,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead">Turn routine clinical and academic work into learning. Most tools here take less time than the session itself.</p>
 </div>
 
-<nav class="tabs" id="tabs" aria-label="Teaching Studio sections"><a href="#build">Plan a session</a><a href="#ward">Ward and OPD</a><a href="#opd">A busy OPD</a><a href="#language">Languages</a><a href="#chair">Chairing and moderating</a><a href="#teach">Session kits</a><a href="#methods">Beyond the slides</a><a href="#reuse">One session, eight uses</a><a href="#mdt">Teaching with others</a><a href="#rehearse">Rehearse</a></nav>
+<nav class="tabs" id="tabs" aria-label="Teaching Studio sections"><a href="#build">Plan a session</a><a href="#ward">Ward and OPD</a><a href="#opd">A busy OPD</a><a href="#language">Languages</a><a href="#chair">Chairing and moderating</a><a href="#teach">Session kits</a><a href="#shelf">Open shelf</a><a href="#methods">Beyond the slides</a><a href="#reuse">One session, eight uses</a><a href="#mdt">Teaching with others</a><a href="#rehearse">Rehearse</a></nav>
 
 <section id="build">
 <h2>Plan a session in five minutes</h2>
@@ -145,6 +145,16 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="teaching.teach" data-what="Session kits"></div>
 </section>
 
+<section id="shelf" hidden>
+<h2>Open shelf</h2>
+<p class="lead2">A short, checked list of free teaching material that a small department can adapt.</p>
+<p>Free material from elsewhere, to adapt. Each link opens another website in a new tab. Nothing from those sites loads inside this toolkit, and the toolkit has no connection with them.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Source</th><th>What it offers</th><th>Use it for</th></tr></thead><tbody><tr><td data-l="Source"><a href="https://www.nncionline.org" target="_blank" rel="noopener">National Neuroscience Curriculum Initiative</a></td><td data-l="What it offers">Classroom sessions with a facilitator's guide, short reviews and videos on neuroscience for psychiatry. Free.</td><td data-l="Use it for">Teaching neuroscience when no neuroscientist is at hand</td></tr><tr><td data-l="Source"><a href="https://www.mededportal.org" target="_blank" rel="noopener">MedEdPORTAL</a></td><td data-l="What it offers">Peer-reviewed, complete teaching modules from across medicine, free to use. Search for psychiatry.</td><td data-l="Use it for">Ready-made sessions, simulated cases and assessment tools</td></tr><tr><td data-l="Source">Indian Journal of Psychiatry: clinical practice guidelines</td><td data-l="What it offers">The Indian Psychiatric Society's guidelines, published as free supplements of the journal.</td><td data-l="Use it for">Seminars and case conferences that start from Indian guidance</td></tr><tr><td data-l="Source">World Health Organization: mhGAP Intervention Guide and training manuals</td><td data-l="What it offers">Free guides and training materials for mental health care in non-specialist settings.</td><td data-l="Use it for">Teaching interns, and the district residency posting</td></tr></tbody></table></div>
+<div class="grid2" style="align-items:start;margin-top:16px"><div class="panel"><h3 style="margin-top:0">Before you teach from any of these</h3><ul><li>Read it through. Material written for another country needs your own drug names, laws and services.</li><li>Check the date. A session that was right five years ago may not be now.</li><li>Credit the source on your slides and follow its licence.</li><li>Keep what you adapt in <a href="department.html#memory">Memory</a>, so that the next teacher starts from your version.</li></ul></div><div class="panel"><h3 style="margin-top:0">Checked</h3><p>Sources and links were checked in December 2026. Websites change. If a link has moved or a source is no longer free, use Report an error below.</p><p>Know a free source that belongs here? Tell us the same way.</p></div></div>
+<p class="small muted">Sources: Arbuckle MR, Travis MJ, Eisen J, Wang A, Walker AE, Cooper JJ, et al. Transforming psychiatry from the classroom to the clinic: lessons from the National Neuroscience Curriculum Initiative. Acad Psychiatry. 2020;44(1):29-36.</p>
+<div data-stamp="teaching.shelf" data-what="Open shelf"></div>
+</section>
+
 <section id="methods" hidden>
 <h2>Beyond the slides</h2>
 <p class="lead2">Twelve formats, each with a psychiatry example and when it is worth the effort. In a 2026 survey of psychiatry teachers in India, case-based learning, seminars and journal clubs were the methods most used for postgraduates. These can sit alongside them.</p>
@@ -182,24 +192,25 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and fellows, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.4, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and fellows, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.5, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.4"></script>
-<script src="core.js?v=0.4"></script>
-<script src="shell.js?v=0.4"></script>
-<script src="learn.js?v=0.4"></script>
-<script src="curriculum.js?v=0.4"></script>
-<script src="clinical.js?v=0.4"></script>
-<script src="fdata1.js?v=0.4"></script>
-<script src="fdata4.js?v=0.4"></script>
-<script src="fdata5.js?v=0.4"></script>
-<script src="faculty.js?v=0.4"></script>
-<script src="faculty2.js?v=0.4"></script>
-<script src="faculty3.js?v=0.4"></script>
-<script src="faculty4.js?v=0.4"></script>
-<script src="faculty5.js?v=0.4"></script>
+<script src="config.js?v=0.5"></script>
+<script src="core.js?v=0.5"></script>
+<script src="shell.js?v=0.5"></script>
+<script src="learn.js?v=0.5"></script>
+<script src="curriculum.js?v=0.5"></script>
+<script src="clinical.js?v=0.5"></script>
+<script src="fdata1.js?v=0.5"></script>
+<script src="fdata4.js?v=0.5"></script>
+<script src="fdata5.js?v=0.5"></script>
+<script src="fdata6.js?v=0.5"></script>
+<script src="faculty.js?v=0.5"></script>
+<script src="faculty2.js?v=0.5"></script>
+<script src="faculty3.js?v=0.5"></script>
+<script src="faculty4.js?v=0.5"></script>
+<script src="faculty5.js?v=0.5"></script>
 </body>
 </html>

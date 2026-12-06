@@ -1,6 +1,6 @@
 # Department Without Walls: Faculty Edition
 
-Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and post-doctoral fellows, including in small departments with few teachers and missing services. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.4, a draft for review.
+Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and post-doctoral fellows, including in small departments with few teachers and missing services. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.5, a draft for review.
 
 Residents use the PG version, at https://suhaschandran4.github.io/Department-without-walls/. This edition links to it wherever a teacher needs to see what residents see, or wants to send a resident something to practise. The two are kept apart so that each has a version written for it. This is not access control: both are on the open web, so write every page as if a resident will read it.
 
@@ -10,32 +10,33 @@ Nineteen rooms in six wings, and a home page that starts from the task in hand.
 
 | File | Room | What it holds |
 | --- | --- | --- |
-| index.html | Home | What do you need to do? Eighteen common tasks, the rooms by wing, ground rules, what residents see |
+| index.html | Home | What do you need to do? Twenty-one common tasks, the rooms by wing, ground rules, what residents see |
 | tools.html | Tools desk | Every form, letter and builder, searchable by word or group; eighteen tasks that take less time here. A form opens at tools.html#f: followed by its name |
-| teaching.html | Teaching Studio | Plan a session, learning objectives, nine ward and OPD teaching cards, teaching in a crowded OPD, teaching across languages, chairing and moderating seminars, journal clubs and case conferences (with a chair's card and rescuing a session), session kits, twelve methods beyond slides, one session reused eight ways, teaching with other professions, rehearsing an explanation |
+| teaching.html | Teaching Studio | Plan a session, learning objectives, nine ward and OPD teaching cards, teaching in a crowded OPD, teaching across languages, chairing and moderating seminars, journal clubs and case conferences (with a chair's card and rescuing a session), session kits, twelve methods beyond slides, one session reused eight ways, teaching with other professions, rehearsing an explanation; an open shelf of free teaching material (0.5) |
 | supervision.html | Supervision Room | Agreements and induction, what residents may do alone (the department's table and one resident's plan), supervising day to day, night calls (with four practice calls), handover between postings, the passport |
-| therapy.html | Psychotherapy supervision | Setting up, micro-skills, a fictional session to read together, alliance and ruptures, the limits of your training, learning to supervise |
-| assessment.html | Assessment Lab | Thirteen workplace methods compared, the two-minute card and four full forms, rating calibration (11 fictional cases), feedback that helps (with a checker), the quarterly review, the learning loop with the PG version |
+| therapy.html | Psychotherapy supervision | Setting up, micro-skills, a fictional session to read together, alliance and ruptures, the limits of your training, learning to supervise; a case discussion group for residents (0.5) |
+| assessment.html | Assessment Lab | Thirteen workplace methods compared, the two-minute card and four full forms, rating calibration (11 fictional cases), feedback that helps (with a checker), the quarterly review, the learning loop with the PG version; three observed interviews a year, on one sheet (0.5) |
 | exams.html | Examiner's Room | Blueprint and paper coverage, better questions (with a checker and a marking guide), OSCE stations, the structured long case (OSLER, with a mark sheet), stations without a patient (OSPE), examiner calibration (6 fictional answers), mock examinations and an OSCE circuit, being an examiner (six situations to practise), organising the examination (a convenor's checklist), item analysis |
 | mentoring.html | Mentoring Room | Starting well, three years of meetings, matching, nine conversations to practise, mentor's notes, groups and peers, boundaries |
 | development.html | Resident Development | When progress stalls, educational plans, a resident ready for more, confidence and ability, mixed results |
 | fellows.html | Fellows' Room | For teachers of DM residents and post-doctoral fellows: who they are, designing or reviewing a fellowship, supervising a near-colleague, the fellow as supervisor, assessment, research in a short fellowship, after the fellowship, eight situations to practise |
 | research.html | Research Guides' Desk | Your first thesis student, being a co-guide, checks at each stage, meeting agendas and records, ten problems worked through, how much a guide should do, integrity and AI, four rubrics |
-| department.html | Department Builder | The year's programme and a dated roster, teaching with few resources, workload, lost teaching, the department's memory, meeting packs and actions, when teachers disagree, small improvements, a position on artificial intelligence, the self-check |
-| safe.html | Safe Learning | A private self-check, the hidden curriculum, a resident in distress, learning from errors, repairing a relationship, equity of opportunity, a charter |
+| department.html | Department Builder | The year's programme and a dated roster, teaching with few resources, workload, lost teaching, the department's memory, meeting packs and actions, when teachers disagree, small improvements, a position on artificial intelligence, the self-check; induction for the first 30 days, an evidence folder, notes on what went well and a letter to last year's graduates (0.5) |
+| safe.html | Safe Learning | A private self-check, the hidden curriculum, a resident in distress, learning from errors, repairing a relationship, equity of opportunity, a charter; after a serious incident, and a case review meeting (0.5) |
 | commons.html | Faculty Commons | Teachers helping teachers: a faculty circle (twelve meetings), peer coaching, a new colleague, the only teacher in a college, a colleague in difficulty, when teachers disagree, looking after yourselves, eight situations to practise |
-| exchange.html | Faculty Exchange | Proposed formats only: a network, a help clinic, peer review; and how to contribute |
+| exchange.html | Faculty Exchange | Proposed formats only: a network, a help clinic, peer review; and how to contribute; a common formative paper and a shared audit, both proposed (0.5) |
 | academy.html | Teacher's Academy | Pathways by role, the first 100 days, a developmental framework, the teaching portfolio, feedback on your teaching, reflection, courses and looking after yourself |
 | learning.html | The Learning Faculty | Keep learning, a knowledge check with confidence (47 questions), what I no longer teach (16 cards), a lecture register, evidence to teaching, what changed in my teaching, what they asked me, 52 weeks, intellectual challenges |
 | lab.html | Practice Lab | Virtual residents (14), dilemmas (8), fifteen difficult topics, nine concepts five ways, fifteen misconceptions |
 | edresearch.html | Education Research Desk | Studying your own teaching: scholarship, from a problem to a question, designs and reporting guidelines, measures and validity, ethics with your own residents (six dilemmas), a one-page protocol, reading and writing up, questions worth studying |
 | about.html | Notice board | Status, what changed, holding back unreviewed content, what it is not, the proposed review model, your data, corrections, credits and sources |
+| review.html | Reviewer's route | For reviewers: a verdict and a comment for each section, five questions, and one Word file to send back. Kept on the reviewer's device |
 
 | Code | What it does |
 | --- | --- |
 | config.js | The one file to edit between releases: version, where error reports go, the PG version's address, the withhold switch, and who drafted and reviewed each part |
 | faculty.js, faculty2.js | Tools carried over from 0.1: appraisal, thesis stages, facilitator guides, roster, the two-minute card, contribution, the year table, logs, OSCE station and blueprint |
-| faculty3.js | The forms engine, the tools library, three plain text checkers, and print, copy and Word buttons for any guide |
+| faculty3.js | The forms engine, the tools library, three plain text checkers, and print, copy and Word buttons for any guide. Forms marked as shared can be saved as a file and opened in the same form in the PG edition (0.5) |
 | faculty4.js | Fictional scenarios, rating calibration and the private knowledge check |
 | faculty5.js | The builders and registers: session plan, objectives, reuse, supervision plan, learning loop, paper coverage, item analysis, OSCE circuit, difficulties, thesis agendas, workload, lost teaching, equity, meetings, lecture register, 52 weeks, annual report, annual programme |
 | fdata1.js | 74 forms and letters from 0.2, and the tools list |
@@ -43,6 +44,8 @@ Nineteen rooms in six wings, and a home page that starts from the task in hand.
 | fdata3.js | Knowledge-check questions and the 52 weeks |
 | fdata4.js | Templates for the builders, the learning loop, thesis agendas and meeting packs |
 | fdata5.js | Added in 0.3 and 0.4: 24 more forms (98 in all), 32 more scenarios (77 in all) and new tool entries. Generated from the build script, so edit the source rather than this file |
+| fdata6.js | Added in 0.5: 8 more forms (106 in all), 3 more scenarios (80 in all) and new tool entries. Generated from build/f2/data6.py and build/shared6.py, which also feeds the PG edition |
+| review.js, reviewmap.js | The reviewer's route and its list of rooms and sections. reviewmap.js is written by the build |
 | curriculum.js, clinical.js, learn.js | Shared with the PG version, unchanged: session kits and viva cards for the facilitator guides |
 | styles.css, core.js, shell.js | Design and helpers; the floor plan, search, draft line, review stamps and held content |
 | manifest.json, sw.js, icon-192.png, icon-512.png | Lets the site be added to a phone's home screen and used offline |
@@ -62,7 +65,7 @@ To update from an earlier version, upload every file again, replacing the old on
 
 ## Two versions on one address
 
-Both versions live under suhaschandran4.github.io, so one browser treats them as one site. They are kept apart by name: the Faculty Edition saves under dwwf. and keeps its offline copy as dwwf-v0.4, and the PG version uses dww. and dww-v. A backup from one is refused by the other, and erasing one leaves the other alone.
+Both versions live under suhaschandran4.github.io, so one browser treats them as one site. They are kept apart by name: the Faculty Edition saves under dwwf. and keeps its offline copy as dwwf-v0.5, and the PG version uses dww. and dww-v. A backup from one is refused by the other, and erasing one leaves the other alone.
 
 One known gap: when the PG version (0.12) updates its offline copy, it clears every offline copy on the address, the Faculty Edition's included. Nothing typed is lost, and the Faculty Edition saves its offline copy again on the next visit. PG 0.13 fixes this.
 
@@ -86,7 +89,7 @@ The facilitator guides show draft key points from the PG version's viva cards, l
 
 1. In config.js, change version and updated.
 2. In sw.js, change V to the same version.
-3. In every page, replace ?v=0.4 with the new version.
+3. In every page, replace ?v=0.5 with the new version.
 4. Add a "What changed in version" entry on the About page.
 5. Upload every file.
 

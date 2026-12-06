@@ -11,7 +11,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space)}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.4">
+<link rel="stylesheet" href="styles.css?v=0.5">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -57,7 +57,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead">Supervise residents' psychotherapy, not only count their hours.</p>
 </div>
 
-<nav class="tabs" id="tabs" aria-label="Psychotherapy supervision sections"><a href="#start">Setting up</a><a href="#skills">Micro-skills</a><a href="#transcript">A session together</a><a href="#alliance">Alliance and ruptures</a><a href="#limits">Your limits</a><a href="#supervisors">Learning to supervise</a></nav>
+<nav class="tabs" id="tabs" aria-label="Psychotherapy supervision sections"><a href="#start">Setting up</a><a href="#skills">Micro-skills</a><a href="#transcript">A session together</a><a href="#alliance">Alliance and ruptures</a><a href="#group">A case group</a><a href="#limits">Your limits</a><a href="#supervisors">Learning to supervise</a></nav>
 
 <section id="start">
 <h2>Setting up psychotherapy supervision</h2>
@@ -132,6 +132,17 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="therapy.alliance" data-what="The alliance, ruptures and reactions"></div>
 </section>
 
+<section id="group" hidden>
+<h2>A case discussion group</h2>
+<p class="lead2">How to start a reflective group for residents, and what it needs from its leader.</p>
+<p>A regular hour in which residents talk about how a patient has affected them, with a leader who keeps the hour safe. In the United Kingdom, trainees in core psychiatry are given protected time to attend a group of this kind, in the tradition that Michael Balint began with general practitioners.</p>
+<div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">What it is, and is not</h3><ul><li>A small group of residents, the same people each time.</li><li>One resident describes a patient who stays on their mind, without notes.</li><li>The group thinks about the relationship between this doctor and this patient.</li><li>It is not a case conference. Nobody asks for the diagnosis or the dose.</li><li>It is not therapy for the members, and it is not supervision of the treatment.</li><li>Nothing said in it is used to assess anyone.</li></ul></div><div class="panel"><h3 style="margin-top:0">The hour</h3><ol class="steps"><li>The leader asks, "Who has a case?"</li><li>The presenter talks for five to ten minutes, from memory.</li><li>A few questions of fact, and no more.</li><li>The presenter pushes the chair back and listens while the group wonders aloud: what is it like to be this doctor, and to be this patient?</li><li>The presenter comes back in and says what struck them.</li><li>The leader closes on time, without a summary and without advice.</li></ol></div></div>
+<div class="grid2" style="align-items:start;margin-top:16px"><div class="panel"><h3 style="margin-top:0">The leader</h3><ul><li>Balint groups are led by people trained to lead them.</li><li>If nobody in your department is trained, ask a colleague with psychotherapy training, in your college or another, to lead the group or to supervise its leader.</li><li>Until the leader is trained, call it a reflective case discussion group.</li><li>The leader should not be the head of department or the members' assessor, if that can be avoided.</li><li>Two leaders find it easier than one.</li></ul></div><div class="panel"><h3 style="margin-top:0">Rules to agree at the first meeting</h3><ul><li>Confidential: no names, and nothing repeated outside.</li><li>Come every time, and on time.</li><li>No advice, no teaching, and no interrupting the presenter.</li><li>A member may pass.</li><li>If a member is clearly distressed, the leader speaks with them afterwards and points to help outside the group.</li></ul></div></div>
+<p class="small muted">Residents can read what to expect in the PG edition: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/common.html#group">Common room: A case group</a>.</p>
+<p class="small muted">Sources: Royal College of Psychiatrists. Psychotherapy capabilities: a guide for psychiatry resident doctors in core training [Internet]. London: RCPsych [cited 2026 Dec 6]. Balint M. The doctor, his patient and the illness. London: Pitman Medical; 1957.</p>
+<div data-stamp="therapy.group" data-what="A case discussion group"></div>
+</section>
+
 <section id="limits" hidden>
 <h2>The limits of your own training</h2>
 <p class="lead2">Supervising a therapy you are not trained in does residents and patients a disservice. Saying so is part of good supervision.</p>
@@ -155,19 +166,20 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and fellows, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.4, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and fellows, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.5, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.4"></script>
-<script src="core.js?v=0.4"></script>
-<script src="shell.js?v=0.4"></script>
-<script src="fdata1.js?v=0.4"></script>
-<script src="faculty.js?v=0.4"></script>
-<script src="faculty2.js?v=0.4"></script>
-<script src="faculty3.js?v=0.4"></script>
-<script src="faculty4.js?v=0.4"></script>
-<script src="faculty5.js?v=0.4"></script>
+<script src="config.js?v=0.5"></script>
+<script src="core.js?v=0.5"></script>
+<script src="shell.js?v=0.5"></script>
+<script src="fdata1.js?v=0.5"></script>
+<script src="fdata6.js?v=0.5"></script>
+<script src="faculty.js?v=0.5"></script>
+<script src="faculty2.js?v=0.5"></script>
+<script src="faculty3.js?v=0.5"></script>
+<script src="faculty4.js?v=0.5"></script>
+<script src="faculty5.js?v=0.5"></script>
 </body>
 </html>

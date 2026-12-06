@@ -1,9 +1,9 @@
 /* Offline use for the Faculty Edition: fresh from the network when online, from the saved copy when not.
    Its saved copy is named dwwf-v...; it never touches the PG version's copy (dww-v...) or any other site's. */
-var V = '0.4';   /* keep in step with version in config.js and the ?v= on every page */
+var V = '0.5';   /* keep in step with version in config.js and the ?v= on every page */
 var CACHE = 'dwwf-v' + V;
-var PAGES = ['./', 'index.html', 'tools.html', 'teaching.html', 'supervision.html', 'therapy.html', 'assessment.html', 'exams.html', 'mentoring.html', 'development.html', 'research.html', 'fellows.html', 'department.html', 'safe.html', 'commons.html', 'exchange.html', 'academy.html', 'learning.html', 'lab.html', 'edresearch.html', 'about.html'];
-var CODE = ['styles.css', 'config.js', 'core.js', 'shell.js', 'curriculum.js', 'clinical.js', 'learn.js', 'faculty.js', 'faculty2.js', 'faculty3.js', 'faculty4.js', 'faculty5.js', 'fdata1.js', 'fdata2.js', 'fdata3.js', 'fdata4.js', 'fdata5.js'];
+var PAGES = ['./', 'index.html', 'tools.html', 'teaching.html', 'supervision.html', 'therapy.html', 'assessment.html', 'exams.html', 'mentoring.html', 'development.html', 'research.html', 'fellows.html', 'department.html', 'safe.html', 'commons.html', 'exchange.html', 'academy.html', 'learning.html', 'lab.html', 'edresearch.html', 'about.html', 'review.html'];
+var CODE = ['styles.css', 'config.js', 'core.js', 'shell.js', 'curriculum.js', 'clinical.js', 'learn.js', 'faculty.js', 'faculty2.js', 'faculty3.js', 'faculty4.js', 'faculty5.js', 'fdata1.js', 'fdata2.js', 'fdata3.js', 'fdata4.js', 'fdata5.js', 'fdata6.js', 'review.js', 'reviewmap.js'];
 var OTHER = ['fonts/barlow400.woff2', 'fonts/barlow500.woff2', 'fonts/barlow600.woff2', 'fonts/barlow700.woff2', 'fonts/barlowcondensed600.woff2', 'fonts/barlowcondensed700.woff2',
   'stjohns.png', 'itop.png', 'icon-192.png', 'icon-512.png', 'manifest.json'];
 var FILES = PAGES.concat(CODE.map(function (f) { return f + '?v=' + V; }), OTHER);

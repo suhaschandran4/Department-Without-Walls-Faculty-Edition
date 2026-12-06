@@ -10,6 +10,7 @@
     const FORMS = window.DWWF_FORMS || {};
     const TOOLS = window.DWWF_TOOLS || [];
     const IDS = /\b(\d{6,}|uhid|ip no|op no|mrd|aadhaar)\b/i;   /* numbers that look like hospital or ID numbers */
+    const fn2 = (s) => String(s || '').replace(/[:\/\\?*"<>|]/g, '').replace(/\s+/g, ' ').trim();   /* a file name without characters that turn into underscores */
     const fname = (s) => String(s || '').replace(/[^\w\s]/g, ' ').replace(/[_\s]+/g, ' ').trim().slice(0, 60);
     const fmtD = (v) => (v && D.parseD(v) ? D.fmt(D.parseD(v)) : '');
     const today = D.iso(D.today());
@@ -63,6 +64,7 @@
         '<div class="row noprint">' + (keep === 'log' ? '<button type="button" class="primary" data-act="save">Save on this device</button>' : '') +
         '<button type="button"' + (keep === 'log' ? '' : ' class="primary"') + ' data-act="word">Download Word file</button><button type="button" data-act="copy">Copy</button>' +
         (F.blank === false ? '' : '<button type="button" data-act="blank">Blank form as Word</button>') + '<button type="button" data-act="print">Print</button>' +
+        (F.share ? '<button type="button" data-act="share">Save as a file to share</button><button type="button" data-act="open">Open a shared file</button><input type="file" accept=".json,application/json" hidden data-openfile aria-label="Open a shared file">' : '') +
         (keep === 'log' ? '<button type="button" data-act="new">New entry</button>' : '<button type="button" data-act="clear">Clear</button>') + '</div>' +
         (keep === 'log' ? '<div class="panel" style="margin-top:14px"><h4 style="margin-top:0">' + esc(F.listTitle || 'Saved on this device') + '</h4><ul class="loglist" id="' + P + 'List"></ul><div class="row" style="margin-top:10px"><button type="button" class="small" data-act="all">Download all as one Word file</button></div></div>' : '') +
         '</div>';
@@ -139,19 +141,34 @@
           if (!guard(r)) return;
           r.id = cur || ('e' + Date.now().toString(36)); cur = r.id;
           L = L.filter((z) => z.id !== r.id).concat([r]); D.store.set(key, L); list(); msg('Saved on this device.'); D.toast('Saved on this device');
-        } else if (act === 'word') { if (!guard(r)) return; D.saveFile((F.file || F.t) + (label(r) !== F.t ? ' ' + fname(label(r)) : '') + '.docx', D.docx(blocks(r, false))); }
-        else if (act === 'blank') { D.saveFile((F.file || F.t) + ' blank.docx', D.docx(blocks({}, true))); }
+        } else if (act === 'word') { if (!guard(r)) return; D.saveFile(fn2(F.file || F.t) + (label(r) !== F.t ? ' ' + fname(label(r)) : '') + '.docx', D.docx(blocks(r, false))); }
+        else if (act === 'blank') { D.saveFile(fn2(F.file || F.t) + ' blank.docx', D.docx(blocks({}, true))); }
         else if (act === 'copy') { if (!guard(r)) return; D.copy(asText(blocks(r, false))); }
         else if (act === 'print') { if (!guard(r)) return; printOnly(box); }
         else if (act === 'clear') { if (await D.confirmBox('Clear this form?', 'Everything typed here will be removed.', 'Clear')) { fill(null); if (keep === 'draft') D.store.set(key, null); } }
         else if (act === 'new') { cur = null; fill(null); }
+        else if (act === 'share') {
+          if (!guard(r)) return;
+          D.saveFile(fn2(F.file || F.t) + ' shared.json', JSON.stringify({ app: 'dww-form', v: 1, form: id, title: F.t, saved: today, values: r }, null, 1), 'application/json');
+          msg('File made. Send it to the person you are working with. It opens in this same form, in the PG edition or the Faculty Edition.');
+        } else if (act === 'open') { const pick = box.querySelector('[data-openfile]'); if (pick) pick.click(); }
         else if (act === 'all') {
           if (!L.length) { D.toast('Nothing saved yet'); return; }
           const b = [{ h: 1, t: F.listTitle || F.t }, { p: 'Kept on the teacher\'s own device. Printed ' + D.fmt(D.today()) + '.' }];
           L.forEach((z) => { blocks(z, false).forEach((x, n) => { if (n === 0) b.push({ h: 2, t: label(z) }); else if (x.p !== FOOT) b.push(x); }); });
           b.push({ p: FOOT });
-          D.saveFile((F.listTitle || F.t) + '.docx', D.docx(b));
+          D.saveFile(fn2(F.listTitle || F.t) + '.docx', D.docx(b));
         }
+      });
+      const pickFile = box.querySelector('[data-openfile]');
+      if (pickFile) pickFile.addEventListener('change', async () => {
+        try {
+          const o = JSON.parse(await D.readFile(pickFile));
+          if (!o || o.app !== 'dww-form' || o.form !== id || !o.values || typeof o.values !== 'object') throw new Error('not this form');
+          cur = null; fill(o.values); if (keep === 'draft') D.store.set(key, read());
+          msg('Opened. Read it through, then save, print or share it.');
+        } catch (err) { msg('That file is not a shared copy of this form.'); }
+        pickFile.value = '';
       });
       if (keep === 'draft') {
         box.addEventListener('input', () => D.store.set(key, read()));

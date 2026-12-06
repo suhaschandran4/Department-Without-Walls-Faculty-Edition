@@ -11,7 +11,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space)}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.4">
+<link rel="stylesheet" href="styles.css?v=0.5">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -57,7 +57,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead">A good department is one where residents learn a great deal, and can do so without fear of humiliation.</p>
 </div>
 
-<nav class="tabs" id="tabs" aria-label="Safe Learning sections"><a href="#selfcheck">Self-check</a><a href="#hidden">Hidden curriculum</a><a href="#distress">A resident in distress</a><a href="#errors">Learning from errors</a><a href="#repair">Repair</a><a href="#equity">Equity</a><a href="#charter">Charter</a></nav>
+<nav class="tabs" id="tabs" aria-label="Safe Learning sections"><a href="#selfcheck">Self-check</a><a href="#hidden">Hidden curriculum</a><a href="#distress">A resident in distress</a><a href="#errors">Learning from errors</a><a href="#after">After a serious incident</a><a href="#review">Case review</a><a href="#repair">Repair</a><a href="#equity">Equity</a><a href="#charter">Charter</a></nav>
 
 <section id="selfcheck">
 <h2>Can residents learn without fear with me?</h2>
@@ -171,6 +171,40 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="safe.errors" data-what="Learning from a clinical error"></div>
 </section>
 
+<section id="after" hidden>
+<h2>After a serious incident</h2>
+<p class="lead2">What a department does in the first day, the first week and afterwards, when something serious happens to a resident's patient or to a resident.</p>
+<div data-held="safe.after">
+<div class="note  warn"><p>This page is about supporting the resident and the team. Your hospital's procedures for reporting, records and legal matters come first, and this page does not replace them.</p></div>
+<p>A patient's suicide, an injury to a resident, a complaint, a serious error: most residents meet at least one of these during training. Published studies put the share of psychiatry residents who lose a patient to suicide during training at between about a third and three-fifths. A department that has written down what it will do is ready on the day.</p>
+<h3>When a patient dies by suicide</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>When</th><th>What the department does</th></tr></thead><tbody><tr><td data-l="When">The same day</td><td data-l="What the department does">The consultant responsible for the patient tells the resident, in private, before any meeting. Ask what would help today: company, a lighter list, or to carry on. Say that a review will come later, and that it is about what the unit can learn.</td></tr><tr><td data-l="When">The same day</td><td data-l="What the department does">A second senior person, such as the head of department or the PG coordinator, checks that this conversation has happened. Decide who informs the hospital and who speaks with the family. The resident does neither alone.</td></tr><tr><td data-l="When">The first week</td><td data-l="What the department does">Speak again at a time you both agree. Name a source of help outside the reporting line. Tell the other residents plainly what has happened.</td></tr><tr><td data-l="When">Later</td><td data-l="What the department does">Hold the <a href="#review">case review</a> separately from support. Offer another conversation after it.</td></tr><tr><td data-l="When">In ordinary times</td><td data-l="What the department does">Tell every new batch, early, that this happens to most psychiatrists and what the department will do. It helps when a senior colleague describes their own experience.</td></tr></tbody></table></div>
+<div class="grid2" style="align-items:start;margin-top:16px"><div class="panel"><h3 style="margin-top:0">Words that help</h3><ul><li>"I wanted you to hear this from me."</li><li>"This happens to most of us at some point. It is hard every time."</li><li>"What would help today?"</li><li>"The review will be about what we can learn as a unit. It is not an inquiry into you."</li><li>"You can come back to this with me at any time."</li></ul></div><div class="panel"><h3 style="margin-top:0">What to avoid</h3><ul><li>Telling the resident in a corridor or in a meeting.</li><li>Quick reassurance that closes the conversation.</li><li>Going through the notes together to find who missed what.</li><li>Asking the resident to telephone the family.</li><li>Deciding for the resident that they must stop work, or must carry on.</li><li>Asking how they are in front of others.</li><li>Asking a resident to describe symptoms, or to sign anything about their health. Offer the route to care and leave the choice with them.</li></ul></div></div>
+<h3 style="margin-top:22px">The same plan for other serious events</h3>
+<ul><li><b>A resident is injured or threatened by a patient.</b> Medical care first. Then the same private conversation, an incident report written by a senior the same day, and a look at whether the room, the staffing or the alarm let the resident down.</li><li><b>A complaint or a legal notice names a resident.</b> The resident tells the consultant the same day and replies to nobody alone. The institution's process and its legal advice lead from there. Keep the resident informed.</li><li><b>A serious error.</b> See <a href="#errors">Learning from errors</a>.</li></ul>
+<h3 style="margin-top:22px">Write the plan before it is needed</h3>
+<div data-form="postplan"></div>
+<h3 style="margin-top:22px">Situations to practise</h3>
+<div data-scen="after"></div>
+<p class="small muted">Residents have their own page in the PG edition: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/common.html#after">Common room: After a serious event</a>.</p>
+<p class="small muted">Sources: Qayyum Z, Luff D, Van Schalkwyk GI, AhnAllen CG. Recommendations for effectively supporting psychiatry trainees following a patient suicide. Acad Psychiatry. 2021;45(3):301-5. Agrawal A, Gitlin M, Melancon SNT, Booth BI, Ghandhi J, DeBonis K. Responding to a tragedy: evaluation of a postvention protocol among adult psychiatry residents. Acad Psychiatry. 2021;45(3):262-71.</p>
+</div>
+<div data-stamp="safe.after" data-what="After a serious incident"></div>
+</section>
+
+<section id="review" hidden>
+<h2>A case review meeting</h2>
+<p class="lead2">A meeting that asks what a case can teach, and ends in something the unit will do differently.</p>
+<p>Many departments discuss a bad outcome in an ordinary case conference, where the talk drifts to blame or to an interesting diagnosis. The Ottawa Hospital rebuilt its morbidity and mortality rounds around a few rules. After the change, meetings discussed thinking errors and system problems more often, and led to changes in hospital policy.</p>
+<div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Four rules</h3><ol class="steps"><li><b>Choose the case for what it can teach.</b> An adverse outcome or a near miss, where something could be done differently next time.</li><li><b>Analyse thinking and systems.</b> How the reasoning went, and what made the right thing harder to do. Individuals are not the subject.</li><li><b>Invite everyone who works on the unit.</b> Nurses, psychologists, social workers and residents see different parts of the same event.</li><li><b>End with bottom lines and actions.</b> Then tell those who were not in the room.</li></ol></div><div class="panel"><h3 style="margin-top:0">Ground rules to read out</h3><ul><li>No names of patients or staff. Details are changed where needed.</li><li>The presenter is not on trial. Often the presenter is the person who learned most.</li><li>This meeting is for learning. The hospital's own reporting procedures carry on separately.</li><li>Seniors speak last.</li></ul></div></div>
+<h3 style="margin-top:22px">Forty minutes</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Minutes</th><th>What happens</th></tr></thead><tbody><tr><td data-l="Minutes">5</td><td data-l="What happens">Ground rules, and why this case was chosen</td></tr><tr><td data-l="Minutes">10</td><td data-l="What happens">The story in order, as it looked at the time</td></tr><tr><td data-l="Minutes">10</td><td data-l="What happens">Thinking: where could the reasoning have gone another way?</td></tr><tr><td data-l="Minutes">10</td><td data-l="What happens">Systems: what made the right thing harder to do?</td></tr><tr><td data-l="Minutes">5</td><td data-l="What happens">Bottom lines, actions, and who tells the rest of the unit</td></tr></tbody></table></div>
+<div class="grid2" style="align-items:start;margin-top:16px"><div class="panel"><h3 style="margin-top:0">Cases worth choosing</h3><ul><li>A medical cause found late in a patient referred as psychiatric</li><li>A patient who left the ward unnoticed</li><li>A medication error, caught before or after it reached the patient</li><li>A restraint that went badly</li><li>A discharge followed by early readmission or self-harm</li><li>A handover in which something important was lost</li><li>A good outcome in a case that could easily have gone wrong</li></ul></div><div class="panel"><h3 style="margin-top:0">Before the meeting</h3><ul><li>A teacher goes through the case with the presenter first.</li><li>Anyone closely involved is told beforehand that the case will be discussed.</li><li>After a patient's suicide, support comes first. Hold the review later: see <a href="#after">After a serious incident</a>.</li><li>Residents can prepare with the same sheet in the PG edition: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/common.html#review">Common room: Case review</a>.</li></ul></div></div>
+<h3 style="margin-top:22px">The review sheet</h3>
+<div data-form="casereview"></div><p class="small muted">Sources: Calder LA, Kwok ESH, Cwinn AA, Worthington J, Yelle JD, Waggott M, et al. Enhancing the quality of morbidity and mortality rounds: the Ottawa M&amp;M model. Acad Emerg Med. 2014;21(3):314-21. Kwok ESH, Calder LA, Barlow-Krelina E, Mackie C, Seely AJ, Cwinn AA, et al. Implementation of a structured hospital-wide morbidity and mortality rounds model. BMJ Qual Saf. 2017;26(6):439-48.</p>
+<div data-stamp="safe.review" data-what="A case review meeting"></div>
+</section>
+
 <section id="repair" hidden>
 <h2>Repairing a working relationship</h2>
 <p class="lead2">A teacher thinks a resident is disrespectful; the resident thinks the teacher is unfair. Feedback becomes personal and both expect the worst. A structured conversation can repair it.</p>
@@ -198,20 +232,22 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and fellows, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.4, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and fellows, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.5, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.4"></script>
-<script src="core.js?v=0.4"></script>
-<script src="shell.js?v=0.4"></script>
-<script src="fdata1.js?v=0.4"></script>
-<script src="fdata4.js?v=0.4"></script>
-<script src="faculty.js?v=0.4"></script>
-<script src="faculty2.js?v=0.4"></script>
-<script src="faculty3.js?v=0.4"></script>
-<script src="faculty4.js?v=0.4"></script>
-<script src="faculty5.js?v=0.4"></script>
+<script src="config.js?v=0.5"></script>
+<script src="core.js?v=0.5"></script>
+<script src="shell.js?v=0.5"></script>
+<script src="fdata2.js?v=0.5"></script>
+<script src="fdata1.js?v=0.5"></script>
+<script src="fdata4.js?v=0.5"></script>
+<script src="fdata6.js?v=0.5"></script>
+<script src="faculty.js?v=0.5"></script>
+<script src="faculty2.js?v=0.5"></script>
+<script src="faculty3.js?v=0.5"></script>
+<script src="faculty4.js?v=0.5"></script>
+<script src="faculty5.js?v=0.5"></script>
 </body>
 </html>
