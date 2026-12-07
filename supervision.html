@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Supervision Room | DWW Faculty</title>
@@ -11,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space)}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.6">
+<link rel="stylesheet" href="styles.css?v=0.9">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -57,7 +58,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead">Supervise clinical work safely, and teach while you do it. The decisions are always yours and your department's; the tools help you write them down.</p>
 </div>
 
-<nav class="tabs" id="tabs" aria-label="Supervision Room sections"><a href="#agreement">Agreement</a><a href="#matrix">What residents may do alone</a><a href="#log">Day to day</a><a href="#calls">Night calls</a><a href="#handover">Handover</a><a href="#passport">The passport</a></nav>
+<nav class="tabs" id="tabs" aria-label="Supervision Room sections"><a href="#agreement">Agreement</a><a href="#matrix">What residents may do alone</a><a href="#log">Day to day</a><a href="#calls">Night calls</a><a href="#chat">WhatsApp group</a><a href="#handover">Handover</a><a href="#district">District posting</a><a href="#passport">The passport</a></nav>
 
 <section id="agreement">
 <h2>Start each posting with an agreement</h2>
@@ -151,6 +152,24 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="supervision.calls" data-what="When a resident calls you"></div>
 </section>
 
+<section id="chat" hidden>
+<h2>The department WhatsApp group</h2>
+<p class="lead2">Most departments run on a messaging group. It carries rosters, reminders and quick questions, and patient details leak into it without anyone meaning harm. A few agreed rules keep the use and stop the leak.</p>
+<div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Good uses</h3><ul><li>Rosters, swaps and reminders.</li><li>A question of the day.</li><li>A paper worth reading, with one line on why.</li><li>Thanks, said where everyone can see it.</li></ul></div><div class="panel"><h3 style="margin-top:0">Never in the group</h3><ul><li>A patient's name, face, voice, address or hospital number.</li><li>A photograph of a case file, a prescription or a scan with a name on it.</li><li>A story so unusual that the patient could be recognised without a name.</li><li>Anything about one resident's performance, health or leave.</li><li>A reprimand.</li><li>An order to give, change or stop a medicine, with no call and no note in the record.</li></ul></div></div>
+<h3 style="margin-top:24px">Asking about a patient</h3>
+<p style="max-width:76ch">Give the age band and the problem, and nothing else: "a man in his thirties, first episode of psychosis, refusing food". Then telephone. Decisions are made on the call and written in the record, not in the chat. The format for the call is in <a href="#calls">Night calls</a>.</p>
+<h3 style="margin-top:24px">Housekeeping</h3><ul><li>One named person looks after the group.</li><li>People who leave the department leave the group the same week.</li><li>No relatives of patients and no company representatives.</li><li>Phones are lost and lent. Write as if someone else may read it.</li><li>A resident who does not reply at night is asleep or working. Call if it matters.</li></ul>
+<div class="panel" id="chatRules" style="margin-top:18px"><p><b>Ground rules for our group</b></p>
+<ol><li>No names, faces, voices, addresses or hospital numbers of patients. No photographs of records.</li><li>To ask about a patient: age band and problem only, then call.</li><li>Decisions about patients are made on a call and written in the record.</li>
+<li>Nothing about one person's performance, health or leave. Praise in the group, correct in private.</li><li>If you leave the department, you leave the group.</li><li>If something was posted that should not have been, say so, delete it and tell the group's keeper. No blame for saying so.</li></ol></div>
+<div class="row noprint" style="margin-top:10px"><button type="button" class="small" data-print data-of="chatRules">Print</button><button type="button" class="small" data-copy data-of="chatRules">Copy</button></div>
+<p class="small muted">Your hospital's policy and the law on confidentiality come first. This page is a draft and is not legal advice. The residents' side is in the PG edition: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/common.html#online">Common room: Online and AI</a>.</p>
+<h3 style="margin-top:28px">A question of the day</h3>
+<p style="max-width:76ch">One question in the group each morning, and the explanation the next day. The questions are the common misunderstandings from the <a href="lab.html#misconceptions">Teaching Lab</a>. Copy, paste, and let the residents argue first.</p>
+<div data-held="lab.misconceptions"><div class="panel" id="qotd"></div><script type="application/json" id="qotdData">[["Sensitivity is the chance that a person who tests positive has the disorder.", "Sensitivity is about people who have the disorder: how many the test catches. Whether a positive result means the disorder depends also on how common it is.", "A test with 90% sensitivity and 90% specificity, used where 1 in 100 has the disorder. What share of positives truly have it? (About 8%.)"], ["A significant p value means a large effect.", "p is about how surprising the data are if there were no effect. Size is a separate question.", "Two trials: one with p = 0.001 and a one-point difference, one with p = 0.06 and a ten-point difference. Which matters more to patients, and why?"], ["Negative symptoms are the same as depression.", "Negative symptoms have five domains. Depression, medication effects and an understimulating environment can cause secondary negative symptoms.", "A fictional man with schizophrenia who has stopped going out: list what would point to depression, to medication, to the environment."], ["Insight is present or absent.", "Insight has several dimensions: recognising illness, accepting treatment, and relabelling experiences.", "A patient who takes medicine \"for sleep\" but denies being ill: describe each dimension."], ["A risk scale tells me who will die by suicide.", "Prediction fails at low base rates. Assess needs, circumstances and what would keep the person safe.", "Two people with the same score and different circumstances: how would your plans differ?"], ["A formulation is the diagnosis written as a paragraph.", "A diagnostic formulation sets out the reasoning: key features, the differential and why the alternatives are less likely.", "Turn a fictional case summary into a four-sentence formulation."], ["Every \"voice\" is a hallucination.", "Ask where the voice seems to come from, whether it is experienced as one's own thought, and whether it is resisted.", "Three fictional descriptions of \"voices\": classify each and say why."], ["Delirium means an agitated, confused patient.", "Hypoactive delirium is common and often missed. Test attention in quiet patients too.", "A quiet, drowsy older woman after surgery: how would you test for delirium?"], ["Catatonia occurs only in schizophrenia.", "Catatonia is a syndrome seen across psychiatric, neurological and medical conditions.", "List three conditions other than schizophrenia in which catatonia can occur, and how you would look for a cause."], ["A patient who refuses treatment lacks capacity.", "Capacity is about a specific decision. A decision others think wrong does not, by itself, mean incapacity (Mental Healthcare Act 2017, section 4).", "A fictional patient who refuses medicine for clear reasons: assess each part of the test."], ["Transference means the patient likes or dislikes the therapist.", "Transference is the patient bringing patterns from earlier relationships into the present one.", "In a fictional session, find one moment where an earlier pattern seems to repeat."], ["Antidepressants work by correcting low serotonin.", "The serotonin story is a simplification and the evidence is debated. Whether antidepressants help is answered by trials.", "Write two sentences explaining antidepressants to a patient without the chemical imbalance story."], ["A bigger sample removes confounding.", "A larger sample gives a more precise estimate of the same biased association.", "A large records study links a drug with falls. What would you want to know before believing it?"], ["ADHD is outgrown in adolescence.", "ADHD often continues into adult life; the consensus statement gives a prevalence of about 2.5% in adults.", "A fictional adult with long-standing difficulties: which parts of the history would you take?"], ["If a symptom has no medical explanation, it is conversion.", "Functional neurological disorder is diagnosed on positive signs incompatible with recognised disease, not only on normal tests.", "Name one positive sign of a functional weakness, and explain how you would tell the patient the diagnosis."]]</script></div>
+<div data-stamp="supervision.chat" data-what="The department WhatsApp group"></div>
+</section>
+
 <section id="handover" hidden>
 <h2>Handover between postings</h2>
 <p class="lead2">When a resident moves on, what they learned, what is still open and what the posting could not offer should move with them, through your department's usual channel. Only educational information travels.</p>
@@ -158,6 +177,16 @@ ul.plain li:first-child{border-top:0}
 <h3 style="margin-top:22px">At the end of a posting</h3><div data-form="postend"></div>
 <h3 style="margin-top:28px">Educational handover to the next supervisor</h3><div data-form="handover"></div>
 <div data-stamp="supervision.handover" data-what="Handover between postings"></div>
+</section>
+
+<section id="district" hidden>
+<h2>A resident on district posting</h2>
+<p class="lead2">Supervision at a distance: what to settle before a resident leaves, a short weekly call, and a debrief on return.</p>
+<div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Before they go</h3><ul><li>Name one teacher who will call each week, and agree the day and time.</li><li>Find out who supervises them there, and speak to that person once.</li><li>Agree what they will log, and how it reaches the department.</li><li>Tell them whom to call, at any hour, if something goes wrong.</li><li>Ask about travel and where they will stay.</li></ul></div><div class="panel"><h3 style="margin-top:0">When they come back</h3><ul><li>Half an hour within the first week: what they saw that the department never shows them.</li><li>One thing the department could learn from the district.</li><li>What was missed while they were away, and a plan to cover it.</li><li>Ask whether the next resident should be told anything.</li></ul></div></div>
+<h3 style="margin-top:24px">The weekly call</h3>
+<p class="muted" style="max-width:76ch">Fifteen minutes. A resident posted away from the department can go three months without anyone asking what they are learning. The length and timing of the posting are set by the regulations and your university. This is only a way to stay in touch during it.</p>
+<div data-form="drpcall"></div><p class="small muted">In the PG edition, residents plan the posting in <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/postings.html">Posting guides</a>.</p>
+<div data-stamp="supervision.district" data-what="A resident on district posting"></div>
 </section>
 
 <section id="passport" hidden>
@@ -186,21 +215,23 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and fellows, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.6, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and fellows, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.9, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.6"></script>
-<script src="core.js?v=0.6"></script>
-<script src="shell.js?v=0.6"></script>
-<script src="fdata1.js?v=0.6"></script>
-<script src="fdata2.js?v=0.6"></script>
-<script src="fdata4.js?v=0.6"></script>
-<script src="faculty.js?v=0.6"></script>
-<script src="faculty2.js?v=0.6"></script>
-<script src="faculty3.js?v=0.6"></script>
-<script src="faculty4.js?v=0.6"></script>
-<script src="faculty5.js?v=0.6"></script>
+<script src="config.js?v=0.9"></script>
+<script src="core.js?v=0.9"></script>
+<script src="shell.js?v=0.9"></script>
+<script src="fdata1.js?v=0.9"></script>
+<script src="fdata2.js?v=0.9"></script>
+<script src="fdata4.js?v=0.9"></script>
+<script src="fdata6.js?v=0.9"></script>
+<script src="faculty.js?v=0.9"></script>
+<script src="faculty2.js?v=0.9"></script>
+<script src="faculty3.js?v=0.9"></script>
+<script src="faculty4.js?v=0.9"></script>
+<script src="faculty5.js?v=0.9"></script>
+<script src="faculty6.js?v=0.9"></script>
 </body>
 </html>

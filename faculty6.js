@@ -1,0 +1,84 @@
+/* Department Without Walls: Faculty Edition, added in 0.9.
+   The duty roster check and the question of the day. Both work on what is typed into the page and keep nothing. */
+(function () {
+  var D = window.DWW; if (!D) return;
+  var esc = D.esc, $ = function (id) { return document.getElementById(id); };
+
+  /* ====================== duty roster check ====================== */
+  var box = $('dutyRows');
+  if (box) {
+    var YEARS = ['First year', 'Second year', 'Third year', 'Senior resident'];
+    var rowHTML = function (v) {
+      v = v || {};
+      var n = box.children.length + 1, num = function (k, l, max) { return '<label>' + l + '<input type="number" inputmode="numeric" min="0" max="' + max + '" data-k="' + k + '" value="' + esc(v[k] === undefined ? '' : v[k]) + '"></label>'; };
+      return '<div class="dutyrow"><label>Resident (initials or a code)<input type="text" maxlength="6" data-k="who" autocomplete="off" value="' + esc(v.who || '') + '" aria-label="Resident ' + n + ', initials or a code"></label>' +
+        '<label>Year<select data-k="yr">' + YEARS.map(function (y) { return '<option' + (v.yr === y ? ' selected' : '') + '>' + y + '</option>'; }).join('') + '</select></label>' +
+        num('nights', 'Night duties', 31) + num('wk', 'Weekend or holiday duties', 15) + num('off', 'Weekly days off given', 6) + num('hrs', 'Busiest week, in hours (optional)', 168) +
+        '<button type="button" class="small" data-dutydel="1" aria-label="Remove resident ' + n + '">Remove</button></div>';
+    };
+    var add = function (v) { box.insertAdjacentHTML('beforeend', rowHTML(v)); };
+    var read = function () {
+      return [].map.call(box.children, function (r) {
+        var o = {}; [].forEach.call(r.querySelectorAll('[data-k]'), function (i) { var k = i.getAttribute('data-k'); o[k] = (k === 'who' || k === 'yr') ? i.value.trim() : (i.value === '' ? null : Math.max(0, +i.value)); }); return o;
+      }).filter(function (o) { return o.who && o.nights !== null; });
+    };
+    for (var i0 = 0; i0 < 4; i0++) add();
+    $('dutyAdd').addEventListener('click', function () { add(); });
+    box.addEventListener('click', function (e) { var b = e.target.closest('[data-dutydel]'); if (b && box.children.length > 1) box.removeChild(b.closest('.dutyrow')); });
+    $('dutyEx').addEventListener('click', function () {
+      box.innerHTML = '';
+      [['AK', 'First year', 9, 3, 2, 82], ['RS', 'First year', 5, 2, 4, 66], ['MJ', 'Second year', 5, 2, 4, 64], ['PT', 'Second year', 4, 1, 4, null], ['VN', 'Third year', 2, 1, 4, 52], ['SD', 'Third year', 2, 0, 4, null]].forEach(function (x) { add({ who: x[0], yr: x[1], nights: x[2], wk: x[3], off: x[4], hrs: x[5] === null ? undefined : x[5] }); });
+      $('dutyOut').innerHTML = '<p class="fict">Fictional example: six invented residents</p>'; check(true);
+    });
+    var check = function (keep) {
+      var R = read(), out = $('dutyOut'), weeks = Math.max(1, Math.min(6, +$('dutyWeeks').value || 4));
+      if (R.length < 2) { out.innerHTML = '<p class="small">Enter at least two residents, each with initials and the number of night duties.</p>'; return; }
+      var lines = [], flags = [];
+      YEARS.forEach(function (y) {
+        var G = R.filter(function (r) { return r.yr === y; }); if (!G.length) return;
+        var nn = G.map(function (r) { return r.nights; }), ww = G.map(function (r) { return r.wk || 0; });
+        var mn = Math.min.apply(null, nn), mx = Math.max.apply(null, nn), avg = nn.reduce(function (a, b) { return a + b; }, 0) / G.length;
+        lines.push(y + ': ' + G.length + (G.length === 1 ? ' resident' : ' residents') + ', ' + (mn === mx ? mn + ' nights each' : mn + ' to ' + mx + ' nights') + ', ' + avg.toFixed(1) + ' on average.');
+        if (G.length > 1 && mx - mn >= 3) flags.push('Within the ' + y.toLowerCase() + ' group, night duties range from ' + mn + ' to ' + mx + '.');
+        if (G.length > 1 && Math.max.apply(null, ww) - Math.min.apply(null, ww) >= 2) flags.push('Within the ' + y.toLowerCase() + ' group, weekend and holiday duties range from ' + Math.min.apply(null, ww) + ' to ' + Math.max.apply(null, ww) + '.');
+      });
+      R.forEach(function (r) {
+        if (r.off !== null && r.off < weeks) flags.push(r.who + ' had ' + r.off + (r.off === 1 ? ' weekly day off' : ' weekly days off') + ' in ' + weeks + ' weeks.');
+        if (r.hrs !== null && r.hrs > 74) flags.push(r.who + '\'s busiest week was ' + r.hrs + ' hours. The Task Force recommended no more than 74.');
+      });
+      var tot = R.reduce(function (a, r) { return a + r.nights; }, 0), first = R.filter(function (r) { return r.yr === YEARS[0]; }), ft = first.reduce(function (a, r) { return a + r.nights; }, 0);
+      if (first.length && first.length < R.length && tot && ft / tot > first.length / R.length * 1.5) flags.push('First-year residents are ' + Math.round(100 * first.length / R.length) + '% of those listed and do ' + Math.round(100 * ft / tot) + '% of the nights.');
+      var text = 'Duty roster check, ' + weeks + ' weeks, ' + R.length + ' residents\n' + lines.join('\n') + '\n' + (flags.length ? 'To look at:\n- ' + flags.join('\n- ') : 'Nothing stands out in these numbers.');
+      out.innerHTML = (keep ? out.innerHTML : '') + '<h3 style="margin:14px 0 6px">What the numbers show</h3><ul>' + lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' +
+        (flags.length ? '<h3 style="margin:14px 0 6px">To look at</h3><ul>' + flags.map(function (f) { return '<li class="flag">' + esc(f) + '</li>'; }).join('') + '</ul>' : '<p>Nothing stands out in these numbers.</p>') +
+        '<p class="small muted">The numbers cannot see leave, examinations, swaps that residents asked for, or how heavy each night was. Ask before you conclude, and look at the roster together with the residents.</p>' +
+        '<div class="row noprint"><button type="button" class="small" id="dutyCopy">Copy the summary</button></div>';
+      $('dutyCopy').addEventListener('click', function () { D.copy(text); });
+    };
+    $('dutyGo').addEventListener('click', function () { check(false); });
+    $('dutyClear').addEventListener('click', function () { box.innerHTML = ''; for (var i = 0; i < 4; i++) add(); $('dutyOut').innerHTML = ''; });
+  }
+
+  /* ====================== question of the day ====================== */
+  var qb = $('qotd'), src = $('qotdData');
+  if (qb && src) {
+    var Q = []; try { Q = JSON.parse(src.textContent) || []; } catch (e) { Q = []; }
+    if (Q.length) {
+      var day = Math.floor(D.today().getTime() / 864e5), at = day % Q.length;
+      var qText = function (q) { return 'Question of the day\nTrue or false, and why?\n"' + q[0] + '"\n\nReply with your reasoning, not only the answer. The explanation comes tomorrow.'; };
+      var aText = function (q) { return 'Yesterday\'s question: "' + q[0] + '"\n\nIt is a common misunderstanding. ' + q[1] + '\n\nTry this: ' + q[2]; };
+      var draw = function () {
+        var q = Q[at], y = Q[(at - 1 + Q.length) % Q.length];
+        qb.innerHTML = '<p class="small muted" style="margin:0">Today</p><p style="font-size:18px;margin:4px 0 10px">True or false, and why? "' + esc(q[0]) + '"</p>' +
+          '<div class="row"><button type="button" class="primary" id="qCopy">Copy today\'s question</button><button type="button" id="qNext">A different question</button></div>' +
+          '<details style="margin-top:12px"><summary>The explanation, for tomorrow</summary><p>' + esc(q[1]) + '</p><p><b>Try this:</b> ' + esc(q[2]) + '</p><button type="button" class="small" id="qAns">Copy this explanation</button></details>' +
+          '<p class="small muted" style="margin:12px 0 0">Yesterday\'s was: "' + esc(y[0]) + '" <button type="button" class="link" id="qYest">Copy its explanation</button></p>';
+        $('qCopy').addEventListener('click', function () { D.copy(qText(q)); });
+        $('qAns').addEventListener('click', function () { D.copy(aText(q)); });
+        $('qYest').addEventListener('click', function () { D.copy(aText(y)); });
+        $('qNext').addEventListener('click', function () { at = (at + 1) % Q.length; draw(); });
+      };
+      draw();
+    }
+  }
+})();

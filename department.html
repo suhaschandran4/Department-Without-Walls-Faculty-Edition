@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Department Builder | DWW Faculty</title>
@@ -11,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space)}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.6">
+<link rel="stylesheet" href="styles.css?v=0.9">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -57,7 +58,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead">Build and run a training programme that does not depend on one or two people, and that improves every year.</p>
 </div>
 
-<nav class="tabs" id="tabs" aria-label="Department Builder sections"><a href="#programme">The year's programme</a><a href="#induction">Induction</a><a href="#resources">Few resources</a><a href="#workload">Workload</a><a href="#lost">Lost teaching</a><a href="#memory">Memory</a><a href="#evidence">Evidence folder</a><a href="#meetings">Meetings</a><a href="#consensus">When teachers disagree</a><a href="#improve">Improvements</a><a href="#upward">Feedback from residents</a><a href="#ai">AI</a><a href="#check">Self-check</a></nav>
+<nav class="tabs" id="tabs" aria-label="Department Builder sections"><a href="#programme">The year's programme</a><a href="#induction">Induction</a><a href="#resources">Few resources</a><a href="#workload">Workload</a><a href="#duty">Duty roster check</a><a href="#lost">Lost teaching</a><a href="#memory">Memory</a><a href="#evidence">Evidence folder</a><a href="#meetings">Meetings</a><a href="#consensus">When teachers disagree</a><a href="#improve">Improvements</a><a href="#upward">Feedback from residents</a><a href="#ai">AI</a><a href="#check">Self-check</a></nav>
 
 <section id="programme">
 <h2>An academic programme for the year</h2>
@@ -203,6 +204,19 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="department.workload" data-what="Who carries the teaching?"></div>
 </section>
 
+<section id="duty" hidden>
+<h2>Duty roster check</h2>
+<p class="lead2">Are nights, weekends and days off shared fairly? Five minutes with last month's roster.</p>
+<p style="max-width:76ch">Enter one month of duties for each resident, by initials or a code. The page shows how nights, weekends and weekly days off are spread, and what stands out. It looks at the roster and says nothing about any resident. Nothing typed here is kept.</p>
+<div class="note" style="max-width:80ch"><p style="margin:0">What is written: the national regulation allows one weekly day off, "subject to exigencies of work", and asks for reasonable working hours without giving a number. In 2024 the National Task Force on Mental Health and Well-being of Medical Students recommended no more than 74 hours a week and no more than 24 hours at a stretch. That is a recommendation, not a rule. Both were checked on 7 December 2026 against published reports, not against the Gazette text.</p></div>
+<div class="field" style="max-width:220px;margin-top:16px"><label for="dutyWeeks">Weeks covered</label><input id="dutyWeeks" type="number" min="1" max="6" value="4"></div>
+<div id="dutyRows"></div>
+<div class="row" style="margin-top:12px"><button type="button" id="dutyAdd">Add a resident</button><button type="button" class="primary" id="dutyGo">Check the roster</button><button type="button" id="dutyEx">Fill a fictional example</button><button type="button" id="dutyClear">Clear</button></div>
+<div id="dutyOut" aria-live="polite" style="margin-top:8px"></div>
+<h3 style="margin-top:24px">Then what</h3><ul><li>Show the numbers to the residents and ask what they do not show.</li><li>If first-years carry most of the nights, ask whether that is teaching or convenience.</li><li>A weekly day off that is always lost by the same person is a roster problem, not a personal one.</li><li>Change one thing next month and check again.</li></ul><p class="small muted">Sources: National Medical Commission. Post-Graduate Medical Education Regulations, 2023, and the NMC answers to frequent questions, 2024; Report of the National Task Force on Mental Health and Well-being of Medical Students. New Delhi: National Medical Commission; 2024.</p>
+<div data-stamp="department.duty" data-what="Duty roster check"></div>
+</section>
+
 <section id="lost" hidden>
 <h2>The education lost register</h2>
 <p class="lead2">Departments record what was taught. Few record what was lost: cancelled sessions, missed supervision, postponed assessments. Month by month, the register shows what keeps falling.</p>
@@ -336,25 +350,26 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and fellows, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.6, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and fellows, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.9, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.6"></script>
-<script src="core.js?v=0.6"></script>
-<script src="shell.js?v=0.6"></script>
-<script src="learn.js?v=0.6"></script>
-<script src="curriculum.js?v=0.6"></script>
-<script src="clinical.js?v=0.6"></script>
-<script src="fdata1.js?v=0.6"></script>
-<script src="fdata4.js?v=0.6"></script>
-<script src="fdata5.js?v=0.6"></script>
-<script src="fdata6.js?v=0.6"></script>
-<script src="faculty.js?v=0.6"></script>
-<script src="faculty2.js?v=0.6"></script>
-<script src="faculty3.js?v=0.6"></script>
-<script src="faculty4.js?v=0.6"></script>
-<script src="faculty5.js?v=0.6"></script>
+<script src="config.js?v=0.9"></script>
+<script src="core.js?v=0.9"></script>
+<script src="shell.js?v=0.9"></script>
+<script src="learn.js?v=0.9"></script>
+<script src="curriculum.js?v=0.9"></script>
+<script src="clinical.js?v=0.9"></script>
+<script src="fdata1.js?v=0.9"></script>
+<script src="fdata4.js?v=0.9"></script>
+<script src="fdata5.js?v=0.9"></script>
+<script src="fdata6.js?v=0.9"></script>
+<script src="faculty.js?v=0.9"></script>
+<script src="faculty2.js?v=0.9"></script>
+<script src="faculty3.js?v=0.9"></script>
+<script src="faculty4.js?v=0.9"></script>
+<script src="faculty5.js?v=0.9"></script>
+<script src="faculty6.js?v=0.9"></script>
 </body>
 </html>

@@ -521,3 +521,24 @@ table.mini{font-size:13.5px;max-width:360px}
 table.mini th,table.mini td{padding:6px 8px;border:1px solid var(--line);text-align:center}
 .tcard small{font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--goldInk);margin-top:auto}
 @media(max-width:700px){.kv2{grid-template-columns:minmax(0,1fr)}.kv2 dt{margin-top:6px}}
+/* ---- added in 0.8: continue where you left off ---- */
+.resume{margin:0 0 18px;color:#fff;font-size:16px}
+.resume a{color:#fff;font-weight:700;text-decoration:underline}
+.resume button.link{color:#fff;margin-left:10px;font-size:14px;text-decoration:underline}
+
+/* ---- the last place, the iPhone note, facts that go out of date, words used in both editions ---- */
+.iosnote{border:1.5px dashed #ffffff80;border-radius:8px;padding:10px 14px;margin:0 0 16px;color:#fff;font-size:15px;max-width:760px}
+.iosnote a,.iosnote button.link{color:#fff;text-decoration:underline;margin-left:8px;font-size:14px}
+.factlist{list-style:none;padding:0;margin:0}
+.factlist li{padding:12px 0;border-top:1px solid var(--line)}
+.factlist li:first-child{border-top:0}
+.factlist li span{display:block;font-size:14.5px;color:var(--muted)}
+.factlist li span .flag{display:inline-block}
+#trust p{overflow-wrap:anywhere}
+dl.words{display:block;margin:0}
+dl.words dt{font-weight:700;margin-top:12px}
+dl.words dd{margin:2px 0 0}
+.taskh{color:#fff;font-size:16px;letter-spacing:.03em;text-transform:uppercase;margin:22px 0 10px;opacity:.9}
+.dutyrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 12px;align-items:end;padding:14px 0;border-top:1px solid var(--line)}
+.dutyrow label{font-size:14px;font-weight:600;margin:0}
+.dutyrow input,.dutyrow select{width:100%;margin-top:4px}
