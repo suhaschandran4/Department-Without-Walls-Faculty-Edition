@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
+<meta name="author" content="Suhas Chandran">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Teacher's Academy | DWW Faculty</title>
@@ -11,8 +12,8 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space)}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.9">
+<script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=0.12">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -55,10 +56,11 @@ ul.plain li:first-child{border-top:0}
 <div class="pagehead">
 <div class="doorplate"><i></i>Your own growth</div>
 <h1>Teacher's Academy</h1>
+<p class="proh">Psychiatry Educator Development and Academic Practice</p>
 <p class="lead">For everyone who teaches, from a new senior resident to a professor of thirty years.</p>
 </div>
 
-<nav class="tabs" id="tabs" aria-label="Teacher's Academy sections"><a href="#pathways">By role</a><a href="#first100">First 100 days</a><a href="#senior">Senior residents</a><a href="#framework">Framework</a><a href="#portfolio">Portfolio</a><a href="#feedback">Feedback</a><a href="#reflect">Reflection</a><a href="#develop">Courses and you</a></nav>
+<nav class="tabs" id="tabs" aria-label="Teacher's Academy sections"><a href="#pathways">By role</a><a href="#first100">First 100 days</a><a href="#senior">Senior residents</a><a href="#framework">Framework</a><a href="#portfolio">Portfolio</a><a href="#feedback">Feedback</a><a href="#reflect">Reflection</a><a href="#conf">Conferences and journals</a><a href="#session">Chairing a session</a><a href="#peer">Peer review</a><a href="#judge">Judging</a><a href="#committee">Scientific committee</a><a href="#apply">Grants and awards</a><a href="#nmc">What the NMC asks</a><a href="#develop">Courses and you</a></nav>
 
 <section id="pathways">
 <h2>Pathways by role</h2>
@@ -126,6 +128,98 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="academy.reflect" data-what="Reflecting on your teaching"></div>
 </section>
 
+<section id="conf" hidden>
+<h2>Conferences and journals</h2>
+<p class="lead2">The academic work around teaching: submitting to a conference, choosing a journal, answering reviewers.</p>
+<p style="max-width:76ch">Teachers are expected to submit to conferences, choose journals and answer reviewers, and are seldom shown how. These three forms are the same ones residents have, so a guide and a resident can work on one together.</p>
+<div class="note" style="max-width:80ch"><p style="margin:0"><b>Journals that take a fee and publish anything.</b> They often write first, promise acceptance in days, and name indexes they are not in. Check the index's own website, and use the checklist at Think. Check. Submit. The ICMJE Recommendations set out what authorship and disclosure require. Reporting guidelines for each study design are collected by the EQUATOR Network.</p></div>
+<h3 style="margin-top:24px">A plan for one conference</h3><div data-form="confplan"></div><h3 style="margin-top:28px">Choosing a journal</h3><div data-form="journalpick"></div><h3 style="margin-top:28px">Answering reviewers</h3><div data-form="revresp"></div><p class="small muted">Residents have these in the PG edition: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/academics.html#conf">Conferences</a> and <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/thesis.html#journal">Journals and reviewers</a>.</p>
+<h3 style="margin-top:28px">Does the abstract fit?</h3><div class="panel" id="absBox" style="margin-top:14px"><h3 style="margin-top:0">Abstract counter</h3>
+<p class="small muted">Paste a draft. It is counted in this tab and is not kept or sent anywhere. Take the limits from the organisers' own page.</p>
+<div class="fields">
+<div class="field"><label for="absLim">Limit</label><input id="absLim" type="number" min="1" max="100000" value="250"></div>
+<div class="field"><label for="absUnit">Counted in</label><select id="absUnit"><option value="w">Words</option><option value="c">Characters, with spaces</option><option value="n">Characters, without spaces</option></select></div>
+<div class="field"><label for="absTL">Limit for the title, in characters (if any)</label><input id="absTL" type="number" min="1" max="1000"></div>
+</div>
+<div class="field"><label for="absTitle">Title</label><input id="absTitle" type="text"></div>
+<div class="field"><label for="absText">Abstract</label><textarea id="absText" rows="9"></textarea></div>
+<div class="row"><button type="button" id="absClear">Clear</button></div>
+<div id="absOut" aria-live="polite" style="margin-top:10px"></div>
+</div>
+<div data-stamp="academy.conf" data-what="Conferences and journals"></div>
+</section>
+
+<section id="session" hidden>
+<h2>Chairing a conference session</h2>
+<p class="lead2">A chairperson turns a row of talks into a discussion. Most of the work is done before the session begins.</p>
+<div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Before the day</h3><ul><li>Read the abstracts, or the slides if you can get them.</li><li>Learn how each speaker's name is said, and one line to introduce them.</li><li>Ask each speaker about conflicts of interest, and what they most want discussed.</li><li>Agree the signals: a card at two minutes, and standing up at time.</li><li>Prepare two questions for each talk, in case the hall is silent.</li></ul></div><div class="panel"><h3 style="margin-top:0">In the chair</h3><ul><li>Open in under a minute: the theme, the order, the rule on time.</li><li>Start on time, even to a half-empty hall.</li><li>Keep your own views short. The session belongs to the speakers and the audience.</li><li>Take questions from different parts of the hall, and from juniors first when you can.</li><li>Close with two sentences on what the session showed, and thank people by name.</li></ul></div></div>
+<h3 style="margin-top:24px">The clock</h3>
+<div class="panel"><div class="fields">
+<div class="field"><label for="sessT">Length of the session, in minutes</label><input id="sessT" type="number" min="10" max="240" value="60"></div>
+<div class="field"><label for="sessN">Speakers</label><input id="sessN" type="number" min="1" max="12" value="3"></div>
+<div class="field"><label for="sessO">Opening and closing together, in minutes</label><input id="sessO" type="number" min="0" max="30" value="5"></div>
+<div class="field"><label for="sessD">Discussion, in minutes</label><input id="sessD" type="number" min="0" max="120" value="10"></div>
+</div><button type="button" class="primary" id="sessGo">Work out the times</button><div id="sessOut" aria-live="polite" style="margin-top:10px"></div></div>
+<h3 style="margin-top:24px">When it goes wrong</h3><div class="scroll"><table class="stack"><thead><tr><th>When</th><th>One thing to do</th></tr></thead><tbody><tr><td data-l="When">A speaker runs over</td><td data-l="One thing to do">Stand at the agreed time. Thank them and say there is one minute left. At the end of it, lead the applause.</td></tr><tr><td data-l="When">A question turns into a speech</td><td data-l="One thing to do">Say: "Thank you. What is your question for the speaker?"</td></tr><tr><td data-l="When">Nobody asks anything</td><td data-l="One thing to do">Ask your prepared question, or ask one speaker to question another.</td></tr><tr><td data-l="When">A claim has no support</td><td data-l="One thing to do">Ask for the source, courteously, so that the audience can read it.</td></tr><tr><td data-l="When">A patient could be recognised on a slide</td><td data-l="One thing to do">Ask the speaker to move on from that slide. Tell the organisers afterwards.</td></tr><tr><td data-l="When">A speaker does not come</td><td data-l="One thing to do">Give the time to discussion, not to longer talks.</td></tr><tr><td data-l="When">Two panellists argue</td><td data-l="One thing to do">Name the disagreement in one sentence, give each a minute, and move on.</td></tr></tbody></table></div>
+<h3 style="margin-top:28px">Ten situations to practise</h3>
+<p class="muted" style="max-width:76ch">Each is a moment when the chair has ten seconds to decide. Choose, then read the comment on every option. They are fictional, and they are drafts.</p>
+<div data-scen="confchair"></div>
+<div data-stamp="academy.session" data-what="Chairing a conference session"></div>
+</section>
+
+<section id="peer" hidden>
+<h2>Reviewing a manuscript</h2>
+<p class="lead2">Most of us are asked to review before anyone has shown us how.</p>
+<div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">It is confidential</h3><ul><li>Do not share the manuscript, or talk about it by name.</li><li>Do not paste it into any AI tool or online service. The ICMJE Recommendations treat a submitted manuscript as confidential.</li><li>If a trainee helps you, ask the editor first and name them.</li><li>Decline if you have a conflict of interest, or cannot do it in time.</li></ul></div><div class="panel"><h3 style="margin-top:0">Sort every comment</h3><ul><li>A flaw that cannot be fixed: the design cannot answer the question.</li><li>A reporting problem that can be fixed: something done and not described.</li><li>A request for clarification.</li><li>Your own preference. Say that it is one.</li><li>Work beyond this paper. Do not ask for it.</li></ul></div></div>
+<h3 style="margin-top:22px">A review the authors can use</h3><ul><li>Begin with what the paper sets out to do, in your own words.</li><li>Number every point.</li><li>For each problem, say what would fix it.</li><li>Write as you would speak to the authors across a table.</li></ul><div data-form="peerrev"></div><p class="small muted">The Committee on Publication Ethics (COPE) publishes ethical guidelines for peer reviewers. Type your own notes into the form, not the authors' text.</p>
+<div data-stamp="academy.peer" data-what="Reviewing a manuscript"></div>
+</section>
+
+<section id="judge" hidden>
+<h2>Judging papers and posters</h2>
+<p class="lead2">A judge who rewards confident delivery over sound method teaches the wrong lesson to a hall full of residents.</p>
+<ul><li>Agree the anchors with your co-judges on two entries before you begin.</li><li>Score the science and the telling separately.</li><li>Declare any link with a presenter, a guide or a department, and step aside for that entry.</li><li>Score before you confer.</li><li>Give each presenter one thing done well and one to improve, in person if you can.</li><li>The organisers hold the scores. Nothing typed here is kept.</li></ul><div data-form="judging"></div>
+<div data-stamp="academy.judge" data-what="Judging papers and posters"></div>
+</section>
+
+<section id="committee" hidden>
+<h2>On a scientific committee</h2>
+<p class="lead2">Building a programme, reviewing abstracts and proposals, and declaring your conflicts of interest.</p>
+<div class="note  warn"><p>These are generic sheets to think with. Type nothing from a real submission into them. Abstracts sent to you for review are confidential: do not forward them, and do not paste them into any AI tool. The organisers' own system holds the submissions and the scores.</p></div>
+<h3 style="margin-top:22px">The shape of the programme</h3>
+<p class="muted" style="max-width:76ch">Decided before the first invitation goes out.</p><div data-form="progblue"></div>
+<h3 style="margin-top:28px">Before you open the abstracts</h3><div data-form="coicheck"></div>
+<h3 style="margin-top:28px">Calibrate first, on three made-up abstracts</h3>
+<p class="muted" style="max-width:76ch">Rate each in your head with the sheet below, then open the draft view. Better still, do it with your co-reviewers and compare before you see it.</p>
+<p class="fict">Fictional. Written for this exercise. No real study, author or patient is described.</p>
+<details class="rvroom calabs"><summary><b>Abstract 1: Sleep and attention in psychiatry residents</b><span>Read, rate, then open</span></summary><div style="padding:4px 16px 12px"><p><b>Background:</b> Residents sleep little, and the effect on attention is seldom measured. <b>Methods:</b> A cross-sectional study of 84 residents in three colleges. Sleep quality was measured with a standard questionnaire, and attention with a ten-minute computer task. <b>Results:</b> Fifty-one residents (61%; 95% confidence interval 50 to 71) had poor sleep quality. Poor sleepers made more errors on the task (mean difference 2.1 errors; 95% confidence interval 0.4 to 3.8). <b>Conclusion:</b> Poor sleep was common and was associated with more errors of attention. The design cannot show cause.</p><details style="margin-top:8px"><summary>Open the draft view</summary><div><p><b>A draft view.</b> A clear question, numbers with their uncertainty, and a conclusion no larger than the results. The method needs one more line: how were the three colleges and the 84 residents chosen, and how many declined? Adequate to good on every row. Accept.</p></div></details></div></details><details class="rvroom calabs"><summary><b>Abstract 2: Effectiveness of a mindfulness module for first-year residents</b><span>Read, rate, then open</span></summary><div style="padding:4px 16px 12px"><p><b>Background:</b> Stress is high among first-year residents. <b>Methods:</b> A module of six sessions will be delivered to 30 residents, and stress will be measured before and after. <b>Results:</b> Data collection is ongoing. Early impressions are encouraging, and detailed results will be presented at the conference. <b>Conclusion:</b> Mindfulness is effective in reducing stress among residents.</p><details style="margin-top:8px"><summary>Open the draft view</summary><div><p><b>A draft view.</b> There are no results, so the results row is "not shown", and the conclusion claims what has not been found. Tick "Results are promised, not reported". Follow the committee's rule: most decline, and some ask for the results by a date. The line for the authors: submit when you have the data, and say then what the comparison was.</p></div></details></div></details><details class="rvroom calabs"><summary><b>Abstract 3: A rare case of Capgras delusion in a student</b><span>Read, rate, then open</span></summary><div style="padding:4px 16px 12px"><p>A 19-year-old second-year engineering student from a small hill town, whose father is headmaster of the only school there, presented believing that his mother had been replaced by an impostor. He improved with treatment over six weeks. <b>Conclusion:</b> This case proves that Capgras delusion is under-diagnosed in India.</p><details style="margin-top:8px"><summary>Open the draft view</summary><div><p><b>A draft view.</b> Three things to tell the committee. The patient could be identified from his age, his course, the town and his father's post. Consent is not mentioned. And one case cannot show how often a condition is missed. It may still teach something: accept only if the authors remove the identifying details, confirm written consent, and say what a reader should do differently.</p></div></details></div></details>
+<h3 style="margin-top:28px">Reviewing an abstract</h3><div data-form="absrev"></div>
+<h3 style="margin-top:28px">Reviewing a symposium or workshop proposal</h3><div data-form="symprev"></div><p class="small muted">On the day: <a href="#judge">Judging papers and posters</a> and <a href="#session">Chairing a conference session</a>. What residents are told about abstracts is in the PG Edition: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/academics.html#conf">Conferences</a>.</p>
+<div data-stamp="academy.committee" data-what="On a scientific committee"></div>
+</section>
+
+<section id="apply" hidden>
+<h2>Grants, fellowships and awards</h2>
+<p class="lead2">Applying yourself, and helping a resident to apply.</p>
+<div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">When a resident asks for your help</h3><ul><li>Ask what they want to be doing in three years before you look at the form.</li><li>Read the call yourself. Do not rely on their summary of it.</li><li>Say honestly whether you can write a strong letter. <a href="mentoring.html#letter">Reference letters</a> has a sheet for it.</li><li>Read the statement for truth as well as for English. Every claim should be one you could confirm.</li><li>Do not write it for them.</li></ul></div><div class="panel"><h3 style="margin-top:0">For yourself</h3><ul><li>Apply for what moves your own work forward, not for every line a CV could hold.</li><li>A small grant finished well is the best argument for a larger one.</li><li>Write to the funder's office with a question before you decide that you are not eligible.</li><li>Every line of a budget needs a reason.</li><li>When an application fails, ask for the reviewers' comments, and use them.</li></ul></div></div>
+<h3 style="margin-top:26px">Is this opportunity for me?</h3><div data-form="oppfit"></div><h3 style="margin-top:28px">One application: the plan</h3><div data-form="applplan"></div><h3 style="margin-top:28px">A first grant, on one page</h3><div data-form="grant1"></div><h3 style="margin-top:28px">An academic CV</h3><div data-form="cvcheck"></div><h3 style="margin-top:28px">An interview</h3><div data-form="intprep"></div>
+<h3 style="margin-top:28px">Nominating a colleague for an award</h3><ul><li>Read the criteria, and answer each one in the order given.</li><li>Give evidence with numbers and dates. Adjectives persuade nobody.</li><li>Say what changed because of their work, and for whom.</li><li>Ask the nominee for the facts, and check them.</li><li>Say how you know them, and declare any interest.</li></ul><p class="small muted">This edition keeps no list of grants or awards, because such a list is out of date within a year. Residents have the same sheets in the PG Edition: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/planner.html#apply">Applications</a>.</p>
+<div data-stamp="academy.apply" data-what="Grants, fellowships and awards"></div>
+</section>
+
+<section id="nmc" hidden>
+<h2>What the NMC asks of a teacher</h2>
+<p class="lead2">Eligibility, promotion, publications and who may guide a postgraduate student, from the regulations of 2025.</p>
+<div class="note  warn"><p><b>An unreviewed summary, first in the review queue.</b> Taken from the Medical Institutions (Qualifications of Faculty) Regulations, 2025, published in the Gazette of India on 30 June 2025, and from the answers to frequent questions that the NMC issued in October 2025. They were read on 13 December 2026 from a copy of the notification hosted by a medical college, because the copy on the NMC website could not be opened. A further NMC notice of 17 July 2026 on deciding eligibility has not been read. Your state, your university and your institution add rules of their own. For any decision about your own post, read the regulation itself and ask your establishment section.</p></div>
+<div data-held="academy.nmc">
+<div class="scroll"><table class="stack"><thead><tr><th>Question</th><th>What the 2025 regulations say, as read</th></tr></thead><tbody><tr><td data-l="Question">Which regulations apply?</td><td data-l="What the 2025 regulations say, as read">The Medical Institutions (Qualifications of Faculty) Regulations, 2025. They apply from 30 June 2025 and take the place of the 2022 regulations on teachers' eligibility.</td></tr><tr><td data-l="Question">Qualification to teach psychiatry</td><td data-l="What the 2025 regulations say, as read">MD or DNB in Psychiatry.</td></tr><tr><td data-l="Question">Assistant Professor</td><td data-l="What the 2025 regulations say, as read">One year as a Senior Resident in the subject in a recognised medical institution. Other routes are listed, among them for tutors and demonstrators with a postgraduate degree, for specialists with two years in a government hospital of at least 220 beds, and for diploma holders with long service.</td></tr><tr><td data-l="Question">Associate Professor</td><td data-l="What the 2025 regulations say, as read">Four years as an Assistant Professor in a recognised medical institution, or five if first appointed as an Assistant Professor in a government institution. At least two research publications after becoming an Assistant Professor, as one of the first three authors. The Basic Course in Biomedical Research, and the Basic Course in Medical Education where the subject is taught to undergraduates.</td></tr><tr><td data-l="Question">Professor</td><td data-l="What the 2025 regulations say, as read">Three years as an Associate Professor in a recognised medical institution. At least two research publications after becoming an Associate Professor, as one of the first three authors. Both basic courses, as above.</td></tr><tr><td data-l="Question">What counts as a research publication</td><td data-l="What the 2025 regulations say, as read">Original papers, meta-analyses, systematic reviews and case series, in a journal indexed in one of the databases the regulation names: Medline, PubMed Central, the Science Citation Index and its expanded form, Embase, Scopus and the Directory of Open Access Journals, or others the Commission specifies. Case reports, letters and narrative reviews are not in the list.</td></tr><tr><td data-l="Question">Who may guide a postgraduate student</td><td data-l="What the 2025 regulations say, as read">In a broad speciality such as psychiatry, a teacher with at least five years of teaching experience in the speciality as an Assistant Professor or above. In a super-speciality, three years.</td></tr><tr><td data-l="Question">Senior Resident</td><td data-l="What the 2025 regulations say, as read">A postgraduate degree in the subject. Not above 45 years of age in a broad speciality. For a maximum of three years.</td></tr><tr><td data-l="Question">Age limit</td><td data-l="What the 2025 regulations say, as read">Nobody serves as faculty beyond the age of 70.</td></tr></tbody></table></div>
+<h3 style="margin-top:24px">What to do with this</h3><ul><li>Check the index yourself, on the index's own website, before you submit to a journal. A journal's claim about its own indexing proves nothing.</li><li>Note the date you joined each post. The publications that count are those that come after it.</li><li>Agree the order of authors at the start of a project, and write it down. Only the first three count.</li><li>Do the two basic courses early. Keep the certificates.</li><li>Keep an experience certificate from every institution when you leave it. They are hard to get later.</li><li>Write for readers. A paper written only to meet a count is seldom read, and residents learn from what their teachers think is worth publishing.</li></ul>
+<h3 style="margin-top:26px">My promotion file</h3><div data-form="promofile"></div>
+</div>
+<p class="small muted">Sources: National Medical Commission. Medical Institutions (Qualifications of Faculty) Regulations, 2025. Gazette of India, Extraordinary, Part III, Section 4; 2025 Jun 30. National Medical Commission, Post Graduate Medical Education Board. Frequently asked questions on the Medical Institutions (Qualifications of Faculty) Regulations, 2025. New Delhi: NMC; 2025 Oct.</p><p class="small muted">Choosing a journal and checking its indexing: <a href="#conf">Conferences and journals</a>. This toolkit is not an NMC document.</p>
+<div data-stamp="academy.nmc" data-what="What the NMC asks of a teacher"></div>
+</section>
+
 <section id="develop" hidden>
 <h2>Courses, research and looking after yourself</h2>
 <p class="lead2">Most psychiatry teachers in India were never trained to teach, supervise or mentor. That can be learned too.</p>
@@ -166,20 +260,23 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and fellows, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.9, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and fellows, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.12, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.9"></script>
-<script src="core.js?v=0.9"></script>
-<script src="shell.js?v=0.9"></script>
-<script src="fdata1.js?v=0.9"></script>
-<script src="fdata6.js?v=0.9"></script>
-<script src="faculty.js?v=0.9"></script>
-<script src="faculty2.js?v=0.9"></script>
-<script src="faculty3.js?v=0.9"></script>
-<script src="faculty4.js?v=0.9"></script>
-<script src="faculty5.js?v=0.9"></script>
+<script src="config.js?v=0.12"></script>
+<script src="core.js?v=0.12"></script>
+<script src="shell.js?v=0.12"></script>
+<script src="fdata2.js?v=0.12"></script>
+<script src="fdata1.js?v=0.12"></script>
+<script src="fdata6.js?v=0.12"></script>
+<script src="faculty.js?v=0.12"></script>
+<script src="faculty2.js?v=0.12"></script>
+<script src="faculty3.js?v=0.12"></script>
+<script src="faculty4.js?v=0.12"></script>
+<script src="faculty5.js?v=0.12"></script>
+<script src="faculty6.js?v=0.12"></script>
+<script src="abscount.js?v=0.12"></script>
 </body>
 </html>

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
+<meta name="author" content="Suhas Chandran">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Teaching Studio | DWW Faculty</title>
@@ -11,8 +12,8 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space)}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.9">
+<script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
+<link rel="stylesheet" href="styles.css?v=0.12">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -55,10 +56,11 @@ ul.plain li:first-child{border-top:0}
 <div class="pagehead">
 <div class="doorplate"><i></i>Clinical teaching</div>
 <h1>Teaching Studio</h1>
+<p class="proh">Teaching and Learning Methods</p>
 <p class="lead">Turn routine clinical and academic work into learning. Most tools here take less time than the session itself.</p>
 </div>
 
-<nav class="tabs" id="tabs" aria-label="Teaching Studio sections"><a href="#build">Plan a session</a><a href="#time">How much time?</a><a href="#ward">Ward and OPD</a><a href="#opd">A busy OPD</a><a href="#language">Languages</a><a href="#chair">Chairing and moderating</a><a href="#teach">Session kits</a><a href="#shelf">Open shelf</a><a href="#methods">Beyond the slides</a><a href="#reuse">One session, eight uses</a><a href="#mdt">Teaching with others</a><a href="#rehearse">Rehearse</a></nav>
+<nav class="tabs" id="tabs" aria-label="Teaching Studio sections"><a href="#build">Plan a session</a><a href="#time">How much time?</a><a href="#ward">Ward and OPD</a><a href="#opd">A busy OPD</a><a href="#language">Languages</a><a href="#chair">Chairing and moderating</a><a href="#teach">Session kits</a><a href="#send">Send an exercise</a><a href="#shelf">Open shelf</a><a href="#methods">Beyond the slides</a><a href="#reuse">One session, eight uses</a><a href="#mdt">Teaching with others</a><a href="#rehearse">Rehearse</a><a href="#watch">Watch yourself teach</a></nav>
 
 <section id="build">
 <h2>Plan a session in five minutes</h2>
@@ -153,6 +155,19 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="teaching.teach" data-what="Session kits"></div>
 </section>
 
+<section id="send" hidden>
+<h2>Send an exercise to residents</h2>
+<p class="lead2">Set residents an exercise before a session, with a link or a QR code. Only the name of the exercise travels.</p>
+<p style="max-width:76ch">Choose one exercise from the PG Edition. You get a link, a message to paste into the department group, and a QR code for the last slide of a class or for the notice board. Residents do it beforehand, and the session begins with what they found hard.</p>
+<div class="panel" id="sendBox">
+<div class="field"><label for="sendPick">The exercise</label><select id="sendPick"></select></div>
+<div class="field"><label for="sendNote">A line from you, to go above the message (optional)</label><input id="sendNote" type="text" maxlength="160" placeholder="For example: for Thursday's case conference"><span class="hint">No names of residents or patients.</span></div>
+<div id="sendOut" aria-live="polite"></div>
+</div>
+<h3 style="margin-top:24px">Using it well</h3><ul><li>Send one exercise, two or three days ahead. Three at once will not be done.</li><li>Open the session by asking what was hard, not who did it.</li><li>You cannot see who opened the link. The toolkit records nothing and sends you nothing. If you need to know, ask in the room.</li><li>A resident with no data on the phone can scan the code on the hospital network, or do the exercise with a batchmate in the first ten minutes.</li><li>For an exercise that ends in a sheet, such as a learning goal, the resident can send you the filled sheet as a file. It opens in this edition.</li></ul><p class="small muted">The link holds only the address of the exercise. The QR code is drawn on this device by a small open-source library bundled with the toolkit (qrcode-generator, MIT licence). Related: <a href="assessment.html#loop">The learning loop</a>.</p>
+<div data-stamp="teaching.send" data-what="Send an exercise to residents"></div>
+</section>
+
 <section id="shelf" hidden>
 <h2>Open shelf</h2>
 <p class="lead2">A short, checked list of free teaching material that a small department can adapt.</p>
@@ -211,28 +226,50 @@ ul.plain li:first-child{border-top:0}
 <div class="grid2" style="align-items:start;margin-top:14px"><div class="panel"><h3 style="margin-top:0">What to rehearse</h3><ul><li>Your opening explanation, in two minutes</li><li>Your objectives, in words residents would use</li><li>Three questions, from easy to hard</li><li>One example and one contrasting example</li><li>What you will say when a resident gets it wrong</li></ul></div><div class="panel"><h3 style="margin-top:0">Explaining to different learners</h3><ul><li><b>New resident:</b> one idea at a time, a patient they have seen, and a check that they understood.</li><li><b>Final year:</b> link it to decisions they will soon make alone, and to how it is examined.</li><li><b>Little background:</b> start from what they know, and define every term once.</li><li><b>Advanced:</b> add where the evidence is thin or experts disagree.</li><li><b>Second language:</b> short sentences, no idioms, and a written summary.</li></ul></div></div>
 <div data-stamp="teaching.rehearse" data-what="Rehearse an explanation"></div>
 </section>
+
+<section id="watch" hidden>
+<h2>Watch yourself teach</h2>
+<p class="lead2">Most teachers have never been watched teaching. Two ways to look at your own teaching without a camera.</p>
+<h3>Who is talking?</h3>
+<p style="max-width:76ch">Ask a colleague or a senior resident to hold the phone through one session, or do it yourself in a small group. Tap when the speaker changes. Nothing is recorded: no sound and no names, only the seconds. When you stop, you see how the time was shared.</p>
+<div class="panel" id="talkBox">
+<div class="talkbtns"><button type="button" data-talk="t" aria-pressed="false">The teacher</button><button type="button" data-talk="r" aria-pressed="false">A resident</button><button type="button" data-talk="q" aria-pressed="false">Quiet, or thinking</button></div>
+<div class="row"><button type="button" class="primary" id="talkStop" disabled>Stop and show</button><span class="small muted">The first tap starts the clock.</span></div>
+<div id="talkLive" style="margin-top:10px"></div>
+<div id="talkOut" aria-live="polite" style="margin-top:10px"></div>
+</div>
+<div class="note" style="max-width:80ch"><p style="margin:0">There is no correct share. A lecture is mostly the teacher, and should be. A case discussion in which the teacher speaks for four minutes in five is a lecture with an audience. Silence counts: classroom research found that teachers who waited three seconds or more after a question got longer and more thoughtful answers.</p></div>
+<h3 style="margin-top:26px">Two transcripts</h3>
+<p class="muted" style="max-width:76ch">The same patient on the same round, taught twice. Read each, write a line, then open the commentary.</p>
+<div id="tsBox"></div>
+<h3 style="margin-top:24px">Then</h3><ul><li>Time one of your own sessions, and choose one thing to change: <a href="academy.html#reflect">a small teaching experiment</a>.</li><li>Ask a colleague to watch a session and tell you two things: <a href="commons.html#coach">peer coaching</a>.</li><li>A resident learning to teach can use the same timer: <a href="academy.html#senior">Senior residents</a>.</li></ul><p class="small muted">Sources: Rowe MB. Wait time: slowing down may be a way of speeding up! J Teach Educ. 1986;37(1):43-50.</p>
+<div data-stamp="teaching.watch" data-what="Watch yourself teach"></div>
+</section>
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and fellows, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.9, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and fellows, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.12, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.9"></script>
-<script src="core.js?v=0.9"></script>
-<script src="shell.js?v=0.9"></script>
-<script src="learn.js?v=0.9"></script>
-<script src="curriculum.js?v=0.9"></script>
-<script src="clinical.js?v=0.9"></script>
-<script src="fdata1.js?v=0.9"></script>
-<script src="fdata4.js?v=0.9"></script>
-<script src="fdata5.js?v=0.9"></script>
-<script src="fdata6.js?v=0.9"></script>
-<script src="faculty.js?v=0.9"></script>
-<script src="faculty2.js?v=0.9"></script>
-<script src="faculty3.js?v=0.9"></script>
-<script src="faculty4.js?v=0.9"></script>
-<script src="faculty5.js?v=0.9"></script>
+<script src="config.js?v=0.12"></script>
+<script src="core.js?v=0.12"></script>
+<script src="shell.js?v=0.12"></script>
+<script src="learn.js?v=0.12"></script>
+<script src="curriculum.js?v=0.12"></script>
+<script src="clinical.js?v=0.12"></script>
+<script src="fdata1.js?v=0.12"></script>
+<script src="fdata4.js?v=0.12"></script>
+<script src="fdata5.js?v=0.12"></script>
+<script src="fdata6.js?v=0.12"></script>
+<script src="faculty.js?v=0.12"></script>
+<script src="faculty2.js?v=0.12"></script>
+<script src="faculty3.js?v=0.12"></script>
+<script src="faculty4.js?v=0.12"></script>
+<script src="faculty5.js?v=0.12"></script>
+<script src="qr.js?v=0.12"></script>
+<script src="exercises.js?v=0.12"></script>
+<script src="faculty7.js?v=0.12"></script>
 </body>
 </html>

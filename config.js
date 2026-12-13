@@ -1,8 +1,8 @@
 /* Department Without Walls: Faculty Edition. The one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.9',
-  updated: '2026-12-06',
+  version: '0.12',
+  updated: '2026-12-13',
   /* When you change the version, change V at the top of sw.js and the ?v= on every page to match (see README). */
 
   /* The PG version, which teachers open to see what residents see. Links to its pages start with this. */
@@ -30,12 +30,15 @@ window.DWW_CONFIG = {
      Example:
      'supervision.calls': { a: 'Dr A. Author, College', r: 'Dr R. Reviewer, College', d: '2027-01-15' } */
   team: "Toolkit team, Department of Psychiatry, St. John's Medical College",
+  /* One line shown on the home page to someone who used an earlier version. Rewrite it at each release. */
+  news: 'Easier to move around on a phone, a box that finds a task as you type, Classroom view and sets of exercises.',
   /* Facts that go out of date, shown on the About page. d is the day each was last checked against its source (YYYY-MM-DD); leave it empty if it has not been checked since it was written. */
   facts: [
     {"t": "The weekly day off and working hours for postgraduate residents", "where": "The department: Duty roster check", "src": "NMC Post-Graduate Medical Education Regulations 2023, and the NMC answers to frequent questions (2024)", "d": "2026-12-07", "how": "Checked against published reports of the regulation and of the NMC answers, not against the Gazette text."},
     {"t": "The National Task Force recommendations on duty hours", "where": "The department: Duty roster check", "src": "Report of the National Task Force on Mental Health and Well-being of Medical Students, NMC, 2024", "d": "2026-12-07", "how": "Checked against published reports of the Task Force report."},
     {"t": "The District Residency Programme", "where": "Clinical supervision: A resident on district posting; Mentoring", "src": "PGMER-2023 and your university", "d": "", "how": ""},
-    {"t": "What the regulations say about examiners and examinations", "where": "Examination Room", "src": "PGMER-2023 and university rules", "d": "", "how": ""}
+    {"t": "What the regulations say about examiners and examinations", "where": "Examination Room", "src": "PGMER-2023 and university rules", "d": "", "how": ""},
+    {"t": "Eligibility, promotion, publications and who may guide a postgraduate student", "where": "Teacher's Academy: What the NMC asks of a teacher", "src": "NMC Medical Institutions (Qualifications of Faculty) Regulations 2025, and the NMC answers to frequent questions (October 2025)", "d": "2026-12-13", "how": "Read from a copy of the Gazette notification hosted by a medical college, by web fetch. The copy on the NMC website could not be opened, and the NMC notice of 17 July 2026 on deciding eligibility has not been read."}
   ],
   credits: {
   }

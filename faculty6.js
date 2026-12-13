@@ -59,6 +59,24 @@
     $('dutyClear').addEventListener('click', function () { box.innerHTML = ''; for (var i = 0; i < 4; i++) add(); $('dutyOut').innerHTML = ''; });
   }
 
+  /* ====================== chairing a session: the clock ====================== */
+  if ($('sessGo')) {
+    $('sessGo').addEventListener('click', function () {
+      var T = +$('sessT').value, n = Math.round(+$('sessN').value), oc = +$('sessO').value, d = +$('sessD').value, out = $('sessOut');
+      if (!(T > 0) || !(n > 0) || oc < 0 || d < 0) { out.innerHTML = '<p class="small">Enter the length of the session and the number of speakers.</p>'; return; }
+      var each = Math.floor((T - oc - d) / n * 2) / 2;
+      if (each < 3) { out.innerHTML = '<p class="small">That leaves under three minutes for each speaker. Shorten the discussion, or ask the organisers for a longer session.</p>'; return; }
+      var open = Math.ceil(oc / 2), close = oc - open, t = 0, L = [], mm = function (x) { var m = Math.floor(x), sec = Math.round((x - m) * 60); return m + ':' + ('0' + sec).slice(-2); };
+      if (open) { L.push(mm(t) + '  Opening: the theme, the order, the rule on time'); t += open; }
+      for (var i = 1; i <= n; i++) { L.push(mm(t) + '  Speaker ' + i + ' (' + each + ' minutes; signal at ' + mm(t + each - 2) + ')'); t += each; }
+      if (d) { L.push(mm(t) + '  Discussion (' + d + ' minutes)'); t += d; }
+      L.push(mm(t) + '  Closing: two sentences on what the session showed, and thanks'); 
+      var spare = T - (open + close + each * n + d), text = 'Session plan: ' + T + ' minutes, ' + n + (n === 1 ? ' speaker' : ' speakers') + '\n' + L.join('\n') + '\nEnds at ' + mm(T - spare) + (spare > 0 ? ' (' + spare + ' minutes in hand)' : '');
+      out.innerHTML = '<p><b>' + each + ' minutes for each speaker.</b></p><pre class="sessplan">' + esc(text) + '</pre><div class="row noprint"><button type="button" class="small" id="sessCopy">Copy the plan</button></div><p class="small muted">Follow the printed programme where it differs. Tell each speaker their time before the session starts.</p>';
+      $('sessCopy').addEventListener('click', function () { D.copy(text); });
+    });
+  }
+
   /* ====================== question of the day ====================== */
   var qb = $('qotd'), src = $('qotdData');
   if (qb && src) {

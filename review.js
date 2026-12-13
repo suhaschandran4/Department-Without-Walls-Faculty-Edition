@@ -115,6 +115,22 @@
     if (D.printOnly) D.printOnly(out); else window.print();
   });
   /* ---------- for the editor: a link for each room, and several reviewers' data files side by side ---------- */
+  /* For the editor: what has not been checked. Facts come from config.js; the two lists were worked out when this version was built. */
+  var hb = document.getElementById('rvHealth'), HL = window.DWW_HEALTH;
+  if (hb) {
+    var FC = (D.CFG && D.CFG.facts) || [], t0 = D.today();
+    var never = FC.filter(function (f) { return !f.d; }), old = FC.filter(function (f) { return f.d && D.parseD(f.d) && D.days(D.parseD(f.d), t0) > 180; });
+    var lst = function (L) { return '<ul>' + L.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
+    var row = function (n, label, L) { return '<details class="rvroom"><summary><b>' + n + '</b><span>' + esc(label) + '</span></summary><div style="padding:4px 16px 10px">' + (L.length ? lst(L) : '<p class="muted">None.</p>') + '</div></details>'; };
+    var hh = '<h3 style="margin-top:22px">Health report</h3><p class="small muted">' + FC.length + ' facts that go out of date are listed on the About page.' + (HL ? ' The two lists of sections were counted from the page files when this version was built, on ' + esc(D.fmt(D.parseD(HL.made))) + '. A section whose text is drawn by a script may appear although it has a source.' : '') + '</p>';
+    hh += row(never.length, 'facts never checked against their source', never.map(function (f) { return f.t; }));
+    hh += row(old.length, 'facts checked more than six months ago', old.map(function (f) { return f.t + ' (' + D.fmt(D.parseD(f.d)) + ')'; }));
+    if (HL) {
+      hh += row(HL.nosrc.length, 'sections first in the queue with no source line on the page', HL.nosrc);
+      hh += row(HL.unpaired.length, 'of ' + HL.sections + ' sections have no link to the ' + HL.other, HL.unpaired);
+    }
+    hb.innerHTML = hh;
+  }
   var ed = document.getElementById('rvEditor');
   if (ed) {
     var base = location.href.split(/[?#]/)[0];

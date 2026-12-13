@@ -1,6 +1,6 @@
 # Department Without Walls: Faculty Edition
 
-Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and post-doctoral fellows, including in small departments with few teachers and missing services. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.9, a draft for review.
+Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and post-doctoral fellows, including in small departments with few teachers and missing services. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.12, a draft for review.
 
 Residents use the PG version, at https://suhaschandran4.github.io/Department-without-walls/. This edition links to it wherever a teacher needs to see what residents see, or wants to send a resident something to practise. The two are kept apart so that each has a version written for it. This is not access control: both are on the open web, so write every page as if a resident will read it.
 
@@ -10,9 +10,9 @@ Nineteen rooms in six wings, and a home page that starts from the task in hand.
 
 | File | Room | What it holds |
 | --- | --- | --- |
-| index.html | Home | What do you need to do? Twenty-nine common tasks, in four groups, the rooms by wing, ground rules, what residents see |
+| index.html | Home | What do you need to do? Thirty-one common tasks, in four groups, the rooms by wing, ground rules, what residents see |
 | tools.html | Tools desk | Every form, letter and builder, searchable by word or group; eighteen tasks that take less time here. A form opens at tools.html#f: followed by its name |
-| teaching.html | Teaching Studio | Plan a session, learning objectives, nine ward and OPD teaching cards, teaching in a crowded OPD, teaching across languages, chairing and moderating seminars, journal clubs and case conferences (with a chair's card and rescuing a session), session kits, twelve methods beyond slides, one session reused eight ways, teaching with other professions, rehearsing an explanation; an open shelf of free teaching material (0.5); how much time do you have, and an unseen-case session (0.7) |
+| teaching.html | Teaching Studio | Plan a session, learning objectives, nine ward and OPD teaching cards, teaching in a crowded OPD, teaching across languages, chairing and moderating seminars, journal clubs and case conferences (with a chair's card and rescuing a session), session kits, twelve methods beyond slides, one session reused eight ways, teaching with other professions, rehearsing an explanation; an open shelf of free teaching material (0.5); how much time do you have, and an unseen-case session (0.7); send an exercise to residents with a link or a QR code, and watch yourself teach (0.11) |
 | supervision.html | Supervision Room | Agreements and induction, what residents may do alone (the department's table and one resident's plan), supervising day to day, night calls (with four practice calls), handover between postings, the passport; the department WhatsApp group and a resident on district posting (0.9) |
 | therapy.html | Psychotherapy supervision | Setting up, micro-skills, a fictional session to read together, alliance and ruptures, the limits of your training, learning to supervise; a case discussion group for residents (0.5) |
 | assessment.html | Assessment Lab | Thirteen workplace methods compared, the two-minute card and four full forms, rating calibration (11 fictional cases), feedback that helps (with a checker), the quarterly review, the learning loop with the PG version; three observed interviews a year, on one sheet (0.5); a written learning goal that the teacher can send to the resident as a file (0.6) |
@@ -25,7 +25,7 @@ Nineteen rooms in six wings, and a home page that starts from the task in hand.
 | safe.html | Safe Learning | A private self-check, the hidden curriculum, a resident in distress, learning from errors, repairing a relationship, equity of opportunity, a charter; after a serious incident, and a case review meeting (0.5) |
 | commons.html | Faculty Commons | Teachers helping teachers: a faculty circle (twelve meetings), peer coaching, a new colleague, the only teacher in a college, a colleague in difficulty, when teachers disagree, looking after yourselves, eight situations to practise |
 | exchange.html | Faculty Exchange | Proposed formats only: a network, a help clinic, peer review; and how to contribute; a common formative paper and a shared audit, both proposed (0.5) |
-| academy.html | Teacher's Academy | Pathways by role, the first 100 days, a developmental framework, the teaching portfolio, feedback on your teaching, reflection, courses and looking after yourself; twelve weeks for senior residents (0.6); a small teaching experiment (0.8) |
+| academy.html | Teacher's Academy | Pathways by role, the first 100 days, a developmental framework, the teaching portfolio, feedback on your teaching, reflection, courses and looking after yourself; twelve weeks for senior residents (0.6); a small teaching experiment (0.8); conferences and journals, chairing a session, peer review and judging (0.10); ten chairing situations, an abstract counter, a scientific committee kit, grants and awards, and what the NMC asks of a teacher (0.11) |
 | learning.html | The Learning Faculty | Keep learning, a knowledge check with confidence (47 questions), what I no longer teach (16 cards), a lecture register, evidence to teaching, what changed in my teaching, what they asked me, 52 weeks, intellectual challenges |
 | lab.html | Practice Lab | Virtual residents (14), dilemmas (8), fifteen difficult topics, nine concepts five ways, fifteen misconceptions |
 | edresearch.html | Education Research Desk | Studying your own teaching: scholarship, from a problem to a question, designs and reporting guidelines, measures and validity, ethics with your own residents (six dilemmas), a one-page protocol, reading and writing up, questions worth studying |
@@ -46,6 +46,12 @@ Nineteen rooms in six wings, and a home page that starts from the task in hand.
 | fdata5.js | Added in 0.3 and 0.4: 24 more forms (98 in all), 32 more scenarios (77 in all) and new tool entries. Generated from the build script, so edit the source rather than this file |
 | fdata6.js | Added in 0.5 and 0.6: 12 more forms (110 in all), 3 more scenarios (80 in all) and new tool entries. Generated from build/f2/data6.py and build/shared6.py, which also feeds the PG edition |
 | review.js, reviewmap.js | The reviewer's route and its list of rooms and sections. reviewmap.js is written by the build |
+| faculty7.js | Send an exercise and sets of exercises, Who is talking, and the two teaching transcripts (0.11, sets in 0.12) |
+| exercises.js | The list of resident exercises a teacher can send. The same file is in the PG Edition, where the front door reads it to show a set: keep the two copies the same (0.12) |
+| fhome.js | The home page: the box that finds a task, the optional role and Show all. Edit the six tasks suggested for each role here (0.12) |
+| qr.js | Draws the QR code on the Send an exercise page and in Classroom view. qrcode-generator by Kazuhiko Arase, MIT licence: keep its notice with the file (0.11) |
+| abscount.js | The abstract counter, shared with the PG Edition (0.11) |
+| health.js | Written by the build: the editor's health report on the reviewer's route (0.11) |
 | curriculum.js, clinical.js, learn.js | Shared with the PG version, unchanged: session kits and viva cards for the facilitator guides |
 | styles.css, core.js, shell.js | Design and helpers; the floor plan, search, draft line, review stamps and held content |
 | manifest.json, sw.js, icon-192.png, icon-512.png | Lets the site be added to a phone's home screen and used offline |
@@ -65,7 +71,7 @@ To update from an earlier version, upload every file again, replacing the old on
 
 ## Two versions on one address
 
-Both versions live under suhaschandran4.github.io, so one browser treats them as one site. They are kept apart by name: the Faculty Edition saves under dwwf. and keeps its offline copy as dwwf-v0.9, and the PG version uses dww. and dww-v. A backup from one is refused by the other, and erasing one leaves the other alone.
+Both versions live under suhaschandran4.github.io, so one browser treats them as one site. They are kept apart by name: the Faculty Edition saves under dwwf. and keeps its offline copy as dwwf-v0.11, and the PG version uses dww. and dww-v. A backup from one is refused by the other, and erasing one leaves the other alone.
 
 One known gap: when the PG version (0.12) updates its offline copy, it clears every offline copy on the address, the Faculty Edition's included. Nothing typed is lost, and the Faculty Edition saves its offline copy again on the next visit. PG 0.13 fixes this.
 
@@ -87,9 +93,9 @@ The facilitator guides show draft key points from the PG version's viva cards, l
 
 ## Releasing a new version
 
-1. In config.js, change version and updated.
+1. In config.js, change version and updated, and rewrite news: the one line shown on the home page to someone who used the earlier version.
 2. In sw.js, change V to the same version.
-3. In every page, replace ?v=0.9 with the new version.
+3. In every page, replace ?v=0.12 with the new version.
 4. Add a "What changed in version" entry on the About page.
 5. Upload every file.
 
@@ -99,3 +105,7 @@ The facilitator guides show draft key points from the PG version's viva cards, l
 - Set draft to false in config.js only after reviewers have checked the release.
 - Consider setting withhold to true for a public release, until the clinical parts are reviewed.
 - Fill in feedback in config.js so that error reports reach the team.
+
+## Who made this
+
+Conceived, designed and built by Dr Suhas Chandran, Department of Psychiatry, St. John's Medical College, Bengaluru, with the help of Claude, an AI model made by Anthropic, which wrote the code and drafted much of the text under his direction. The toolkit itself contains no AI.
