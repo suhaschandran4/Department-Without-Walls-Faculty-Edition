@@ -689,3 +689,21 @@ html.classroom .clsqr p{margin:4px 0 0;font-size:13px;font-weight:700;color:#111
 .tasks.open li.more,.filtering .tasks li.more{display:block}
 button.showall{background:transparent;color:#fff;border-color:#ffffff73;margin:10px 0 0}
 .filtering button.showall{display:none}
+
+/* ---- added in 0.21 and 0.13: the awards of the Indian Psychiatric Society ---- */
+.awcard{border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:8px;padding:12px 16px;background:var(--panel);margin:0 0 12px;max-width:86ch}
+.awcard h4{margin:0 0 6px;font-size:18px;overflow-wrap:anywhere}
+.awk{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.02em;border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-left:4px;color:var(--muted);vertical-align:2px}
+.awcard dl{display:grid;grid-template-columns:minmax(0,8.2em) minmax(0,1fr);gap:4px 12px;margin:0}
+.awcard dt{font-weight:600;color:var(--muted);font-size:14.5px}
+.awcard dd{margin:0}
+@media(max-width:560px){.awcard dl{grid-template-columns:minmax(0,1fr)}.awcard dd{margin-bottom:6px}}
+.awcard.awhit{box-shadow:0 0 0 3px var(--gold)}
+ul.awlate,ul.awhow{max-width:84ch;padding-left:20px}
+ul.awlate li,ul.awhow li{margin-bottom:8px}
+.awzones{display:grid;gap:8px;max-width:86ch}
+details.awzone{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:0 14px}
+details.awzone summary{padding:11px 0;cursor:pointer}
+details.awzone ul{padding-left:20px;margin:0 0 12px}
+details.awzone li{margin-bottom:8px}
+details.awzone li span:not(.awk){color:var(--muted);font-size:15px}

@@ -1,6 +1,6 @@
 # Department Without Walls: Faculty Edition
 
-Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DM psychiatry residents and post-doctoral fellows, including in small departments with few teachers and missing services. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.12, a draft for review.
+Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, including in small departments with few teachers and missing services. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.13, a draft for review.
 
 Residents use the PG version, at https://suhaschandran4.github.io/Department-without-walls/. This edition links to it wherever a teacher needs to see what residents see, or wants to send a resident something to practise. The two are kept apart so that each has a version written for it. This is not access control: both are on the open web, so write every page as if a resident will read it.
 
@@ -48,6 +48,7 @@ Nineteen rooms in six wings, and a home page that starts from the task in hand.
 | review.js, reviewmap.js | The reviewer's route and its list of rooms and sections. reviewmap.js is written by the build |
 | faculty7.js | Send an exercise and sets of exercises, Who is talking, and the two teaching transcripts (0.11, sets in 0.12) |
 | exercises.js | The list of resident exercises a teacher can send. The same file is in the PG Edition, where the front door reads it to show a set: keep the two copies the same (0.12) |
+| ipsawards.js | The awards of the Indian Psychiatric Society: the list, the zonal awards and the day they were read. The same file is in the PG Edition. Check it against the Society's pages every year, and change the date in the file and in config.js (0.13) |
 | fhome.js | The home page: the box that finds a task, the optional role and Show all. Edit the six tasks suggested for each role here (0.12) |
 | qr.js | Draws the QR code on the Send an exercise page and in Classroom view. qrcode-generator by Kazuhiko Arase, MIT licence: keep its notice with the file (0.11) |
 | abscount.js | The abstract counter, shared with the PG Edition (0.11) |
@@ -95,7 +96,7 @@ The facilitator guides show draft key points from the PG version's viva cards, l
 
 1. In config.js, change version and updated, and rewrite news: the one line shown on the home page to someone who used the earlier version.
 2. In sw.js, change V to the same version.
-3. In every page, replace ?v=0.12 with the new version.
+3. In every page, replace ?v=0.13 with the new version.
 4. Add a "What changed in version" entry on the About page.
 5. Upload every file.
 
