@@ -707,3 +707,15 @@ details.awzone summary{padding:11px 0;cursor:pointer}
 details.awzone ul{padding-left:20px;margin:0 0 12px}
 details.awzone li{margin-bottom:8px}
 details.awzone li span:not(.awk){color:var(--muted);font-size:15px}
+
+/* ---- added in 0.22 and 0.14: what the papers say ---- */
+.evnote{border-left:4px solid var(--plan2);background:var(--soft);padding:10px 14px;border-radius:0 10px 10px 0;font-size:15px;max-width:80ch;margin:12px 0 16px}
+.evnote p{margin:0}
+.evrefs{white-space:normal}
+a.evr{font-weight:700;padding:2px 1px}
+.evadd .evrefs{font-size:14.5px}
+.evlist{max-width:92ch;padding-left:2.4em}
+.evlist li{margin:0 0 9px;overflow-wrap:anywhere}
+.evlist li.evhit{background:var(--soft);outline:3px solid var(--plan2);outline-offset:4px;border-radius:6px}
+.evtag{display:inline-block;font-size:13.5px;border:1px solid currentColor;border-radius:999px;padding:0 8px;white-space:nowrap}
+@media print{.evnote,.evadd{break-inside:avoid}}

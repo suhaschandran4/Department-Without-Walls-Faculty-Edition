@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.13">
+<link rel="stylesheet" href="styles.css?v=0.14">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -60,7 +60,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead">Guide residents through three years, with protected time, clear boundaries and conversations that help.</p>
 </div>
 
-<nav class="tabs" id="tabs" aria-label="Mentoring Room sections"><a href="#start">Starting well</a><a href="#plan">Three years</a><a href="#match">Matching</a><a href="#scenarios">Conversations</a><a href="#notes">Notes</a><a href="#letter">Reference letters</a><a href="#groups">Groups and peers</a><a href="#boundaries">Boundaries</a></nav>
+<nav class="tabs" id="tabs" aria-label="Mentoring Room sections"><a href="#start">Starting well</a><a href="#plan">Three years</a><a href="#match">Matching</a><a href="#scenarios">Conversations</a><a href="#notes">Notes</a><a href="#letter">Reference letters</a><a href="#groups">Groups and peers</a><a href="#coach">Coaching</a><a href="#boundaries">Boundaries</a></nav>
 
 <section id="start">
 <h2>Starting mentoring well</h2>
@@ -207,6 +207,24 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="mentoring.groups" data-what="Peer and group mentoring"></div>
 </section>
 
+<section id="coach" hidden>
+<h2>Coaching in four meetings</h2>
+<p class="lead2">Four structured meetings between a resident and a trained teacher from outside the resident's own unit. It is not mentoring, and it has a randomised trial behind it.</p>
+<p style="max-width:78ch">Mentoring gives advice from experience. Supervision oversees clinical work. Coaching does neither: the coach asks questions that help a resident set a goal and reach it, gives no marks, and gives no advice on cases.</p>
+<h3>What the trial did</h3>
+<p style="max-width:78ch">In one academic medical centre, 184 trainees were randomised to mentoring with coaching or mentoring alone. Each coached trainee met a teacher from another department or division four times, for up to an hour, and each meeting had a check-in, a positive psychology exercise and a goal. Coaches had two hours of training and a written guide for each meeting. Burnout fell and professional fulfilment rose more in the coached group, and the fall in burnout was still there six months later. Only 83 trainees were in the paired analysis, it was one centre, and resilience and self-reported errors did not differ significantly. <span class="evrefs">(<a class="evr" href="about.html?ref=53#evidence" aria-label="Reference 53 on the About page">53</a>)</span></p>
+<h3>Setting it up</h3>
+<ol class="steps"><li><b>Choose coaches who do not assess the resident.</b> A teacher from another unit, another department or a neighbouring college.</li><li><b>Prepare the coaches together for two hours.</b> What coaching is, the four meetings, and what to do if a resident is in distress.</li><li><b>Protect the hour.</b> Four meetings over about six months, in working time.</li><li><b>Keep it private.</b> The coach tells the department that the meetings happened and nothing else, within the usual limits when someone is at risk.</li><li><b>A coach does not ask about health and does not treat.</b> If a resident speaks of distress, listen, and follow <a href="safe.html#distress">A resident in distress</a>.</li></ol>
+<h3>Four meetings</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Meeting</th><th>Check-in</th><th>Exercise</th><th>Goal</th></tr></thead><tbody><tr><td data-l="Meeting">First</td><td data-l="Check-in">What has gone well since you joined?</td><td data-l="Exercise">Three things that went well this week, and your part in each</td><td data-l="Goal">One thing you want to be different three months from now</td></tr><tr><td data-l="Meeting">Second</td><td data-l="Check-in">What did you try?</td><td data-l="Exercise">A strength you used without noticing, and where else it would serve</td><td data-l="Goal">The next small step, with a date</td></tr><tr><td data-l="Meeting">Third</td><td data-l="Check-in">What got in the way?</td><td data-l="Exercise">A hard week, told again as you would tell it about a batchmate</td><td data-l="Goal">Keep the goal or change it</td></tr><tr><td data-l="Meeting">Fourth</td><td data-l="Check-in">What has changed?</td><td data-l="Exercise">What you would tell a new first-year resident</td><td data-l="Goal">What you will keep doing when the meetings stop</td></tr></tbody></table></div>
+<p class="small muted" style="max-width:78ch">The questions were written for this toolkit, in the pattern the trial describes. They are not the guide used in the trial. Qualitative work in a psychiatry programme describes three ways of arranging coaching <span class="evrefs">(<a class="evr" href="about.html?ref=26#evidence" aria-label="Reference 26 on the About page">26</a>)</span>, and most mentorship programmes are judged only by one satisfaction survey <span class="evrefs">(<a class="evr" href="about.html?ref=48#evidence" aria-label="Reference 48 on the About page">48</a>)</span>.</p>
+<h3>Between colleges</h3>
+<p><span class="status prop">Proposed: not running</span></p>
+<p style="max-width:78ch">A coach from another college, by video, would suit a department with two or three teachers. Nobody runs such a scheme at present, and IToP has not set one up. Two departments can agree it between themselves.</p>
+<p class="small muted">Sources: Parris RS and others, Academic Medicine, 2025. Baenziger K and others, Academic Psychiatry, 2023. Bruton Joe M and others, Journal of Graduate Medical Education, 2023. The numbers lead to What the papers say on the About page.</p>
+<div data-stamp="mentoring.coach" data-what="Coaching"></div>
+</section>
+
 <section id="boundaries" hidden>
 <h2>Boundaries and confidentiality</h2>
 <p class="lead2">A mentor is not a therapist, a disciplinary officer or an assessor. Keeping these roles apart is what lets residents speak freely.</p>
@@ -219,21 +237,21 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.13, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.14, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.13"></script>
-<script src="core.js?v=0.13"></script>
-<script src="shell.js?v=0.13"></script>
-<script src="fdata1.js?v=0.13"></script>
-<script src="fdata2.js?v=0.13"></script>
-<script src="fdata6.js?v=0.13"></script>
-<script src="faculty.js?v=0.13"></script>
-<script src="faculty2.js?v=0.13"></script>
-<script src="faculty3.js?v=0.13"></script>
-<script src="faculty4.js?v=0.13"></script>
-<script src="faculty5.js?v=0.13"></script>
+<script src="config.js?v=0.14"></script>
+<script src="core.js?v=0.14"></script>
+<script src="shell.js?v=0.14"></script>
+<script src="fdata1.js?v=0.14"></script>
+<script src="fdata2.js?v=0.14"></script>
+<script src="fdata6.js?v=0.14"></script>
+<script src="faculty.js?v=0.14"></script>
+<script src="faculty2.js?v=0.14"></script>
+<script src="faculty3.js?v=0.14"></script>
+<script src="faculty4.js?v=0.14"></script>
+<script src="faculty5.js?v=0.14"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.13">
+<link rel="stylesheet" href="styles.css?v=0.14">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -60,7 +60,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead">Most teaching problems are also research questions. A guide to studying psychiatry education with the residents, time and money a department actually has.</p>
 </div>
 
-<nav class="tabs" id="tabs" aria-label="Education Research Desk sections"><a href="#start">Scholarship</a><a href="#question">A question</a><a href="#designs">Designs</a><a href="#measure">Measures</a><a href="#ethics">Ethics</a><a href="#protocol">Protocol</a><a href="#read">Reading</a><a href="#publish">Writing it up</a><a href="#ideas">Ideas</a></nav>
+<nav class="tabs" id="tabs" aria-label="Education Research Desk sections"><a href="#start">Scholarship</a><a href="#question">A question</a><a href="#designs">Designs</a><a href="#measure">Measures</a><a href="#toolkit">Does it work?</a><a href="#ethics">Ethics</a><a href="#protocol">Protocol</a><a href="#read">Reading</a><a href="#publish">Writing it up</a><a href="#ideas">Ideas</a></nav>
 
 <section id="start">
 <h2>From good teaching to scholarship</h2>
@@ -99,6 +99,22 @@ ul.plain li:first-child{border-top:0}
 <p class="muted" style="max-width:75ch">For a questionnaire in another language: two forward translations, a back translation by someone who has not seen the original, a record of how differences were resolved, and cognitive interviews in the new language.</p>
 <h3 style="margin-top:20px">Checking a questionnaire</h3><div data-form="edsurvey"></div><p class="small muted">Sources: Artino AR Jr, et al. Med Teach. 2014;36(6):463-74. Downing SM. Med Educ. 2003;37(9):830-7. Davis DA, et al. JAMA. 2006;296(9):1094-102. Steinert Y, Naismith L, Mann K. Med Teach. 2012;34(6):483-503.</p>
 <div data-stamp="edresearch.measure" data-what="Measuring what matters"></div>
+</section>
+
+<section id="toolkit" hidden>
+<h2>Does a toolkit like this work?</h2>
+<p class="lead2">Nobody has yet shown that this toolkit changes how anyone teaches or learns. This page is a plan for finding out, and a pattern for evaluating any teaching resource.</p>
+<p style="max-width:78ch">Most programmes for teachers are judged by whether people liked them. In one regional review of 54 studies, 23 stopped at what participants thought of the course and 4 reached results <span class="evrefs">(<a class="evr" href="about.html?ref=61#evidence" aria-label="Reference 61 on the About page">61</a>)</span>; a review of 119 programmes found that results were mostly reported as learning gains <span class="evrefs">(<a class="evr" href="about.html?ref=57#evidence" aria-label="Reference 57 on the About page">57</a>)</span>; and most mentorship programmes in residency rely on one satisfaction survey <span class="evrefs">(<a class="evr" href="about.html?ref=48#evidence" aria-label="Reference 48 on the About page">48</a>)</span>.</p>
+<h3>Four levels, and what each would look like here</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Level</th><th>The question</th><th>A measure a department could use</th></tr></thead><tbody><tr><td data-l="Level">Reaction</td><td data-l="The question">Did people use it, and find it useful?</td><td data-l="A measure a department could use">Ask each teacher and resident which three rooms they used most, after a month</td></tr><tr><td data-l="Level">Learning</td><td data-l="The question">Did they learn something?</td><td data-l="A measure a department could use">A plan for one teaching session, written before and after; a short knowledge check, before and after</td></tr><tr><td data-l="Level">Behaviour</td><td data-l="The question">Did practice change?</td><td data-l="A measure a department could use">Feedback conversations held in a quarter; teaching sessions watched by a colleague; observed interviews done</td></tr><tr><td data-l="Level">Results</td><td data-l="The question">Did residents or patients gain?</td><td data-l="A measure a department could use">How residents rate the place they train in, a year on. The hardest to show, and the slowest</td></tr></tbody></table></div>
+<h3>A design a small department can run</h3>
+<ol class="steps"><li>For one month, count what happens now: feedback conversations, observed interviews, teaching sessions held and cancelled.</li><li>Bring in two or three tools, not the whole toolkit.</li><li>Count the same things after three months, and again after twelve.</li><li>Ask the five questions below.</li><li>If another department has not started yet and agrees, count the same things there: a waiting-list comparison.</li></ol>
+<h3>Five questions at three months</h3>
+<ol class="steps"><li>What did you do differently because of the toolkit? Give one example.</li><li>What did you stop doing?</li><li>Which part did you open and not use, and why?</li><li>What was wrong, or out of date?</li><li>What should be added?</li></ol>
+<div class="note" style="max-width:78ch"><p style="margin:0"><b>When this becomes research.</b> Counting your own department's activity in order to improve it is service evaluation. Collecting information from residents or teachers in order to publish is research: it needs the approval of your ethics committee and each person's consent, and taking part must never affect anyone's assessment. See <a href="#ethics">Ethics</a>.</p></div>
+<p style="max-width:78ch">The toolkit keeps everything on the device and counts nothing. Any numbers have to be collected by the department itself, without names, and must never be used to rank residents or teachers.</p>
+<p class="small muted">Sources: Kumar A and others, Eastern Mediterranean Health Journal, 2022. Kohan M and others, BMC Medical Education, 2023. Bruton Joe M and others, Journal of Graduate Medical Education, 2023. The numbers lead to What the papers say on the About page.</p>
+<div data-stamp="edresearch.toolkit" data-what="Does it work?"></div>
 </section>
 
 <section id="ethics" hidden>
@@ -150,20 +166,21 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.13, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.14, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.13"></script>
-<script src="core.js?v=0.13"></script>
-<script src="shell.js?v=0.13"></script>
-<script src="fdata1.js?v=0.13"></script>
-<script src="fdata5.js?v=0.13"></script>
-<script src="faculty.js?v=0.13"></script>
-<script src="faculty2.js?v=0.13"></script>
-<script src="faculty3.js?v=0.13"></script>
-<script src="faculty4.js?v=0.13"></script>
-<script src="faculty5.js?v=0.13"></script>
+<script src="config.js?v=0.14"></script>
+<script src="core.js?v=0.14"></script>
+<script src="shell.js?v=0.14"></script>
+<script src="fdata1.js?v=0.14"></script>
+<script src="fdata5.js?v=0.14"></script>
+<script src="fdata6.js?v=0.14"></script>
+<script src="faculty.js?v=0.14"></script>
+<script src="faculty2.js?v=0.14"></script>
+<script src="faculty3.js?v=0.14"></script>
+<script src="faculty4.js?v=0.14"></script>
+<script src="faculty5.js?v=0.14"></script>
 </body>
 </html>
