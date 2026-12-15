@@ -719,3 +719,32 @@ a.evr{font-weight:700;padding:2px 1px}
 .evlist li.evhit{background:var(--soft);outline:3px solid var(--plan2);outline-offset:4px;border-radius:6px}
 .evtag{display:inline-block;font-size:13.5px;border:1px solid currentColor;border-radius:999px;padding:0 8px;white-space:nowrap}
 @media print{.evnote,.evadd{break-inside:avoid}}
+
+/* ---- added in 0.23 and 0.15: exercises and private notes ---- */
+.dr{margin-top:22px;max-width:1000px}
+.dr h3{margin-top:0}
+.dr .drhost h3{margin-top:26px}
+.drkind{font-size:14px;font-weight:700;margin:-4px 0 10px}
+.drstep{font-size:14px;font-weight:700;margin:6px 0}
+.dr2{display:grid;gap:14px}
+@media (min-width:900px){.dr2{grid-template-columns:1fr 1fr;align-items:start}}
+.drm{border-left:4px solid var(--plan2);background:var(--soft);padding:12px 14px;border-radius:0 10px 10px 0}
+.drm p{margin:0}
+.dr .drk{font-size:14px;font-weight:700;margin:0 0 6px}
+.drq{font-weight:700;margin:0 0 8px}
+.dropts{display:grid;gap:8px}
+.dropt{display:block;width:100%;text-align:left;min-height:44px;white-space:normal;line-height:1.35;padding:10px 12px}
+.dropt.on{outline:3px solid currentColor;outline-offset:1px}
+.dropt.ok::after{content:"  \2713";font-weight:700}
+.dropt:disabled{opacity:1;cursor:default}
+.drx{margin-top:10px}
+.drt{font-size:15px}
+.drchk{display:grid;gap:6px;margin:6px 0 10px}
+.drchk label{display:flex;gap:8px;align-items:flex-start;min-height:32px}
+.drform .field.wide{grid-column:1/-1}
+.drform textarea{width:100%}
+.drcard{border:1px solid rgba(127,127,127,.5);border-radius:10px;padding:10px 12px;margin:10px 0;overflow-wrap:anywhere}
+.drcard p{margin:0 0 4px}
+.drmsg{min-height:1.4em;font-weight:600}
+table{font-variant-numeric:tabular-nums}
+@media print{.dropts,.drnext,.drform,.drdel{display:none}}

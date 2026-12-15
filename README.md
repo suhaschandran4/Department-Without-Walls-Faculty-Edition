@@ -50,6 +50,7 @@ Nineteen rooms in six wings, and a home page that starts from the task in hand.
 | exercises.js | The list of resident exercises a teacher can send. The same file is in the PG Edition, where the front door reads it to show a set: keep the two copies the same (0.12) |
 | ipsawards.js | The awards of the Indian Psychiatric Society: the list, the zonal awards and the day they were read. The same file is in the PG Edition. Check it against the Society's pages every year, and change the date in the file and in config.js (0.13) |
 | shell.js, last part | What the papers say (0.14): the 65 references shown on the About page and the short notes placed beside sections. Made by build/ev22.py from a list checked on 14 December 2026; the same in the PG Edition. Unreviewed: 16 papers were read in full and the rest are marked |
+| shell.js, last part again | The exercise and private note of 0.15 (Find the fault; Heard, not yet read), Ctrl and K for search, and a stricter check when a backup is restored. From build/drills.js; the same file serves the PG Edition. Fictional, unreviewed |
 | fhome.js | The home page: the box that finds a task, the optional role and Show all. Edit the six tasks suggested for each role here (0.12) |
 | qr.js | Draws the QR code on the Send an exercise page and in Classroom view. qrcode-generator by Kazuhiko Arase, MIT licence: keep its notice with the file (0.11) |
 | abscount.js | The abstract counter, shared with the PG Edition (0.11) |
@@ -97,7 +98,7 @@ The facilitator guides show draft key points from the PG version's viva cards, l
 
 1. In config.js, change version and updated, and rewrite news: the one line shown on the home page to someone who used the earlier version.
 2. In sw.js, change V to the same version.
-3. In every page, replace ?v=0.14 with the new version.
+3. In every page, replace ?v=0.15 with the new version.
 4. Add a "What changed in version" entry on the About page.
 5. Upload every file.
 
