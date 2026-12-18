@@ -84,7 +84,7 @@
   /* ---------- the weekly supervision log ---------- */
   makeLog({
     box: 'slBox', key: 'supLog', prefix: 'sl', file: 'Supervision note', listTitle: 'Supervision log', empty: 'No supervision notes saved yet.', dateKey: 'Date',
-    note: 'Cases as types, never names or numbers. Record what you discussed and agreed, not judgments about the resident. Only you see this.',
+    note: 'Cases as types, never names or numbers. Record what you discussed and agreed, not judgements about the resident. Only you see this.',
     fields: [
       { k: 'Date', l: 'Date', t: 'date', today: true, req: true },
       { k: 'Res', l: 'Resident (initials)', req: true },
@@ -126,7 +126,7 @@
       'Start or change an antipsychotic or antidepressant',
       'Start lithium or clozapine',
       'Prescribe for a child or adolescent',
-      'Restrain or seclude a patient, and review it',
+      'Restrain a patient, and review it',
       'Recommend ECT',
       'Decide that a patient seen after self-harm can go home from the emergency department',
       'Respond to violence or threats on the ward',
@@ -138,10 +138,13 @@
     ];
     const CODES = [['', 'Not decided'], ['A', 'A: alone, tell the consultant later'], ['B', 'B: discuss before acting'], ['C', 'C: the consultant sees the patient']];
     const S = D.store.get('grt', null) || { dept: '', g: {} };
+    /* The Mental Healthcare Act 2017 asks for a psychiatrist for these two (sections 89 and 97), so "alone" is not offered for them. */
+    const noA = (t) => /supported admission|^Restrain a patient/.test(t);
+    TASKS.forEach((t, i) => { if (noA(t)) YEARS.forEach((y, j) => { if ((S.g || {})[i + '_' + j] === 'A') delete S.g[i + '_' + j]; }); });
     const draw = () => {
       $('grtBox').innerHTML = '<div class="field" style="max-width:520px"><label for="grtDept">Department and college</label><input id="grtDept" value="' + esc(S.dept || '') + '"></div>' +
         '<div class="scroll"><table class="stack grt"><thead><tr><th>Task</th>' + YEARS.map((y) => '<th>' + y + ' year</th>').join('') + '</tr></thead><tbody>' +
-        TASKS.map((t, i) => '<tr><td data-l="Task">' + esc(t) + '</td>' + YEARS.map((y, j) => '<td data-l="' + y + ' year"><select data-g="' + i + '_' + j + '" aria-label="' + esc(t) + ', ' + y.toLowerCase() + ' year">' + opt(CODES, (S.g || {})[i + '_' + j] || '') + '</select></td>').join('') + '</tr>').join('') +
+        TASKS.map((t, i) => '<tr><td data-l="Task">' + esc(t) + (noA(t) ? '<br><span class="small muted">A is not offered here: the Mental Healthcare Act 2017 asks for a psychiatrist (' + (/^Restrain/.test(t) ? 'section 97; seclusion is not permitted' : 'section 89: two independent examinations, one by a psychiatrist') + ').</span>' : '') + '</td>' + YEARS.map((y, j) => '<td data-l="' + y + ' year"><select data-g="' + i + '_' + j + '" aria-label="' + esc(t) + ', ' + y.toLowerCase() + ' year">' + opt(noA(t) ? CODES.filter((c) => c[0] !== 'A') : CODES, (S.g || {})[i + '_' + j] || '') + '</select></td>').join('') + '</tr>').join('') +
         '</tbody></table></div>';
     };
     draw();

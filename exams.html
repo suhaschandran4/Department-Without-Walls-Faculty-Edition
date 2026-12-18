@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.15">
+<link rel="stylesheet" href="styles.css?v=0.17">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -40,6 +40,7 @@ ul.plain li:first-child{border-top:0}
 .lead2{font-size:17px;color:var(--muted);max-width:70ch}
 @media(max-width:700px){.dq{grid-template-columns:minmax(0,1fr)}}
 </style>
+<script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
 </head>
 <body>
 <div class="initbar"><div class="wrap">
@@ -128,7 +129,7 @@ ul.plain li:first-child{border-top:0}
 <h3 style="margin-top:24px">Preparing an OSLER</h3>
 <ol class="steps"><li>Choose patients who have agreed, are well enough, and between them cover different problems. Recruit reserves.</li><li>Agree with your co-examiner, before the first candidate, what "meets the standard" looks like for each item.</li><li>Decide how long you will watch: at least the opening, the risk questions and part of the mental state examination.</li><li>Watch without interrupting, unless the patient needs you.</li><li>Ask questions in the same order for every candidate: findings, formulation, differential, plan, risk.</li><li>Write your rating and the evidence for each item before discussing it with your co-examiner.</li><li>In a formative OSLER, give feedback the same day: one thing done well, one thing to change.</li></ol>
 <h3 style="margin-top:20px">Mark sheet</h3><div data-form="oslermark"></div>
-<div class="note" style="margin-top:14px"><p>The NMC's PGMER 2023 refers to OSCE and viva voce examinations, and to long and short cases in the clinical examination. Your university's scheme sets the format and the mark sheet for a university examination. Use this sheet for mock and formative examinations, or with your university's agreement.</p></div><p class="small muted">Sources: Gleeson F. Med Teach. 1997;19(1):7-14. Ponnamperuma GG, Karunathilake IM, McAleer S, Davis MH. Med Educ. 2009;43(10):936-41. Norman G. BMJ. 2002;324(7340):748-9. National Medical Commission. Postgraduate Medical Education Regulations, 2023.</p>
+<div class="note" style="margin-top:14px"><p>The NMC's PGMER-2023 refers to OSCE and viva voce examinations, and to long and short cases in the clinical examination. Your university's scheme sets the format and the mark sheet for a university examination. Use this sheet for mock and formative examinations, or with your university's agreement.</p></div><p class="small muted">Sources: Gleeson F. Med Teach. 1997;19(1):7-14. Ponnamperuma GG, Karunathilake IM, McAleer S, Davis MH. Med Educ. 2009;43(10):936-41. Norman G. BMJ. 2002;324(7340):748-9. National Medical Commission. Postgraduate Medical Education Regulations, 2023.</p>
 <div data-stamp="exams.osler" data-what="The structured long case (OSLER)"></div>
 </section>
 
@@ -187,7 +188,7 @@ ul.plain li:first-child{border-top:0}
 <h3 style="margin-top:6px">Who does what</h3>
 <div class="scroll"><table class="stack"><thead><tr><th>Role</th><th>Usually responsible for</th></tr></thead><tbody><tr><td data-l="Role">Chairperson of the board</td><td data-l="Usually responsible for">Leading the board of examiners, keeping the examination fair and within the rules, and settling disagreements as the regulations allow.</td></tr><tr><td data-l="Role">Convenor</td><td data-l="Usually responsible for">The examination at the host college: dates, rooms, patients, materials, the team and the timetable.</td></tr><tr><td data-l="Role">Internal examiners</td><td data-l="Usually responsible for">Examining with the external examiners; knowing the local arrangements.</td></tr><tr><td data-l="Role">External examiners</td><td data-l="Usually responsible for">Examining from outside the college; one from outside the state evaluates the thesis and takes the viva on it.</td></tr><tr><td data-l="Role">Examination assistants</td><td data-l="Usually responsible for">Often junior teachers: patients, rooms, materials, timekeeping and records. See <a href="#organise">organising the examination</a>.</td></tr><tr><td data-l="Role">Scrutineer</td><td data-l="Usually responsible for">Checking that marks are entered and added correctly, where the university appoints one.</td></tr></tbody></table></div>
 <p class="small muted">Names and duties vary between universities. This is a common pattern, not a rule.</p>
-<div class="grid2" style="align-items:start;margin-top:12px"><div class="panel"><h3 style="margin-top:0">What PGMER 2023 says</h3><ul><li>An examiner needs three years' experience as a recognised postgraduate guide in the subject.</li><li>At least four examiners, of whom at least two are external, and at least one is from a university outside the state.</li><li>An examiner is not appointed for more than two consecutive regular examinations at the same institution.</li><li>A candidate must obtain 50% of the marks in the practical examination to pass.</li><li>Five per cent of the practical marks are for the dissertation; the external examiner from outside the state evaluates it and takes the viva on it.</li></ul><p class="small muted" style="margin-bottom:0">Check the current text and your university's ordinances; both change.</p></div><div class="panel"><h3 style="margin-top:0">A good viva</h3><ul><li>Start with something the candidate can answer; then move to reasoning.</li><li>Use the candidate's own case: "What would you do next, and why?"</li><li>Ask about decisions, risk and uncertainty, not trivia.</li><li>"I don't know" is an answer. Accept it and move on.</li><li>One examiner speaks at a time.</li><li>Keep to time, for the first candidate and the last.</li></ul></div></div>
+<div class="grid2" style="align-items:start;margin-top:12px"><div class="panel"><h3 style="margin-top:0">What PGMER-2023 says</h3><ul><li>An examiner needs three years' experience as a recognised postgraduate guide in the subject.</li><li>At least four examiners, of whom at least two are external, and at least one is from a university outside the state.</li><li>An examiner is not appointed for more than two consecutive regular examinations at the same institution.</li><li>A candidate must obtain 50% of the marks in the practical examination to pass.</li><li>Five per cent of the practical marks are for the dissertation; the external examiner from outside the state evaluates it and takes the viva on it.</li></ul><p class="small muted" style="margin-bottom:0">Check the current text and your university's ordinances; both change.</p></div><div class="panel"><h3 style="margin-top:0">A good viva</h3><ul><li>Start with something the candidate can answer; then move to reasoning.</li><li>Use the candidate's own case: "What would you do next, and why?"</li><li>Ask about decisions, risk and uncertainty, not trivia.</li><li>"I don't know" is an answer. Accept it and move on.</li><li>One examiner speaks at a time.</li><li>Keep to time, for the first candidate and the last.</li></ul></div></div>
 <div class="grid3" style="align-items:start;margin-top:16px"><div class="panel"><h3 style="margin-top:0">Before</h3><ul><li>Read the scheme, the marking rules and the instructions to examiners.</li><li>Declare any conflict of interest to the chair: relatives, candidates you have taught or supervised, personal or financial ties.</li><li>Ask the convenor for the timetable, the number of candidates and the format of each part.</li><li>Agree with your co-examiners what a pass and a borderline performance look like.</li></ul></div><div class="panel"><h3 style="margin-top:0">During</h3><ul><li>Same time and same chances for every candidate.</li><li>Watch the clinical interview where the format allows.</li><li>If a patient becomes distressed, stop: the patient comes first.</li><li>Write your marks and reasons before discussing them.</li><li>Comment on performance only, never on background, language or appearance.</li></ul></div><div class="panel"><h3 style="margin-top:0">After</h3><ul><li>Sign and hand over the mark sheets as the rules require.</li><li>Keep everything confidential.</li><li>Report problems to the chair or convenor.</li><li>Send your report if the university asks for one, and note what you would change.</li></ul></div></div>
 <h3 style="margin-top:24px">Examiner's checklist</h3><div data-form="examprep"></div>
 <h3 style="margin-top:24px">Situations to practise</h3>
@@ -216,22 +217,22 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.15, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.17, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.15"></script>
-<script src="core.js?v=0.15"></script>
-<script src="shell.js?v=0.15"></script>
-<script src="fdata1.js?v=0.15"></script>
-<script src="fdata2.js?v=0.15"></script>
-<script src="fdata4.js?v=0.15"></script>
-<script src="fdata5.js?v=0.15"></script>
-<script src="faculty.js?v=0.15"></script>
-<script src="faculty2.js?v=0.15"></script>
-<script src="faculty3.js?v=0.15"></script>
-<script src="faculty4.js?v=0.15"></script>
-<script src="faculty5.js?v=0.15"></script>
+<script src="config.js?v=0.17"></script>
+<script src="core.js?v=0.17"></script>
+<script src="shell.js?v=0.17"></script>
+<script src="fdata1.js?v=0.17"></script>
+<script src="fdata2.js?v=0.17"></script>
+<script src="fdata4.js?v=0.17"></script>
+<script src="fdata5.js?v=0.17"></script>
+<script src="faculty.js?v=0.17"></script>
+<script src="faculty2.js?v=0.17"></script>
+<script src="faculty3.js?v=0.17"></script>
+<script src="faculty4.js?v=0.17"></script>
+<script src="faculty5.js?v=0.17"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.15">
+<link rel="stylesheet" href="styles.css?v=0.17">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -40,6 +40,7 @@ ul.plain li:first-child{border-top:0}
 .lead2{font-size:17px;color:var(--muted);max-width:70ch}
 @media(max-width:700px){.dq{grid-template-columns:minmax(0,1fr)}}
 </style>
+<script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
 </head>
 <body>
 <div class="initbar"><div class="wrap">
@@ -231,27 +232,27 @@ ul.plain li:first-child{border-top:0}
 <div class="scroll"><table class="stack"><thead><tr><th>Role</th><th>What it is for</th><th>What the mentor does instead</th></tr></thead><tbody><tr><td data-l="Role">Therapist</td><td data-l="What it is for">Treating a mental health problem</td><td data-l="What the mentor does instead">Listens, takes it seriously and helps the resident reach care outside the reporting line.</td></tr><tr><td data-l="Role">Disciplinary officer</td><td data-l="What it is for">Investigating misconduct</td><td data-l="What the mentor does instead">Explains the institution's processes and supports the resident through them; does not investigate.</td></tr><tr><td data-l="Role">Assessor</td><td data-l="What it is for">Judging performance for the record</td><td data-l="What the mentor does instead">Keeps mentoring separate from assessment wherever possible, and says so if they also assess.</td></tr><tr><td data-l="Role">Thesis guide</td><td data-l="What it is for">Guiding the research</td><td data-l="What the mentor does instead">Can be a separate person; the guide is the research mentor.</td></tr></tbody></table></div>
 <div class="grid2" style="align-items:start;margin-top:16px"><div class="panel"><h3 style="margin-top:0">Confidentiality and its limits</h3><ul><li>Say at the first meeting what stays between you and what does not.</li><li>What is said stays confidential, unless someone may be at serious risk of harm.</li><li>If you must share, tell the resident first, and share only what is needed, with whom it is needed.</li><li>Nothing from mentoring goes into handovers, appraisals or references without the resident's agreement.</li></ul></div><div class="panel"><h3 style="margin-top:0">What not to write down</h3><ul><li>Health details, diagnoses and treatment</li><li>Family and personal matters</li><li>Complaints about colleagues</li><li>Anything the resident asked you not to record</li></ul><p style="margin-bottom:0">Keep notes to what was agreed, by initials, on your own device. See <a href="#notes">Mentor's notes</a>.</p></div></div>
 <h3 style="margin-top:24px">A boundaries checklist</h3><div data-form="bound"></div>
-<p class="small muted">If a resident is in distress, see <a href="safe.html#distress">A resident in distress</a>. Tele-MANAS, the national mental health helpline, is free and open at all hours on 14416.</p>
+<p class="small muted">If a resident is in distress, see <a href="safe.html#distress">A resident in distress</a>. Tele MANAS, the national mental health helpline, is free and open at all hours on 14416.</p>
 <div data-stamp="mentoring.boundaries" data-what="Boundaries and confidentiality"></div>
 </section>
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.15, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.17, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.15"></script>
-<script src="core.js?v=0.15"></script>
-<script src="shell.js?v=0.15"></script>
-<script src="fdata1.js?v=0.15"></script>
-<script src="fdata2.js?v=0.15"></script>
-<script src="fdata6.js?v=0.15"></script>
-<script src="faculty.js?v=0.15"></script>
-<script src="faculty2.js?v=0.15"></script>
-<script src="faculty3.js?v=0.15"></script>
-<script src="faculty4.js?v=0.15"></script>
-<script src="faculty5.js?v=0.15"></script>
+<script src="config.js?v=0.17"></script>
+<script src="core.js?v=0.17"></script>
+<script src="shell.js?v=0.17"></script>
+<script src="fdata1.js?v=0.17"></script>
+<script src="fdata2.js?v=0.17"></script>
+<script src="fdata6.js?v=0.17"></script>
+<script src="faculty.js?v=0.17"></script>
+<script src="faculty2.js?v=0.17"></script>
+<script src="faculty3.js?v=0.17"></script>
+<script src="faculty4.js?v=0.17"></script>
+<script src="faculty5.js?v=0.17"></script>
 </body>
 </html>

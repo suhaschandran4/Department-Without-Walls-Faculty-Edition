@@ -748,3 +748,57 @@ a.evr{font-weight:700;padding:2px 1px}
 .drmsg{min-height:1.4em;font-weight:600}
 table{font-variant-numeric:tabular-nums}
 @media print{.dropts,.drnext,.drform,.drdel{display:none}}
+
+/* ---- added in 0.24 and 0.16: a soft fade from one page to the next, drawn by the browser itself. No script and no outside file. A browser that does not know the rule ignores it and moves as before. Off when the device asks for less motion. A tap during the fade still reaches the page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .16s; }
+}
+::view-transition { pointer-events: none; }
+/* Search: the line that says a misspelt word was swapped for a known one. */
+.sres li.sfix { font-size: .92rem; padding: 6px 2px 8px; }
+.sres li.sfix b { color: var(--ink); font-weight: 700; }
+
+/* ---- added in 0.25 and 0.17: the tour, full-text results, the mark on arrival, abbreviations, and (PG) the two drawing tools ---- */
+.sres li.sft{font-size:.86rem;padding:12px 2px 4px}
+mark.hit{background:#ffe58a;color:#1b1b1b;border-radius:3px;padding:0 2px;scroll-margin:140px}
+abbr.ab{text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;border-radius:3px}
+abbr.ab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.abpop{position:absolute;z-index:95;background:#1d2240;color:#fff;padding:8px 12px;border-radius:8px;font-size:.92rem;line-height:1.35;box-shadow:0 6px 18px #0005}
+.abpop[hidden]{display:none}
+.abpop b{margin-right:4px;color:#ffe58a}
+.tourring{position:fixed;z-index:88;border:3px solid var(--gold);border-radius:12px;box-shadow:0 0 0 200vmax rgba(10,14,40,.55);pointer-events:none}
+.tourring[hidden]{display:none}
+.tourcard{position:fixed;z-index:89;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 92px);width:min(440px,calc(100vw - 24px));box-sizing:border-box;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;padding:16px 18px 14px;box-shadow:0 12px 34px #0007}
+.tourcard.up{bottom:auto;top:12px}
+.tourcard h2{margin:2px 0 6px;font-size:1.25rem;color:var(--ink)}
+.tourcard p{margin:0 0 12px}
+.tourcard .tourn{font-size:.82rem;font-weight:700;color:var(--muted);margin:0}
+.tourcard .row{gap:8px;align-items:center}
+.nofab .homefab{display:none!important}
+.skip{position:fixed;left:8px;top:-80px;z-index:99;background:var(--panel);color:var(--ink);border:2px solid var(--gold);border-radius:8px;padding:10px 14px;font-weight:700;font-size:1rem}
+.skip:focus{top:8px}
+main[tabindex="-1"]:focus{outline:none}
+html{scroll-padding-top:122px}   /* a section opened from a link, and the Save this place row above it, are not hidden under the bar that stays at the top */
+.stamp button.link{min-height:24px;padding:2px 3px}   /* a target of at least 24 pixels (WCAG 2.2, target size) */
+input[type=checkbox],input[type=radio]{width:24px;height:24px}   /* was 22 pixels; 24 meets the target size without relying on spacing */
+.drawbox{background:#fff;color:#111;border:1px solid var(--line);border-radius:var(--radius);padding:10px;overflow-x:auto;margin:0 0 12px}
+.drawbox svg{display:block;width:100%;height:auto;margin:0 auto}
+.drawbox .muted{color:#555b70}   /* the drawing area is white in both themes, so its grey text keeps a dark grey */
+.drawbox:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.gsum{margin:0 0 16px}
+.gsum summary{cursor:pointer;font-weight:700;padding:6px 0}
+.gtext{white-space:pre-wrap;font:inherit;font-size:.95rem;background:var(--soft);color:var(--ink);padding:12px 14px;border-radius:10px;margin:8px 0 0}
+.gform .ggroup{border:1px solid var(--line);border-radius:var(--radius);padding:8px 14px 12px;margin:0 0 14px;min-width:0}
+.gform legend{font-weight:700;padding:0 6px}
+.grow,.lrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end;padding:10px 0;border-top:1px solid var(--line)}
+.ggroup>.grow:first-of-type,.ggroup>.lrow:first-of-type{border-top:0}
+.grow .grole{flex:1 0 100%;font-size:.98rem}
+.grow label,.lrow label,.grel{display:flex;flex-direction:column;gap:3px;font-size:.86rem;font-weight:600}
+.grow label.chk,.lrow label.chk{flex-direction:row;align-items:center;gap:6px;min-height:44px;font-size:.94rem}
+.grow input[type=number],.lrow input[type=number]{width:5.4em}
+.grow .gnote,.lrow .gnote{flex:1 1 220px}
+.grow .gnote input,.lrow .gnote input{width:100%;box-sizing:border-box}
+.lage{display:flex;gap:6px;align-items:flex-end}
+.lage>span{font-size:.86rem;font-weight:700;padding-bottom:12px}
+.grel{margin:10px 0 2px;max-width:16em}

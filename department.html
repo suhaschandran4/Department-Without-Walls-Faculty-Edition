@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.15">
+<link rel="stylesheet" href="styles.css?v=0.17">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -40,6 +40,7 @@ ul.plain li:first-child{border-top:0}
 .lead2{font-size:17px;color:var(--muted);max-width:70ch}
 @media(max-width:700px){.dq{grid-template-columns:minmax(0,1fr)}}
 </style>
+<script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
 </head>
 <body>
 <div class="initbar"><div class="wrap">
@@ -145,9 +146,9 @@ ul.plain li:first-child{border-top:0}
 <p>The first month decides how safe a new resident is and how quickly they start to learn. Residents now join in several rounds, so induction has to work for one person arriving in the third week as well as for a whole batch.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">What every new resident needs first</h3><ul><li>Safety before syllabus: whom to call, when a consultant must be called, how to get help fast, and what they may not yet do alone.</li><li>A named buddy from the year above, and a named teacher.</li><li>To watch before doing: assessments, a night duty, a family meeting.</li><li>To know where things are: records, forms, protocols, the timetable.</li><li>To be told what the department does <a href="safe.html#after">after a serious incident</a>.</li><li>One early conversation that is not about work.</li></ul></div><div class="panel"><h3 style="margin-top:0">When someone joins late</h3><ul><li>A three-day version, given by the buddy and one teacher.</li><li>The same written call rules and the same checklist as everyone else.</li><li>Written or recorded versions of the induction talks, so that nobody repeats them from memory.</li><li>No night duty alone until the safety items are ticked.</li></ul></div></div>
 <h3 style="margin-top:22px">Thirty days</h3>
-<div class="scroll"><table class="stack"><thead><tr><th>When</th><th>What happens</th></tr></thead><tbody><tr><td data-l="When">Day 1</td><td data-l="What happens">A teacher welcomes the resident. Tour of the ward, OPD and emergency room. Buddy introduced. Call rules explained and given in writing.</td></tr><tr><td data-l="When">Week 1</td><td data-l="What happens">Sits in with seniors. One case record read and corrected. Shadows a night duty. Logbook opened.</td></tr><tr><td data-l="When">Weeks 2 to 4</td><td data-l="What happens">Presents on rounds. One <a href="assessment.html#observe">observed interview</a> with feedback. First night duty with a senior a phone call away.</td></tr><tr><td data-l="When">Day 30</td><td data-l="What happens">Twenty minutes with a mentor: how it went, what comes next, and what would have helped.</td></tr></tbody></table></div>
+<div class="scroll"><table class="stack"><thead><tr><th>When</th><th>What happens</th></tr></thead><tbody><tr><td data-l="When">Day 1</td><td data-l="What happens">A teacher welcomes the resident. Tour of the ward, OPD and emergency room. Buddy introduced. Call rules explained and given in writing.</td></tr><tr><td data-l="When">Week 1</td><td data-l="What happens">Sits in with seniors. One case record read and corrected. Shadows a night duty. Logbook opened.</td></tr><tr><td data-l="When">Weeks 2 to 4</td><td data-l="What happens">Presents on rounds. One <a href="assessment.html#observe">observed interview</a> with feedback. First night duty alongside a senior, with a consultant a phone call away.</td></tr><tr><td data-l="When">Day 30</td><td data-l="What happens">Twenty minutes with a mentor: how it went, what comes next, and what would have helped.</td></tr></tbody></table></div>
 <p>A pooled analysis of short intensive courses at the start of residency, often called boot camps, found gains in skills, knowledge and confidence. Most of the studies compared residents before and after, so the size of the effect is uncertain.</p>
-<p class="small muted">The resident's side is in the PG edition: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/common.html#first30">Common room: My first 30 days</a>. Ask new residents to bring it to the day-30 conversation.</p>
+<p class="small muted">The resident's side is in the PG Edition: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/common.html#first30">Common room: My first 30 days</a>. Ask new residents to bring it to the day-30 conversation.</p>
 <h3 style="margin-top:22px">Our department's induction</h3>
 <div data-form="inductkit"></div><p class="small muted">Sources: Blackmore C, Austin J, Lopushinsky SR, Donnon T. Effects of postgraduate medical education "boot camps" on clinical skills, knowledge, and confidence: a meta-analysis. J Grad Med Educ. 2014;6(4):643-52.</p>
 <div data-stamp="department.induction" data-what="Induction"></div>
@@ -272,7 +273,7 @@ ul.plain li:first-child{border-top:0}
 <h3 style="margin-top:24px">An improvement project</h3><div data-form="improve"></div>
 <h3 style="margin-top:28px" id="well">Learning from what went well</h3>
 <p>Departments record errors and complaints. Few record good work. At Birmingham Children's Hospital, staff began in 2014 to send short reports when a colleague did something well, alongside the usual incident reports, so that good practice could be noticed and studied too.</p>
-<ul><li>A note takes two minutes: who, what they did, why it mattered.</li><li>Tell the person. Then read two or three notes aloud at the monthly meeting.</li><li>Ask what made the good work possible, and whether it can become routine.</li><li>Residents, nurses and teachers can all write one. Residents have the same form in the PG edition.</li></ul><div data-form="excnote"></div><p class="small muted">Sources: Kelly N, Blake S, Plunkett A. Learning from excellence in healthcare: a new approach to incident reporting. Arch Dis Child. 2016;101(9):788-91.</p>
+<ul><li>A note takes two minutes: who, what they did, why it mattered.</li><li>Tell the person. Then read two or three notes aloud at the monthly meeting.</li><li>Ask what made the good work possible, and whether it can become routine.</li><li>Residents, nurses and teachers can all write one. Residents have the same form in the PG Edition.</li></ul><div data-form="excnote"></div><p class="small muted">Sources: Kelly N, Blake S, Plunkett A. Learning from excellence in healthcare: a new approach to incident reporting. Arch Dis Child. 2016;101(9):788-91.</p>
 <h3 style="margin-top:28px" id="yearon">One year on: ask last year's graduates</h3>
 <p>Residents can tell you what was missing from their training only after they have practised without you. A short letter a year after the examination brings answers that no exit form does.</p>
 <div class="panel" id="gradLetter">
@@ -324,7 +325,7 @@ ul.plain li:first-child{border-top:0}
 <div data-form="upward"></div>
 <h3 style="margin-top:22px">The reply</h3>
 <p>Residents need to see that speaking had a result other than risk. One page, sent to the whole batch, does it.</p>
-<div data-form="yousaid"></div><p class="small muted">Residents will find their side in the PG edition: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/common.html#voice">Common room: Feedback to your department</a>.</p>
+<div data-form="yousaid"></div><p class="small muted">Residents will find their side in the PG Edition: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/common.html#voice">Common room: Feedback to your department</a>.</p>
 <div data-stamp="department.upward" data-what="Feedback from residents"></div>
 </section>
 
@@ -352,26 +353,26 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.15, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.17, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.15"></script>
-<script src="core.js?v=0.15"></script>
-<script src="shell.js?v=0.15"></script>
-<script src="learn.js?v=0.15"></script>
-<script src="curriculum.js?v=0.15"></script>
-<script src="clinical.js?v=0.15"></script>
-<script src="fdata1.js?v=0.15"></script>
-<script src="fdata4.js?v=0.15"></script>
-<script src="fdata5.js?v=0.15"></script>
-<script src="fdata6.js?v=0.15"></script>
-<script src="faculty.js?v=0.15"></script>
-<script src="faculty2.js?v=0.15"></script>
-<script src="faculty3.js?v=0.15"></script>
-<script src="faculty4.js?v=0.15"></script>
-<script src="faculty5.js?v=0.15"></script>
-<script src="faculty6.js?v=0.15"></script>
+<script src="config.js?v=0.17"></script>
+<script src="core.js?v=0.17"></script>
+<script src="shell.js?v=0.17"></script>
+<script src="learn.js?v=0.17"></script>
+<script src="curriculum.js?v=0.17"></script>
+<script src="clinical.js?v=0.17"></script>
+<script src="fdata1.js?v=0.17"></script>
+<script src="fdata4.js?v=0.17"></script>
+<script src="fdata5.js?v=0.17"></script>
+<script src="fdata6.js?v=0.17"></script>
+<script src="faculty.js?v=0.17"></script>
+<script src="faculty2.js?v=0.17"></script>
+<script src="faculty3.js?v=0.17"></script>
+<script src="faculty4.js?v=0.17"></script>
+<script src="faculty5.js?v=0.17"></script>
+<script src="faculty6.js?v=0.17"></script>
 </body>
 </html>

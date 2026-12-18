@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.15">
+<link rel="stylesheet" href="styles.css?v=0.17">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -40,6 +40,7 @@ ul.plain li:first-child{border-top:0}
 .lead2{font-size:17px;color:var(--muted);max-width:70ch}
 @media(max-width:700px){.dq{grid-template-columns:minmax(0,1fr)}}
 </style>
+<script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
 </head>
 <body>
 <div class="initbar"><div class="wrap">
@@ -101,7 +102,7 @@ ul.plain li:first-child{border-top:0}
 <li>Authorship left unspoken until the paper is written.</li>
 </ul>
 <div class="row" style="margin-top:12px"><button type="button" class="primary small" id="fgWord">Download the guide and resident agreement</button><button type="button" class="small" id="fgCopy">Copy it</button></div>
-<p class="small muted" style="margin:10px 0 0">When you are unsure, ask a senior guide to sit in on one meeting, or bring the protocol to a <a class="pg" href="https://suhaschandran4.github.io/Department-without-walls/thesis.html#clinic" target="_blank" rel="noopener">Thesis Clinic</a>. Your university's rules for guides come first.</p>
+<p class="small muted" style="margin:10px 0 0">When you are unsure, ask a senior guide to sit in on one meeting, or bring the protocol to your department's research forum (an IToP <a class="pg" href="https://suhaschandran4.github.io/Department-without-walls/thesis.html#clinic" target="_blank" rel="noopener">Thesis Clinic</a> is proposed: not running). Your university's rules for guides come first.</p>
 </div></div>
 <div class="stack"><div class="panel"><h3 style="margin-top:0">Fifteen steps, start to finish</h3><ol><li><b>The first meeting.</b> Interests, how you will work, how often you will meet.</li><li><b>Interests to a question.</b> From a clinical need to one answerable question.</li><li><b>Feasibility.</b> Patients, time, tools and skills.</li><li><b>The literature.</b> What is known, and the gap.</li><li><b>Design.</b> The design that fits the question.</li><li><b>Ethics.</b> Consent, capacity, confidentiality, approval.</li><li><b>Sample size.</b> Assumptions from published studies. <b>A statistician helps here.</b></li><li><b>Protocol.</b> One primary outcome; an analysis plan.</li><li><b>Pilot.</b> Forms and procedures tried and timed.</li><li><b>Recruitment.</b> Checked against the plan every month.</li><li><b>Data quality.</b> Entry, checking, source documents.</li><li><b>Analysis.</b> As planned; extras labelled. <b>A statistician or methodologist helps here.</b></li><li><b>Interpretation.</b> No further than the data.</li><li><b>Writing.</b> The university format and a reporting guideline.</li><li><b>Publication.</b> Authorship by contribution, a genuine journal.</li></ol>
 <p class="small muted" style="margin-bottom:0">The <a href="#meeting">meeting agendas</a> give a checklist for each stage, and say when to bring in a statistician, a methodologist or the ethics committee.</p></div>
@@ -113,7 +114,7 @@ ul.plain li:first-child{border-top:0}
 <h2>When you are the co-guide</h2>
 <p class="lead2">Many young teachers' first thesis role is as co-guide. It can be the most useful role in the team, or an empty name on a title page. Agree early which it will be.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">What a co-guide can do well</h3><ul><li>Be the person the resident sees most often during data collection.</li><li>Bring a method: an instrument, statistics, qualitative analysis.</li><li>Bring another discipline: neurology, psychology, biochemistry, community medicine.</li><li>Check data quality early, before errors multiply.</li><li>Read drafts first, so that the guide's time goes on the big questions.</li><li>Teach skills the resident will need again: searching, reference managers, tables.</li></ul></div><div class="panel"><h3 style="margin-top:0">Agree at the start</h3><ol class="steps"><li>Who decides what: topic, methods, changes of plan.</li><li>How often each supervisor meets the resident.</li><li>Who reads which drafts, and in what order.</li><li>How disagreements between supervisors are settled, so that the resident hears one decision.</li><li>Authorship and its order for any paper, by the ICMJE criteria.</li><li>What the co-guide signs, and that it will be only what they have seen.</li></ol></div></div>
-<div class="grid2" style="align-items:start;margin-top:16px"><div class="panel"><h3 style="margin-top:0">What a co-guide should not do</h3><ul><li>Write the thesis.</li><li>Give the resident instructions that contradict the guide's.</li><li>Sign anything for work they have not seen.</li><li>Disappear after the protocol is approved.</li><li>Take over from the guide without agreement.</li></ul></div><div class="panel"><h3 style="margin-top:0">The rules</h3><ul><li>Rules on co-guides are set by your university; PGMER 2023 does not set them. Some universities now say supervisor and co-supervisor, and allow only one supervisor for each project.</li><li>The number of students for each guide follows the NMC's norms in force.</li><li>Co-guiding is often the way to becoming a guide. PGMER 2023 also asks for three years as a recognised guide before you can be appointed an examiner.</li></ul><p class="small muted" style="margin-bottom:0">Read your university's current thesis regulations before you agree to the role.</p></div></div>
+<div class="grid2" style="align-items:start;margin-top:16px"><div class="panel"><h3 style="margin-top:0">What a co-guide should not do</h3><ul><li>Write the thesis.</li><li>Give the resident instructions that contradict the guide's.</li><li>Sign anything for work they have not seen.</li><li>Disappear after the protocol is approved.</li><li>Take over from the guide without agreement.</li></ul></div><div class="panel"><h3 style="margin-top:0">The rules</h3><ul><li>Rules on co-guides are set by your university; PGMER-2023 does not set them. Some universities now say supervisor and co-supervisor, and allow only one supervisor for each project.</li><li>The number of students for each guide follows the NMC's norms in force.</li><li>Co-guiding is often the way to becoming a guide. PGMER-2023 also asks for three years as a recognised guide before you can be appointed an examiner.</li></ul><p class="small muted" style="margin-bottom:0">Read your university's current thesis regulations before you agree to the role.</p></div></div>
 <h3 style="margin-top:24px">Learning to guide while you co-guide</h3>
 <ul><li>Ask to sit in when the guide gives feedback on a chapter.</li><li>Use the <a href="#review">four rubrics</a> on each draft, and compare your marks with the guide's.</li><li>Keep a short record of what you supervised, for your portfolio.</li><li>Read <a href="#first">your first thesis student</a> before you become a guide.</li></ul>
 <h3 style="margin-top:20px">Co-guide's agreement</h3><div data-form="coguide"></div>
@@ -191,22 +192,22 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.15, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.17, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.15"></script>
-<script src="core.js?v=0.15"></script>
-<script src="shell.js?v=0.15"></script>
-<script src="fdata1.js?v=0.15"></script>
-<script src="fdata2.js?v=0.15"></script>
-<script src="fdata4.js?v=0.15"></script>
-<script src="fdata5.js?v=0.15"></script>
-<script src="faculty.js?v=0.15"></script>
-<script src="faculty2.js?v=0.15"></script>
-<script src="faculty3.js?v=0.15"></script>
-<script src="faculty4.js?v=0.15"></script>
-<script src="faculty5.js?v=0.15"></script>
+<script src="config.js?v=0.17"></script>
+<script src="core.js?v=0.17"></script>
+<script src="shell.js?v=0.17"></script>
+<script src="fdata1.js?v=0.17"></script>
+<script src="fdata2.js?v=0.17"></script>
+<script src="fdata4.js?v=0.17"></script>
+<script src="fdata5.js?v=0.17"></script>
+<script src="faculty.js?v=0.17"></script>
+<script src="faculty2.js?v=0.17"></script>
+<script src="faculty3.js?v=0.17"></script>
+<script src="faculty4.js?v=0.17"></script>
+<script src="faculty5.js?v=0.17"></script>
 </body>
 </html>

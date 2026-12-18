@@ -32,7 +32,7 @@
   var q = document.getElementById('taskQ'), role = document.getElementById('taskRole'), msg = document.getElementById('taskMsg');
   function drawRole() {
     var r = role.value, L = (ROLE[r] || []).map(function (h) { return byHref[h]; }).filter(Boolean);
-    sug.innerHTML = L.length ? '<h3 class="taskh">Suggested for this role</h3><ul class="tasks">' + L.map(function (li) { return '<li>' + li.innerHTML + '</li>'; }).join('') + '</ul><p class="small" style="color:#fff;margin:8px 0 0">Suggestions only, and no judgment of what any role should know. Every task is still below.</p>' : '';
+    sug.innerHTML = L.length ? '<h3 class="taskh">Suggested for this role</h3><ul class="tasks">' + L.map(function (li) { return '<li>' + li.innerHTML + '</li>'; }).join('') + '</ul><p class="small" style="color:#fff;margin:8px 0 0">Suggestions only, and no judgement of what any role should know. Every task is still below.</p>' : '';
   }
   role.addEventListener('change', function () { UI.role = role.value; D.store.set('ui', UI); drawRole(); });
   if (UI.role && ROLE[UI.role]) { role.value = UI.role; drawRole(); }

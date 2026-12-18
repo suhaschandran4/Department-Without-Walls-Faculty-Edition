@@ -16,7 +16,7 @@
       ['labs.html#talk', 'Hard conversations', 'Two versions of a difficult conversation, and a five-minute exercise in pairs.', 15],
       ['labs.html#skills', 'Therapy micro-skills', 'Small skills of listening and responding, one at a time.', 15],
       ['practice.html#phrases', 'Unit phrasebook', 'The questions of the history in your patients\' language, for the unit to write and a teacher to check.', 20]]],
-    ['Ward work and judgment', [
+    ['Ward work and judgement', [
       ['labs.html#ward', 'A ward morning', 'A busy morning, and deciding what comes first.', 20],
       ['labs.html#year', 'One patient, one year', 'A patient followed across a year of decisions.', 30],
       ['labs.html#rx', 'Prescribing reasoning', 'Why this medicine, for this patient, now?', 20],

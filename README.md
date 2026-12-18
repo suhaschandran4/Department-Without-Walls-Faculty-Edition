@@ -51,6 +51,14 @@ Nineteen rooms in six wings, and a home page that starts from the task in hand.
 | ipsawards.js | The awards of the Indian Psychiatric Society: the list, the zonal awards and the day they were read. The same file is in the PG Edition. Check it against the Society's pages every year, and change the date in the file and in config.js (0.13) |
 | shell.js, last part | What the papers say (0.14): the 65 references shown on the About page and the short notes placed beside sections. Made by build/ev22.py from a list checked on 14 December 2026; the same in the PG Edition. Unreviewed: 16 papers were read in full and the rest are marked |
 | shell.js, last part again | The exercise and private note of 0.15 (Find the fault; Heard, not yet read), Ctrl and K for search, and a stricter check when a backup is restored. From build/drills.js; the same file serves the PG Edition. Fictional, unreviewed |
+| shell.js, inside the search code | The spelling fallback of 0.16: when a search finds nothing, a misspelt word is swapped for the nearest word in the index, and the search says so. From build/sp24.py; no outside library. |
+| styles.css, last lines | The fade between pages of 0.16, through the browser's own @view-transition rule, off for reduced motion. From build/sp24.py. |
+| shell.js, the list named REAL_WORDS | Real words the spelling fallback must leave alone (caste, death, fraud and about 400 more). Made by build/guard24.py from three sources: the toolkit's own text, a short hand-written list of sensitive words (build/sens24.txt), and the commonest English words (SCOWL sizes 10 and 20, by Kevin Atkinson). The SCOWL notice sits in the comment above the list and must stay there. After any change to the search entries, run build/guard24.py with both local servers up, then build again. |
+| core.js, one attribute | Every dialogue box takes its heading as its name (aria-labelledby), so a screen reader announces it. From 0.16. |
+| fulltext.js | The words of every section, for the search of every word (0.17). Made by build/ft25.py, which opens every tab in a browser and records the text seen when the section opens. Text inside tools is not in it. Remake it whenever the text changes: build/post25.sh. |
+| shell.js, the last part (from build/more25.js) | Added in 0.17: the search of every word and the marks on arrival (?find=), the abbreviation meanings (edit the list AB here, in the build copy), the tour, the Skip to the content button, the focus kept inside a dialogue box, and the names given to regions and headings for screen readers. |
+| Text fixes of 0.17 | After a fresh reading of every section on 18 December 2026, the corrections are kept as before-and-after blocks in build/fix25.txt and applied by build/fix25.py at the end of the build. The build stops if a block no longer matches. No teacher has checked these corrections. |
+| every page, a small script in the head | Keeps an interrupted fade (a second tap while one page is giving way to the next) from being logged as an error by the browser. From build/sp24.py. |
 | fhome.js | The home page: the box that finds a task, the optional role and Show all. Edit the six tasks suggested for each role here (0.12) |
 | qr.js | Draws the QR code on the Send an exercise page and in Classroom view. qrcode-generator by Kazuhiko Arase, MIT licence: keep its notice with the file (0.11) |
 | abscount.js | The abstract counter, shared with the PG Edition (0.11) |
@@ -98,7 +106,7 @@ The facilitator guides show draft key points from the PG version's viva cards, l
 
 1. In config.js, change version and updated, and rewrite news: the one line shown on the home page to someone who used the earlier version.
 2. In sw.js, change V to the same version.
-3. In every page, replace ?v=0.15 with the new version.
+3. In every page, replace ?v=0.17 with the new version.
 4. Add a "What changed in version" entry on the About page.
 5. Upload every file.
 

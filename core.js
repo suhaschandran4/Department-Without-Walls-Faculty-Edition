@@ -130,7 +130,7 @@ window.DWW = (function () {
   }
   function modal(title, bodyHtml, actions) {
     if (!modalEl) {
-      modalEl = document.createElement('div'); modalEl.className = 'modal'; modalEl.setAttribute('role', 'dialog'); modalEl.setAttribute('aria-modal', 'true');
+      modalEl = document.createElement('div'); modalEl.className = 'modal'; modalEl.setAttribute('role', 'dialog'); modalEl.setAttribute('aria-modal', 'true'); modalEl.setAttribute('aria-labelledby', 'mTitle');
       modalEl.innerHTML = '<div class="box"><h2 id="mTitle"></h2><div id="mBody"></div><div class="row end" id="mAct" style="margin-top:16px"></div></div>';
       document.body.appendChild(modalEl);
       modalEl.addEventListener('click', function (e) { if (e.target === modalEl) closeModal(); });

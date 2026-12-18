@@ -272,7 +272,7 @@
       if (t === 's') B.push({ p: (cards.length ? 'More questions from the kit, for which you supply the key points: ' : 'This kit has no key points yet. Questions from the kit, for which you supply the answers: ') + x.v.join(' ') });
       else if (!cards.length) B.push({ p: 'This kit has no key points yet. If you write them, send them through the Contribute tab and your name goes on the kit.' });
       B.push({ h: 2, t: 'If no teacher is free' });
-      B.push({ p: 'A senior resident chairs with this page. The scribe sends a teacher the two questions the group could not settle, and they are answered in writing or taken to the Open Clinic.' });
+      B.push({ p: 'A senior resident chairs with this page. The scribe sends a teacher the two questions the group could not settle, and they are answered in writing, or kept for the Open Clinic if IToP starts one (proposed: not running).' });
       return B;
     }
     function guideHTML(B, id) {

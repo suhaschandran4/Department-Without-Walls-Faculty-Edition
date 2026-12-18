@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.15">
+<link rel="stylesheet" href="styles.css?v=0.17">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -40,6 +40,7 @@ ul.plain li:first-child{border-top:0}
 .lead2{font-size:17px;color:var(--muted);max-width:70ch}
 @media(max-width:700px){.dq{grid-template-columns:minmax(0,1fr)}}
 </style>
+<script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
 </head>
 <body>
 <div class="initbar"><div class="wrap">
@@ -65,7 +66,7 @@ ul.plain li:first-child{border-top:0}
 <section id="pathways">
 <h2>Pathways by role</h2>
 <p class="lead2">What teachers in each role usually do, and where to start in this toolkit. Suggested pathways, not definitions of any designation.</p>
-<div class="scroll"><table class="stack"><thead><tr><th>Role</th><th>Main educational work</th><th>Start with</th></tr></thead><tbody><tr><td data-l="Role">Senior resident</td><td data-l="Main educational work">Bedside teaching, near-peer mentoring, supporting supervision within their authority</td><td data-l="Start with"><a href="teaching.html#ward">Ward teaching cards</a>, <a href="assessment.html#observe">the two-minute card</a>, <a href="#first100">your first 100 days</a></td></tr><tr><td data-l="Role">Assistant professor</td><td data-l="Main educational work">Structured teaching, assessment, a first thesis, mentoring</td><td data-l="Start with"><a href="teaching.html#build">Plan a session</a>, <a href="research.html#first">your first thesis student</a>, <a href="mentoring.html#start">mentoring</a></td></tr><tr><td data-l="Role">Associate professor</td><td data-l="Main educational work">Curriculum design, mentoring other teachers, assessment quality, leadership</td><td data-l="Start with"><a href="exams.html#blueprint">Blueprints</a>, <a href="assessment.html#calibrate">calibration</a>, <a href="department.html#consensus">shared expectations</a></td></tr><tr><td data-l="Role">Professor</td><td data-l="Main educational work">Advanced supervision, developing examiners, mentoring teachers, scholarship</td><td data-l="Start with"><a href="exams.html#calibrate">Examiner calibration</a>, <a href="department.html#improve">improvement projects</a>, <a href="lab.html#topics">difficult topics</a></td></tr><tr><td data-l="Role">Head of department or coordinator</td><td data-l="Main educational work">Educational governance, capacity, quality and culture</td><td data-l="Start with"><a href="department.html#programme">The year's programme</a>, <a href="department.html#lost">lost teaching</a>, <a href="safe.html#charter">a charter</a></td></tr><tr><td data-l="Role">Teacher of DM residents or fellows</td><td data-l="Main educational work">Supervising near-colleagues, designing a programme, preparing fellows to lead services</td><td data-l="Start with"><a href="fellows.html#who">The Fellows' Room</a>, <a href="fellows.html#design">designing a fellowship</a></td></tr><tr><td data-l="Role">Any teacher who wants to study their teaching</td><td data-l="Main educational work">Education research and scholarship</td><td data-l="Start with"><a href="edresearch.html#question">From a problem to a question</a>, <a href="commons.html#circle">a faculty circle</a></td></tr></tbody></table></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Role</th><th>Main educational work</th><th>Start with</th></tr></thead><tbody><tr><td data-l="Role">Senior resident</td><td data-l="Main educational work">Bedside teaching, near-peer mentoring, supporting supervision within their authority</td><td data-l="Start with"><a href="teaching.html#ward">Ward teaching cards</a>, <a href="assessment.html#observe">the two-minute card</a>, <a href="#first100">your first 100 days</a></td></tr><tr><td data-l="Role">Assistant professor</td><td data-l="Main educational work">Structured teaching, assessment, co-guiding a first thesis, mentoring</td><td data-l="Start with"><a href="teaching.html#build">Plan a session</a>, <a href="research.html#first">your first thesis student</a>, <a href="mentoring.html#start">mentoring</a></td></tr><tr><td data-l="Role">Associate professor</td><td data-l="Main educational work">Curriculum design, mentoring other teachers, assessment quality, leadership</td><td data-l="Start with"><a href="exams.html#blueprint">Blueprints</a>, <a href="assessment.html#calibrate">calibration</a>, <a href="department.html#consensus">shared expectations</a></td></tr><tr><td data-l="Role">Professor</td><td data-l="Main educational work">Advanced supervision, developing examiners, mentoring teachers, scholarship</td><td data-l="Start with"><a href="exams.html#calibrate">Examiner calibration</a>, <a href="department.html#improve">improvement projects</a>, <a href="lab.html#topics">difficult topics</a></td></tr><tr><td data-l="Role">Head of department or coordinator</td><td data-l="Main educational work">Educational governance, capacity, quality and culture</td><td data-l="Start with"><a href="department.html#programme">The year's programme</a>, <a href="department.html#lost">lost teaching</a>, <a href="safe.html#charter">a charter</a></td></tr><tr><td data-l="Role">Teacher of DM residents or fellows</td><td data-l="Main educational work">Supervising near-colleagues, designing a programme, preparing fellows to lead services</td><td data-l="Start with"><a href="fellows.html#who">The Fellows' Room</a>, <a href="fellows.html#design">designing a fellowship</a></td></tr><tr><td data-l="Role">Any teacher who wants to study their teaching</td><td data-l="Main educational work">Education research and scholarship</td><td data-l="Start with"><a href="edresearch.html#question">From a problem to a question</a>, <a href="commons.html#circle">a faculty circle</a></td></tr></tbody></table></div>
 <div class="note" style="margin-top:14px"><p>Most psychiatry teachers in India learned to teach by watching others. In a 2026 survey of 214 psychiatry teachers, about four in five felt a need for training in teaching, and formal training in medical education was reported by 65.4% of faculty but only 12.8% of senior residents.</p></div><p class="small muted">Sources: Singh S, et al. Indian J Psychiatry. 2026;68(10):915-21. Narasimha VL, et al. Indian J Psychol Med. 2024;46(5):391-9.</p>
 <div data-stamp="academy.pathways" data-what="Pathways by role"></div>
 </section>
@@ -133,7 +134,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead2">The academic work around teaching: submitting to a conference, choosing a journal, answering reviewers.</p>
 <p style="max-width:76ch">Teachers are expected to submit to conferences, choose journals and answer reviewers, and are seldom shown how. These three forms are the same ones residents have, so a guide and a resident can work on one together.</p>
 <div class="note" style="max-width:80ch"><p style="margin:0"><b>Journals that take a fee and publish anything.</b> They often write first, promise acceptance in days, and name indexes they are not in. Check the index's own website, and use the checklist at Think. Check. Submit. The ICMJE Recommendations set out what authorship and disclosure require. Reporting guidelines for each study design are collected by the EQUATOR Network.</p></div>
-<h3 style="margin-top:24px">A plan for one conference</h3><div data-form="confplan"></div><h3 style="margin-top:28px">Choosing a journal</h3><div data-form="journalpick"></div><h3 style="margin-top:28px">Answering reviewers</h3><div data-form="revresp"></div><p class="small muted">Residents have these in the PG edition: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/academics.html#conf">Conferences</a> and <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/thesis.html#journal">Journals and reviewers</a>.</p>
+<h3 style="margin-top:24px">A plan for one conference</h3><div data-form="confplan"></div><h3 style="margin-top:28px">Choosing a journal</h3><div data-form="journalpick"></div><h3 style="margin-top:28px">Answering reviewers</h3><div data-form="revresp"></div><p class="small muted">Residents have these in the PG Edition: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/academics.html#conf">Conferences</a> and <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/thesis.html#journal">Journals and reviewers</a>.</p>
 <h3 style="margin-top:28px">Does the abstract fit?</h3><div class="panel" id="absBox" style="margin-top:14px"><h3 style="margin-top:0">Abstract counter</h3>
 <p class="small muted">Paste a draft. It is counted in this tab and is not kept or sent anywhere. Take the limits from the organisers' own page.</p>
 <div class="fields">
@@ -255,7 +256,7 @@ ul.plain li:first-child{border-top:0}
 </div>
 <div class="grid2" style="align-items:start;margin-top:14px">
 <div class="panel"><h3 style="margin-top:0">Research from your teaching</h3>
-<p style="margin-top:0">A change you make to teaching can be studied: what residents learned before and after, what they thought of it, and what it cost in time. Get ethics approval first if you will publish. A 2024 review found eleven such projects funded by the IToP MUST Enrich grant since 2020, most led by junior faculty. Start at the <a href="edresearch.html#start">Education Research Desk</a>.</p>
+<p style="margin-top:0">A change you make to teaching can be studied: what residents learned before and after, what they thought of it, and what it cost in time. If you will collect information from residents in order to study it, go to your ethics committee before you start: the committee decides whether a project is exempt. A 2024 review found eleven such projects funded by the IToP MUST Enrich grant since 2020, most led by junior faculty. Start at the <a href="edresearch.html#start">Education Research Desk</a>.</p>
 <p class="small muted" style="margin-bottom:0">Verma N, Gupta S, Shatadal P. Indian J Psychol Med. 2024;46(5):382-90.</p></div>
 <div class="panel"><h3 style="margin-top:0">Looking after yourself</h3>
 <ul>
@@ -270,24 +271,24 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.15, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.17, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.15"></script>
-<script src="core.js?v=0.15"></script>
-<script src="shell.js?v=0.15"></script>
-<script src="fdata2.js?v=0.15"></script>
-<script src="fdata1.js?v=0.15"></script>
-<script src="fdata6.js?v=0.15"></script>
-<script src="faculty.js?v=0.15"></script>
-<script src="faculty2.js?v=0.15"></script>
-<script src="faculty3.js?v=0.15"></script>
-<script src="faculty4.js?v=0.15"></script>
-<script src="faculty5.js?v=0.15"></script>
-<script src="faculty6.js?v=0.15"></script>
-<script src="abscount.js?v=0.15"></script>
-<script src="ipsawards.js?v=0.15"></script>
+<script src="config.js?v=0.17"></script>
+<script src="core.js?v=0.17"></script>
+<script src="shell.js?v=0.17"></script>
+<script src="fdata2.js?v=0.17"></script>
+<script src="fdata1.js?v=0.17"></script>
+<script src="fdata6.js?v=0.17"></script>
+<script src="faculty.js?v=0.17"></script>
+<script src="faculty2.js?v=0.17"></script>
+<script src="faculty3.js?v=0.17"></script>
+<script src="faculty4.js?v=0.17"></script>
+<script src="faculty5.js?v=0.17"></script>
+<script src="faculty6.js?v=0.17"></script>
+<script src="abscount.js?v=0.17"></script>
+<script src="ipsawards.js?v=0.17"></script>
 </body>
 </html>

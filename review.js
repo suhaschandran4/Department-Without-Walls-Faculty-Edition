@@ -24,7 +24,7 @@
   function count() {
     var n = all().filter(function (x) { return S.v[x.t.k]; }).length;
     var c = $('rvCount'); if (c) c.textContent = n ? n + (n === 1 ? ' section marked' : ' sections marked') + ' so far' : 'No section marked yet';
-    ROOMS.forEach(function (r, i) { var e = $('rvN' + i); if (e) { var m = marked(r); e.textContent = r.tabs.length + ' sections' + (m ? ', ' + m + ' marked' : ''); } });
+    ROOMS.forEach(function (r, i) { var e = $('rvN' + i); if (e) { var m = marked(r); e.textContent = r.tabs.length + (r.tabs.length === 1 ? ' section' : ' sections') + (m ? ', ' + m + ' marked' : ''); } });
   }
   function row(r, t) {
     var v = S.v[t.k] || '', need = v === 'change' || v === 'hold';

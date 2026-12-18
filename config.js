@@ -1,8 +1,8 @@
 /* Department Without Walls: Faculty Edition. The one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.15',
-  updated: '2026-12-13',
+  version: '0.17',
+  updated: '2026-12-18',
   /* When you change the version, change V at the top of sw.js and the ?v= on every page to match (see README). */
 
   /* The PG version, which teachers open to see what residents see. Links to its pages start with this. */
@@ -31,7 +31,7 @@ window.DWW_CONFIG = {
      'supervision.calls': { a: 'Dr A. Author, College', r: 'Dr R. Reviewer, College', d: '2027-01-15' } */
   team: "Toolkit team, Department of Psychiatry, St. John's Medical College",
   /* One line shown on the home page to someone who used an earlier version. Rewrite it at each release. */
-  news: 'Find the fault, an exercise on chatbot answers for a teaching hour, and a place to park claims you have heard and not yet read.',
+  news: 'Search now reads every word, a tour shows a first visitor around, and abbreviations explain themselves.',
   /* Facts that go out of date, shown on the About page. d is the day each was last checked against its source (YYYY-MM-DD); leave it empty if it has not been checked since it was written. */
   facts: [
     {"t": "The awards of the Indian Psychiatric Society: who may enter, what is sent, and the zonal awards", "where": "Teacher's Academy: IPS awards", "src": "Indian Psychiatric Society, Awards page and notices; the ANCIPS 2027 website; the awards pages of the five zonal branches", "d": "2026-12-13", "how": "Read through a web reader on that day and reworded. The national page was read twice. Zonal rules were read for the South, North and Central zones; for the East and West zones the names alone. State branches were not read. Nothing was checked with the Society."},

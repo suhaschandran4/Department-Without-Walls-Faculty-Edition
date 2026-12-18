@@ -150,7 +150,7 @@
         else if (act === 'share') {
           if (!guard(r)) return;
           D.saveFile(fn2(F.file || F.t) + ' shared.json', JSON.stringify({ app: 'dww-form', v: 1, form: id, title: F.t, saved: today, values: r }, null, 1), 'application/json');
-          msg('File made. Send it to the person you are working with. It opens in this same form, in the PG edition or the Faculty Edition.');
+          msg('File made. Send it to the person you are working with. It opens in this same form, in the PG Edition or the Faculty Edition.');
         } else if (act === 'open') { const pick = box.querySelector('[data-openfile]'); if (pick) pick.click(); }
         else if (act === 'all') {
           if (!L.length) { D.toast('Nothing saved yet'); return; }
@@ -187,7 +187,7 @@
       const ROOM = {}; (D.ROOMS || []).forEach((r) => { ROOM[r[0]] = r[1]; });
       const all = Object.keys(FORMS).map((id) => ({ id, t: FORMS[id].t, d: FORMS[id].d || FORMS[id].lead || '', cat: FORMS[id].cat || 'Other', url: '#f:' + id, room: FORMS[id].room || '' }))
         .concat(TOOLS.map((x) => ({ id: '', t: x.t, d: x.d || '', cat: x.cat || 'Other', url: x.url, room: (x.url || '').split('#')[0] })));
-      const CATS = window.DWWF_CATS || Array.from(new Set(all.map((x) => x.cat)));
+      const CATS = (window.DWWF_CATS || []).concat(Array.from(new Set(all.map((x) => x.cat))).filter((c) => (window.DWWF_CATS || []).indexOf(c) < 0));
       lib.innerHTML = '<div class="field" style="max-width:520px"><label for="tlQ">Find a tool<span class="hint">For example: feedback, night call, thesis, blueprint, mentor</span></label><input id="tlQ" type="search" autocomplete="off"></div>' +
         '<div class="chips" id="tlCats" role="group" aria-label="Show one group">' + ['All'].concat(CATS).map((c, n) => '<button type="button" data-cat="' + esc(c) + '" aria-pressed="' + (n === 0) + '">' + esc(c) + '</button>').join('') + '</div>' +
         '<p class="small muted" id="tlN" role="status" style="margin:10px 0"></p><div id="tlOut"></div>';
@@ -197,7 +197,7 @@
         const hit = all.filter((x) => (cat === 'All' || x.cat === cat) && q.every((w) => (x.t + ' ' + x.d + ' ' + x.cat).toLowerCase().indexOf(w) >= 0));
         $('tlN').textContent = hit.length + (hit.length === 1 ? ' tool' : ' tools');
         $('tlOut').innerHTML = CATS.filter((c) => hit.some((x) => x.cat === c)).map((c) => '<h3 style="margin:22px 0 8px">' + esc(c) + '</h3><div class="tgrid">' +
-          hit.filter((x) => x.cat === c).map((x) => '<a class="tcard" href="' + esc(x.url) + '"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span>' + (x.room && ROOM[x.room] && x.url.charAt(0) !== '#' ? '<small>In the ' + esc(ROOM[x.room]) + '</small>' : '<small>' + (x.id && FORMS[x.id].keep === 'log' ? 'Form, saved on this device' : x.id ? 'Form' : 'Tool') + '</small>') + '</a>').join('') + '</div>').join('') ||
+          hit.filter((x) => x.cat === c).map((x) => '<a class="tcard" href="' + esc(x.url) + '"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span>' + (x.room && ROOM[x.room] && x.url.charAt(0) !== '#' ? '<small>In ' + esc(/^The /.test(ROOM[x.room]) ? ROOM[x.room].replace(/^The /, 'the ') : 'the ' + ROOM[x.room]) + '</small>' : '<small>' + (x.id && FORMS[x.id].keep === 'log' ? 'Form, saved on this device' : x.id ? 'Form' : 'Tool') + '</small>') + '</a>').join('') + '</div>').join('') ||
           '<p class="muted">Nothing found. Try a shorter word.</p>';
       };
       $('tlQ').addEventListener('input', paint);
@@ -218,7 +218,7 @@
       window.addEventListener('hashchange', show); show();
     }
 
-    /* ---------- three plain text checkers (rules, not judgment) ---------- */
+    /* ---------- three plain text checkers (rules, not judgement) ---------- */
     const words = (t) => (t.match(/[A-Za-z][A-Za-z'-]*/g) || []);
     const sentences = (t) => t.replace(/([.!?])\s+/g, '$1\n').split(/\n+/).map((s) => s.trim()).filter(Boolean);
     const report = (items) => '<ul class="plainlist" style="padding-left:0;list-style:none;margin:8px 0">' + items.map(([ok, t]) => '<li style="padding:6px 0;border-top:1px solid var(--line)"><b class="' + (ok === true ? 'verdict good' : ok === false ? 'verdict poor' : 'verdict mixed') + '">' + (ok === true ? 'Good: ' : ok === false ? 'Look again: ' : 'Consider: ') + '</b>' + esc(t) + '</li>').join('') + '</ul>';
