@@ -1,24 +1,78 @@
 {
-  "name": "Department Without Walls: Faculty Edition",
-  "short_name": "DWW Faculty",
-  "description": "Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP).",
-  "start_url": "index.html",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#14524f",
-  "icons": [
+ "name": "Department Without Walls: Faculty Edition",
+ "short_name": "DWW Faculty",
+ "description": "Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. An initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP).",
+ "start_url": "index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#14524f",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Tools desk",
+   "short_name": "Tools desk",
+   "description": "Every form and worksheet in one place",
+   "url": "tools.html",
+   "icons": [
     {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
     }
-  ]
+   ]
+  },
+  {
+   "name": "Teaching Studio",
+   "short_name": "Teaching Studio",
+   "description": "Plan a session in minutes",
+   "url": "teaching.html",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Assessment Lab",
+   "short_name": "Assessment Lab",
+   "description": "Observe, calibrate and give feedback",
+   "url": "assessment.html",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Search",
+   "short_name": "Search",
+   "description": "Search every word of the toolkit",
+   "url": "index.html?search=1",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
 }

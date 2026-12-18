@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.17">
+<link rel="stylesheet" href="styles.css?v=0.18">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -40,6 +40,8 @@ ul.plain li:first-child{border-top:0}
 .lead2{font-size:17px;color:var(--muted);max-width:70ch}
 @media(max-width:700px){.dq{grid-template-columns:minmax(0,1fr)}}
 </style>
+<!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
 </head>
 <body>
@@ -63,7 +65,7 @@ ul.plain li:first-child{border-top:0}
 
 <nav class="tabs" id="tabs" aria-label="Mentoring Room sections"><a href="#start">Starting well</a><a href="#plan">Three years</a><a href="#match">Matching</a><a href="#scenarios">Conversations</a><a href="#notes">Notes</a><a href="#letter">Reference letters</a><a href="#groups">Groups and peers</a><a href="#coach">Coaching</a><a href="#boundaries">Boundaries</a></nav>
 
-<section id="start">
+<section id="start" data-h="4abf783882">
 <h2>Starting mentoring well</h2>
 <p class="muted" style="max-width:76ch">The <a href="https://indianteachersofpsychiatry.com/wp-content/uploads/2026/04/IPS-IToP-Consensus-on-Faculty-mentorship-for-PGs.pdf" target="_blank" rel="noopener">IPS and IToP consensus</a> (2026) says when mentoring should start, how long a pair should stay together and that the time should be protected. It leaves the content of the meetings to you. What follows is this toolkit's suggestion, not part of the consensus.</p>
 <div class="grid2" style="align-items:start">
@@ -108,7 +110,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="mentoring.start" data-what="Starting mentoring well"></div>
 </section>
 
-<section id="plan" hidden>
+<section id="plan" hidden data-h="a0d4b40696">
 <h2>Three years of meetings</h2>
 <p class="lead2">The consensus says when mentoring starts and that the pair stays together for three years. What to talk about changes as the resident moves through training. These prompts are this toolkit's suggestion, not part of the consensus: use the ones that fit.</p>
 <div class="arc"><div class="when">The first three months</div><h3>Settling in</h3><ul>
@@ -149,7 +151,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="mentoring.plan" data-what="Three years of meetings"></div>
 </section>
 
-<section id="match" hidden>
+<section id="match" hidden data-h="89646645fa">
 <h2>Matching mentors and residents</h2>
 <p class="lead2">A good match lasts three years. Consider what the resident wants, what each mentor can offer and when they are free, conflicts of interest, and whether someone from outside would serve better.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Principles</h3><ul><li>Ask residents what they want from a mentor, and listen.</li><li>Avoid pairing a resident with their thesis guide or with someone who marks their summative assessments, where you can.</li><li>Prefer someone who can stay for the whole residency.</li><li>Use an external mentor when the department cannot offer the resident's interest.</li></ul></div><div class="panel"><h3 style="margin-top:0">Changing a mentor</h3><ul><li>Name one person a resident can ask, who is not the mentor.</li><li>No reason is required, and the request is not recorded against anyone.</li><li>Make the change quietly and quickly.</li></ul></div></div>
@@ -158,14 +160,14 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="mentoring.match" data-what="Matching mentors and residents"></div>
 </section>
 
-<section id="scenarios" hidden>
+<section id="scenarios" hidden data-h="40f2dbc8d3">
 <h2>Conversations to practise</h2>
 <p class="lead2">Nine things residents say to mentors. Choose a response and see why it helps or not. Each includes principles, what to avoid and where to direct the resident for more help.</p>
 <div data-scen="mentor"></div>
 <div data-stamp="mentoring.scenarios" data-what="Conversations to practise"></div>
 </section>
 
-<section id="notes" hidden>
+<section id="notes" hidden data-h="e4414e705e">
 <h2>Mentor's notes</h2>
 <p class="lead2">A short private note after each meeting helps you follow up on what you agreed. Keep it on your own device, and keep it short.</p>
 <div class="rule"><b>What goes in, and what stays out.</b> Write what you agreed: who does what, by when. Leave out health details, family matters and complaints about colleagues; they are the resident's to tell. Never pass these notes to anyone who assesses the resident. If someone's safety is at risk, act first and write afterwards: see <a href="safe.html#distress">A resident in distress</a>.</div>
@@ -173,7 +175,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="mentoring.notes" data-what="Mentor's notes"></div>
 </section>
 
-<section id="letter" hidden>
+<section id="letter" hidden data-h="8b7f7ec8df">
 <h2>Reference letters</h2>
 <p class="lead2">How to write a letter of reference that a reader can use, and a place to plan one.</p>
 <p style="max-width:76ch">Teachers are asked for these every month, and most letters say the same thing about everyone. A reader trusts a letter that names what the writer saw, admits what is unfinished and says what the writer cannot judge.</p>
@@ -183,7 +185,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="mentoring.letter" data-what="Reference letters"></div>
 </section>
 
-<section id="groups" hidden>
+<section id="groups" hidden data-h="7b7de8e830">
 <h2>Peer and group mentoring</h2>
 <p class="lead2">When there are more residents than mentors, groups and peers can carry part of the load. They do not replace a faculty mentor.</p>
 <div class="grid2" style="align-items:start">
@@ -208,7 +210,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="mentoring.groups" data-what="Peer and group mentoring"></div>
 </section>
 
-<section id="coach" hidden>
+<section id="coach" hidden data-h="c099d07676">
 <h2>Coaching in four meetings</h2>
 <p class="lead2">Four structured meetings between a resident and a trained teacher from outside the resident's own unit. It is not mentoring, and it has a randomised trial behind it.</p>
 <p style="max-width:78ch">Mentoring gives advice from experience. Supervision oversees clinical work. Coaching does neither: the coach asks questions that help a resident set a goal and reach it, gives no marks, and gives no advice on cases.</p>
@@ -226,7 +228,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="mentoring.coach" data-what="Coaching"></div>
 </section>
 
-<section id="boundaries" hidden>
+<section id="boundaries" hidden data-h="449c227061">
 <h2>Boundaries and confidentiality</h2>
 <p class="lead2">A mentor is not a therapist, a disciplinary officer or an assessor. Keeping these roles apart is what lets residents speak freely.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Role</th><th>What it is for</th><th>What the mentor does instead</th></tr></thead><tbody><tr><td data-l="Role">Therapist</td><td data-l="What it is for">Treating a mental health problem</td><td data-l="What the mentor does instead">Listens, takes it seriously and helps the resident reach care outside the reporting line.</td></tr><tr><td data-l="Role">Disciplinary officer</td><td data-l="What it is for">Investigating misconduct</td><td data-l="What the mentor does instead">Explains the institution's processes and supports the resident through them; does not investigate.</td></tr><tr><td data-l="Role">Assessor</td><td data-l="What it is for">Judging performance for the record</td><td data-l="What the mentor does instead">Keeps mentoring separate from assessment wherever possible, and says so if they also assess.</td></tr><tr><td data-l="Role">Thesis guide</td><td data-l="What it is for">Guiding the research</td><td data-l="What the mentor does instead">Can be a separate person; the guide is the research mentor.</td></tr></tbody></table></div>
@@ -238,21 +240,21 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.17, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.18, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.17"></script>
-<script src="core.js?v=0.17"></script>
-<script src="shell.js?v=0.17"></script>
-<script src="fdata1.js?v=0.17"></script>
-<script src="fdata2.js?v=0.17"></script>
-<script src="fdata6.js?v=0.17"></script>
-<script src="faculty.js?v=0.17"></script>
-<script src="faculty2.js?v=0.17"></script>
-<script src="faculty3.js?v=0.17"></script>
-<script src="faculty4.js?v=0.17"></script>
-<script src="faculty5.js?v=0.17"></script>
+<script src="config.js?v=0.18"></script>
+<script src="core.js?v=0.18"></script>
+<script src="shell.js?v=0.18"></script>
+<script src="fdata1.js?v=0.18"></script>
+<script src="fdata2.js?v=0.18"></script>
+<script src="fdata6.js?v=0.18"></script>
+<script src="faculty.js?v=0.18"></script>
+<script src="faculty2.js?v=0.18"></script>
+<script src="faculty3.js?v=0.18"></script>
+<script src="faculty4.js?v=0.18"></script>
+<script src="faculty5.js?v=0.18"></script>
 </body>
 </html>

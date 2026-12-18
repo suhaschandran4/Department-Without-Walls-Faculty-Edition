@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.17">
+<link rel="stylesheet" href="styles.css?v=0.18">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -40,6 +40,8 @@ ul.plain li:first-child{border-top:0}
 .lead2{font-size:17px;color:var(--muted);max-width:70ch}
 @media(max-width:700px){.dq{grid-template-columns:minmax(0,1fr)}}
 </style>
+<!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
 </head>
 <body>
@@ -63,7 +65,7 @@ ul.plain li:first-child{border-top:0}
 
 <nav class="tabs" id="tabs" aria-label="Resident Development sections"><a href="#stalls">When progress stalls</a><a href="#plan">Educational plans</a><a href="#stretch">Ready for more</a><a href="#confidence">Confidence and ability</a><a href="#discordant">Mixed results</a></nav>
 
-<section id="stalls">
+<section id="stalls" data-h="c90585e67c">
 <h2>When progress stalls</h2>
 <p class="lead2">Choose what you are seeing. The tool lists what to explore in the resident's learning, in the teaching, and in the department, because difficulties rarely sit in one place.</p>
 <div id="edBox"></div>
@@ -72,7 +74,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="development.stalls" data-what="When progress stalls"></div>
 </section>
 
-<section id="plan" hidden>
+<section id="plan" hidden data-h="6d6fcf2a30">
 <h2>Educational plans</h2>
 <p class="lead2">A plan made with the resident: the specific difficulty, the evidence, the resident's view, the support, what to practise, and how and when to look again. Three fictional examples: two weeks, four weeks and a term.</p>
 <div class="scroll"><table class="stack"><thead><tr><th></th><th>Informal coaching</th><th>Formal remediation</th><th>Disciplinary process</th></tr></thead><tbody><tr><td data-l="">What it is for</td><td data-l="Informal coaching">A specific educational difficulty</td><td data-l="Formal remediation">A difficulty that has not improved with support, or that affects safety</td><td data-l="Disciplinary process">Misconduct</td></tr><tr><td data-l="">Who is involved</td><td data-l="Informal coaching">The resident and the teachers who help</td><td data-l="Formal remediation">The institution, as its rules set out</td><td data-l="Disciplinary process">The institution's formal bodies</td></tr><tr><td data-l="">Records</td><td data-l="Informal coaching">The resident's copy and yours</td><td data-l="Formal remediation">As the institution requires</td><td data-l="Disciplinary process">As the institution requires</td></tr><tr><td data-l="">This toolkit</td><td data-l="Informal coaching">The plan below</td><td data-l="Formal remediation">The plan below, as a draft for the institution's process</td><td data-l="Disciplinary process">Not for this toolkit</td></tr></tbody></table></div>
@@ -80,7 +82,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="development.plan" data-what="Educational plans"></div>
 </section>
 
-<section id="stretch" hidden>
+<section id="stretch" hidden data-h="5eb3f931f5">
 <h2>Stretching a resident who is ready for more</h2>
 <p class="lead2">A resident who is well ahead can become bored by training built around the minimum. Extra routine clinical work is not a reward. Offer depth instead.</p>
 <div class="chips" style="margin-bottom:12px"><span class="badge">Advanced phenomenology</span><span class="badge">History and philosophy of psychiatry</span><span class="badge">Neuroscience</span><span class="badge">Complex diagnostic reasoning</span><span class="badge">Advanced psychotherapy formulation</span><span class="badge">Independent critical appraisal</span><span class="badge">Educational research</span><span class="badge">Teaching younger residents</span><span class="badge">Designing an academic innovation</span><span class="badge">A leadership project</span><span class="badge">Mentorship in a subspecialty</span><span class="badge">Scholarly writing</span></div>
@@ -89,7 +91,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="development.stretch" data-what="Stretching a resident who is ready for more"></div>
 </section>
 
-<section id="confidence" hidden>
+<section id="confidence" hidden data-h="60155d81d1">
 <h2>When confidence and ability differ</h2>
 <p class="lead2">Some residents rate themselves above what they can show; others well below. The aim is calibrated confidence: sure where the evidence supports it, careful where it does not.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">When self-assessment runs ahead</h3><ol class="steps"><li><b>Make reasoning visible.</b> Ask the resident to think aloud before deciding.</li><li><b>Compare predictions with what happened.</b> "What did you expect the level to be? What was it?"</li><li><b>Ask what else it could be.</b> Look for the possibility they left out.</li><li><b>Ask for the reasons for each decision.</b> Not to catch them out, but to hear the reasoning.</li><li><b>Observe directly and often.</b> A pattern carries more weight than one event.</li><li><b>Give feedback tied to evidence.</b> What you saw, not what you think of them.</li><li><b>Adjust supervision to what is shown.</b> Record it in the <a href="supervision.html#matrix">supervision plan</a>, with a date to review.</li></ol></div><div class="panel"><h3 style="margin-top:0">When confidence has gone</h3><ul><li>Find out what happened: often a public criticism or a bad outcome.</li><li>Show them, with specific evidence, where their judgement was sound.</li><li>Agree which decisions they can make alone, and review them together the next day.</li><li>Never make a resident regret asking for help.</li></ul></div></div>
@@ -98,7 +100,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="development.confidence" data-what="When confidence and ability differ"></div>
 </section>
 
-<section id="discordant" hidden>
+<section id="discordant" hidden data-h="c43dcc3524">
 <h2>When examination and clinical performance differ</h2>
 <p class="lead2">A resident may be excellent with patients and struggle in examinations, or the reverse. Assess each domain on its own evidence, and do not let the final marks stand for all of them.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Domain</th><th>Ways to gather evidence</th></tr></thead><tbody><tr><td data-l="Domain">Knowledge</td><td data-l="Ways to gather evidence">Short written questions and case-based discussions, marked against a guide.</td></tr><tr><td data-l="Domain">Clinical reasoning</td><td data-l="Ways to gather evidence">Case-based discussion; thinking aloud on the ward.</td></tr><tr><td data-l="Domain">Communication</td><td data-l="Ways to gather evidence">Observed encounters and multisource feedback.</td></tr><tr><td data-l="Domain">Clinical skills</td><td data-l="Ways to gather evidence">Observed encounters and observed procedures.</td></tr><tr><td data-l="Domain">Written examination technique</td><td data-l="Ways to gather evidence">Timed answers marked with a guide, with feedback on structure.</td></tr><tr><td data-l="Domain">Professional behaviour</td><td data-l="Ways to gather evidence">Multisource feedback and supervisors' observations over time.</td></tr><tr><td data-l="Domain">Different settings</td><td data-l="Ways to gather evidence">Observations in the OPD, the ward, emergencies and liaison work.</td></tr></tbody></table></div>
@@ -109,20 +111,20 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.17, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.18, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.17"></script>
-<script src="core.js?v=0.17"></script>
-<script src="shell.js?v=0.17"></script>
-<script src="fdata1.js?v=0.17"></script>
-<script src="fdata4.js?v=0.17"></script>
-<script src="faculty.js?v=0.17"></script>
-<script src="faculty2.js?v=0.17"></script>
-<script src="faculty3.js?v=0.17"></script>
-<script src="faculty4.js?v=0.17"></script>
-<script src="faculty5.js?v=0.17"></script>
+<script src="config.js?v=0.18"></script>
+<script src="core.js?v=0.18"></script>
+<script src="shell.js?v=0.18"></script>
+<script src="fdata1.js?v=0.18"></script>
+<script src="fdata4.js?v=0.18"></script>
+<script src="faculty.js?v=0.18"></script>
+<script src="faculty2.js?v=0.18"></script>
+<script src="faculty3.js?v=0.18"></script>
+<script src="faculty4.js?v=0.18"></script>
+<script src="faculty5.js?v=0.18"></script>
 </body>
 </html>

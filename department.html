@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.17">
+<link rel="stylesheet" href="styles.css?v=0.18">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -40,6 +40,8 @@ ul.plain li:first-child{border-top:0}
 .lead2{font-size:17px;color:var(--muted);max-width:70ch}
 @media(max-width:700px){.dq{grid-template-columns:minmax(0,1fr)}}
 </style>
+<!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
 </head>
 <body>
@@ -63,7 +65,7 @@ ul.plain li:first-child{border-top:0}
 
 <nav class="tabs" id="tabs" aria-label="Department Builder sections"><a href="#programme">The year's programme</a><a href="#induction">Induction</a><a href="#resources">Few resources</a><a href="#workload">Workload</a><a href="#duty">Duty roster check</a><a href="#lost">Lost teaching</a><a href="#memory">Memory</a><a href="#evidence">Evidence folder</a><a href="#meetings">Meetings</a><a href="#consensus">When teachers disagree</a><a href="#improve">Improvements</a><a href="#upward">Feedback from residents</a><a href="#ai">AI</a><a href="#check">Self-check</a></nav>
 
-<section id="programme">
+<section id="programme" data-h="9ade306b53">
 <h2>An academic programme for the year</h2>
 <p class="lead2">Enter your teachers, residents and the time you have. You get a year's plan: what happens every week, what each month adds, when the reviews and mock examinations fall, and a rough idea of the teaching load. Then make a dated roster with names.</p>
 <div id="apBox"></div>
@@ -140,7 +142,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="department.programme" data-what="An academic programme for the year"></div>
 </section>
 
-<section id="induction" hidden>
+<section id="induction" hidden data-h="b8b6e20b6a">
 <h2>Induction: the first 30 days</h2>
 <p class="lead2">A planned first month that also works for the resident who joins three weeks after everyone else.</p>
 <p>The first month decides how safe a new resident is and how quickly they start to learn. Residents now join in several rounds, so induction has to work for one person arriving in the third week as well as for a whole batch.</p>
@@ -154,7 +156,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="department.induction" data-what="Induction"></div>
 </section>
 
-<section id="resources" hidden>
+<section id="resources" hidden data-h="ec6090c613">
 <h2>Teaching with few resources</h2>
 <p class="lead2">Many departments have one or two consultants, no clinical psychologist or psychiatric social worker, and no child, addiction or geriatric service. Residents there can still be trained well. These are ways that teachers in such departments manage.</p>
 <div class="grid2" style="align-items:start">
@@ -199,7 +201,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="department.resources" data-what="Teaching with few resources"></div>
 </section>
 
-<section id="workload" hidden>
+<section id="workload" hidden data-h="5df06ed686">
 <h2>Who carries the teaching?</h2>
 <p class="lead2">In many departments two or three teachers carry most of the teaching. Make the distribution visible, then share it more realistically.</p>
 <div id="wlBox"></div>
@@ -207,7 +209,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="department.workload" data-what="Who carries the teaching?"></div>
 </section>
 
-<section id="duty" hidden>
+<section id="duty" hidden data-h="7648b2febc">
 <h2>Duty roster check</h2>
 <p class="lead2">Are nights, weekends and days off shared fairly? Five minutes with last month's roster.</p>
 <p style="max-width:76ch">Enter one month of duties for each resident, by initials or a code. The page shows how nights, weekends and weekly days off are spread, and what stands out. It looks at the roster and says nothing about any resident. Nothing typed here is kept.</p>
@@ -220,14 +222,14 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="department.duty" data-what="Duty roster check"></div>
 </section>
 
-<section id="lost" hidden>
+<section id="lost" hidden data-h="f911ddd77a">
 <h2>The education lost register</h2>
 <p class="lead2">Departments record what was taught. Few record what was lost: cancelled sessions, missed supervision, postponed assessments. Month by month, the register shows what keeps falling.</p>
 <div id="lrBox"></div>
 <div data-stamp="department.lost" data-what="The education lost register"></div>
 </section>
 
-<section id="memory" hidden>
+<section id="memory" hidden data-h="0cacaa9abb">
 <h2>The department's memory</h2>
 <p class="lead2">Every year new residents arrive, timetables are rebuilt and good material leaves with the teachers who made it. A little record-keeping lets a department improve year on year instead of starting again.</p>
 <h3>Where things are kept</h3><div data-form="deptmemory"></div>
@@ -236,7 +238,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="department.memory" data-what="The department's memory"></div>
 </section>
 
-<section id="evidence" hidden>
+<section id="evidence" hidden data-h="20817c8af0">
 <h2>Evidence folder</h2>
 <p class="lead2">One place for the records a department is asked to show, kept up through the year.</p>
 <div class="note  warn"><p>This is a starting list of records that departments are commonly asked to show. It does not state what the NMC, the NBEMS or your university requires. Check their current documents and add what they ask for.</p></div>
@@ -248,7 +250,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="department.evidence" data-what="Evidence folder"></div>
 </section>
 
-<section id="meetings" hidden>
+<section id="meetings" hidden data-h="0a8e797b54">
 <h2>Meeting packs and the action register</h2>
 <p class="lead2">Seven meetings a department needs, each with an agenda. Every meeting ends with actions: what, who, and by when. The register keeps them in one place until they are done.</p>
 <div id="mpBox"></div>
@@ -256,7 +258,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="department.meetings" data-what="Meeting packs and the action register"></div>
 </section>
 
-<section id="consensus" hidden>
+<section id="consensus" hidden data-h="f59fb443cc">
 <h2>When teachers disagree</h2>
 <p class="lead2">Residents often get different instructions from different consultants. Some differences are legitimate; some are inconsistency that residents pay for. Tell them apart, and agree a shared minimum.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Kind of disagreement</th><th>What helps</th></tr></thead><tbody><tr><td data-l="Kind of disagreement">Different acceptable clinical styles</td><td data-l="What helps">Teach residents why both can be defensible.</td></tr><tr><td data-l="Kind of disagreement">Different theoretical orientations</td><td data-l="What helps">Discuss the assumptions and limits of each, openly.</td></tr><tr><td data-l="Kind of disagreement">Inconsistent assessment expectations</td><td data-l="What helps">Agree a shared minimum, below.</td></tr><tr><td data-l="Kind of disagreement">A disagreement about the evidence</td><td data-l="What helps">Review the evidence together.</td></tr><tr><td data-l="Kind of disagreement">Contradictory instructions about a patient</td><td data-l="What helps">Clarify who is responsible for the patient, and tell the resident.</td></tr><tr><td data-l="Kind of disagreement">A real safety concern</td><td data-l="What helps">Escalate through the usual clinical route.</td></tr><tr><td data-l="Kind of disagreement">A personal disagreement between teachers</td><td data-l="What helps">Settle it between the teachers, without involving residents.</td></tr></tbody></table></div>
@@ -265,7 +267,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="department.consensus" data-what="When teachers disagree"></div>
 </section>
 
-<section id="improve" hidden>
+<section id="improve" hidden data-h="fca44debcc">
 <h2>Small improvements</h2>
 <p class="lead2">Choose one educational problem, measure it, try a small change, and see what happens. Then keep it, change it or stop it.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Problems worth starting with</h3><ul><li>Too little feedback after observed work</li><li>Residents silent at journal club</li><li>Academic sessions cancelled for service</li><li>Thesis meetings that drift</li><li>No structured mentoring</li><li>Assessments that differ between teachers</li><li>No peer observation of teaching</li><li>Phenomenology taught as a list of terms</li></ul></div><div class="panel"><h3 style="margin-top:0">The steps</h3><ol class="steps"><li>Name the problem.</li><li>Measure where you are now.</li><li>Design one small change.</li><li>Try it, and check it happened.</li><li>Measure again.</li><li>Look for unintended effects.</li><li>Keep, change or stop.</li></ol></div></div>
@@ -294,7 +296,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="department.improve" data-what="Small improvements"></div>
 </section>
 
-<section id="upward" hidden>
+<section id="upward" hidden data-h="a6ebe5e7af">
 <h2>Feedback from residents</h2>
 <p class="lead2">How to ask residents about their training so that they can answer honestly, and how to show them what changed.</p>
 <p>Residents depend on their teachers for marks, references and signatures. A form handed out by the head of department and collected by a consultant will not be answered honestly. The arrangements matter more than the questions.</p>
@@ -329,7 +331,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="department.upward" data-what="Feedback from residents"></div>
 </section>
 
-<section id="ai" hidden>
+<section id="ai" hidden data-h="90c2d261ec">
 <h2>Artificial intelligence: agreeing what is acceptable</h2>
 <p class="lead2">Residents and teachers already use AI chatbots to draft case write-ups, summarise papers and polish thesis chapters. A department that says nothing leaves each resident to guess what is allowed. Agree a position, write it down, and review it each year.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">What is already settled</h3><ul><li>Identifiable patient information does not go into public AI tools. India's Digital Personal Data Protection Act, 2023 governs digital personal data, and the ICMR's 2023 guidelines set ethical principles for AI in biomedical research and healthcare.</li><li>AI tools cannot be authors. Authors disclose how they used them, and remain responsible for everything they submit.</li><li>Chatbots can reproduce sources inaccurately. Every reference is checked against the original.</li><li>Clinical decisions remain the clinician's. The WHO's 2024 guidance on large multi-modal models sets out more than 40 recommendations for governments, developers and health care providers.</li></ul></div><div class="panel"><h3 style="margin-top:0">Assessment that still works</h3><ul><li>Observed interviews and the <a href="assessment.html#observe">two-minute card</a></li><li>Case-based discussions and vivas, in person</li><li>OSCE stations</li><li>Written work discussed with the resident afterwards: ask them to explain it</li></ul><p class="small muted" style="margin-bottom:0">For a thesis where undisclosed use is suspected, see <a href="research.html#integrity">research integrity</a>.</p></div></div>
@@ -340,7 +342,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="department.ai" data-what="Artificial intelligence: agreeing what is acceptable"></div>
 </section>
 
-<section id="check" hidden>
+<section id="check" hidden data-h="2a3866bdab">
 <h2>Department self-check</h2>
 <p class="muted" style="max-width:76ch">Twelve things a training department should provide, drawn from the NMC curriculum, PGMER-2023, the IPS Task Force guidelines (2013) and the IPS and IToP consensus documents. This is a private check for your own planning. It is not a rating, and it stays on this device.</p>
 <div class="grid2" style="align-items:start">
@@ -353,26 +355,26 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.17, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.18, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.17"></script>
-<script src="core.js?v=0.17"></script>
-<script src="shell.js?v=0.17"></script>
-<script src="learn.js?v=0.17"></script>
-<script src="curriculum.js?v=0.17"></script>
-<script src="clinical.js?v=0.17"></script>
-<script src="fdata1.js?v=0.17"></script>
-<script src="fdata4.js?v=0.17"></script>
-<script src="fdata5.js?v=0.17"></script>
-<script src="fdata6.js?v=0.17"></script>
-<script src="faculty.js?v=0.17"></script>
-<script src="faculty2.js?v=0.17"></script>
-<script src="faculty3.js?v=0.17"></script>
-<script src="faculty4.js?v=0.17"></script>
-<script src="faculty5.js?v=0.17"></script>
-<script src="faculty6.js?v=0.17"></script>
+<script src="config.js?v=0.18"></script>
+<script src="core.js?v=0.18"></script>
+<script src="shell.js?v=0.18"></script>
+<script src="learn.js?v=0.18"></script>
+<script src="curriculum.js?v=0.18"></script>
+<script src="clinical.js?v=0.18"></script>
+<script src="fdata1.js?v=0.18"></script>
+<script src="fdata4.js?v=0.18"></script>
+<script src="fdata5.js?v=0.18"></script>
+<script src="fdata6.js?v=0.18"></script>
+<script src="faculty.js?v=0.18"></script>
+<script src="faculty2.js?v=0.18"></script>
+<script src="faculty3.js?v=0.18"></script>
+<script src="faculty4.js?v=0.18"></script>
+<script src="faculty5.js?v=0.18"></script>
+<script src="faculty6.js?v=0.18"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.17">
+<link rel="stylesheet" href="styles.css?v=0.18">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -40,6 +40,8 @@ ul.plain li:first-child{border-top:0}
 .lead2{font-size:17px;color:var(--muted);max-width:70ch}
 @media(max-width:700px){.dq{grid-template-columns:minmax(0,1fr)}}
 </style>
+<!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
 </head>
 <body>
@@ -63,7 +65,7 @@ ul.plain li:first-child{border-top:0}
 
 <nav class="tabs" id="tabs" aria-label="Assessment Lab sections"><a href="#methods">Thirteen methods</a><a href="#observe">Observe</a><a href="#calibrate">Calibrate</a><a href="#feedback">Feedback</a><a href="#review">Quarterly review</a><a href="#loop">The learning loop</a></nav>
 
-<section id="methods">
+<section id="methods" data-h="0cd6550aa6">
 <h2>Thirteen ways to assess in the workplace</h2>
 <p class="lead2">Each method shows something different. None shows everything. Use several, from several assessors, over time, and do not average them into one score.</p>
 <div class="firsts" style="grid-template-columns:minmax(0,1fr)" id="wbaMethods"><details><summary>Observed clinical encounter <span class="small muted">(similar in purpose to the mini-CEX and mini-ACE)</span></summary><div><dl class="kv2"><dt>What it shows</dt><dd>A focused part of a real encounter, such as a history, part of an MSE or an explanation, and the feedback that follows.</dd><dt>What it does not show</dt><dd>A whole assessment, or knowledge beyond what was seen. One encounter is a sample, not a verdict.</dd><dt>When to use it</dt><dd>Often, in different settings, from early in a posting.</dd><dt>Who assesses</dt><dd>A consultant or senior resident who knows the method.</dd><dt>How long</dt><dd>Ten to twenty minutes, then five minutes of feedback.</dd><dt>Common mistakes</dt><dd>Rating the person rather than the encounter; giving no written feedback; always choosing easy patients.</dd></dl><p style="margin-bottom:0"><a class="btn small" href="tools.html#f:minicex">Open the form, with two fictional examples</a></p></div></details><details><summary>Observed full assessment <span class="small muted">(similar in purpose to the ACE)</span></summary><div><dl class="kv2"><dt>What it shows</dt><dd>A complete new-patient assessment: history, MSE, risk, formulation and plan.</dd><dt>What it does not show</dt><dd>How the resident performs under examination conditions, or with a family, unless that is included.</dd><dt>When to use it</dt><dd>A few times a year, especially early in training.</dd><dt>Who assesses</dt><dd>A consultant.</dd><dt>How long</dt><dd>An hour or more, then feedback the same day.</dd><dt>Common mistakes</dt><dd>Leaving before the plan is made; feedback days later.</dd></dl><p style="margin-bottom:0"><a class="btn small" href="tools.html#f:ace">Open the form, with two fictional examples</a></p></div></details><details><summary>Case-based discussion</summary><div><dl class="kv2"><dt>What it shows</dt><dd>Clinical reasoning and the reasons for decisions, discussed from a case the resident managed and recorded.</dd><dt>What it does not show</dt><dd>What actually happened at the bedside, or interviewing skills.</dd><dt>When to use it</dt><dd>Regularly, on cases the resident chooses with you.</dd><dt>Who assesses</dt><dd>A consultant.</dd><dt>How long</dt><dd>Twenty to thirty minutes.</dd><dt>Common mistakes</dt><dd>Turning it into a viva of facts; choosing the case without the resident.</dd></dl><p style="margin-bottom:0"><a class="btn small" href="tools.html#f:cbd">Open the form, with two fictional examples</a></p></div></details><details><summary>Observed procedure <span class="small muted">(similar in purpose to DOPS)</span></summary><div><dl class="kv2"><dt>What it shows</dt><dd>Each step of a procedure or structured task, done safely, against the department's checklist.</dd><dt>What it does not show</dt><dd>Whether the procedure was the right choice.</dd><dt>When to use it</dt><dd>Before a resident does the procedure with less supervision.</dd><dt>Who assesses</dt><dd>Someone experienced in the procedure.</dd><dt>How long</dt><dd>The procedure, then ten minutes.</dd><dt>Common mistakes</dt><dd>Signing without watching; checklists that differ between assessors.</dd></dl><p style="margin-bottom:0"><a class="btn small" href="tools.html#f:dops">Open the form, with two fictional examples</a></p></div></details><details><summary>Multisource feedback</summary><div><dl class="kv2"><dt>What it shows</dt><dd>Teamwork, communication and professionalism, as nurses, psychologists, social workers and peers see them.</dd><dt>What it does not show</dt><dd>Clinical knowledge. It records perceptions, which can carry bias.</dd><dt>When to use it</dt><dd>Once or twice a year.</dd><dt>Who assesses</dt><dd>Several colleagues rate; a supervisor collates and discusses it with the resident.</dd><dt>How long</dt><dd>Five minutes for each rater, then collation.</dd><dt>Common mistakes</dt><dd>Too few raters; revealing who said what; using it to punish.</dd></dl><p style="margin-bottom:0"><a class="btn small" href="tools.html#f:msf">Open the form, with two fictional examples</a></p></div></details><details><summary>Review of clinical notes</summary><div><dl class="kv2"><dt>What it shows</dt><dd>Whether notes are accurate, relevant and usable by a colleague at night.</dd><dt>What it does not show</dt><dd>Skills at the bedside, or what was done but not written.</dd><dt>When to use it</dt><dd>Monthly, or at the end of a posting.</dd><dt>Who assesses</dt><dd>A consultant.</dd><dt>How long</dt><dd>Fifteen minutes.</dd><dt>Common mistakes</dt><dd>Judging length or handwriting rather than usefulness.</dd></dl><p style="margin-bottom:0"><a class="btn small" href="tools.html#f:docreview">Open the form, with two fictional examples</a></p></div></details><details><summary>Presentation assessment</summary><div><dl class="kv2"><dt>What it shows</dt><dd>Structure, reasoning and the use of evidence in a case presentation, seminar or grand rounds.</dd><dt>What it does not show</dt><dd>How the resident works with patients.</dd><dt>When to use it</dt><dd>At each presentation.</dd><dt>Who assesses</dt><dd>The chair.</dd><dt>How long</dt><dd>Five minutes after the session.</dd><dt>Common mistakes</dt><dd>Judging the slides rather than the reasoning; criticism in public.</dd></dl><p style="margin-bottom:0"><a class="btn small" href="tools.html#f:presassess">Open the form, with two fictional examples</a></p></div></details><details><summary>Psychotherapy skills review</summary><div><dl class="kv2"><dt>What it shows</dt><dd>Specific therapeutic skills, from session notes or a recording made with consent.</dd><dt>What it does not show</dt><dd>The patient's outcome, or skills in other therapies.</dd><dt>When to use it</dt><dd>During supervised cases.</dd><dt>Who assesses</dt><dd>A supervisor qualified in that therapy.</dd><dt>How long</dt><dd>Thirty to fifty minutes.</dd><dt>Common mistakes</dt><dd>Assessing a therapy one is not trained in; recording without consent.</dd></dl><p style="margin-bottom:0"><a class="btn small" href="tools.html#f:therapyassess">Open the form, with two fictional examples</a></p></div></details><details><summary>Journal club assessment</summary><div><dl class="kv2"><dt>What it shows</dt><dd>Critical appraisal: validity, results and whether they apply to our patients.</dd><dt>What it does not show</dt><dd>Clinical skill.</dd><dt>When to use it</dt><dd>At each journal club.</dd><dt>Who assesses</dt><dd>The chair.</dd><dt>How long</dt><dd>Five minutes.</dd><dt>Common mistakes</dt><dd>Rewarding a good summary as if it were an appraisal.</dd></dl><p style="margin-bottom:0"><a class="btn small" href="tools.html#f:jcassess">Open the form, with two fictional examples</a></p></div></details><details><summary>Teaching assessment</summary><div><dl class="kv2"><dt>What it shows</dt><dd>How the resident teaches others: students, interns or juniors.</dd><dt>What it does not show</dt><dd>The depth of the resident's own knowledge.</dd><dt>When to use it</dt><dd>Whenever residents teach.</dd><dt>Who assesses</dt><dd>A teacher who watched.</dd><dt>How long</dt><dd>The session, then five minutes.</dd><dt>Common mistakes</dt><dd>Rating the content only, not whether the learners learned.</dd></dl><p style="margin-bottom:0"><a class="btn small" href="tools.html#f:teachassess">Open the form, with two fictional examples</a></p></div></details><details><summary>Reflective practice review</summary><div><dl class="kv2"><dt>What it shows</dt><dd>Learning from experience: what happened, the resident's own part, and what will change.</dd><dt>What it does not show</dt><dd>Feelings, which should never be graded.</dd><dt>When to use it</dt><dd>After a significant event, or at the end of a posting.</dd><dt>Who assesses</dt><dd>A supervisor; a mentor only if they do not also assess.</dd><dt>How long</dt><dd>Fifteen minutes.</dd><dt>Common mistakes</dt><dd>Requiring personal disclosure; grading honesty.</dd></dl><p style="margin-bottom:0"><a class="btn small" href="tools.html#f:reflectreview">Open the form, with two fictional examples</a></p></div></details><details><summary>Logbook review</summary><div><dl class="kv2"><dt>What it shows</dt><dd>Whether the documented training is complete and credible.</dd><dt>What it does not show</dt><dd>Competence. A full logbook is not proof of skill.</dd><dt>When to use it</dt><dd>Monthly. PGMER-2023 asks the guide to authenticate the e-logbook every month.</dd><dt>Who assesses</dt><dd>The guide or supervisor.</dd><dt>How long</dt><dd>Fifteen minutes.</dd><dt>Common mistakes</dt><dd>Signing what you did not see; counting entries only.</dd></dl><p style="margin-bottom:0"><a class="btn small" href="tools.html#f:logreview">Open the form, with two fictional examples</a></p></div></details><details><summary>Portfolio review</summary><div><dl class="kv2"><dt>What it shows</dt><dd>Development across domains over time.</dd><dt>What it does not show</dt><dd>A pass or fail. It shows a path, not a level.</dd><dt>When to use it</dt><dd>Twice a year.</dd><dt>Who assesses</dt><dd>A supervisor, with the resident.</dd><dt>How long</dt><dd>Thirty minutes.</dd><dt>Common mistakes</dt><dd>Treating it as a file to fill; averaging everything into one judgement.</dd></dl><p style="margin-bottom:0"><a class="btn small" href="tools.html#f:portreview">Open the form, with two fictional examples</a></p></div></details></div><div class="row noprint" style="margin-top:10px"><button type="button" class="small" data-print data-of="wbaMethods">Print</button><button type="button" class="small" data-copy data-of="wbaMethods">Copy</button><button type="button" class="small" data-word="Workplace assessment methods" data-of="wbaMethods">Download Word file</button></div>
@@ -71,9 +73,10 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="assessment.methods" data-what="Thirteen ways to assess in the workplace"></div>
 </section>
 
-<section id="observe" hidden>
+<section id="observe" hidden data-h="228ff37c95">
 <h2>Observe and give feedback</h2>
 <p class="lead2">A short observation followed by feedback the same day. Use the two-minute card in a busy OPD, and a full form when there is time.</p>
+<p class="howrow noprint"><a class="howlink" href="howform.mp4" data-film="form"><span><b>Watch how to fill the two-minute card</b><small>20 seconds, silent, 0.5 MB, loaded only when you tap</small></span></a></p>
 <div class="grid2" style="align-items:start">
 <div class="panel planb"><h3 style="margin-top:0">The two-minute card</h3>
 <p class="small muted" style="margin-top:0">For the corridor after a round or a clinic. Send it to the resident, who can keep it in Seen today, under Feedback, in the PG version. No patient or resident identifiers. Nothing typed here is saved.</p>
@@ -116,7 +119,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="assessment.observe" data-what="Observe and give feedback"></div>
 </section>
 
-<section id="calibrate" hidden>
+<section id="calibrate" hidden data-h="d9dc814be7">
 <h2>Calibrate your ratings</h2>
 <p class="lead2">Two teachers can rate the same resident very differently. Some of the difference is legitimate. Some comes from biases everyone has: a good reputation, the last five minutes, fluency in English, confidence.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">How to use these cases</h3><ol class="steps"><li>Rate a case on your own, before you see what it was written to test.</li><li>Then read what it was written to test, and the evidence in it.</li><li>Better still, rate the same cases with colleagues and enter everyone's ratings: the tool shows the spread.</li><li>Where ratings differ by three points or more, ask the highest and lowest raters what they saw, and agree what would justify each score.</li></ol></div><div class="panel"><h3 style="margin-top:0">What these cases are not</h3><ul><li>There is no "correct" score here, and no expert panel has rated these cases. Each case explains what it was written to test.</li><li>The aim is consistent, defensible criteria, not identical marks.</li><li>Fictional performances, written for practice. No real resident is described.</li></ul></div></div>
@@ -124,7 +127,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="assessment.calibrate" data-what="Calibrate your ratings"></div>
 </section>
 
-<section id="feedback" hidden>
+<section id="feedback" hidden data-h="94d1571e7c">
 <h2>Feedback that helps</h2>
 <p class="lead2">Feedback works when it describes what the resident did, says what to do next, and comes soon enough to use. It fails when it judges the person.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Instead of</th><th>Try</th></tr></thead><tbody><tr><td data-l="Instead of">You need to read more.</td><td data-l="Try">Your answer named the diagnosis but did not explain the differential. Compare the possibilities and bring them next week.</td></tr><tr><td data-l="Instead of">Your history taking is poor.</td><td data-l="Try">You collected the symptoms but not when each began. Put the timeline together before the next presentation.</td></tr><tr><td data-l="Instead of">You are not confident enough.</td><td data-l="Try">Say your provisional formulation first, then explain what you are unsure about.</td></tr><tr><td data-l="Instead of">You are careless.</td><td data-l="Try">Two follow-up tasks you agreed were not done. Let us look at what got in the way and agree a way to track them.</td></tr></tbody></table></div>
@@ -140,7 +143,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="assessment.feedback" data-what="Feedback that helps"></div>
 </section>
 
-<section id="review" hidden>
+<section id="review" hidden data-h="edbf821782">
 <h2>The quarterly review</h2>
 <p class="lead2">Bring the quarter's evidence together for a meeting with the resident: strengths, where evidence is enough, where it is missing, priorities and the resident's own view. Two forms: the rows of the NMC appraisal form, and a review that does not average anything.</p>
 <h3>The NMC appraisal form</h3><p class="muted" style="max-width:76ch">The NMC MD Psychiatry curriculum asks for continual formative assessment, with a quarterly appraisal based on six kinds of activity: journal-based and recent advances learning; patient-based, laboratory or skill-based learning; self-directed learning and teaching; departmental and interdepartmental learning; external and outreach activities and CMEs; and professionalism and teamwork. This form follows the rows of the NMC postgraduate appraisal form. Residents can fill it as a self-appraisal before the meeting.</p>
@@ -191,7 +194,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="assessment.review" data-what="The quarterly review"></div>
 </section>
 
-<section id="loop" hidden>
+<section id="loop" hidden data-h="5222ddfac5">
 <h2>From what you notice to what the resident practises</h2>
 <p class="lead2">Choose what you are seeing. You get what to observe, what to consider, how to teach it, what the resident can practise in the PG version, and how to look again. Nothing passes between the two sites: you give the resident the link.</p>
 <div id="lpBox"></div>
@@ -203,22 +206,22 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.17, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.18, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.17"></script>
-<script src="core.js?v=0.17"></script>
-<script src="shell.js?v=0.17"></script>
-<script src="fdata1.js?v=0.17"></script>
-<script src="fdata2.js?v=0.17"></script>
-<script src="fdata4.js?v=0.17"></script>
-<script src="fdata6.js?v=0.17"></script>
-<script src="faculty.js?v=0.17"></script>
-<script src="faculty2.js?v=0.17"></script>
-<script src="faculty3.js?v=0.17"></script>
-<script src="faculty4.js?v=0.17"></script>
-<script src="faculty5.js?v=0.17"></script>
+<script src="config.js?v=0.18"></script>
+<script src="core.js?v=0.18"></script>
+<script src="shell.js?v=0.18"></script>
+<script src="fdata1.js?v=0.18"></script>
+<script src="fdata2.js?v=0.18"></script>
+<script src="fdata4.js?v=0.18"></script>
+<script src="fdata6.js?v=0.18"></script>
+<script src="faculty.js?v=0.18"></script>
+<script src="faculty2.js?v=0.18"></script>
+<script src="faculty3.js?v=0.18"></script>
+<script src="faculty4.js?v=0.18"></script>
+<script src="faculty5.js?v=0.18"></script>
 </body>
 </html>

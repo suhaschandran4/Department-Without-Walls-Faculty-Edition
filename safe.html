@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.17">
+<link rel="stylesheet" href="styles.css?v=0.18">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -40,6 +40,8 @@ ul.plain li:first-child{border-top:0}
 .lead2{font-size:17px;color:var(--muted);max-width:70ch}
 @media(max-width:700px){.dq{grid-template-columns:minmax(0,1fr)}}
 </style>
+<!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
 </head>
 <body>
@@ -63,14 +65,14 @@ ul.plain li:first-child{border-top:0}
 
 <nav class="tabs" id="tabs" aria-label="Safe Learning sections"><a href="#selfcheck">Self-check</a><a href="#hidden">Hidden curriculum</a><a href="#distress">A resident in distress</a><a href="#errors">Learning from errors</a><a href="#after">After a serious incident</a><a href="#review">Case review</a><a href="#repair">Repair</a><a href="#equity">Equity</a><a href="#charter">Charter</a></nav>
 
-<section id="selfcheck">
+<section id="selfcheck" data-h="31405a6a84">
 <h2>Can residents learn without fear with me?</h2>
 <p class="lead2">Nine questions to answer privately and honestly. There is no score, nothing is kept, and nobody else sees it. Psychological safety is the shared belief that a team is safe for taking interpersonal risks: asking, admitting an error, disagreeing.</p>
 <div data-form="psychsafe"></div><p class="small muted">Sources: Edmondson A. Adm Sci Q. 1999;44(2):350-83.</p>
 <div data-stamp="safe.selfcheck" data-what="Can residents learn without fear with me?"></div>
 </section>
 
-<section id="hidden" hidden>
+<section id="hidden" hidden data-h="3af7ca8820">
 <h2>The hidden curriculum</h2>
 <p class="lead2">Residents learn what really matters from what teachers do, reward and tolerate, as much as from what they teach. Some of those lessons are not the ones we would choose.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>What a teacher does</th><th>What residents may learn</th></tr></thead><tbody><tr><td data-l="What a teacher does">Humiliates a resident for admitting uncertainty</td><td data-l="What residents may learn">Hide what you do not know.</td></tr><tr><td data-l="What a teacher does">Praises only those who stay in hospital longest</td><td data-l="What residents may learn">Exhaustion is proof of commitment.</td></tr><tr><td data-l="What a teacher does">Dismisses psychological treatments</td><td data-l="What residents may learn">Medicines are the only treatment worth having.</td></tr><tr><td data-l="What a teacher does">Describes patients disrespectfully</td><td data-l="What residents may learn">That is acceptable professional behaviour.</td></tr><tr><td data-l="What a teacher does">Never admits an error</td><td data-l="What residents may learn">Seniority means never being wrong.</td></tr><tr><td data-l="What a teacher does">Ignores residents' concerns</td><td data-l="What residents may learn">Asking for help is risky.</td></tr><tr><td data-l="What a teacher does">Does all the reasoning</td><td data-l="What residents may learn">Reproduce your teacher's thinking; do not question it.</td></tr></tbody></table></div>
@@ -78,7 +80,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="safe.hidden" data-what="The hidden curriculum"></div>
 </section>
 
-<section id="distress" hidden>
+<section id="distress" hidden data-h="58af7cceff">
 <h2>A resident in distress</h2>
 <p class="lead2">How to respond when a resident is struggling: a supportive conversation, what to keep confidential and what not, and when to refer or escalate. You are their teacher, not their doctor: help them reach care outside the reporting line.</p>
 <div class="grid2" style="align-items:start">
@@ -167,7 +169,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="safe.distress" data-what="A resident in distress"></div>
 </section>
 
-<section id="errors" hidden>
+<section id="errors" hidden data-h="95c780dcd0">
 <h2>Learning from a clinical error</h2>
 <p class="lead2">A non-punitive debrief helps a resident and a department learn. It neither excuses unsafe practice nor blames the resident by default. It does not replace your institution's safety or accountability process where that applies.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>What contributed</th><th>What helps</th></tr></thead><tbody><tr><td data-l="What contributed">A gap in knowledge</td><td data-l="What helps">Teaching, and checking that it was learned.</td></tr><tr><td data-l="What contributed">A failure of supervision</td><td data-l="What helps">Clearer supervision levels and call rules; see <a href="supervision.html#matrix">What residents may do alone</a>.</td></tr><tr><td data-l="What contributed">A failure of communication</td><td data-l="What helps">Handover and escalation agreed and practised.</td></tr><tr><td data-l="What contributed">The environment or organisation</td><td data-l="What helps">Workload, staffing or equipment raised with those who can change them.</td></tr><tr><td data-l="What contributed">A procedure or system</td><td data-l="What helps">A change to the system, so the same error is harder to make.</td></tr><tr><td data-l="What contributed">A concern for the institution's formal process</td><td data-l="What helps">Use that process. The debrief does not replace it.</td></tr></tbody></table></div>
@@ -175,7 +177,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="safe.errors" data-what="Learning from a clinical error"></div>
 </section>
 
-<section id="after" hidden>
+<section id="after" hidden data-h="0e676f7df3">
 <h2>After a serious incident</h2>
 <p class="lead2">What a department does in the first day, the first week and afterwards, when something serious happens to a resident's patient or to a resident.</p>
 <div data-held="safe.after">
@@ -196,7 +198,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="safe.after" data-what="After a serious incident"></div>
 </section>
 
-<section id="review" hidden>
+<section id="review" hidden data-h="76e77d657f">
 <h2>A case review meeting</h2>
 <p class="lead2">A meeting that asks what a case can teach, and ends in something the unit will do differently.</p>
 <p>Many departments discuss a bad outcome in an ordinary case conference, where the talk drifts to blame or to an interesting diagnosis. The Ottawa Hospital rebuilt its morbidity and mortality rounds around a few rules. After the change, meetings discussed thinking errors and system problems more often, and led to changes in hospital policy.</p>
@@ -209,7 +211,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="safe.review" data-what="A case review meeting"></div>
 </section>
 
-<section id="repair" hidden>
+<section id="repair" hidden data-h="fcc9b5bc5b">
 <h2>Repairing a working relationship</h2>
 <p class="lead2">A teacher thinks a resident is disrespectful; the resident thinks the teacher is unfair. Feedback becomes personal and both expect the worst. A structured conversation can repair it.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Eight steps</h3><ol class="steps"><li>Name the observable concerns, on each side.</li><li>Separate facts from interpretations.</li><li>Look at where expectations differ.</li><li>Talk about the effect on learning.</li><li>Find what you agree on.</li><li>Agree how you will communicate from now.</li><li>Set a date to review.</li><li>Bring in a neutral educational supervisor if it would help.</li></ol></div><div class="panel"><h3 style="margin-top:0">Ways to open</h3><ul><li>"I think our working relationship has become difficult, and I would like to fix it. Can we talk about what each of us has noticed?"</li><li>"When you said that on the round, I felt dismissed. I may have misread it. What was going on for you?"</li><li>"What would you need from me to make supervision work better?"</li></ul></div></div>
@@ -218,7 +220,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="safe.repair" data-what="Repairing a working relationship"></div>
 </section>
 
-<section id="equity" hidden>
+<section id="equity" hidden data-h="cec4b4e26e">
 <h2>Who gets which opportunities?</h2>
 <p class="lead2">Residents in the same department can have very different chances: one presents at conferences and works with a productive teacher; another is mostly on service. Record opportunities by resident code, and look at the pattern twice a year.</p>
 <div id="eqBox"></div>
@@ -226,7 +228,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="safe.equity" data-what="Who gets which opportunities?"></div>
 </section>
 
-<section id="charter" hidden>
+<section id="charter" hidden data-h="74a850c7ce">
 <h2>A departmental educational charter</h2>
 <p class="lead2">A short charter that teachers and residents agree, sign and review once a year. The draft wording is a start; change it to fit your department.</p>
 <div data-form="charter"></div>
@@ -236,22 +238,22 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.17, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.18, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.17"></script>
-<script src="core.js?v=0.17"></script>
-<script src="shell.js?v=0.17"></script>
-<script src="fdata2.js?v=0.17"></script>
-<script src="fdata1.js?v=0.17"></script>
-<script src="fdata4.js?v=0.17"></script>
-<script src="fdata6.js?v=0.17"></script>
-<script src="faculty.js?v=0.17"></script>
-<script src="faculty2.js?v=0.17"></script>
-<script src="faculty3.js?v=0.17"></script>
-<script src="faculty4.js?v=0.17"></script>
-<script src="faculty5.js?v=0.17"></script>
+<script src="config.js?v=0.18"></script>
+<script src="core.js?v=0.18"></script>
+<script src="shell.js?v=0.18"></script>
+<script src="fdata2.js?v=0.18"></script>
+<script src="fdata1.js?v=0.18"></script>
+<script src="fdata4.js?v=0.18"></script>
+<script src="fdata6.js?v=0.18"></script>
+<script src="faculty.js?v=0.18"></script>
+<script src="faculty2.js?v=0.18"></script>
+<script src="faculty3.js?v=0.18"></script>
+<script src="faculty4.js?v=0.18"></script>
+<script src="faculty5.js?v=0.18"></script>
 </body>
 </html>

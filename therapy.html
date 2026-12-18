@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.17">
+<link rel="stylesheet" href="styles.css?v=0.18">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -40,6 +40,8 @@ ul.plain li:first-child{border-top:0}
 .lead2{font-size:17px;color:var(--muted);max-width:70ch}
 @media(max-width:700px){.dq{grid-template-columns:minmax(0,1fr)}}
 </style>
+<!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
 </head>
 <body>
@@ -63,7 +65,7 @@ ul.plain li:first-child{border-top:0}
 
 <nav class="tabs" id="tabs" aria-label="Psychotherapy supervision sections"><a href="#start">Setting up</a><a href="#skills">Micro-skills</a><a href="#transcript">A session together</a><a href="#alliance">Alliance and ruptures</a><a href="#group">A case group</a><a href="#limits">Your limits</a><a href="#supervisors">Learning to supervise</a></nav>
 
-<section id="start">
+<section id="start" data-h="b31a249672">
 <h2>Setting up psychotherapy supervision</h2>
 <p class="lead2">Residents learn therapy by doing it under supervision. This tab is about running that supervision. What residents should learn is set out in the IPS and IToP consensus on psychotherapy training (2025).</p>
 <div class="grid2" style="align-items:start">
@@ -92,7 +94,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="therapy.start" data-what="Setting up psychotherapy supervision"></div>
 </section>
 
-<section id="skills" hidden>
+<section id="skills" hidden data-h="85c99c6f3d">
 <h2>Teaching therapeutic micro-skills</h2>
 <p class="lead2">Residents learn therapy one skill at a time. Choose one skill for each supervision, practise it in role-play, and look for it in the next session.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Skill</th><th>What it is</th><th>A supervision exercise</th></tr></thead><tbody><tr><td data-l="Skill">Listening and reflecting</td><td data-l="What it is">Reflect the feeling as well as the content. "You sound exhausted by it."</td><td data-l="A supervision exercise">Ask the resident to reflect one statement from the transcript in two different ways.</td></tr><tr><td data-l="Skill">Open questions</td><td data-l="What it is">Questions that invite a story rather than a yes or no.</td><td data-l="A supervision exercise">Turn three closed questions from the session into open ones.</td></tr><tr><td data-l="Skill">Summarising</td><td data-l="What it is">Pull together what has been said, so the patient feels heard and the session has a shape.</td><td data-l="A supervision exercise">Write the summary they would have given at the halfway point.</td></tr><tr><td data-l="Skill">Silence</td><td data-l="What it is">Let a pause last long enough for the patient to go further.</td><td data-l="A supervision exercise">Find a moment where the resident filled a silence. What might the patient have said?</td></tr><tr><td data-l="Skill">Agenda and focus</td><td data-l="What it is">Agree what the session is for, and come back to it.</td><td data-l="A supervision exercise">Ask the resident to state the focus of the next session in one sentence.</td></tr><tr><td data-l="Skill">Staying with feeling</td><td data-l="What it is">Stay with a strong emotion instead of moving to problem solving.</td><td data-l="A supervision exercise">Role-play the moment the patient cried, and stay with it for a minute.</td></tr><tr><td data-l="Skill">Ending a session</td><td data-l="What it is">Signal the end in time, summarise, and agree what happens before next time.</td><td data-l="A supervision exercise">Rehearse the last five minutes.</td></tr><tr><td data-l="Skill">Using the formulation</td><td data-l="What it is">Link what happens in the session to the understanding of the patient's difficulties.</td><td data-l="A supervision exercise">Ask: what in your formulation explains what happened today?</td></tr></tbody></table></div>
@@ -110,7 +112,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="therapy.skills" data-what="Teaching therapeutic micro-skills"></div>
 </section>
 
-<section id="transcript" hidden>
+<section id="transcript" hidden data-h="9673033c18">
 <h2>Reading a session together</h2>
 <p class="fict">Fictional. Written for teaching; not a real patient or resident.</p>
 <p class="lead2">An extract from a fictional third session of supportive therapy with a woman in her thirties whose father died six months ago. Read it, then the questions.</p>
@@ -127,7 +129,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="therapy.transcript" data-what="Reading a session together"></div>
 </section>
 
-<section id="alliance" hidden>
+<section id="alliance" hidden data-h="7e49e46b68">
 <h2>The alliance, ruptures and reactions</h2>
 <p class="lead2">The working alliance has three parts: agreement on the goals, agreement on the tasks, and the bond between patient and therapist. Across almost 300 studies, the alliance was moderately and consistently linked to outcome across different therapies.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Recognising a rupture</h3><ul><li>Missed or late sessions without explanation</li><li>The patient agrees too readily, or goes quiet</li><li>Arguing about the tasks of therapy, or about homework</li><li>The resident dreads the session, or overruns it</li><li>The patient says therapy is not helping</li></ul><p style="margin-bottom:0">Help the resident name it with the patient, ask about it without defending, and agree what to change.</p></div><div class="panel"><h3 style="margin-top:0">Transference and countertransference</h3><p style="margin-top:0">Residents bring strong reactions to patients: protectiveness, irritation, boredom, attraction, fear. Treat these as information about the relationship, not as faults.</p><ul><li>Ask: "What did you feel in that moment, and when have you felt it before?"</li><li>Ask: "What might the patient have been feeling?"</li><li>Keep the focus on the therapy. Supervision is not personal therapy; suggest that separately if a resident wants it.</li></ul></div></div>
@@ -136,7 +138,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="therapy.alliance" data-what="The alliance, ruptures and reactions"></div>
 </section>
 
-<section id="group" hidden>
+<section id="group" hidden data-h="72fc36fbfd">
 <h2>A case discussion group</h2>
 <p class="lead2">How to start a reflective group for residents, and what it needs from its leader.</p>
 <p>A regular hour in which residents talk about how a patient has affected them, with a leader who keeps the hour safe. In the United Kingdom, trainees in core psychiatry are given protected time to attend a group of this kind, in the tradition that Michael Balint began with general practitioners.</p>
@@ -147,7 +149,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="therapy.group" data-what="A case discussion group"></div>
 </section>
 
-<section id="limits" hidden>
+<section id="limits" hidden data-h="3eae21fd8d">
 <h2>The limits of your own training</h2>
 <p class="lead2">Supervising a therapy you are not trained in does residents and patients a disservice. Saying so is part of good supervision.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">When to ask for a more experienced supervisor</h3><ul><li>The therapy is one you have not been trained in or practised under supervision.</li><li>The patient is at high risk, or the therapy has stalled with harm possible.</li><li>The resident's reactions to the patient are strong and persistent.</li><li>You and the resident disagree about the direction of therapy and cannot resolve it.</li></ul></div><div class="panel"><h3 style="margin-top:0">What you can do</h3><ul><li>Learn alongside the resident from a published manual, and say so.</li><li>Arrange supervision from another institution, online if need be, with the letter below.</li><li>Use IToP's supervised psychotherapy initiatives for faculty and senior residents rather than starting a parallel service.</li><li>Record the gap in the <a href="department.html#check">department self-check</a> so that it can be planned for.</li></ul></div></div>
@@ -155,7 +157,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="therapy.limits" data-what="The limits of your own training"></div>
 </section>
 
-<section id="supervisors" hidden>
+<section id="supervisors" hidden data-h="334b2e3700">
 <h2>Learning to supervise</h2>
 <p class="lead2">Being a good therapist does not make one a good supervisor. Supervision can be learned, near-peer, under the eye of someone experienced.</p>
 <ol class="steps">
@@ -170,20 +172,20 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.17, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.18, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.17"></script>
-<script src="core.js?v=0.17"></script>
-<script src="shell.js?v=0.17"></script>
-<script src="fdata1.js?v=0.17"></script>
-<script src="fdata6.js?v=0.17"></script>
-<script src="faculty.js?v=0.17"></script>
-<script src="faculty2.js?v=0.17"></script>
-<script src="faculty3.js?v=0.17"></script>
-<script src="faculty4.js?v=0.17"></script>
-<script src="faculty5.js?v=0.17"></script>
+<script src="config.js?v=0.18"></script>
+<script src="core.js?v=0.18"></script>
+<script src="shell.js?v=0.18"></script>
+<script src="fdata1.js?v=0.18"></script>
+<script src="fdata6.js?v=0.18"></script>
+<script src="faculty.js?v=0.18"></script>
+<script src="faculty2.js?v=0.18"></script>
+<script src="faculty3.js?v=0.18"></script>
+<script src="faculty4.js?v=0.18"></script>
+<script src="faculty5.js?v=0.18"></script>
 </body>
 </html>

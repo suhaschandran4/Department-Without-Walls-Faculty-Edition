@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.17">
+<link rel="stylesheet" href="styles.css?v=0.18">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -40,6 +40,8 @@ ul.plain li:first-child{border-top:0}
 .lead2{font-size:17px;color:var(--muted);max-width:70ch}
 @media(max-width:700px){.dq{grid-template-columns:minmax(0,1fr)}}
 </style>
+<!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
 </head>
 <body>
@@ -64,10 +66,17 @@ ul.plain li:first-child{border-top:0}
 <div class="grid2" style="align-items:start">
 <div>
 <h2 id="status">Status</h2>
-<p><b>Version 0.17.</b> A draft for review. No part of it has yet been checked by reviewers. Each section says who drafted it and whether it has been reviewed, and has a button to report an error. Parts that state clinical facts, rules or law, or that speak to a resident in difficulty, are marked as first in the review queue.</p>
+<p><b>Version 0.18.</b> A draft for review. No part of it has yet been checked by reviewers. Each section says who drafted it and whether it has been reviewed, and has a button to report an error. Parts that state clinical facts, rules or law, or that speak to a resident in difficulty, are marked as first in the review queue.</p>
 <p>Department Without Walls: Faculty Edition is an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). It grew out of the Faculty room in the PG version and is kept separate so that residents and teachers each have a version written for them.</p>
 <p>One possible future, offered as an idea rather than a plan: a resident edition, a faculty edition and, later, tools for institutions, sharing reviewed content so that the same facts are never kept in two versions.</p>
-<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.17</summary><div><ul>
+<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.18</summary><div><ul>
+<li>Changed since you last read it: a section whose text has changed since you last opened it says so at its top, its tab carries a mark, and the home page lists such sections. Kept on your own device only.</li>
+<li>Search now also reads the text inside the tools: forms' fictional examples, scenarios and the items behind each choice.</li>
+<li>Listen: a button beside Save this place reads the open section aloud with your device's own voices. Nothing is sent to a speech service.</li>
+<li>Short films, about twenty seconds each, show how to find and fill a form and how to keep a backup. They open from the tour and from the pages they show.</li>
+<li>Pages start loading as your finger touches a link, and moving between tabs fades softly, as moving between pages does. Both are off when your device asks for less motion, or the browser does not offer them.</li>
+<li>On an installed copy, pressing and holding the icon offers the Tools desk, the Teaching Studio, the Assessment Lab and Search.</li>
+</ul></div></details><details style="margin-top:10px"><summary>What changed in version 0.17</summary><div><ul>
 <li>Search now reads every word of every section, not only titles and keywords. A result marked Text opens the section with the words marked. Text inside forms and exercises is not searched yet.</li>
 <li>Show me around: a tour in five stops, offered on a first visit and from the foot of every page.</li>
 <li>Abbreviations explain themselves. The first time one appears in a section it carries a dotted line: tap it to see what it stands for.</li>
@@ -75,6 +84,7 @@ ul.plain li:first-child{border-top:0}
 <li>Keyboard and screen reader: Skip to the content is the first stop on every page, a dialogue box keeps the focus until it is closed and then returns it, and headings and regions are named.</li>
 <li>After a fresh reading of every section on 18 December 2026: seclusion is no longer listed as something a department can allow (Mental Healthcare Act 2017, section 97), and the graded responsibility table does not offer "alone" for restraint or supported admission; the capacity test is given as three parts; the model feedback puts the patient right first; ethics review comes before data are collected; the appraisal form asks for initials or a code. No teacher has checked these changes yet.</li>
 <li>All tools: twenty tools that were counted but not listed are now shown.</li>
+<li>The 45-second film, with the logos of St. John's Medical College and IToP, on the home page. It loads only when you tap it, and a text version says everything it shows.</li>
 </ul></div></details><details style="margin-top:10px"><summary>What changed in version 0.16</summary><div><ul>
 <li>Search forgives a misspelt word. When a word finds nothing, the nearest word the toolkit knows is searched in its place, and the search says which word it used. Written for this toolkit; no outside code was added.</li>
 <li>Moving from one page to the next: a soft fade, drawn by the browser itself where the browser can. It is off when your device asks for less motion.</li>
@@ -223,6 +233,7 @@ ul.plain li:first-child{border-top:0}
 <p id="devState"></p>
 <p><button type="button" id="bDev"></button></p>
 <p>Save a backup file once a month. A backup holds your notes about residents, so keep it where only you can open it, and do not send it to a group.</p>
+<p class="howrow noprint"><a class="howlink" href="howbackup.mp4" data-film="backup"><span><b>Watch how to keep a backup</b><small>16 seconds, silent, 0.4 MB, loaded only when you tap</small></span></a></p>
 <p class="small muted" id="storeState"></p>
 </div>
 <div class="panel stack">
@@ -252,7 +263,7 @@ ul.plain li:first-child{border-top:0}
 <p>Department Without Walls was conceived, designed and built by Dr Suhas Chandran, Department of Psychiatry, St. John's Medical College, Bengaluru, as an initiative of the department and of the Indian Teachers of Psychiatry. The ideas, the choices and the responsibility for what is here are his.</p>
 <p>It was built with the help of Claude, an AI model made by Anthropic, which wrote the code and drafted much of the text under his direction. That is why every section carries a review stamp, and why nothing counts as checked until a teacher has read it. The toolkit itself contains no AI: nothing you type is sent to one.</p>
 <h2 id="cite" style="margin-top:30px">How to cite this edition</h2>
-<p>Chandran S. Department Without Walls: Faculty Edition [Internet]. Version 0.17, draft for review. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/</p>
+<p>Chandran S. Department Without Walls: Faculty Edition [Internet]. Version 0.18, draft for review. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/</p>
 <p class="small muted">Cite the version you used. This is a draft, and it changes.</p>
 <h2 id="phone" style="margin-top:30px">Keeping your work safe on a phone</h2>
 <p><b>On an iPhone or iPad,</b> Safari can clear what a website has saved if the site is not opened for seven days. Adding this site to your Home Screen avoids that: press the Share button, then Add to Home Screen. On any phone, save a backup file now and then.</p>
@@ -286,14 +297,14 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.17, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.18, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.17"></script>
-<script src="core.js?v=0.17"></script>
-<script src="shell.js?v=0.17"></script>
+<script src="config.js?v=0.18"></script>
+<script src="core.js?v=0.18"></script>
+<script src="shell.js?v=0.18"></script>
 <script>
 {
   const D = window.DWW;

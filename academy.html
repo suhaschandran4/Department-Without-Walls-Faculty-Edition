@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.17">
+<link rel="stylesheet" href="styles.css?v=0.18">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -40,6 +40,8 @@ ul.plain li:first-child{border-top:0}
 .lead2{font-size:17px;color:var(--muted);max-width:70ch}
 @media(max-width:700px){.dq{grid-template-columns:minmax(0,1fr)}}
 </style>
+<!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
 </head>
 <body>
@@ -63,7 +65,7 @@ ul.plain li:first-child{border-top:0}
 
 <nav class="tabs" id="tabs" aria-label="Teacher's Academy sections"><a href="#pathways">By role</a><a href="#first100">First 100 days</a><a href="#senior">Senior residents</a><a href="#framework">Framework</a><a href="#portfolio">Portfolio</a><a href="#feedback">Feedback</a><a href="#reflect">Reflection</a><a href="#conf">Conferences and journals</a><a href="#session">Chairing a session</a><a href="#peer">Peer review</a><a href="#judge">Judging</a><a href="#committee">Scientific committee</a><a href="#apply">Grants and awards</a><a href="#ips">IPS awards</a><a href="#nmc">What the NMC asks</a><a href="#develop">Courses and you</a></nav>
 
-<section id="pathways">
+<section id="pathways" data-h="fa074a902a">
 <h2>Pathways by role</h2>
 <p class="lead2">What teachers in each role usually do, and where to start in this toolkit. Suggested pathways, not definitions of any designation.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Role</th><th>Main educational work</th><th>Start with</th></tr></thead><tbody><tr><td data-l="Role">Senior resident</td><td data-l="Main educational work">Bedside teaching, near-peer mentoring, supporting supervision within their authority</td><td data-l="Start with"><a href="teaching.html#ward">Ward teaching cards</a>, <a href="assessment.html#observe">the two-minute card</a>, <a href="#first100">your first 100 days</a></td></tr><tr><td data-l="Role">Assistant professor</td><td data-l="Main educational work">Structured teaching, assessment, co-guiding a first thesis, mentoring</td><td data-l="Start with"><a href="teaching.html#build">Plan a session</a>, <a href="research.html#first">your first thesis student</a>, <a href="mentoring.html#start">mentoring</a></td></tr><tr><td data-l="Role">Associate professor</td><td data-l="Main educational work">Curriculum design, mentoring other teachers, assessment quality, leadership</td><td data-l="Start with"><a href="exams.html#blueprint">Blueprints</a>, <a href="assessment.html#calibrate">calibration</a>, <a href="department.html#consensus">shared expectations</a></td></tr><tr><td data-l="Role">Professor</td><td data-l="Main educational work">Advanced supervision, developing examiners, mentoring teachers, scholarship</td><td data-l="Start with"><a href="exams.html#calibrate">Examiner calibration</a>, <a href="department.html#improve">improvement projects</a>, <a href="lab.html#topics">difficult topics</a></td></tr><tr><td data-l="Role">Head of department or coordinator</td><td data-l="Main educational work">Educational governance, capacity, quality and culture</td><td data-l="Start with"><a href="department.html#programme">The year's programme</a>, <a href="department.html#lost">lost teaching</a>, <a href="safe.html#charter">a charter</a></td></tr><tr><td data-l="Role">Teacher of DM residents or fellows</td><td data-l="Main educational work">Supervising near-colleagues, designing a programme, preparing fellows to lead services</td><td data-l="Start with"><a href="fellows.html#who">The Fellows' Room</a>, <a href="fellows.html#design">designing a fellowship</a></td></tr><tr><td data-l="Role">Any teacher who wants to study their teaching</td><td data-l="Main educational work">Education research and scholarship</td><td data-l="Start with"><a href="edresearch.html#question">From a problem to a question</a>, <a href="commons.html#circle">a faculty circle</a></td></tr></tbody></table></div>
@@ -71,7 +73,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="academy.pathways" data-what="Pathways by role"></div>
 </section>
 
-<section id="first100" hidden>
+<section id="first100" hidden data-h="95a2b740ce">
 <h2>Your first 100 days as a teacher</h2>
 <p class="lead2">For newly appointed senior residents and assistant professors: nine practical tasks that make a good start. Tick them off as you go; the list stays on this device.</p>
 <div class="grid3" style="align-items:start"><a class="tcard" href="teaching.html#ward"><b>1. Watch an experienced teacher</b><span>Sit in on a session and note three habits.</span></a><a class="tcard" href="teaching.html#build"><b>2. Teach a clinical session</b><span>Plan it in five minutes.</span></a><a class="tcard" href="assessment.html#observe"><b>3. Give structured feedback</b><span>The two-minute card.</span></a><a class="tcard" href="tools.html#f:minicex"><b>4. Complete a workplace assessment</b><span>An observed encounter or a case-based discussion.</span></a><a class="tcard" href="teaching.html#chair"><b>5. Chair a journal club</b><span>The chair's guide.</span></a><a class="tcard" href="exams.html#questions"><b>6. Write an examination question</b><span>With a marking guide.</span></a><a class="tcard" href="assessment.html#review"><b>7. Take part in a resident review</b><span>The quarterly review.</span></a><a class="tcard" href="#first100"><b>8. Write your teaching philosophy</b><span>Five sentences.</span></a><a class="tcard" href="#feedback"><b>9. Be observed teaching</b><span>Peer observation.</span></a></div>
@@ -79,7 +81,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="academy.first100" data-what="Your first 100 days as a teacher"></div>
 </section>
 
-<section id="senior" hidden>
+<section id="senior" hidden data-h="67617a1de2">
 <h2>Senior residents: twelve weeks</h2>
 <p class="lead2">From resident to teacher: one focus a week, using the work a senior resident already does.</p>
 <div class="note  warn"><p>A senior resident teaches and supervises under the consultant. Responsibility for the patient stays with the consultant and the institution. Nothing here changes who may decide what in your hospital.</p></div>
@@ -91,7 +93,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="academy.senior" data-what="Senior residents: twelve weeks"></div>
 </section>
 
-<section id="framework" hidden>
+<section id="framework" hidden data-h="e2aaf8bafc">
 <h2>Your development as an educator</h2>
 <p class="lead2">Twelve domains of a psychiatry teacher's work. Rate where you are, privately, and choose one or two to work on. It is not an assessment, and nothing is compared with anyone.</p>
 <div data-form="framework"></div>
@@ -99,7 +101,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="academy.framework" data-what="Your development as an educator"></div>
 </section>
 
-<section id="portfolio" hidden>
+<section id="portfolio" hidden data-h="f7c677712d">
 <h2>Your teaching portfolio</h2>
 <p class="lead2">Make good teaching visible. Record teaching, observations of your teaching, supervision, assessments you developed, innovations, curriculum work, mentoring, educational research, goals and reflections. Kept on this device; download it as one Word file when you need it.</p>
 <div data-form="portfolio"></div>
@@ -107,7 +109,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="academy.portfolio" data-what="Your teaching portfolio"></div>
 </section>
 
-<section id="feedback" hidden>
+<section id="feedback" hidden data-h="20b1958159">
 <h2>Feedback on your teaching</h2>
 <p class="lead2">Residents should be able to shape their teachers' development. Ask for feedback, act on it, and tell them what changed.</p>
 <div class="note warn"><p><b>Protect the residents.</b> In a small department, even anonymous answers can be recognised. Collect feedback through a third person, combine several sessions, never try to identify who wrote what, and never act against a resident for what they wrote. A national rating system would need its own governance and safeguards; this toolkit provides the forms only.</p></div>
@@ -117,7 +119,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="academy.feedback" data-what="Feedback on your teaching"></div>
 </section>
 
-<section id="reflect" hidden>
+<section id="reflect" hidden data-h="cc3468b07f">
 <h2>Reflecting on your teaching</h2>
 <p class="lead2">Residents debrief difficult cases. Teachers rarely debrief difficult teaching. Two private exercises, with nothing kept and nothing about residents recorded.</p>
 <h3>The teacher's debrief</h3><div data-form="debrief"></div>
@@ -129,7 +131,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="academy.reflect" data-what="Reflecting on your teaching"></div>
 </section>
 
-<section id="conf" hidden>
+<section id="conf" hidden data-h="e80e231639">
 <h2>Conferences and journals</h2>
 <p class="lead2">The academic work around teaching: submitting to a conference, choosing a journal, answering reviewers.</p>
 <p style="max-width:76ch">Teachers are expected to submit to conferences, choose journals and answer reviewers, and are seldom shown how. These three forms are the same ones residents have, so a guide and a resident can work on one together.</p>
@@ -150,7 +152,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="academy.conf" data-what="Conferences and journals"></div>
 </section>
 
-<section id="session" hidden>
+<section id="session" hidden data-h="ec076f663f">
 <h2>Chairing a conference session</h2>
 <p class="lead2">A chairperson turns a row of talks into a discussion. Most of the work is done before the session begins.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Before the day</h3><ul><li>Read the abstracts, or the slides if you can get them.</li><li>Learn how each speaker's name is said, and one line to introduce them.</li><li>Ask each speaker about conflicts of interest, and what they most want discussed.</li><li>Agree the signals: a card at two minutes, and standing up at time.</li><li>Prepare two questions for each talk, in case the hall is silent.</li></ul></div><div class="panel"><h3 style="margin-top:0">In the chair</h3><ul><li>Open in under a minute: the theme, the order, the rule on time.</li><li>Start on time, even to a half-empty hall.</li><li>Keep your own views short. The session belongs to the speakers and the audience.</li><li>Take questions from different parts of the hall, and from juniors first when you can.</li><li>Close with two sentences on what the session showed, and thank people by name.</li></ul></div></div>
@@ -168,7 +170,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="academy.session" data-what="Chairing a conference session"></div>
 </section>
 
-<section id="peer" hidden>
+<section id="peer" hidden data-h="9e3e16a41f">
 <h2>Reviewing a manuscript</h2>
 <p class="lead2">Most of us are asked to review before anyone has shown us how.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">It is confidential</h3><ul><li>Do not share the manuscript, or talk about it by name.</li><li>Do not paste it into any AI tool or online service. The ICMJE Recommendations treat a submitted manuscript as confidential.</li><li>If a trainee helps you, ask the editor first and name them.</li><li>Decline if you have a conflict of interest, or cannot do it in time.</li></ul></div><div class="panel"><h3 style="margin-top:0">Sort every comment</h3><ul><li>A flaw that cannot be fixed: the design cannot answer the question.</li><li>A reporting problem that can be fixed: something done and not described.</li><li>A request for clarification.</li><li>Your own preference. Say that it is one.</li><li>Work beyond this paper. Do not ask for it.</li></ul></div></div>
@@ -176,14 +178,14 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="academy.peer" data-what="Reviewing a manuscript"></div>
 </section>
 
-<section id="judge" hidden>
+<section id="judge" hidden data-h="3a67aaaaf5">
 <h2>Judging papers and posters</h2>
 <p class="lead2">A judge who rewards confident delivery over sound method teaches the wrong lesson to a hall full of residents.</p>
 <ul><li>Agree the anchors with your co-judges on two entries before you begin.</li><li>Score the science and the telling separately.</li><li>Declare any link with a presenter, a guide or a department, and step aside for that entry.</li><li>Score before you confer.</li><li>Give each presenter one thing done well and one to improve, in person if you can.</li><li>The organisers hold the scores. Nothing typed here is kept.</li></ul><div data-form="judging"></div>
 <div data-stamp="academy.judge" data-what="Judging papers and posters"></div>
 </section>
 
-<section id="committee" hidden>
+<section id="committee" hidden data-h="86865ed099">
 <h2>On a scientific committee</h2>
 <p class="lead2">Building a programme, reviewing abstracts and proposals, and declaring your conflicts of interest.</p>
 <div class="note  warn"><p>These are generic sheets to think with. Type nothing from a real submission into them. Abstracts sent to you for review are confidential: do not forward them, and do not paste them into any AI tool. The organisers' own system holds the submissions and the scores.</p></div>
@@ -199,7 +201,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="academy.committee" data-what="On a scientific committee"></div>
 </section>
 
-<section id="apply" hidden>
+<section id="apply" hidden data-h="679fe2a80e">
 <h2>Grants, fellowships and awards</h2>
 <p class="lead2">Applying yourself, and helping a resident to apply.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">When a resident asks for your help</h3><ul><li>Ask what they want to be doing in three years before you look at the form.</li><li>Read the call yourself. Do not rely on their summary of it.</li><li>Say honestly whether you can write a strong letter. <a href="mentoring.html#letter">Reference letters</a> has a sheet for it.</li><li>Read the statement for truth as well as for English. Every claim should be one you could confirm.</li><li>Do not write it for them.</li></ul></div><div class="panel"><h3 style="margin-top:0">For yourself</h3><ul><li>Apply for what moves your own work forward, not for every line a CV could hold.</li><li>A small grant finished well is the best argument for a larger one.</li><li>Write to the funder's office with a question before you decide that you are not eligible.</li><li>Every line of a budget needs a reason.</li><li>When an application fails, ask for the reviewers' comments, and use them.</li></ul></div></div>
@@ -208,7 +210,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="academy.apply" data-what="Grants, fellowships and awards"></div>
 </section>
 
-<section id="ips" hidden>
+<section id="ips" hidden data-h="cbb3a72fac">
 <h2>Awards of the Indian Psychiatric Society</h2>
 <p class="lead2">What you can enter yourself, what a colleague can be nominated for, and what your residents can enter. Each with a link to the Society's own page.</p>
 <div class="note warn" style="max-width:84ch"><p style="margin:0"><b>An unreviewed list, first in the review queue.</b> Read from the Society's own pages on 13 December 2026 and put into plain words. The Society's page is the rule, and this page is not. Rules, age limits and dates change: read the current call before you write a word, and ask the Awards Committee where a line is unclear. Nothing here was checked with the Society.</p></div>
@@ -218,7 +220,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="academy.ips" data-what="IPS awards"></div>
 </section>
 
-<section id="nmc" hidden>
+<section id="nmc" hidden data-h="1c59687a97">
 <h2>What the NMC asks of a teacher</h2>
 <p class="lead2">Eligibility, promotion, publications and who may guide a postgraduate student, from the regulations of 2025.</p>
 <div class="note  warn"><p><b>An unreviewed summary, first in the review queue.</b> Taken from the Medical Institutions (Qualifications of Faculty) Regulations, 2025, published in the Gazette of India on 30 June 2025, and from the answers to frequent questions that the NMC issued in October 2025. They were read on 13 December 2026 from a copy of the notification hosted by a medical college, because the copy on the NMC website could not be opened. A further NMC notice of 17 July 2026 on deciding eligibility has not been read. Your state, your university and your institution add rules of their own. For any decision about your own post, read the regulation itself and ask your establishment section.</p></div>
@@ -231,7 +233,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="academy.nmc" data-what="What the NMC asks of a teacher"></div>
 </section>
 
-<section id="develop" hidden>
+<section id="develop" hidden data-h="d3f99c7239">
 <h2>Courses, research and looking after yourself</h2>
 <p class="lead2">Most psychiatry teachers in India were never trained to teach, supervise or mentor. That can be learned too.</p>
 <div class="grid2" style="align-items:start">
@@ -271,24 +273,24 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.17, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.18, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.17"></script>
-<script src="core.js?v=0.17"></script>
-<script src="shell.js?v=0.17"></script>
-<script src="fdata2.js?v=0.17"></script>
-<script src="fdata1.js?v=0.17"></script>
-<script src="fdata6.js?v=0.17"></script>
-<script src="faculty.js?v=0.17"></script>
-<script src="faculty2.js?v=0.17"></script>
-<script src="faculty3.js?v=0.17"></script>
-<script src="faculty4.js?v=0.17"></script>
-<script src="faculty5.js?v=0.17"></script>
-<script src="faculty6.js?v=0.17"></script>
-<script src="abscount.js?v=0.17"></script>
-<script src="ipsawards.js?v=0.17"></script>
+<script src="config.js?v=0.18"></script>
+<script src="core.js?v=0.18"></script>
+<script src="shell.js?v=0.18"></script>
+<script src="fdata2.js?v=0.18"></script>
+<script src="fdata1.js?v=0.18"></script>
+<script src="fdata6.js?v=0.18"></script>
+<script src="faculty.js?v=0.18"></script>
+<script src="faculty2.js?v=0.18"></script>
+<script src="faculty3.js?v=0.18"></script>
+<script src="faculty4.js?v=0.18"></script>
+<script src="faculty5.js?v=0.18"></script>
+<script src="faculty6.js?v=0.18"></script>
+<script src="abscount.js?v=0.18"></script>
+<script src="ipsawards.js?v=0.18"></script>
 </body>
 </html>

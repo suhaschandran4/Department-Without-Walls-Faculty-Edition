@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.17">
+<link rel="stylesheet" href="styles.css?v=0.18">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -40,6 +40,8 @@ ul.plain li:first-child{border-top:0}
 .lead2{font-size:17px;color:var(--muted);max-width:70ch}
 @media(max-width:700px){.dq{grid-template-columns:minmax(0,1fr)}}
 </style>
+<!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
 </head>
 <body>
@@ -63,7 +65,7 @@ ul.plain li:first-child{border-top:0}
 
 <nav class="tabs" id="tabs" aria-label="Supervision Room sections"><a href="#agreement">Agreement</a><a href="#matrix">What residents may do alone</a><a href="#log">Day to day</a><a href="#calls">Night calls</a><a href="#chat">WhatsApp group</a><a href="#handover">Handover</a><a href="#district">District posting</a><a href="#passport">The passport</a></nav>
 
-<section id="agreement">
+<section id="agreement" data-h="1f1c53b9c9">
 <h2>Start each posting with an agreement</h2>
 <p class="lead2">Ten minutes at the start of a posting saves weeks of confusion: what the resident wants to learn, what they may do, when to call, how feedback will happen and what goes into the formal record.</p>
 <div data-form="supagree"></div>
@@ -72,7 +74,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="supervision.agreement" data-what="Supervision agreement"></div>
 </section>
 
-<section id="matrix" hidden>
+<section id="matrix" hidden data-h="22818ec698">
 <h2>What residents may do alone</h2>
 <p class="lead2">The year of training guides what is usual. It should never decide, on its own, what a particular resident may do unsupervised. A second-year resident who has never worked in an emergency may need more supervision there than a first-year resident who has.</p>
 <h3 style="margin-top:6px">The department's usual expectations, by year</h3>
@@ -87,7 +89,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="supervision.matrix" data-what="What residents may do alone"></div>
 </section>
 
-<section id="log" hidden>
+<section id="log" hidden data-h="e5aee456b5">
 <h2>Supervising day to day</h2>
 <p class="lead2">One protected hour a week teaches more than many hurried answers in the corridor. Residents learn most from talking through what they actually did.</p>
 <div class="grid2" style="align-items:start">
@@ -118,7 +120,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="supervision.log" data-what="Supervising day to day"></div>
 </section>
 
-<section id="calls" hidden>
+<section id="calls" hidden data-h="42b379504b">
 <h2>When a resident calls you</h2>
 <p class="lead2">Residents are taught to call with a short structured summary: who the patient is, what is happening now, the background, what they think, and what they need from you. Whether they call at all depends on how the last call went.</p>
 <div class="grid2" style="align-items:start">
@@ -155,7 +157,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="supervision.calls" data-what="When a resident calls you"></div>
 </section>
 
-<section id="chat" hidden>
+<section id="chat" hidden data-h="c10dd79d29">
 <h2>The department WhatsApp group</h2>
 <p class="lead2">Most departments run on a messaging group. It carries rosters, reminders and quick questions, and patient details leak into it without anyone meaning harm. A few agreed rules keep the use and stop the leak.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Good uses</h3><ul><li>Rosters, swaps and reminders.</li><li>A question of the day.</li><li>A paper worth reading, with one line on why.</li><li>Thanks, said where everyone can see it.</li></ul></div><div class="panel"><h3 style="margin-top:0">Never in the group</h3><ul><li>A patient's name, face, voice, address or hospital number.</li><li>A photograph of a case file, a prescription or a scan with a name on it.</li><li>A story so unusual that the patient could be recognised without a name.</li><li>Anything about one resident's performance, health or leave.</li><li>A reprimand.</li><li>An order to give, change or stop a medicine, with no call and no note in the record.</li></ul></div></div>
@@ -173,7 +175,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="supervision.chat" data-what="The department WhatsApp group"></div>
 </section>
 
-<section id="handover" hidden>
+<section id="handover" hidden data-h="ed131e28ff">
 <h2>Handover between postings</h2>
 <p class="lead2">When a resident moves on, what they learned, what is still open and what the posting could not offer should move with them, through your department's usual channel. Only educational information travels.</p>
 <div class="rule"><b>What stays out.</b> Anything said in mentoring, health and family matters, and complaints about colleagues. Show the resident the handover before it goes.</div>
@@ -182,7 +184,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="supervision.handover" data-what="Handover between postings"></div>
 </section>
 
-<section id="district" hidden>
+<section id="district" hidden data-h="76c0da2167">
 <h2>A resident on district posting</h2>
 <p class="lead2">Supervision at a distance: what to settle before a resident leaves, a short weekly call, and a debrief on return.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Before they go</h3><ul><li>Name one teacher who will call each week, and agree the day and time.</li><li>Find out who supervises them there, and speak to that person once.</li><li>Agree what they will log, and how it reaches the department.</li><li>Tell them whom to call, at any hour, if something goes wrong.</li><li>Ask about travel and where they will stay.</li></ul></div><div class="panel"><h3 style="margin-top:0">When they come back</h3><ul><li>Half an hour within the first week: what they saw that the department never shows them.</li><li>One thing the department could learn from the district.</li><li>What was missed while they were away, and a plan to cover it.</li><li>Ask whether the next resident should be told anything.</li></ul></div></div>
@@ -192,7 +194,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="supervision.district" data-what="A resident on district posting"></div>
 </section>
 
-<section id="passport" hidden>
+<section id="passport" hidden data-h="7bfab33183">
 <h2>Reviewing a resident's competency passport</h2>
 <p class="lead2">In the PG version, residents keep a private passport for ten everyday tasks, such as a complete assessment, a suicide risk assessment, assessing capacity and leading a family meeting. They tick five steps themselves, from understanding the principles to acting on feedback, and may ask a supervisor to add a review. They may bring you the Word file to sign.</p>
 <div class="grid2" style="align-items:start">
@@ -218,23 +220,23 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.17, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.18, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.17"></script>
-<script src="core.js?v=0.17"></script>
-<script src="shell.js?v=0.17"></script>
-<script src="fdata1.js?v=0.17"></script>
-<script src="fdata2.js?v=0.17"></script>
-<script src="fdata4.js?v=0.17"></script>
-<script src="fdata6.js?v=0.17"></script>
-<script src="faculty.js?v=0.17"></script>
-<script src="faculty2.js?v=0.17"></script>
-<script src="faculty3.js?v=0.17"></script>
-<script src="faculty4.js?v=0.17"></script>
-<script src="faculty5.js?v=0.17"></script>
-<script src="faculty6.js?v=0.17"></script>
+<script src="config.js?v=0.18"></script>
+<script src="core.js?v=0.18"></script>
+<script src="shell.js?v=0.18"></script>
+<script src="fdata1.js?v=0.18"></script>
+<script src="fdata2.js?v=0.18"></script>
+<script src="fdata4.js?v=0.18"></script>
+<script src="fdata6.js?v=0.18"></script>
+<script src="faculty.js?v=0.18"></script>
+<script src="faculty2.js?v=0.18"></script>
+<script src="faculty3.js?v=0.18"></script>
+<script src="faculty4.js?v=0.18"></script>
+<script src="faculty5.js?v=0.18"></script>
+<script src="faculty6.js?v=0.18"></script>
 </body>
 </html>

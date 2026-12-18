@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.17">
+<link rel="stylesheet" href="styles.css?v=0.18">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -40,6 +40,8 @@ ul.plain li:first-child{border-top:0}
 .lead2{font-size:17px;color:var(--muted);max-width:70ch}
 @media(max-width:700px){.dq{grid-template-columns:minmax(0,1fr)}}
 </style>
+<!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
 </head>
 <body>
@@ -63,7 +65,7 @@ ul.plain li:first-child{border-top:0}
 
 <nav class="tabs" id="tabs" aria-label="Education Research Desk sections"><a href="#start">Scholarship</a><a href="#question">A question</a><a href="#designs">Designs</a><a href="#measure">Measures</a><a href="#toolkit">Does it work?</a><a href="#ethics">Ethics</a><a href="#protocol">Protocol</a><a href="#read">Reading</a><a href="#publish">Writing it up</a><a href="#ideas">Ideas</a></nav>
 
-<section id="start">
+<section id="start" data-h="523f1ceb0b">
 <h2>From good teaching to scholarship</h2>
 <p class="lead2">Most teachers improve their teaching by trying things and watching what happens. Education scholarship goes one step further: it asks a clear question, uses a method, and makes the answer public so that others can use it and build on it.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Four kinds of scholarship</h3><p style="margin-top:0">Boyer described four: the scholarship of discovery, of integration, of application and of teaching. Teaching counts.</p><p style="margin-bottom:0">Scholarly teaching uses what is known about teaching. The scholarship of teaching goes further: the work is made public, reviewed by peers and set out so that others can repeat and extend it.</p></div><div class="panel"><h3 style="margin-top:0">Six standards for any scholarly work</h3><ol class="steps"><li>Clear goals</li><li>Adequate preparation</li><li>Appropriate methods</li><li>Significant results</li><li>Effective presentation</li><li>Reflective critique</li></ol><p class="small muted" style="margin-bottom:0">Glassick's standards, derived from what journal editors, publishers and funders said they look for. They apply to a teaching innovation as much as to a trial.</p></div></div>
@@ -74,7 +76,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="edresearch.start" data-what="From good teaching to scholarship"></div>
 </section>
 
-<section id="question" hidden>
+<section id="question" hidden data-h="b1d2fec58a">
 <h2>From a teaching problem to a question</h2>
 <p class="lead2">Start with something about teaching in your department that bothers you. Then make it small enough to answer.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>The problem</th><th>A question</th><th>A design</th><th>What you would measure</th></tr></thead><tbody><tr><td data-l="The problem">"Residents say they never get feedback."</td><td data-l="A question">How often are first-year residents watched with a patient, and what feedback follows?</td><td data-l="A design">An audit of the department's records</td><td data-l="What you would measure">Observations per resident per month; whether each feedback note has a specific next step</td></tr><tr><td data-l="The problem">"Our seminars put everyone to sleep."</td><td data-l="A question">Do case-based small groups change what residents remember three months later, compared with slide seminars?</td><td data-l="A design">Alternate months, or compare two batches</td><td data-l="What you would measure">A short recall test at three months; residents' views</td></tr><tr><td data-l="The problem">"Night calls frighten the juniors."</td><td data-l="A question">What do first-year residents experience on their first ten night calls?</td><td data-l="A design">Interviews by someone who does not assess them</td><td data-l="What you would measure">Themes, reported with SRQR</td></tr><tr><td data-l="The problem">"Nobody learns psychotherapy here."</td><td data-l="A question">How many supervised psychotherapy hours do residents in our state complete?</td><td data-l="A design">A survey across colleges</td><td data-l="What you would measure">Hours, cases, supervision; reported with CHERRIES if online</td></tr><tr><td data-l="The problem">"Our examiners disagree."</td><td data-l="A question">How consistent are OSCE examiners, and does calibration change that?</td><td data-l="A design">A before-and-after reliability study</td><td data-l="What you would measure">Agreement between examiners</td></tr><tr><td data-l="The problem">"Residents cannot write a formulation."</td><td data-l="A question">Does a template with feedback improve residents' written formulations?</td><td data-l="A design">Before and after, rated by teachers who do not know which is which</td><td data-l="What you would measure">Scores on a short rubric</td></tr></tbody></table></div>
@@ -83,7 +85,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="edresearch.question" data-what="From a teaching problem to a question"></div>
 </section>
 
-<section id="designs" hidden>
+<section id="designs" hidden data-h="605b17a3bb">
 <h2>Designs that fit a department</h2>
 <p class="lead2">Choose the design for the question, not the other way round. Most departments can do any of these with the residents and time they have.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Design</th><th>Good for</th><th>Watch out for</th><th>How to report it</th></tr></thead><tbody><tr><td data-l="Design">Audit or quality improvement</td><td data-l="Good for">Improving a process: observation, handover, feedback</td><td data-l="Watch out for">Results apply locally; publishing still needs committee review</td><td data-l="How to report it">SQUIRE 2.0</td></tr><tr><td data-l="Design">Survey</td><td data-l="Good for">What residents or teachers do and think, across colleges</td><td data-l="Watch out for">Low response, self-report, leading questions</td><td data-l="How to report it">CHERRIES for online surveys; build the questionnaire carefully</td></tr><tr><td data-l="Design">Before and after</td><td data-l="Good for">A new method tried with one batch</td><td data-l="Watch out for">Residents improve with time anyway; the test itself teaches</td><td data-l="How to report it">Name the design honestly and discuss other explanations</td></tr><tr><td data-l="Design">Comparison with another group</td><td data-l="Good for">Whether a change works better than the usual way</td><td data-l="Watch out for">Batches differ; residents talk to each other</td><td data-l="How to report it">Describe how the groups differed</td></tr><tr><td data-l="Design">Randomised</td><td data-l="Good for">Sessions, groups or colleges that can be allocated by chance</td><td data-l="Watch out for">Small numbers; contamination between groups</td><td data-l="How to report it">CONSORT, and its extension for cluster trials</td></tr><tr><td data-l="Design">Qualitative</td><td data-l="Good for">Experiences and meanings: night calls, feedback, the hidden curriculum</td><td data-l="Watch out for">Residents may not speak freely to their own teachers</td><td data-l="How to report it">SRQR, 21 items</td></tr><tr><td data-l="Design">Mixed methods</td><td data-l="Good for">Numbers and the reasons behind them</td><td data-l="Watch out for">Doing both halves thinly</td><td data-l="How to report it">Report each part with its own standard</td></tr><tr><td data-l="Design">Consensus: Delphi or nominal group</td><td data-l="Good for">Agreeing a curriculum or standards across colleges</td><td data-l="Watch out for">Who is on the panel decides the result</td><td data-l="How to report it">Describe the panel and each round</td></tr><tr><td data-l="Design">Developing an instrument</td><td data-l="Good for">A new rating scale or checklist</td><td data-l="Watch out for">Validity evidence needs more than one study</td><td data-l="How to report it">See <a href="#measure">measuring what matters</a></td></tr></tbody></table></div>
@@ -91,7 +93,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="edresearch.designs" data-what="Designs that fit a department"></div>
 </section>
 
-<section id="measure" hidden>
+<section id="measure" hidden data-h="0bdf35c56b">
 <h2>Measuring what matters</h2>
 <p class="lead2">Many education studies measure only whether learners liked something. That is worth knowing, but it is the weakest evidence of all.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Before you measure</h3><ul><li>Choose the outcome that matters most, then find the best way to measure it, not the other way round.</li><li>Self-assessment is a poor guide to competence: in a systematic review, doctors' self-assessments agreed poorly with observed performance. Measure what residents do, where you can.</li><li>A review of leadership programmes for medical teachers found that most evaluations relied on questionnaires and interviews from participants. Add observation, records or tests where you can.</li><li>Use an existing instrument if one fits, with permission, and check its validity evidence in people like yours.</li></ul></div><div class="panel"><h3 style="margin-top:0">Five sources of validity evidence</h3><div class="scroll"><table class="stack"><thead><tr><th>Source</th><th>The question</th></tr></thead><tbody><tr><td data-l="Source">Content</td><td data-l="The question">Do the items cover what we mean to measure?</td></tr><tr><td data-l="Source">Response process</td><td data-l="The question">Do people understand and answer the items as intended?</td></tr><tr><td data-l="Source">Internal structure</td><td data-l="The question">Do items that should go together, go together?</td></tr><tr><td data-l="Source">Relations to other variables</td><td data-l="The question">Do scores relate to other measures as expected?</td></tr><tr><td data-l="Source">Consequences</td><td data-l="The question">Does using the scores help, or cause harm or unfairness?</td></tr></tbody></table></div><p class="small" style="margin:10px 0 0">Validity belongs to how scores are interpreted for a purpose, not to the instrument itself.</p></div></div>
@@ -102,7 +104,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="edresearch.measure" data-what="Measuring what matters"></div>
 </section>
 
-<section id="toolkit" hidden>
+<section id="toolkit" hidden data-h="596f531f71">
 <h2>Does a toolkit like this work?</h2>
 <p class="lead2">Nobody has yet shown that this toolkit changes how anyone teaches or learns. This page is a plan for finding out, and a pattern for evaluating any teaching resource.</p>
 <p style="max-width:78ch">Most programmes for teachers are judged by whether people liked them. In one regional review of 54 studies, 23 stopped at what participants thought of the course and 4 reached results <span class="evrefs">(<a class="evr" href="about.html?ref=61#evidence" aria-label="Reference 61 on the About page">61</a>)</span>; a review of 119 programmes found that results were mostly reported as learning gains <span class="evrefs">(<a class="evr" href="about.html?ref=57#evidence" aria-label="Reference 57 on the About page">57</a>)</span>; and most mentorship programmes in residency rely on one satisfaction survey <span class="evrefs">(<a class="evr" href="about.html?ref=48#evidence" aria-label="Reference 48 on the About page">48</a>)</span>.</p>
@@ -118,7 +120,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="edresearch.toolkit" data-what="Does it work?"></div>
 </section>
 
-<section id="ethics" hidden>
+<section id="ethics" hidden data-h="ba652fcb22">
 <h2>Ethics when your participants are your residents</h2>
 <p class="lead2">Residents are a captive group. They may agree to take part because it is hard to refuse the person who marks them. Education research is still research.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">What the national guidelines say</h3><ul><li>The ICMR's 2017 guidelines count people whose autonomy is reduced by dependency, or by being in a hierarchical system, among the vulnerable groups who need additional protection. A researcher's own residents are an example.</li><li>Ethics committees place each proposal in one of three categories: exempt from review, expedited review or full committee review. The researcher proposes; the committee decides.</li><li>If you plan to publish, go to the committee before you collect any data, including data you would collect anyway.</li></ul></div><div class="panel"><h3 style="margin-top:0">Safeguards that work</h3><ul><li>Someone other than the teacher-researcher invites residents and takes consent.</li><li>Residents are told in writing that declining has no effect on assessment, postings or references, and the researcher does not learn who declined.</li><li>Collect data anonymously where you can, and combine small groups, so that no one can be recognised.</li><li>Use routine assessment data, reflective writing or recordings only with permission and committee review.</li><li>Patients who appear in recordings or teaching cases consent, or cannot be identified.</li><li>Share the results with the residents who took part.</li></ul></div></div>
@@ -128,7 +130,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="edresearch.ethics" data-what="Ethics when your participants are your residents"></div>
 </section>
 
-<section id="protocol" hidden>
+<section id="protocol" hidden data-h="e3dd540803">
 <h2>A one-page protocol</h2>
 <p class="lead2">Write the study on one page before you do anything else. If it will not fit on one page, it is probably too big for now.</p>
 <div data-form="edprotocol"></div>
@@ -136,7 +138,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="edresearch.protocol" data-what="A one-page protocol"></div>
 </section>
 
-<section id="read" hidden>
+<section id="read" hidden data-h="9719b4f865">
 <h2>Reading education research</h2>
 <p class="lead2">Before you change your teaching because of a paper, ask what was actually shown, in whom, and at what cost.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">A quality instrument</h3><p style="margin-top:0">The Medical Education Research Study Quality Instrument (MERSQI) rates quantitative education studies on ten items in six domains: study design, sampling, type of data, validity of the evaluation instrument, data analysis and outcomes, with a maximum score of 18.</p><p style="margin-bottom:0">It rates the methods, not how important the question is. A weak study of an important question may still be worth reading.</p></div><div class="panel"><h3 style="margin-top:0">Ten quick questions</h3><ol class="steps"><li>What problem did it address? Is it ours?</li><li>Who were the learners? Are they like ours?</li><li>What exactly was done? Could we repeat it?</li><li>Compared with what?</li><li>What was measured, and at which level?</li><li>Who measured it? Did they know who received what?</li><li>How big was the difference, and does it matter?</li><li>What did it cost in teachers' time?</li><li>What is missing or unclear?</li><li>What will we do now?</li></ol></div></div>
@@ -145,7 +147,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="edresearch.read" data-what="Reading education research"></div>
 </section>
 
-<section id="publish" hidden>
+<section id="publish" hidden data-h="ce9485a8e0">
 <h2>Writing it up</h2>
 <p class="lead2">Present it in the department first, then at a conference, then in a journal. Each audience improves the next draft.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Kind of study</th><th>Reporting guideline</th></tr></thead><tbody><tr><td data-l="Kind of study">Quality improvement</td><td data-l="Reporting guideline">SQUIRE 2.0</td></tr><tr><td data-l="Kind of study">Qualitative</td><td data-l="Reporting guideline">SRQR</td></tr><tr><td data-l="Kind of study">Online survey</td><td data-l="Reporting guideline">CHERRIES</td></tr><tr><td data-l="Kind of study">Randomised trial</td><td data-l="Reporting guideline">CONSORT</td></tr><tr><td data-l="Kind of study">Observational study</td><td data-l="Reporting guideline">STROBE</td></tr><tr><td data-l="Kind of study">Anything else</td><td data-l="Reporting guideline">Look on the EQUATOR Network</td></tr></tbody></table></div>
@@ -154,7 +156,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="edresearch.publish" data-what="Writing it up"></div>
 </section>
 
-<section id="ideas" hidden>
+<section id="ideas" hidden data-h="23cc859f3a">
 <h2>Questions worth studying</h2>
 <p class="lead2">Questions from psychiatry training in India that a department, or a few departments together, could answer. They are questions only: none has an answer here.</p>
 <div id="ideaBank"><h4 style="margin:16px 0 6px">Supervision and feedback</h4><ul><li>How often are residents in our department watched with a patient, and what feedback follows?</li><li>What do residents remember of feedback a week later, and what do they change?</li><li>Does a short debrief the morning after a night call change what first-year residents do on later calls?</li><li>How do residents decide whether to call a consultant at night?</li></ul><h4 style="margin:16px 0 6px">Teaching methods</h4><ul><li>Do case-based small groups change what residents remember three months later, compared with slide seminars?</li><li>What do residents learn in a crowded OPD, and what do they miss?</li><li>Do short retrieval quizzes at the start of seminars improve what psychiatry residents recall months later?</li><li>How do residents use AI chatbots in their work, and what do their teachers think of it?</li></ul><h4 style="margin:16px 0 6px">Assessment</h4><ul><li>How consistent are our OSCE examiners, and does a calibration session change that?</li><li>Do workplace assessment ratings rise with the year of training, as they should?</li><li>What do residents and examiners believe the long case tests?</li><li>Do ratings differ by the language a resident is most fluent in? A sensitive question, to be studied with care.</li></ul><h4 style="margin:16px 0 6px">Thesis and research</h4><ul><li>How long does each thesis stage take in our university, and where do the delays happen?</li><li>What predicts a thesis being published within two years?</li><li>How do guides and residents experience thesis supervision?</li></ul><h4 style="margin:16px 0 6px">Psychotherapy</h4><ul><li>How many supervised psychotherapy hours do residents in our state complete?</li><li>Can group supervision by video from another college support psychotherapy training?</li></ul><h4 style="margin:16px 0 6px">Wellbeing and safety</h4><ul><li>What do residents experience after a patient's suicide, and what helped?</li><li>How safe do residents feel asking questions in case conferences, and what changes that?</li><li>How many hours do residents work in a week, and on what?</li></ul><h4 style="margin:16px 0 6px">Small departments</h4><ul><li>What do residents miss most in departments with one or two teachers?</li><li>Do observerships elsewhere fill the gaps residents describe?</li></ul><h4 style="margin:16px 0 6px">Language and culture</h4><ul><li>How do residents learn to interview patients whose language they do not speak?</li><li>How often do family members interpret in our OPD, and with what problems?</li></ul><h4 style="margin:16px 0 6px">Fellows and faculty</h4><ul><li>How do DM residents and fellows spend their week?</li><li>What do new assistant professors say would have helped in their first year?</li><li>Does a monthly faculty circle change what teachers do?</li><li>What keeps psychiatry teachers in academic posts?</li></ul></div>
@@ -167,21 +169,21 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.17, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.18, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.17"></script>
-<script src="core.js?v=0.17"></script>
-<script src="shell.js?v=0.17"></script>
-<script src="fdata1.js?v=0.17"></script>
-<script src="fdata5.js?v=0.17"></script>
-<script src="fdata6.js?v=0.17"></script>
-<script src="faculty.js?v=0.17"></script>
-<script src="faculty2.js?v=0.17"></script>
-<script src="faculty3.js?v=0.17"></script>
-<script src="faculty4.js?v=0.17"></script>
-<script src="faculty5.js?v=0.17"></script>
+<script src="config.js?v=0.18"></script>
+<script src="core.js?v=0.18"></script>
+<script src="shell.js?v=0.18"></script>
+<script src="fdata1.js?v=0.18"></script>
+<script src="fdata5.js?v=0.18"></script>
+<script src="fdata6.js?v=0.18"></script>
+<script src="faculty.js?v=0.18"></script>
+<script src="faculty2.js?v=0.18"></script>
+<script src="faculty3.js?v=0.18"></script>
+<script src="faculty4.js?v=0.18"></script>
+<script src="faculty5.js?v=0.18"></script>
 </body>
 </html>
