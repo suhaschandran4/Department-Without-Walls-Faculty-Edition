@@ -1,7 +1,7 @@
 /* Department Without Walls: Faculty Edition. The one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.18',
+  version: '0.20',
   updated: '2026-12-18',
   /* When you change the version, change V at the top of sw.js and the ?v= on every page to match (see README). */
 
@@ -31,7 +31,7 @@ window.DWW_CONFIG = {
      'supervision.calls': { a: 'Dr A. Author, College', r: 'Dr R. Reviewer, College', d: '2027-01-15' } */
   team: "Toolkit team, Department of Psychiatry, St. John's Medical College",
   /* One line shown on the home page to someone who used an earlier version. Rewrite it at each release. */
-  news: 'Sections that changed since you last read them are marked, search reads inside the tools, and a Listen button reads a section aloud.',
+  news: 'Activities residents are trusted with, Start from your situation on the Tools desk, a recovery list for lost teaching, and why the toolkit is free.',
   /* Facts that go out of date, shown on the About page. d is the day each was last checked against its source (YYYY-MM-DD); leave it empty if it has not been checked since it was written. */
   facts: [
     {"t": "The awards of the Indian Psychiatric Society: who may enter, what is sent, and the zonal awards", "where": "Teacher's Academy: IPS awards", "src": "Indian Psychiatric Society, Awards page and notices; the ANCIPS 2027 website; the awards pages of the five zonal branches", "d": "2026-12-13", "how": "Read through a web reader on that day and reworded. The national page was read twice. Zonal rules were read for the South, North and Central zones; for the East and West zones the names alone. State branches were not read. Nothing was checked with the Society."},
@@ -39,7 +39,8 @@ window.DWW_CONFIG = {
     {"t": "The National Task Force recommendations on duty hours", "where": "The department: Duty roster check", "src": "Report of the National Task Force on Mental Health and Well-being of Medical Students, NMC, 2024", "d": "2026-12-07", "how": "Checked against published reports of the Task Force report."},
     {"t": "The District Residency Programme", "where": "Clinical supervision: A resident on district posting; Mentoring", "src": "PGMER-2023 and your university", "d": "", "how": ""},
     {"t": "What the regulations say about examiners and examinations", "where": "Examination Room", "src": "PGMER-2023 and university rules", "d": "", "how": ""},
-    {"t": "Eligibility, promotion, publications and who may guide a postgraduate student", "where": "Teacher's Academy: What the NMC asks of a teacher", "src": "NMC Medical Institutions (Qualifications of Faculty) Regulations 2025, and the NMC answers to frequent questions (October 2025)", "d": "2026-12-13", "how": "Read from a copy of the Gazette notification hosted by a medical college, by web fetch. The copy on the NMC website could not be opened, and the NMC notice of 17 July 2026 on deciding eligibility has not been read."}
+    {"t": "Eligibility, promotion, publications and who may guide a postgraduate student", "where": "Teacher's Academy: What the NMC asks of a teacher", "src": "NMC Medical Institutions (Qualifications of Faculty) Regulations 2025, and the NMC answers to frequent questions (October 2025)", "d": "2026-12-13", "how": "Read from a copy of the Gazette notification hosted by a medical college, by web fetch. The copy on the NMC website could not be opened, and the NMC notice of 17 July 2026 on deciding eligibility has not been read."},
+    {"t": "The activities in the Assessment Lab", "where": "Assessment Lab: Activities", "src": "Chauhan VS and colleagues, Industrial Psychiatry Journal, 2022", "d": "2026-12-18", "how": "Read in full from PubMed Central on that day. 44 of the activities the paper calls vital, reworded and grouped by its sections."}
   ],
   credits: {
   }

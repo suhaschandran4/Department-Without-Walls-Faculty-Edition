@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.18">
+<link rel="stylesheet" href="styles.css?v=0.20">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -63,7 +63,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead">Turn routine clinical and academic work into learning. Most tools here take less time than the session itself.</p>
 </div>
 
-<nav class="tabs" id="tabs" aria-label="Teaching Studio sections"><a href="#build">Plan a session</a><a href="#time">How much time?</a><a href="#ward">Ward and OPD</a><a href="#opd">A busy OPD</a><a href="#language">Languages</a><a href="#chair">Chairing and moderating</a><a href="#teach">Session kits</a><a href="#send">Send an exercise</a><a href="#shelf">Open shelf</a><a href="#methods">Beyond the slides</a><a href="#reuse">One session, eight uses</a><a href="#mdt">Teaching with others</a><a href="#rehearse">Rehearse</a><a href="#watch">Watch yourself teach</a></nav>
+<nav class="tabs" id="tabs" aria-label="Teaching Studio sections"><a href="#build">Plan a session</a><a href="#time">How much time?</a><a href="#ward">Ward and OPD</a><a href="#opd">A busy OPD</a><a href="#language">Languages</a><a href="#chair">Chairing and moderating</a><a href="#teach">Session kits</a><a href="#send">Send an exercise</a><a href="#shelf">Open shelf</a><a href="#methods">Beyond the slides</a><a href="#reuse">One session, eight uses</a><a href="#mdt">Teaching with others</a><a href="#rehearse">Rehearse</a><a href="#watch">Watch yourself teach</a><a href="#phones">Show of phones</a></nav>
 
 <section id="build" data-h="0d7ec2f2ac">
 <h2>Plan a session in five minutes</h2>
@@ -118,9 +118,19 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="teaching.language" data-what="Teaching across languages"></div>
 </section>
 
-<section id="chair" hidden data-h="42112ea2c5">
+<section id="chair" hidden data-h="37dde8c765">
 <h2>Chairing and moderating</h2>
 <p class="lead2">The resident delivers the session. The chair makes sure learning happens: by preparing, asking the right questions, correcting gently and closing with what matters. This applies to seminars, journal clubs and case conferences alike.</p>
+<p class="howrow noprint" id="tpcRow"><button type="button" class="small" id="tpcBtn">Print teachers' pocket cards</button> <span class="small muted">Eight cards to an A4 sheet: chairing, a session going badly, feedback, the two-minute card, examining, teaching in a busy OPD and a QR code to the full pages, made from these pages as they stand today.</span></p>
+<div class="panel noprint" id="clkBox" style="margin:6px 0 18px">
+<h3 style="margin-top:0">A clock for the session</h3>
+<div class="fields"><div class="field"><label for="clkMin">Minutes for this speaker</label><input id="clkMin" type="number" min="1" max="180" value="12" inputmode="numeric"></div>
+<div class="field"><label for="clkWarn">Warn when this many minutes are left</label><input id="clkWarn" type="number" min="0" max="30" value="2" inputmode="numeric"></div></div>
+<p class="clkface" id="clkFace">12:00</p><p class="clknote" id="clkNote" aria-live="polite"></p>
+<div class="row"><button type="button" class="primary" id="clkGo">Start</button><button type="button" id="clkFloat" hidden>Float it above my slides</button><button type="button" id="clkReset">Reset</button></div>
+<p class="small muted">Amber when the warning time comes, red at the end with "Please wind up", then the minutes over. It makes no sound. On a computer with Chrome or Edge, it can float in a small window above your slides or the video call.</p>
+</div>
+
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Chair or moderator?</h3><div class="scroll"><table class="stack"><thead><tr><th>Role</th><th>Responsible for</th></tr></thead><tbody><tr><td data-l="Role">Chairperson</td><td data-l="Responsible for">The session as a whole: starting and ending on time, the quality of what is taught, the safety of the presenter and the audience, and the closing summary.</td></tr><tr><td data-l="Role">Moderator</td><td data-l="Responsible for">The discussion: who speaks, drawing in quiet voices, keeping to the question, and holding each speaker to time in a panel or debate.</td></tr></tbody></table></div><p class="small" style="margin:10px 0 0">In a department one person often does both. When there are two, agree beforehand who opens, who keeps time and who summarises.</p></div><div class="panel"><h3 style="margin-top:0">What to keep in mind</h3><ul><li>The session is for learning, not for display.</li><li>Juniors speak before seniors.</li><li>Correct errors as a question to everyone, never by naming the person.</li><li>Time is a promise: start and finish on time, and protect the discussion, at least a third of the session.</li><li>Link the topic to patients seen this week, and to the examination where it helps.</li><li>In case conferences: no identifying details, and no blame.</li><li>Close with three points and one task.</li><li>Give the presenter feedback privately afterwards.</li></ul></div></div>
 <h3 style="margin-top:22px">Preparing</h3>
 <div class="scroll"><table class="stack"><thead><tr><th>When</th><th>What the chair does</th></tr></thead><tbody><tr><td data-l="When">A week before</td><td data-l="What the chair does">Read the outline or the paper. Agree three objectives with the presenter. For a journal club, agree that it will be an appraisal, not a summary. For a case conference, agree the question the case raises, and that the patient cannot be identified.</td></tr><tr><td data-l="When">Two days before</td><td data-l="What the chair does">Look at the slides. Check one or two key facts in a standard source. Plan two questions that test application, and one for the most junior residents. Fix the timings.</td></tr><tr><td data-l="When">On the day</td><td data-l="What the chair does">Arrive early and check the equipment. Agree time signals with the presenter. Open by stating the purpose and the ground rules: questions in the discussion time, juniors first, no blame.</td></tr></tbody></table></div>
@@ -236,7 +246,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="teaching.rehearse" data-what="Rehearse an explanation"></div>
 </section>
 
-<section id="watch" hidden data-h="4933a64b2a">
+<section id="watch" hidden data-h="f4d1ef04fd">
 <h2>Watch yourself teach</h2>
 <p class="lead2">Most teachers have never been watched teaching. Two ways to look at your own teaching without a camera.</p>
 <h3>Who is talking?</h3>
@@ -254,31 +264,58 @@ ul.plain li:first-child{border-top:0}
 <h3 style="margin-top:24px">Then</h3><ul><li>Time one of your own sessions, and choose one thing to change: <a href="academy.html#reflect">a small teaching experiment</a>.</li><li>Ask a colleague to watch a session and tell you two things: <a href="commons.html#coach">peer coaching</a>.</li><li>A resident learning to teach can use the same timer: <a href="academy.html#senior">Senior residents</a>.</li></ul><p class="small muted">Sources: Rowe MB. Wait time: slowing down may be a way of speeding up! J Teach Educ. 1986;37(1):43-50.</p>
 <div data-stamp="teaching.watch" data-what="Watch yourself teach"></div>
 </section>
+<section id="phones" hidden data-h="f1cac9d1f3">
+<h2>Show of phones</h2>
+<p class="lead2">A poll that needs no server, no app and no sign-in. Show a question on the screen; residents choose an answer on their phones and hold them up, and each screen fills with one large letter, colour and shape. You read the room, ask one resident from each answer to explain, and then show the best answer.</p>
+<div class="grid2" style="align-items:start">
+<form class="panel" id="spForm" novalidate>
+<div class="field"><label for="spQ">The question</label><textarea id="spQ" maxlength="400" style="min-height:76px"></textarea></div>
+<div class="field"><label for="spA">Answer A</label><input id="spA" maxlength="140" autocomplete="off"></div>
+<div class="field"><label for="spB">Answer B</label><input id="spB" maxlength="140" autocomplete="off"></div>
+<div class="field"><label for="spC">Answer C<span class="hint">Leave out any you do not need.</span></label><input id="spC" maxlength="140" autocomplete="off"></div>
+<div class="field"><label for="spD">Answer D</label><input id="spD" maxlength="140" autocomplete="off"></div>
+<div class="field"><label for="spE">Answer E</label><input id="spE" maxlength="140" autocomplete="off"></div>
+<div class="fields"><div class="field"><label for="spRight">The best answer</label><select id="spRight"><option value="">I will say it after the discussion</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
+<div class="field"><label for="spSecs">Thinking time</label><select id="spSecs"><option value="0">No timer</option><option value="30">30 seconds</option><option value="60" selected>1 minute</option><option value="120">2 minutes</option></select></div></div>
+<div class="row"><button class="primary" type="submit">Show it on the screen</button><button type="button" id="spEx">Fill a made-up example</button><button type="button" id="spClear">Clear</button></div>
+<p class="small muted" id="spMsg" role="status">No patient details. Nothing typed here is saved or sent.</p>
+</form>
+<div class="panel"><h3 style="margin-top:0">How to run it</h3>
+<ol><li>Ask residents to open Show of phones: the QR code on the screen opens it in the PG Edition.</li>
+<li>Show the question, and give thinking time in silence.</li>
+<li>Say "Phones up". Read the room, or tap the counts on the screen.</li>
+<li>Before you say anything, ask one resident from each answer to explain.</li>
+<li>Show the best answer and why. If the room was split, let them talk in pairs and ask again.</li></ol>
+<p>Everyone answers, not only the quickest few, and a split room tells you what to teach next. Residents explaining their answers to each other before the answer is shown is the core of peer instruction.</p>
+<p class="small muted">Sources: Crouch CH, Mazur E. Peer instruction: ten years of experience and results. Am J Phys. 2001;69(9):970-7.</p>
+</div></div>
+<div data-stamp="teaching.phones" data-what="Show of phones"></div>
+</section>
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.18, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.20, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.18"></script>
-<script src="core.js?v=0.18"></script>
-<script src="shell.js?v=0.18"></script>
-<script src="learn.js?v=0.18"></script>
-<script src="curriculum.js?v=0.18"></script>
-<script src="clinical.js?v=0.18"></script>
-<script src="fdata1.js?v=0.18"></script>
-<script src="fdata4.js?v=0.18"></script>
-<script src="fdata5.js?v=0.18"></script>
-<script src="fdata6.js?v=0.18"></script>
-<script src="faculty.js?v=0.18"></script>
-<script src="faculty2.js?v=0.18"></script>
-<script src="faculty3.js?v=0.18"></script>
-<script src="faculty4.js?v=0.18"></script>
-<script src="faculty5.js?v=0.18"></script>
-<script src="qr.js?v=0.18"></script>
-<script src="exercises.js?v=0.18"></script>
-<script src="faculty7.js?v=0.18"></script>
+<script src="config.js?v=0.20"></script>
+<script src="core.js?v=0.20"></script>
+<script src="shell.js?v=0.20"></script>
+<script src="learn.js?v=0.20"></script>
+<script src="curriculum.js?v=0.20"></script>
+<script src="clinical.js?v=0.20"></script>
+<script src="fdata1.js?v=0.20"></script>
+<script src="fdata4.js?v=0.20"></script>
+<script src="fdata5.js?v=0.20"></script>
+<script src="fdata6.js?v=0.20"></script>
+<script src="faculty.js?v=0.20"></script>
+<script src="faculty2.js?v=0.20"></script>
+<script src="faculty3.js?v=0.20"></script>
+<script src="faculty4.js?v=0.20"></script>
+<script src="faculty5.js?v=0.20"></script>
+<script src="qr.js?v=0.20"></script>
+<script src="exercises.js?v=0.20"></script>
+<script src="faculty7.js?v=0.20"></script>
 </body>
 </html>

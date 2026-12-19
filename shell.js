@@ -202,7 +202,7 @@
   };
 
   /* ---------- search ---------- */
-  /* GEN:STATIC */var STATIC = [["Tools desk", "tools.html", "Room", "All tools Every form, letter and builder in one searchable place, with the tasks that save most time."], ["Teaching Studio", "teaching.html", "Room", "Teaching Plan a session, teach on the ward and in a crowded OPD, teach across languages, chair and moderate seminars, journal clubs and case conferences, find free material, use the time you have, send residents an exercise, watch yourself teach, and rehearse."], ["Plan a session in five minutes", "teaching.html#build", "Teaching Studio", "Plan a session"], ["How much time do you have?", "teaching.html#time", "Teaching Studio", "How much time?"], ["Teaching on the ward and in the OPD", "teaching.html#ward", "Teaching Studio", "Ward and OPD"], ["Teaching in a crowded OPD", "teaching.html#opd", "Teaching Studio", "A busy OPD teach crowded busy outpatient teaching in a crowded opd"], ["Teaching across languages", "teaching.html#language", "Teaching Studio", "Languages"], ["Chairing and moderating", "teaching.html#chair", "Teaching Studio", "Chairing and moderating"], ["Session kits", "teaching.html#teach", "Teaching Studio", "Session kits"], ["Send an exercise to residents", "teaching.html#send", "Teaching Studio", "Send an exercise assign assignment homework link qr code share exercise before class flipped pre-reading set several exercises one link playlist send residents a link or a qr code for an exercise"], ["Open shelf", "teaching.html#shelf", "Teaching Studio", "Open shelf"], ["Beyond the slides", "teaching.html#methods", "Teaching Studio", "Beyond the slides"], ["One session, eight uses", "teaching.html#reuse", "Teaching Studio", "One session, eight uses"], ["Teaching with others", "teaching.html#mdt", "Teaching Studio", "Teaching with others"], ["Rehearse an explanation", "teaching.html#rehearse", "Teaching Studio", "Rehearse"], ["Watch yourself teach", "teaching.html#watch", "Teaching Studio", "Watch yourself teach talk time talking timer observe my teaching transcript wait time self review video watched how much do i talk? talk time in a session"], ["Supervision Room", "supervision.html", "Room", "Supervision Agreements, what residents may do alone, the weekly hour, night calls, handover between postings and the passport."], ["Start each posting with an agreement", "supervision.html#agreement", "Supervision Room", "Agreement"], ["What residents may do alone", "supervision.html#matrix", "Supervision Room", "What residents may do alone"], ["Supervising day to day", "supervision.html#log", "Supervision Room", "Day to day"], ["When a resident calls you", "supervision.html#calls", "Supervision Room", "Night calls"], ["The department WhatsApp group", "supervision.html#chat", "Supervision Room", "WhatsApp group whatsapp telegram messaging chat group confidentiality photos question of the day whatsapp, telegram and messaging groups"], ["Handover between postings", "supervision.html#handover", "Supervision Room", "Handover"], ["A resident on district posting", "supervision.html#district", "Supervision Room", "District posting district residency drp posting away remote distance call a resident away on the district residency posting"], ["Reviewing a resident's competency passport", "supervision.html#passport", "Supervision Room", "The passport opportunity ledger assurance gap exposure missing opportunities a resident has not had"], ["Psychotherapy supervision", "therapy.html", "Room", "Psychotherapy Setting up, micro-skills, a fictional transcript, alliance and ruptures, a case discussion group, and the limits of your own training."], ["Setting up psychotherapy supervision", "therapy.html#start", "Psychotherapy supervision", "Setting up"], ["Teaching therapeutic micro-skills", "therapy.html#skills", "Psychotherapy supervision", "Micro-skills"], ["Reading a session together", "therapy.html#transcript", "Psychotherapy supervision", "A session together"], ["The alliance, ruptures and reactions", "therapy.html#alliance", "Psychotherapy supervision", "Alliance and ruptures"], ["A case discussion group", "therapy.html#group", "Psychotherapy supervision", "A case group"], ["The limits of your own training", "therapy.html#limits", "Psychotherapy supervision", "Your limits"], ["Learning to supervise", "therapy.html#supervisors", "Psychotherapy supervision", "Learning to supervise"], ["Assessment Lab", "assessment.html", "Room", "Workplace assessment Thirteen methods compared, observation forms, three observed interviews a year, calibrating your ratings, feedback that helps, a written learning goal and the quarterly review."], ["Thirteen ways to assess in the workplace", "assessment.html#methods", "Assessment Lab", "Thirteen methods"], ["Observe and give feedback", "assessment.html#observe", "Assessment Lab", "Observe"], ["Calibrate your ratings", "assessment.html#calibrate", "Assessment Lab", "Calibrate"], ["Feedback that helps", "assessment.html#feedback", "Assessment Lab", "Feedback give better feedback giving better feedback"], ["The quarterly review", "assessment.html#review", "Assessment Lab", "Quarterly review"], ["From what you notice to what the resident practises", "assessment.html#loop", "Assessment Lab", "The learning loop prescription pad intervention library difficulty practice bridge an educational prescription: from what you notice to what the resident practises"], ["Examiner's Room", "exams.html", "Room", "Examinations Blueprints, better questions, OSCE, OSLER and OSPE, calibration, mock examinations, being an examiner, organising the examination and item analysis."], ["Blueprint a paper", "exams.html#blueprint", "Examiner's Room", "Blueprint"], ["Better questions", "exams.html#questions", "Examiner's Room", "Better questions"], ["OSCE stations", "exams.html#osce", "Examiner's Room", "OSCE stations"], ["The structured long case (OSLER)", "exams.html#osler", "Examiner's Room", "OSLER"], ["Stations without a patient (OSPE)", "exams.html#ospe", "Examiner's Room", "OSPE"], ["Examiner calibration", "exams.html#calibrate", "Examiner's Room", "Calibration"], ["Mock examinations", "exams.html#mock", "Examiner's Room", "Mock examinations"], ["When you are an examiner", "exams.html#examiner", "Examiner's Room", "Being an examiner examine candidate examiner viva examining a candidate"], ["Organising the examination", "exams.html#organise", "Examiner's Room", "Organising"], ["After the examination", "exams.html#analysis", "Examiner's Room", "After the examination"], ["Mentoring Room", "mentoring.html", "Room", "Mentoring Starting well, three years of meetings, matching, conversations to practise, private notes, groups, coaching in four meetings and boundaries."], ["Starting mentoring well", "mentoring.html#start", "Mentoring Room", "Starting well"], ["Three years of meetings", "mentoring.html#plan", "Mentoring Room", "Three years"], ["Matching mentors and residents", "mentoring.html#match", "Mentoring Room", "Matching"], ["Conversations to practise", "mentoring.html#scenarios", "Mentoring Room", "Conversations"], ["Mentor's notes", "mentoring.html#notes", "Mentoring Room", "Notes"], ["Reference letters", "mentoring.html#letter", "Mentoring Room", "Reference letters recommendation reference letter testimonial lor letter of recommendation"], ["Peer and group mentoring", "mentoring.html#groups", "Mentoring Room", "Groups and peers"], ["Coaching in four meetings", "mentoring.html#coach", "Mentoring Room", "Coaching"], ["Boundaries and confidentiality", "mentoring.html#boundaries", "Mentoring Room", "Boundaries"], ["Resident Development", "development.html", "Room", "Each resident When progress stalls, educational plans, stretching a resident who is ready, calibrated confidence and mixed results."], ["When progress stalls", "development.html#stalls", "Resident Development", "When progress stalls rescue recovery behind struggling catch up when a resident has fallen behind resident progressing progress stuck slow a resident who is not progressing"], ["Educational plans", "development.html#plan", "Resident Development", "Educational plans"], ["Stretching a resident who is ready for more", "development.html#stretch", "Resident Development", "Ready for more"], ["When confidence and ability differ", "development.html#confidence", "Resident Development", "Confidence and ability"], ["When examination and clinical performance differ", "development.html#discordant", "Resident Development", "Mixed results"], ["Research Guides' Desk", "research.html", "Room", "Thesis and research Your first thesis student, being a co-guide, every stage, meeting agendas, ten problems worked through, integrity and four rubrics."], ["Your first thesis student", "research.html#first", "Research Guides' Desk", "Your first student"], ["When you are the co-guide", "research.html#coguide", "Research Guides' Desk", "Co-guide"], ["What to check at each stage", "research.html#stages", "Research Guides' Desk", "Each stage"], ["Thesis meetings", "research.html#meeting", "Research Guides' Desk", "Meetings"], ["Ten problems, worked through", "research.html#trouble", "Research Guides' Desk", "Ten problems"], ["How much should a guide do?", "research.html#howmuch", "Research Guides' Desk", "How much to do"], ["Research integrity and the responsible use of AI", "research.html#integrity", "Research Guides' Desk", "Integrity and AI"], ["Four rubrics", "research.html#review", "Research Guides' Desk", "Rubrics"], ["Fellows' Room", "fellows.html", "Room", "DM residents and fellows Supervising DM residents and post-doctoral fellows: designing a fellowship, a near-colleague, the fellow as supervisor, assessment, research and after."], ["Who fellows are, and what is different", "fellows.html#who", "Fellows' Room", "Who fellows are"], ["Designing or reviewing a fellowship", "fellows.html#design", "Fellows' Room", "Design a fellowship"], ["Supervising a near-colleague", "fellows.html#supervise", "Fellows' Room", "A near-colleague"], ["The fellow as supervisor", "fellows.html#layered", "Fellows' Room", "Fellow as supervisor"], ["Assessing fellows", "fellows.html#assess", "Fellows' Room", "Assessment"], ["Research in a short fellowship", "fellows.html#research", "Fellows' Room", "Research"], ["After the fellowship", "fellows.html#after", "Fellows' Room", "After the fellowship"], ["Fellows: situations to practise", "fellows.html#scenarios", "Fellows' Room", "Situations"], ["Department Builder", "department.html", "Room", "The department An annual programme, induction, small departments, workload, lost teaching, memory, an evidence folder, meeting packs, shared expectations, improvement, feedback from residents and a position on AI."], ["An academic programme for the year", "department.html#programme", "Department Builder", "The year's programme"], ["Induction: the first 30 days", "department.html#induction", "Department Builder", "Induction"], ["Teaching with few resources", "department.html#resources", "Department Builder", "Few resources"], ["Who carries the teaching?", "department.html#workload", "Department Builder", "Workload capacity sustainability calculator time teachers enough can we deliver this programme? workload"], ["Duty roster check", "department.html#duty", "Department Builder", "Duty roster check duty hours roster rota nights weekend fair equity weekly off 74 are nights and weekends shared fairly?"], ["The education lost register", "department.html#lost", "Department Builder", "Lost teaching cancelled class alternative missed session make up when a class is cancelled: the education lost register"], ["The department's memory", "department.html#memory", "Department Builder", "Memory"], ["Evidence folder", "department.html#evidence", "Department Builder", "Evidence folder"], ["Meeting packs and the action register", "department.html#meetings", "Department Builder", "Meetings"], ["When teachers disagree", "department.html#consensus", "Department Builder", "When teachers disagree"], ["Small improvements", "department.html#improve", "Department Builder", "Improvements"], ["Feedback from residents", "department.html#upward", "Department Builder", "Feedback from residents"], ["Artificial intelligence: agreeing what is acceptable", "department.html#ai", "Department Builder", "AI"], ["Department self-check", "department.html#check", "Department Builder", "Self-check"], ["Safe Learning", "safe.html", "Room", "Dignity and safety A private self-check, the hidden curriculum, a resident in distress, learning from errors, after a serious incident, case review, repair, equity and a charter."], ["Can residents learn without fear with me?", "safe.html#selfcheck", "Safe Learning", "Self-check"], ["The hidden curriculum", "safe.html#hidden", "Safe Learning", "Hidden curriculum"], ["A resident in distress", "safe.html#distress", "Safe Learning", "A resident in distress"], ["Learning from a clinical error", "safe.html#errors", "Safe Learning", "Learning from errors"], ["After a serious incident", "safe.html#after", "Safe Learning", "After a serious incident"], ["A case review meeting", "safe.html#review", "Safe Learning", "Case review"], ["Repairing a working relationship", "safe.html#repair", "Safe Learning", "Repair"], ["Who gets which opportunities?", "safe.html#equity", "Safe Learning", "Equity invisible resident quiet overlooked attention distribution fairness who have we missed? who gets which opportunities"], ["A departmental educational charter", "safe.html#charter", "Safe Learning", "Charter"], ["Faculty Commons", "commons.html", "Room", "Colleagues Teachers helping teachers: a faculty circle, peer coaching, a new colleague, the only teacher, a colleague in difficulty, disagreement and looking after yourselves."], ["A faculty circle", "commons.html#circle", "Faculty Commons", "A faculty circle"], ["Peer coaching between colleagues", "commons.html#coach", "Faculty Commons", "Peer coaching"], ["When a new colleague joins", "commons.html#newcol", "Faculty Commons", "A new colleague"], ["If you are the only one", "commons.html#solo", "Faculty Commons", "The only one only faculty member available alone single teacher the only faculty member available"], ["A colleague you are worried about", "commons.html#concern", "Faculty Commons", "A colleague in difficulty"], ["When teachers disagree", "commons.html#disagree", "Faculty Commons", "Disagreement"], ["Looking after yourselves", "commons.html#wellbeing", "Faculty Commons", "Looking after yourselves"], ["Colleagues: situations to practise", "commons.html#scenarios", "Faculty Commons", "Situations"], ["Faculty Exchange", "exchange.html", "Room", "Across colleges Proposed formats for help between colleges: a network, a help clinic, a common formative paper, a shared audit, peer review, and how to contribute."], ["A network of teachers", "exchange.html#network", "Faculty Exchange", "A network"], ["A help clinic for teaching problems", "exchange.html#clinic", "Faculty Exchange", "A help clinic teaching consultation service advice stuck problem a consultation for a teaching problem: the help clinic"], ["A common formative paper", "exchange.html#paper", "Faculty Exchange", "A common paper"], ["A shared audit", "exchange.html#audit", "Faculty Exchange", "A shared audit"], ["Peer review of teaching material", "exchange.html#peer", "Faculty Exchange", "Peer review"], ["Contribute, and be credited", "exchange.html#contribute", "Faculty Exchange", "Contribute"], ["Teacher's Academy", "academy.html", "Room", "Growing as a teacher Pathways by role, your first 100 days, twelve weeks for senior residents, your portfolio, reflection, conferences and journals, chairing, peer review, judging, scientific committees, grants and awards, and what the NMC asks of a teacher."], ["Pathways by role", "academy.html#pathways", "Teacher's Academy", "By role"], ["Your first 100 days as a teacher", "academy.html#first100", "Teacher's Academy", "First 100 days"], ["Senior residents: twelve weeks", "academy.html#senior", "Teacher's Academy", "Senior residents"], ["Your development as an educator", "academy.html#framework", "Teacher's Academy", "Framework"], ["Your teaching portfolio", "academy.html#portfolio", "Teacher's Academy", "Portfolio passport capabilities development record without certificates a development passport: your teaching portfolio"], ["Feedback on your teaching", "academy.html#feedback", "Teacher's Academy", "Feedback"], ["Reflecting on your teaching", "academy.html#reflect", "Teacher's Academy", "Reflection"], ["Conferences and journals", "academy.html#conf", "Teacher's Academy", "Conferences and journals conference abstract journal predatory reviewers revision publish word count character count abstract counter limit conference abstracts, choosing a journal, predatory journals"], ["Chairing a conference session", "academy.html#session", "Teacher's Academy", "Chairing a session chair chairing chairperson symposium conference session moderator moderate panel time chairing a symposium or a conference session situations scenarios speaker overruns silent hall panellists projector no questions chairing: situations to practise"], ["Reviewing a manuscript", "academy.html#peer", "Teacher's Academy", "Peer review peer review manuscript referee reviewer journal paper reviewing a manuscript for a journal"], ["Judging papers and posters", "academy.html#judge", "Teacher's Academy", "Judging judge judging poster award paper rubric abstract judging posters and award papers"], ["On a scientific committee", "academy.html#committee", "Teacher's Academy", "Scientific committee scientific committee abstract review symposium workshop proposal programme conflict of interest reviewer organising conference calibrate scientific committee: abstracts, symposium proposals and the programme"], ["Grants, fellowships and awards", "academy.html#apply", "Teacher's Academy", "Grants and awards grant fellowship award application cv biosketch budget nomination funding proposal interview grants, fellowships and awards"], ["Awards of the Indian Psychiatric Society", "academy.html#ips", "Teacher's Academy", "IPS awards ips awards marfatia bhagwat murugappan dube meel poster oration young psychiatrist tilak venkoba rao murthy rao poona bpss shridhar sharma teaching award zonal ancips award paper nomination jspn awards of the indian psychiatric society"], ["What the NMC asks of a teacher", "academy.html#nmc", "Teacher's Academy", "What the NMC asks promotion eligibility teq publications associate professor assistant professor guide pg teacher bcbr bcme regulations nmc 2025 senior resident indexed scopus pubmed promotion, eligibility and publications: what the nmc asks"], ["Courses, research and looking after yourself", "academy.html#develop", "Teacher's Academy", "Courses and you"], ["The Learning Faculty", "learning.html", "Room", "Keep learning A knowledge check with confidence, what I no longer teach, keeping lectures current, questions residents asked, 52 weeks."], ["Keep learning", "learning.html#cycle", "The Learning Faculty", "Keep learning"], ["A knowledge check, with confidence", "learning.html#check", "The Learning Faculty", "Knowledge check"], ["What I no longer teach", "learning.html#unlearn", "The Learning Faculty", "No longer taught academic currency half-life outdated living curriculum superseded keeping current: what i no longer teach"], ["Keeping your lectures current", "learning.html#register", "The Learning Faculty", "Lecture register"], ["From evidence to teaching", "learning.html#bridge", "The Learning Faculty", "Evidence to teaching"], ["What changed in my teaching", "learning.html#transfer", "The Learning Faculty", "What changed"], ["What did they ask me today?", "learning.html#asked", "The Learning Faculty", "What they asked"], ["The 52-week teacher", "learning.html#weeks", "The Learning Faculty", "52 weeks"], ["Intellectual challenges", "learning.html#challenge", "The Learning Faculty", "Challenges"], ["Practice Lab", "lab.html", "Room", "Practise teaching Virtual residents, dilemmas, difficult topics, one concept five ways, and how residents misunderstand."], ["Virtual residents", "lab.html#residents", "Practice Lab", "Virtual residents simulator difficult conversation resident challenges anxious conflict difficult teaching conversations to practise"], ["Educational dilemmas", "lab.html#dilemmas", "Practice Lab", "Dilemmas"], ["Teaching difficult topics", "lab.html#topics", "Practice Lab", "Difficult topics"], ["One concept, five ways", "lab.html#fiveways", "Practice Lab", "Five ways"], ["How residents misunderstand", "lab.html#misconceptions", "Practice Lab", "Misconceptions"], ["Education Research Desk", "edresearch.html", "Room", "Education research Studying your own teaching: from a problem to a question, designs, measures, whether a toolkit like this works, ethics with your own residents, a protocol, reading and writing up."], ["From good teaching to scholarship", "edresearch.html#start", "Education Research Desk", "Scholarship"], ["From a teaching problem to a question", "edresearch.html#question", "Education Research Desk", "A question"], ["Designs that fit a department", "edresearch.html#designs", "Education Research Desk", "Designs"], ["Measuring what matters", "edresearch.html#measure", "Education Research Desk", "Measures"], ["Does a toolkit like this work?", "edresearch.html#toolkit", "Education Research Desk", "Does it work?"], ["Ethics when your participants are your residents", "edresearch.html#ethics", "Education Research Desk", "Ethics"], ["A one-page protocol", "edresearch.html#protocol", "Education Research Desk", "Protocol"], ["Reading education research", "edresearch.html#read", "Education Research Desk", "Reading"], ["Writing it up", "edresearch.html#publish", "Education Research Desk", "Writing it up"], ["Questions worth studying", "edresearch.html#ideas", "Education Research Desk", "Ideas"], ["Notice board", "about.html", "Room", "About and sources What this is and is not, what changed, your data, the proposed review model and every source."], ["Chairing a session: preparation card", "tools.html#f:chairprep", "Form", "Objectives, questions for the presenter and the room, misconceptions, a closing summary. Clinical teaching"], ["Feedback on a seminar or presentation", "tools.html#f:semfb", "Form", "Structure, reasoning, evidence and time, with one strength and one change. Clinical teaching"], ["A role-play brief", "tools.html#f:rolecard", "Form", "Scenario, roles, an observer checklist and debrief questions. Clinical teaching"], ["A co-taught or multidisciplinary session", "tools.html#f:mdtsession", "Form", "Plan a session with psychologists, social workers, nurses or a patient or carer as co-teachers. Clinical teaching"], ["Peer observation of teaching", "tools.html#f:peerobs", "Form", "Two teachers watch each other teach and give developmental feedback. Your own development"], ["Supervision agreement", "tools.html#f:supagree", "Form", "One page, agreed at the start of a posting: objectives, responsibilities, escalation, feedback, records. Supervision"], ["Night-call agreement", "tools.html#f:callagree", "Form", "Who to call, when to call at once, what the resident may decide alone, and the next-day debrief. Supervision"], ["After a night on call: a short debrief", "tools.html#f:postcall", "Form", "Five minutes the next day: what went well, what to do differently, what the department should change. Supervision"], ["Posting induction pack", "tools.html#f:inductpack", "Form", "What a resident needs in the first week of a posting. Supervision"], ["Posting-end review", "tools.html#f:postend", "Form", "What was assessed, strengths, goals still open, opportunities missing, supervision needs next. Supervision"], ["Educational handover to the next supervisor", "tools.html#f:handover", "Form", "Only educational information, through your department's usual channel. Supervision"], ["Supervision audit for one month", "tools.html#f:supaudit", "Form", "A department checks its own supervision, not its residents. Supervision"], ["Request for external supervision", "tools.html#f:extsup", "Form", "A letter asking a colleague elsewhere to supervise what your department cannot. Supervision"], ["Observed clinical encounter", "tools.html#f:minicex", "Form", "A focused encounter you watched, scored 1 to 9, with feedback the same day. Similar in purpose to the mini-CEX and mini-ACE. Workplace assessment"], ["Observed full assessment", "tools.html#f:ace", "Form", "A complete new-patient assessment watched from start to end. Similar in purpose to the ACE. Workplace assessment"], ["Case-based discussion", "tools.html#f:cbd", "Form", "A structured talk about a case the resident managed: reasoning, decisions and the record. Workplace assessment"], ["Observed procedure", "tools.html#f:dops", "Form", "A procedure or task you watched, step by step, against your department's checklist. Workplace assessment"], ["Multisource feedback", "tools.html#f:msf", "Form", "A short form for nurses, psychologists, social workers and peers to rate teamwork and professionalism. Workplace assessment"], ["Review of clinical notes", "tools.html#f:docreview", "Form", "Are the notes accurate, relevant and usable by a colleague at night? Workplace assessment"], ["Assessment of a presentation", "tools.html#f:presassess", "Form", "A case or academic presentation: structure, reasoning, evidence and answering questions. Workplace assessment"], ["Assessment of a journal club", "tools.html#f:jcassess", "Form", "Critical appraisal, not summary. Workplace assessment"], ["Assessment of a resident's teaching", "tools.html#f:teachassess", "Form", "Residents teaching juniors or students. Workplace assessment"], ["Review of psychotherapy skills", "tools.html#f:therapyassess", "Form", "Used by a qualified psychotherapy supervisor, from a session record or recording with consent. Workplace assessment"], ["Review of a reflective piece", "tools.html#f:reflectreview", "Form", "Learning from experience, judged on depth, not on feelings disclosed. Workplace assessment"], ["Logbook verification", "tools.html#f:logreview", "Form", "Checking that the logbook is credible. Sign only what you saw. Workplace assessment"], ["Portfolio review", "tools.html#f:portreview", "Form", "Longitudinal development across the residency. Workplace assessment"], ["Quarterly review", "tools.html#f:qreview", "Form", "Brings the quarter's evidence together. No averaging into one score. Workplace assessment"], ["Viva assessment", "tools.html#f:vivaform", "Form", "For mock or internal vivas: the same areas and opening questions for every candidate. Examinations"], ["Marking guide for a question", "tools.html#f:markguide", "Form", "What earns each mark, so two examiners give the same mark to the same answer. Examinations"], ["Planning a mock examination", "tools.html#f:mockplan", "Form", "Cases, stations, viva panels, examiners, rooms, equipment, the timetable and feedback, on one page. Examinations"], ["Mock examination feedback", "tools.html#f:mockfb", "Form", "A written summary for each resident after a mock. Examinations"], ["Mentor matching worksheet", "tools.html#f:mentormatch", "Form", "Preferences, interests, availability and conflicts, so matches last. Mentoring"], ["First mentor meeting", "tools.html#f:firstmeet", "Form", "Within the first eight to twelve weeks of residency. Mentoring"], ["A mentoring meeting", "tools.html#f:monthagenda", "Form", "Thirty minutes: since last time, now, next. Mentoring"], ["Career planning worksheet", "tools.html#f:career", "Form", "For the resident to fill and bring to a meeting. Mentoring"], ["Mentoring boundaries checklist", "tools.html#f:bound", "Form", "A mentor is not a therapist, a disciplinary officer or an assessor. Mentoring"], ["Returning after leave", "tools.html#f:returnleave", "Form", "A plan for coming back after a long absence, without asking why. Mentoring"], ["Closing a mentoring relationship", "tools.html#f:mentclose", "Form", "At the end of residency, or when a pair changes. Mentoring"], ["Individual educational plan", "tools.html#f:iep", "Form", "A plan made with the resident: the difficulty, the support, how and when to look again. Resident development"], ["Enrichment plan", "tools.html#f:enrich", "Form", "For a resident ready for more than the minimum. Resident development"], ["Evidence across domains", "tools.html#f:evidmap", "Form", "When examination performance and clinical performance disagree, look at each domain on its own evidence. Resident development"], ["Thesis meeting record", "tools.html#f:thesismeet", "Form", "Decisions and who does what by when. No participant data. Thesis and research"], ["Review of a thesis protocol", "tools.html#f:rubprot", "Form", "A rubric for protocol presentations. Thesis and research"], ["Thesis progress review", "tools.html#f:rubprog", "Form", "A rubric for progress presentations. Thesis and research"], ["Review of a final dissertation", "tools.html#f:rubfinal", "Form", "Before submission: question, methods, interpretation, limitations, contribution. Thesis and research"], ["Is the thesis ready to be a paper?", "tools.html#f:rubms", "Form", "From dissertation to manuscript. Thesis and research"], ["Research contribution agreement", "tools.html#f:contrib", "Form", "Who does what, and who will be an author, agreed early. Thesis and research"], ["Our shared expectations", "tools.html#f:consensus", "Form", "The minimum every teacher expects, so residents are not punished for learning from different teachers. The department"], ["The department's annual learning report", "tools.html#f:annualreport", "Form", "What worked, what to improve, stop, preserve and finish. The department"], ["Department memory", "tools.html#f:deptmemory", "Form", "Where good material is kept, so it does not leave with a teacher. The department"], ["When a teacher leaves or goes on long leave", "tools.html#f:continuity", "Form", "A continuity checklist. The department"], ["An education improvement project", "tools.html#f:improve", "Form", "Problem, baseline, a small change, measure, review, refine. The department"], ["Educational opportunity map", "tools.html#f:oppmap", "Form", "What the department can and cannot offer, and the alternatives arranged. The department"], ["Academic meeting minutes", "tools.html#f:minutes", "Form", "Decisions and actions, not a transcript. The department"], ["Can residents learn without fear with me?", "tools.html#f:psychsafe", "Form", "A private reflection. There is no score. Safe learning"], ["Departmental educational charter", "tools.html#f:charter", "Form", "A short charter the department agrees, signs and reviews. Safe learning"], ["Learning from a clinical error", "tools.html#f:errdebrief", "Form", "A non-punitive educational debrief. Not a substitute for the institution's safety process. Safe learning"], ["Repairing a working relationship: a plan", "tools.html#f:repair", "Form", "For a teacher and a resident whose relationship has gone wrong. Safe learning"], ["My first 100 days as a psychiatry teacher", "tools.html#f:first100", "Form", "For new senior residents and assistant professors. Your own development"], ["My development as a psychiatry educator", "tools.html#f:framework", "Form", "Twelve domains, your own rating and one next action each. Not an assessment by anyone. Your own development"], ["Teaching portfolio entry", "tools.html#f:portfolio", "Form", "Make good teaching visible. A personal record, not an official document. Your own development"], ["The teacher's debrief", "tools.html#f:debrief", "Form", "Five minutes after a teaching moment that went badly. Your own development"], ["Noticing my reactions to a resident", "tools.html#f:ctrans", "Form", "Reflective questions. No labels, no diagnosis. Your own development"], ["Learning transfer record", "tools.html#f:transfer", "Form", "Not what you attended: what you changed, and whether it helped. Your own development"], ["What did they ask me today?", "tools.html#f:asked", "Form", "Turn questions you could not answer into your own curriculum. Your own development"], ["Evidence-to-teaching note", "tools.html#f:evnote", "Form", "Is this paper worth bringing into teaching, and how? Your own development"], ["Closing the loop on residents' feedback", "tools.html#f:feedbackclose", "Form", "After you receive feedback on your teaching. Your own development"], ["Residents' feedback to a teacher or the department", "tools.html#f:resfb", "Form", "A blank form for residents. Collect it in a way that protects them. Your own development"], ["Asking a colleague about a teaching problem", "tools.html#f:consult", "Form", "A consultation format for educational problems, not patients. Across colleges"], ["Peer review of a teaching resource", "tools.html#f:peerreview", "Form", "A brief rubric for a teaching plan, an assessment, an OSCE station or a teaching example. Across colleges"], ["Request for a guest session", "tools.html#f:guestreq", "Form", "A letter inviting a teacher from another college. Across colleges"], ["A case for a faculty help clinic", "tools.html#f:helpclinic", "Form", "An educational problem written up for discussion with other teachers. Across colleges"], ["Invitation to an external mentor", "tools.html#f:extmentor", "Form", "When the department cannot provide a mentor in the resident's area of interest. Across colleges"], ["Teaching collaboration letter", "tools.html#f:collab", "Form", "Two departments agree to share teaching. Across colleges"], ["A faculty circle meeting", "tools.html#f:circleplan", "Form", "Check-in, a teaching problem, a practice exercise and what each person will try. Colleagues"], ["Peer coaching between two colleagues", "tools.html#f:coachpair", "Form", "Agree the focus and the rules, then record what was seen and what to try. The notes belong to the teacher who was observed. Colleagues"], ["Welcoming a new colleague: the department's checklist", "tools.html#f:newcolleague", "Form", "Before they arrive, the first week and the first term. The new colleague's own list is in the Teacher's Academy. Colleagues"], ["Preparing to talk with a colleague", "tools.html#f:colconcern", "Form", "What you saw, what you will say, what you hope for, and when you will go further. Nothing here is kept. Colleagues"], ["When teachers disagree: what residents will hear", "tools.html#f:teachdisagree", "Form", "Settle it between teachers, then agree one message for residents and who gives it. Colleagues"], ["Making work here more sustainable: a department conversation", "tools.html#f:deptwell", "Form", "What drains us, what already helps and one change for this term. It is about how work is organised, not anyone's health. Colleagues"], ["Designing or reviewing a fellowship", "tools.html#f:fellowdesign", "Form", "Twelve questions for a DM course or a fellowship, to design it, or to review it each year with the fellows. Fellows and DM residents"], ["Supervision agreement with a fellow", "tools.html#f:fellowagree", "Form", "What the fellow decides alone, discusses first and always calls about; supervising residents; how you meet and give each other feedback. Fellows and DM residents"], ["Observing a fellow supervise", "tools.html#f:supobs", "Form", "Feedback on the supervision itself, not on the case. Fellows and DM residents"], ["Termly review of a fellow", "tools.html#f:fellowreview", "Form", "Evidence, progress against the programme's outcomes, teaching and supervising, research, workload and next steps. It does not declare anyone competent. Fellows and DM residents"], ["Building a service where there is none: a first-year plan", "tools.html#f:servicestart", "Form", "For a fellow about to leave, or a new specialist anywhere: what exists, the first clinic, referrals, teaching others, counting, and asking for more. Fellows and DM residents"], ["From a teaching problem to a research question", "tools.html#f:edq", "Form", "The problem, the learners, what you will change or study, the comparison, the outcome and its level, and whether it can be done. Education research"], ["One-page education research protocol", "tools.html#f:edprotocol", "Form", "Title, background, question, design, participants, what is done, outcomes, numbers, analysis, ethics, timeline, team and where it will go. Education research"], ["Ethics checklist: research with your own residents", "tools.html#f:edethics", "Form", "Power and consent, anonymity, routine data, recordings, review and reporting. Education research"], ["Quick appraisal of an education paper", "tools.html#f:edappraise", "Form", "Ten questions for any education study, before you change your teaching because of it. Education research"], ["Checking a questionnaire before you use it", "tools.html#f:edsurvey", "Form", "Seven design steps and five sources of validity evidence, as a checklist, with translation. Education research"], ["A teaching plan for a busy OPD day", "tools.html#f:opdplan", "Form", "Five minutes before, a little during and ten minutes after. Clinical teaching"], ["Supervising across languages: a plan for one resident", "tools.html#f:langplan", "Form", "Languages, key phrases, help in the first months, interpreting, questions never left to family, fair assessment and learning. Clinical teaching"], ["Our department's position on artificial intelligence", "tools.html#f:aipolicy", "Form", "What is never done, what is allowed, what must be disclosed and when it is reviewed. The department"], ["OSLER-style mark sheet for a psychiatry long case", "tools.html#f:oslermark", "Form", "Ten items adapted for psychiatry from the OSLER: four on the history, three on the mental state, three on investigations, management and judgement. Examinations"], ["An OSPE station", "tools.html#f:ospestation", "Form", "A station without a patient: the task, the materials, the answer key, the marks and who checked them. Examinations"], ["Examiner's checklist", "tools.html#f:examprep", "Form", "Interests to declare, and what to check before, during and after an examination. Examinations"], ["Organising the examination: the convenor's checklist", "tools.html#f:examorg", "Form", "Who does what, from ten weeks before to the debrief, with a plan for when something goes wrong. Examinations"], ["Co-guide's agreement", "tools.html#f:coguide", "Form", "What the guide and the co-guide each do, how drafts move, how disagreements are settled, authorship and what the co-guide signs. Thesis and research"], ["Observed interview: feedback sheet", "tools.html#f:obsint", "Form", "One real interview, watched. Three areas, what went well, two things to work on. Workplace assessment"], ["After a serious incident: our department's plan", "tools.html#f:postplan", "Form", "Who speaks to the resident, who checks, who covers, and when the review is held. Written before it is needed. Safe learning"], ["Case review: thinking and systems", "tools.html#f:casereview", "Form", "One page for a review meeting that asks what the case can teach. Safe learning"], ["Induction: our department's first 30 days", "tools.html#f:inductkit", "Form", "What every new resident gets on day 1, in week 1 and by day 30, and what a late joiner gets. The department"], ["What went well: a note", "tools.html#f:excnote", "Form", "Two lines when a colleague does something well, so that the department can learn from it. The department"], ["Evidence folder: what we keep, and where", "tools.html#f:evidence", "Form", "A termly check of the records a department is commonly asked to show. The department"], ["My first audit: one page", "tools.html#f:auditplan", "Form", "A standard, a small sample, what you found, what changed and when you look again. Across colleges"], ["After a month of use: what helped", "tools.html#f:pilotfb", "Form", "Two minutes, for someone who has used the toolkit for a month in a department that is trying it. Across colleges"], ["A learning goal: observe, practise, observe again", "tools.html#f:lgoal", "Form", "One thing seen, one goal, the practice agreed and the date to look again. Workplace assessment"], ["Senior resident: twelve weeks from resident to teacher", "tools.html#f:srpath", "Form", "Tick each week as you do it, and note three check-ins with a teacher. Your own development"], ["Feedback from residents: our arrangements", "tools.html#f:upward", "Form", "Who collects it, who sees it, the smallest group reported, and how the department replies. The department"], ["You said, we did: a reply to residents", "tools.html#f:yousaid", "Form", "One page that tells residents what was heard, what will change and what cannot. The department"], ["A small teaching experiment", "tools.html#f:teachexp", "Form", "One thing about your own teaching, one change, and what you saw. Nothing about any resident is recorded. Your own development"], ["Resident on district posting: the weekly call", "tools.html#f:drpcall", "Form", "Fifteen minutes a week with a resident who is posted away from the department. Clinical supervision"], ["A reference letter that says something", "tools.html#f:refletter", "Form", "Notes for a letter about a resident: what you saw, for how long, and what you cannot say. Mentoring"], ["Conference plan", "tools.html#f:confplan", "Form", "What you will submit, what the organisers ask for, and what you mean to learn. Academic practice"], ["Choosing a journal", "tools.html#f:journalpick", "Form", "Three candidate journals, the one you choose, and the checks before you submit. Academic practice"], ["Answering reviewers", "tools.html#f:revresp", "Form", "Each comment, what you changed, and where. Academic practice"], ["Reviewing a manuscript", "tools.html#f:peerrev", "Form", "A worksheet for a peer review. Nothing is kept, and nothing from the manuscript should be typed here beyond your own notes. Academic practice"], ["Judging a paper or poster", "tools.html#f:judging", "Form", "One entry, five ratings and a note. Nothing is kept: the organisers' own system holds the record. Academic practice"], ["Is this opportunity for me?", "tools.html#f:oppfit", "Form", "A fellowship, an award, a grant or a course: what it asks, what it gives, and whether it fits where you are going. Academic practice"], ["One application: the plan", "tools.html#f:applplan", "Form", "Every document, who provides it, and a date for each, counted back from the deadline. Academic practice"], ["An academic CV: what goes where", "tools.html#f:cvcheck", "Form", "The sections a reader looks for, in the order they look, and a check before it goes out. Academic practice"], ["An interview: five answers to prepare", "tools.html#f:intprep", "Form", "For a senior resident post, a fellowship or a faculty post. Write the answers, then say them aloud. Academic practice"], ["Reviewing a conference abstract", "tools.html#f:absrev", "Form", "One abstract, five ratings and a recommendation. Nothing is kept: the organisers' system holds the record. Academic practice"], ["Reviewing a symposium or workshop proposal", "tools.html#f:symprev", "Form", "Does the session hang together, and will the audience leave able to do or decide something? Academic practice"], ["Before I review or judge: conflicts of interest", "tools.html#f:coicheck", "Form", "Seven questions to ask yourself before you open the abstracts. Academic practice"], ["Scientific programme: the blueprint", "tools.html#f:progblue", "Form", "What the meeting is for, who it is for, and how the hours are shared, before any speaker is invited. Academic practice"], ["A first grant: the proposal on one page", "tools.html#f:grant1", "Form", "Ten boxes to fill before you open the funder's form. Academic practice"], ["My promotion file", "tools.html#f:promofile", "Form", "Years in post, publications with their indexing checked, courses completed, and the papers to keep. Your own development"], ["Reviewer's route", "review.html", "Tool", "For reviewers of this draft: a verdict and a comment for each section, sent back as one file. Across colleges"], ["Back up or restore your data", "about.html#data", "About", "backup restore erase data"], ["Sources", "about.html#sources", "About", "references sources nmc pgmer ips itop"], ["What the papers say: the 65 papers behind the notes in the rooms", "about.html#evidence", "About", "evidence papers references research literature studies citation journal what the papers say"], ["Find the fault: twelve chatbot answers, each with one error", "department.html?at=dr-fault#ai", "Tool", "ai chatbot artificial intelligence fabricated invented reference statistics exercise teaching hour find the fault"], ["Heard, not yet read: claims parked until the source is read", "learning.html?at=dr-heard#bridge", "Tool", "conference claim heard podcast social media evidence hold verify source"], ["Show me around: a tour in five stops", "index.html?tour=1", "Tool", "tour show me around new here first visit how to use guide help start"], ["The 45-second film: what this toolkit is", "index.html?film=1", "Film", "film video teaser watch introduction launch what is this minute"], ["How to fill the two-minute feedback card: a 20-second film", "assessment.html?how=form#observe", "Film", "film video how to feedback form card two minute observe fill"], ["How to keep a backup: a 20-second film", "about.html?how=backup#data", "Film", "film video how to backup back up save restore new phone move device copy"]];/* /GEN:STATIC */
+  /* GEN:STATIC */var STATIC = [["Tools desk", "tools.html", "Room", "All tools Every form, letter and builder in one searchable place, with the tasks that save most time."], ["Teaching Studio", "teaching.html", "Room", "Teaching Plan a session, teach on the ward and in a crowded OPD, teach across languages, chair and moderate seminars, journal clubs and case conferences, find free material, use the time you have, send residents an exercise, watch yourself teach, and rehearse."], ["Plan a session in five minutes", "teaching.html#build", "Teaching Studio", "Plan a session"], ["How much time do you have?", "teaching.html#time", "Teaching Studio", "How much time?"], ["Teaching on the ward and in the OPD", "teaching.html#ward", "Teaching Studio", "Ward and OPD"], ["Teaching in a crowded OPD", "teaching.html#opd", "Teaching Studio", "A busy OPD teach crowded busy outpatient teaching in a crowded opd"], ["Teaching across languages", "teaching.html#language", "Teaching Studio", "Languages"], ["Chairing and moderating", "teaching.html#chair", "Teaching Studio", "Chairing and moderating"], ["Session kits", "teaching.html#teach", "Teaching Studio", "Session kits"], ["Send an exercise to residents", "teaching.html#send", "Teaching Studio", "Send an exercise assign assignment homework link qr code share exercise before class flipped pre-reading set several exercises one link playlist send residents a link or a qr code for an exercise"], ["Open shelf", "teaching.html#shelf", "Teaching Studio", "Open shelf"], ["Beyond the slides", "teaching.html#methods", "Teaching Studio", "Beyond the slides"], ["One session, eight uses", "teaching.html#reuse", "Teaching Studio", "One session, eight uses"], ["Teaching with others", "teaching.html#mdt", "Teaching Studio", "Teaching with others"], ["Rehearse an explanation", "teaching.html#rehearse", "Teaching Studio", "Rehearse"], ["Watch yourself teach", "teaching.html#watch", "Teaching Studio", "Watch yourself teach talk time talking timer observe my teaching transcript wait time self review video watched how much do i talk? talk time in a session"], ["Supervision Room", "supervision.html", "Room", "Supervision Agreements, what residents may do alone, the weekly hour, night calls, handover between postings and the passport."], ["Start each posting with an agreement", "supervision.html#agreement", "Supervision Room", "Agreement"], ["What residents may do alone", "supervision.html#matrix", "Supervision Room", "What residents may do alone"], ["Supervising day to day", "supervision.html#log", "Supervision Room", "Day to day"], ["When a resident calls you", "supervision.html#calls", "Supervision Room", "Night calls"], ["The department WhatsApp group", "supervision.html#chat", "Supervision Room", "WhatsApp group whatsapp telegram messaging chat group confidentiality photos question of the day whatsapp, telegram and messaging groups"], ["Handover between postings", "supervision.html#handover", "Supervision Room", "Handover"], ["A resident on district posting", "supervision.html#district", "Supervision Room", "District posting district residency drp posting away remote distance call a resident away on the district residency posting"], ["Reviewing a resident's competency passport", "supervision.html#passport", "Supervision Room", "The passport opportunity ledger assurance gap exposure missing opportunities a resident has not had"], ["Psychotherapy supervision", "therapy.html", "Room", "Psychotherapy Setting up, micro-skills, a fictional transcript, alliance and ruptures, a case discussion group, and the limits of your own training."], ["Setting up psychotherapy supervision", "therapy.html#start", "Psychotherapy supervision", "Setting up"], ["Teaching therapeutic micro-skills", "therapy.html#skills", "Psychotherapy supervision", "Micro-skills"], ["Reading a session together", "therapy.html#transcript", "Psychotherapy supervision", "A session together"], ["The alliance, ruptures and reactions", "therapy.html#alliance", "Psychotherapy supervision", "Alliance and ruptures"], ["A case discussion group", "therapy.html#group", "Psychotherapy supervision", "A case group"], ["The limits of your own training", "therapy.html#limits", "Psychotherapy supervision", "Your limits"], ["Learning to supervise", "therapy.html#supervisors", "Psychotherapy supervision", "Learning to supervise"], ["Assessment Lab", "assessment.html", "Room", "Workplace assessment Thirteen methods compared, observation forms, three observed interviews a year, calibrating your ratings, feedback that helps, a written learning goal and the quarterly review."], ["Thirteen ways to assess in the workplace", "assessment.html#methods", "Assessment Lab", "Thirteen methods"], ["Observe and give feedback", "assessment.html#observe", "Assessment Lab", "Observe"], ["Calibrate your ratings", "assessment.html#calibrate", "Assessment Lab", "Calibrate"], ["Feedback that helps", "assessment.html#feedback", "Assessment Lab", "Feedback give better feedback giving better feedback"], ["The quarterly review", "assessment.html#review", "Assessment Lab", "Quarterly review"], ["From what you notice to what the resident practises", "assessment.html#loop", "Assessment Lab", "The learning loop prescription pad intervention library difficulty practice bridge an educational prescription: from what you notice to what the resident practises"], ["Examiner's Room", "exams.html", "Room", "Examinations Blueprints, better questions, OSCE, OSLER and OSPE, calibration, mock examinations, being an examiner, organising the examination and item analysis."], ["Blueprint a paper", "exams.html#blueprint", "Examiner's Room", "Blueprint"], ["Better questions", "exams.html#questions", "Examiner's Room", "Better questions"], ["OSCE stations", "exams.html#osce", "Examiner's Room", "OSCE stations"], ["The structured long case (OSLER)", "exams.html#osler", "Examiner's Room", "OSLER"], ["Stations without a patient (OSPE)", "exams.html#ospe", "Examiner's Room", "OSPE"], ["Examiner calibration", "exams.html#calibrate", "Examiner's Room", "Calibration"], ["Mock examinations", "exams.html#mock", "Examiner's Room", "Mock examinations"], ["When you are an examiner", "exams.html#examiner", "Examiner's Room", "Being an examiner examine candidate examiner viva examining a candidate"], ["Organising the examination", "exams.html#organise", "Examiner's Room", "Organising"], ["After the examination", "exams.html#analysis", "Examiner's Room", "After the examination"], ["Mentoring Room", "mentoring.html", "Room", "Mentoring Starting well, three years of meetings, matching, conversations to practise, private notes, groups, coaching in four meetings and boundaries."], ["Starting mentoring well", "mentoring.html#start", "Mentoring Room", "Starting well"], ["Three years of meetings", "mentoring.html#plan", "Mentoring Room", "Three years"], ["Matching mentors and residents", "mentoring.html#match", "Mentoring Room", "Matching"], ["Conversations to practise", "mentoring.html#scenarios", "Mentoring Room", "Conversations"], ["Mentor's notes", "mentoring.html#notes", "Mentoring Room", "Notes"], ["Reference letters", "mentoring.html#letter", "Mentoring Room", "Reference letters recommendation reference letter testimonial lor letter of recommendation"], ["Peer and group mentoring", "mentoring.html#groups", "Mentoring Room", "Groups and peers"], ["Coaching in four meetings", "mentoring.html#coach", "Mentoring Room", "Coaching"], ["Boundaries and confidentiality", "mentoring.html#boundaries", "Mentoring Room", "Boundaries"], ["Resident Development", "development.html", "Room", "Each resident When progress stalls, educational plans, stretching a resident who is ready, calibrated confidence and mixed results."], ["When progress stalls", "development.html#stalls", "Resident Development", "When progress stalls rescue recovery behind struggling catch up when a resident has fallen behind resident progressing progress stuck slow a resident who is not progressing"], ["Educational plans", "development.html#plan", "Resident Development", "Educational plans"], ["Stretching a resident who is ready for more", "development.html#stretch", "Resident Development", "Ready for more"], ["When confidence and ability differ", "development.html#confidence", "Resident Development", "Confidence and ability"], ["When examination and clinical performance differ", "development.html#discordant", "Resident Development", "Mixed results"], ["Research Guides' Desk", "research.html", "Room", "Thesis and research Your first thesis student, being a co-guide, every stage, meeting agendas, ten problems worked through, integrity and four rubrics."], ["Your first thesis student", "research.html#first", "Research Guides' Desk", "Your first student"], ["When you are the co-guide", "research.html#coguide", "Research Guides' Desk", "Co-guide"], ["What to check at each stage", "research.html#stages", "Research Guides' Desk", "Each stage"], ["Thesis meetings", "research.html#meeting", "Research Guides' Desk", "Meetings"], ["Ten problems, worked through", "research.html#trouble", "Research Guides' Desk", "Ten problems"], ["How much should a guide do?", "research.html#howmuch", "Research Guides' Desk", "How much to do"], ["Research integrity and the responsible use of AI", "research.html#integrity", "Research Guides' Desk", "Integrity and AI"], ["Four rubrics", "research.html#review", "Research Guides' Desk", "Rubrics"], ["Fellows' Room", "fellows.html", "Room", "DM residents and fellows Supervising DM residents and post-doctoral fellows: designing a fellowship, a near-colleague, the fellow as supervisor, assessment, research and after."], ["Who fellows are, and what is different", "fellows.html#who", "Fellows' Room", "Who fellows are"], ["Designing or reviewing a fellowship", "fellows.html#design", "Fellows' Room", "Design a fellowship"], ["Supervising a near-colleague", "fellows.html#supervise", "Fellows' Room", "A near-colleague"], ["The fellow as supervisor", "fellows.html#layered", "Fellows' Room", "Fellow as supervisor"], ["Assessing fellows", "fellows.html#assess", "Fellows' Room", "Assessment"], ["Research in a short fellowship", "fellows.html#research", "Fellows' Room", "Research"], ["After the fellowship", "fellows.html#after", "Fellows' Room", "After the fellowship"], ["Fellows: situations to practise", "fellows.html#scenarios", "Fellows' Room", "Situations"], ["Department Builder", "department.html", "Room", "The department An annual programme, induction, small departments, workload, lost teaching, memory, an evidence folder, meeting packs, shared expectations, improvement, feedback from residents and a position on AI."], ["An academic programme for the year", "department.html#programme", "Department Builder", "The year's programme"], ["Induction: the first 30 days", "department.html#induction", "Department Builder", "Induction"], ["Teaching with few resources", "department.html#resources", "Department Builder", "Few resources"], ["Who carries the teaching?", "department.html#workload", "Department Builder", "Workload capacity sustainability calculator time teachers enough can we deliver this programme? workload"], ["Duty roster check", "department.html#duty", "Department Builder", "Duty roster check duty hours roster rota nights weekend fair equity weekly off 74 are nights and weekends shared fairly?"], ["The education lost register", "department.html#lost", "Department Builder", "Lost teaching cancelled class alternative missed session make up when a class is cancelled: the education lost register"], ["The department's memory", "department.html#memory", "Department Builder", "Memory"], ["Evidence folder", "department.html#evidence", "Department Builder", "Evidence folder"], ["Meeting packs and the action register", "department.html#meetings", "Department Builder", "Meetings"], ["When teachers disagree", "department.html#consensus", "Department Builder", "When teachers disagree"], ["Small improvements", "department.html#improve", "Department Builder", "Improvements"], ["Feedback from residents", "department.html#upward", "Department Builder", "Feedback from residents"], ["Artificial intelligence: agreeing what is acceptable", "department.html#ai", "Department Builder", "AI"], ["Department self-check", "department.html#check", "Department Builder", "Self-check"], ["Safe Learning", "safe.html", "Room", "Dignity and safety A private self-check, the hidden curriculum, a resident in distress, learning from errors, after a serious incident, case review, repair, equity and a charter."], ["Can residents learn without fear with me?", "safe.html#selfcheck", "Safe Learning", "Self-check"], ["The hidden curriculum", "safe.html#hidden", "Safe Learning", "Hidden curriculum"], ["A resident in distress", "safe.html#distress", "Safe Learning", "A resident in distress"], ["Learning from a clinical error", "safe.html#errors", "Safe Learning", "Learning from errors"], ["After a serious incident", "safe.html#after", "Safe Learning", "After a serious incident"], ["A case review meeting", "safe.html#review", "Safe Learning", "Case review"], ["Repairing a working relationship", "safe.html#repair", "Safe Learning", "Repair"], ["Who gets which opportunities?", "safe.html#equity", "Safe Learning", "Equity invisible resident quiet overlooked attention distribution fairness who have we missed? who gets which opportunities"], ["A departmental educational charter", "safe.html#charter", "Safe Learning", "Charter"], ["Faculty Commons", "commons.html", "Room", "Colleagues Teachers helping teachers: a faculty circle, peer coaching, a new colleague, the only teacher, a colleague in difficulty, disagreement and looking after yourselves."], ["A faculty circle", "commons.html#circle", "Faculty Commons", "A faculty circle"], ["Peer coaching between colleagues", "commons.html#coach", "Faculty Commons", "Peer coaching"], ["When a new colleague joins", "commons.html#newcol", "Faculty Commons", "A new colleague"], ["If you are the only one", "commons.html#solo", "Faculty Commons", "The only one only faculty member available alone single teacher the only faculty member available"], ["A colleague you are worried about", "commons.html#concern", "Faculty Commons", "A colleague in difficulty"], ["When teachers disagree", "commons.html#disagree", "Faculty Commons", "Disagreement"], ["Looking after yourselves", "commons.html#wellbeing", "Faculty Commons", "Looking after yourselves"], ["Colleagues: situations to practise", "commons.html#scenarios", "Faculty Commons", "Situations"], ["Faculty Exchange", "exchange.html", "Room", "Across colleges Proposed formats for help between colleges: a network, a help clinic, a common formative paper, a shared audit, peer review, and how to contribute."], ["A network of teachers", "exchange.html#network", "Faculty Exchange", "A network"], ["A help clinic for teaching problems", "exchange.html#clinic", "Faculty Exchange", "A help clinic teaching consultation service advice stuck problem a consultation for a teaching problem: the help clinic"], ["A common formative paper", "exchange.html#paper", "Faculty Exchange", "A common paper"], ["A shared audit", "exchange.html#audit", "Faculty Exchange", "A shared audit"], ["Peer review of teaching material", "exchange.html#peer", "Faculty Exchange", "Peer review"], ["Contribute, and be credited", "exchange.html#contribute", "Faculty Exchange", "Contribute"], ["Teacher's Academy", "academy.html", "Room", "Growing as a teacher Pathways by role, your first 100 days, twelve weeks for senior residents, your portfolio, reflection, conferences and journals, chairing, peer review, judging, scientific committees, grants and awards, and what the NMC asks of a teacher."], ["Pathways by role", "academy.html#pathways", "Teacher's Academy", "By role"], ["Your first 100 days as a teacher", "academy.html#first100", "Teacher's Academy", "First 100 days"], ["Senior residents: twelve weeks", "academy.html#senior", "Teacher's Academy", "Senior residents"], ["Your development as an educator", "academy.html#framework", "Teacher's Academy", "Framework"], ["Your teaching portfolio", "academy.html#portfolio", "Teacher's Academy", "Portfolio passport capabilities development record without certificates a development passport: your teaching portfolio"], ["Feedback on your teaching", "academy.html#feedback", "Teacher's Academy", "Feedback"], ["Reflecting on your teaching", "academy.html#reflect", "Teacher's Academy", "Reflection"], ["Conferences and journals", "academy.html#conf", "Teacher's Academy", "Conferences and journals conference abstract journal predatory reviewers revision publish word count character count abstract counter limit conference abstracts, choosing a journal, predatory journals"], ["Chairing a conference session", "academy.html#session", "Teacher's Academy", "Chairing a session chair chairing chairperson symposium conference session moderator moderate panel time chairing a symposium or a conference session situations scenarios speaker overruns silent hall panellists projector no questions chairing: situations to practise"], ["Reviewing a manuscript", "academy.html#peer", "Teacher's Academy", "Peer review peer review manuscript referee reviewer journal paper reviewing a manuscript for a journal"], ["Judging papers and posters", "academy.html#judge", "Teacher's Academy", "Judging judge judging poster award paper rubric abstract judging posters and award papers"], ["On a scientific committee", "academy.html#committee", "Teacher's Academy", "Scientific committee scientific committee abstract review symposium workshop proposal programme conflict of interest reviewer organising conference calibrate scientific committee: abstracts, symposium proposals and the programme"], ["Grants, fellowships and awards", "academy.html#apply", "Teacher's Academy", "Grants and awards grant fellowship award application cv biosketch budget nomination funding proposal interview grants, fellowships and awards"], ["Awards of the Indian Psychiatric Society", "academy.html#ips", "Teacher's Academy", "IPS awards ips awards marfatia bhagwat murugappan dube meel poster oration young psychiatrist tilak venkoba rao murthy rao poona bpss shridhar sharma teaching award zonal ancips award paper nomination jspn awards of the indian psychiatric society"], ["What the NMC asks of a teacher", "academy.html#nmc", "Teacher's Academy", "What the NMC asks promotion eligibility teq publications associate professor assistant professor guide pg teacher bcbr bcme regulations nmc 2025 senior resident indexed scopus pubmed promotion, eligibility and publications: what the nmc asks"], ["Courses, research and looking after yourself", "academy.html#develop", "Teacher's Academy", "Courses and you"], ["The Learning Faculty", "learning.html", "Room", "Keep learning A knowledge check with confidence, what I no longer teach, keeping lectures current, questions residents asked, 52 weeks."], ["Keep learning", "learning.html#cycle", "The Learning Faculty", "Keep learning"], ["A knowledge check, with confidence", "learning.html#check", "The Learning Faculty", "Knowledge check"], ["What I no longer teach", "learning.html#unlearn", "The Learning Faculty", "No longer taught academic currency half-life outdated living curriculum superseded keeping current: what i no longer teach"], ["Keeping your lectures current", "learning.html#register", "The Learning Faculty", "Lecture register"], ["From evidence to teaching", "learning.html#bridge", "The Learning Faculty", "Evidence to teaching"], ["What changed in my teaching", "learning.html#transfer", "The Learning Faculty", "What changed"], ["What did they ask me today?", "learning.html#asked", "The Learning Faculty", "What they asked"], ["The 52-week teacher", "learning.html#weeks", "The Learning Faculty", "52 weeks"], ["Intellectual challenges", "learning.html#challenge", "The Learning Faculty", "Challenges"], ["Practice Lab", "lab.html", "Room", "Practise teaching Virtual residents, dilemmas, difficult topics, one concept five ways, and how residents misunderstand."], ["Virtual residents", "lab.html#residents", "Practice Lab", "Virtual residents simulator difficult conversation resident challenges anxious conflict difficult teaching conversations to practise"], ["Educational dilemmas", "lab.html#dilemmas", "Practice Lab", "Dilemmas"], ["Teaching difficult topics", "lab.html#topics", "Practice Lab", "Difficult topics"], ["One concept, five ways", "lab.html#fiveways", "Practice Lab", "Five ways"], ["How residents misunderstand", "lab.html#misconceptions", "Practice Lab", "Misconceptions"], ["Education Research Desk", "edresearch.html", "Room", "Education research Studying your own teaching: from a problem to a question, designs, measures, whether a toolkit like this works, ethics with your own residents, a protocol, reading and writing up."], ["From good teaching to scholarship", "edresearch.html#start", "Education Research Desk", "Scholarship"], ["From a teaching problem to a question", "edresearch.html#question", "Education Research Desk", "A question"], ["Designs that fit a department", "edresearch.html#designs", "Education Research Desk", "Designs"], ["Measuring what matters", "edresearch.html#measure", "Education Research Desk", "Measures"], ["Does a toolkit like this work?", "edresearch.html#toolkit", "Education Research Desk", "Does it work?"], ["Ethics when your participants are your residents", "edresearch.html#ethics", "Education Research Desk", "Ethics"], ["A one-page protocol", "edresearch.html#protocol", "Education Research Desk", "Protocol"], ["Reading education research", "edresearch.html#read", "Education Research Desk", "Reading"], ["Writing it up", "edresearch.html#publish", "Education Research Desk", "Writing it up"], ["Questions worth studying", "edresearch.html#ideas", "Education Research Desk", "Ideas"], ["Notice board", "about.html", "Room", "About and sources What this is and is not, what changed, your data, the proposed review model and every source."], ["Chairing a session: preparation card", "tools.html#f:chairprep", "Form", "Objectives, questions for the presenter and the room, misconceptions, a closing summary. Clinical teaching"], ["Feedback on a seminar or presentation", "tools.html#f:semfb", "Form", "Structure, reasoning, evidence and time, with one strength and one change. Clinical teaching"], ["A role-play brief", "tools.html#f:rolecard", "Form", "Scenario, roles, an observer checklist and debrief questions. Clinical teaching"], ["A co-taught or multidisciplinary session", "tools.html#f:mdtsession", "Form", "Plan a session with psychologists, social workers, nurses or a patient or carer as co-teachers. Clinical teaching"], ["Peer observation of teaching", "tools.html#f:peerobs", "Form", "Two teachers watch each other teach and give developmental feedback. Your own development"], ["Supervision agreement", "tools.html#f:supagree", "Form", "One page, agreed at the start of a posting: objectives, responsibilities, escalation, feedback, records. Supervision"], ["Night-call agreement", "tools.html#f:callagree", "Form", "Who to call, when to call at once, what the resident may decide alone, and the next-day debrief. Supervision"], ["After a night on call: a short debrief", "tools.html#f:postcall", "Form", "Five minutes the next day: what went well, what to do differently, what the department should change. Supervision"], ["Posting induction pack", "tools.html#f:inductpack", "Form", "What a resident needs in the first week of a posting. Supervision"], ["Posting-end review", "tools.html#f:postend", "Form", "What was assessed, strengths, goals still open, opportunities missing, supervision needs next. Supervision"], ["Educational handover to the next supervisor", "tools.html#f:handover", "Form", "Only educational information, through your department's usual channel. Supervision"], ["Supervision audit for one month", "tools.html#f:supaudit", "Form", "A department checks its own supervision, not its residents. Supervision"], ["Request for external supervision", "tools.html#f:extsup", "Form", "A letter asking a colleague elsewhere to supervise what your department cannot. Supervision"], ["Observed clinical encounter", "tools.html#f:minicex", "Form", "A focused encounter you watched, scored 1 to 9, with feedback the same day. Similar in purpose to the mini-CEX and mini-ACE. Workplace assessment"], ["Observed full assessment", "tools.html#f:ace", "Form", "A complete new-patient assessment watched from start to end. Similar in purpose to the ACE. Workplace assessment"], ["Case-based discussion", "tools.html#f:cbd", "Form", "A structured talk about a case the resident managed: reasoning, decisions and the record. Workplace assessment"], ["Observed procedure", "tools.html#f:dops", "Form", "A procedure or task you watched, step by step, against your department's checklist. Workplace assessment"], ["Multisource feedback", "tools.html#f:msf", "Form", "A short form for nurses, psychologists, social workers and peers to rate teamwork and professionalism. Workplace assessment"], ["Review of clinical notes", "tools.html#f:docreview", "Form", "Are the notes accurate, relevant and usable by a colleague at night? Workplace assessment"], ["Assessment of a presentation", "tools.html#f:presassess", "Form", "A case or academic presentation: structure, reasoning, evidence and answering questions. Workplace assessment"], ["Assessment of a journal club", "tools.html#f:jcassess", "Form", "Critical appraisal, not summary. Workplace assessment"], ["Assessment of a resident's teaching", "tools.html#f:teachassess", "Form", "Residents teaching juniors or students. Workplace assessment"], ["Review of psychotherapy skills", "tools.html#f:therapyassess", "Form", "Used by a qualified psychotherapy supervisor, from a session record or recording with consent. Workplace assessment"], ["Review of a reflective piece", "tools.html#f:reflectreview", "Form", "Learning from experience, judged on depth, not on feelings disclosed. Workplace assessment"], ["Logbook verification", "tools.html#f:logreview", "Form", "Checking that the logbook is credible. Sign only what you saw. Workplace assessment"], ["Portfolio review", "tools.html#f:portreview", "Form", "Longitudinal development across the residency. Workplace assessment"], ["Quarterly review", "tools.html#f:qreview", "Form", "Brings the quarter's evidence together. No averaging into one score. Workplace assessment"], ["Viva assessment", "tools.html#f:vivaform", "Form", "For mock or internal vivas: the same areas and opening questions for every candidate. Examinations"], ["Marking guide for a question", "tools.html#f:markguide", "Form", "What earns each mark, so two examiners give the same mark to the same answer. Examinations"], ["Planning a mock examination", "tools.html#f:mockplan", "Form", "Cases, stations, viva panels, examiners, rooms, equipment, the timetable and feedback, on one page. Examinations"], ["Mock examination feedback", "tools.html#f:mockfb", "Form", "A written summary for each resident after a mock. Examinations"], ["Mentor matching worksheet", "tools.html#f:mentormatch", "Form", "Preferences, interests, availability and conflicts, so matches last. Mentoring"], ["First mentor meeting", "tools.html#f:firstmeet", "Form", "Within the first eight to twelve weeks of residency. Mentoring"], ["A mentoring meeting", "tools.html#f:monthagenda", "Form", "Thirty minutes: since last time, now, next. Mentoring"], ["Career planning worksheet", "tools.html#f:career", "Form", "For the resident to fill and bring to a meeting. Mentoring"], ["Mentoring boundaries checklist", "tools.html#f:bound", "Form", "A mentor is not a therapist, a disciplinary officer or an assessor. Mentoring"], ["Returning after leave", "tools.html#f:returnleave", "Form", "A plan for coming back after a long absence, without asking why. Mentoring"], ["Closing a mentoring relationship", "tools.html#f:mentclose", "Form", "At the end of residency, or when a pair changes. Mentoring"], ["Individual educational plan", "tools.html#f:iep", "Form", "A plan made with the resident: the difficulty, the support, how and when to look again. Resident development"], ["Enrichment plan", "tools.html#f:enrich", "Form", "For a resident ready for more than the minimum. Resident development"], ["Evidence across domains", "tools.html#f:evidmap", "Form", "When examination performance and clinical performance disagree, look at each domain on its own evidence. Resident development"], ["Thesis meeting record", "tools.html#f:thesismeet", "Form", "Decisions and who does what by when. No participant data. Thesis and research"], ["Review of a thesis protocol", "tools.html#f:rubprot", "Form", "A rubric for protocol presentations. Thesis and research"], ["Thesis progress review", "tools.html#f:rubprog", "Form", "A rubric for progress presentations. Thesis and research"], ["Review of a final dissertation", "tools.html#f:rubfinal", "Form", "Before submission: question, methods, interpretation, limitations, contribution. Thesis and research"], ["Is the thesis ready to be a paper?", "tools.html#f:rubms", "Form", "From dissertation to manuscript. Thesis and research"], ["Research contribution agreement", "tools.html#f:contrib", "Form", "Who does what, and who will be an author, agreed early. Thesis and research"], ["Our shared expectations", "tools.html#f:consensus", "Form", "The minimum every teacher expects, so residents are not punished for learning from different teachers. The department"], ["The department's annual learning report", "tools.html#f:annualreport", "Form", "What worked, what to improve, stop, preserve and finish. The department"], ["Department memory", "tools.html#f:deptmemory", "Form", "Where good material is kept, so it does not leave with a teacher. The department"], ["When a teacher leaves or goes on long leave", "tools.html#f:continuity", "Form", "A continuity checklist. The department"], ["An education improvement project", "tools.html#f:improve", "Form", "Problem, baseline, a small change, measure, review, refine. The department"], ["Educational opportunity map", "tools.html#f:oppmap", "Form", "What the department can and cannot offer, and the alternatives arranged. The department"], ["Academic meeting minutes", "tools.html#f:minutes", "Form", "Decisions and actions, not a transcript. The department"], ["Can residents learn without fear with me?", "tools.html#f:psychsafe", "Form", "A private reflection. There is no score. Safe learning"], ["Departmental educational charter", "tools.html#f:charter", "Form", "A short charter the department agrees, signs and reviews. Safe learning"], ["Learning from a clinical error", "tools.html#f:errdebrief", "Form", "A non-punitive educational debrief. Not a substitute for the institution's safety process. Safe learning"], ["Repairing a working relationship: a plan", "tools.html#f:repair", "Form", "For a teacher and a resident whose relationship has gone wrong. Safe learning"], ["My first 100 days as a psychiatry teacher", "tools.html#f:first100", "Form", "For new senior residents and assistant professors. Your own development"], ["My development as a psychiatry educator", "tools.html#f:framework", "Form", "Twelve domains, your own rating and one next action each. Not an assessment by anyone. Your own development"], ["Teaching portfolio entry", "tools.html#f:portfolio", "Form", "Make good teaching visible. A personal record, not an official document. Your own development"], ["The teacher's debrief", "tools.html#f:debrief", "Form", "Five minutes after a teaching moment that went badly. Your own development"], ["Noticing my reactions to a resident", "tools.html#f:ctrans", "Form", "Reflective questions. No labels, no diagnosis. Your own development"], ["Learning transfer record", "tools.html#f:transfer", "Form", "Not what you attended: what you changed, and whether it helped. Your own development"], ["What did they ask me today?", "tools.html#f:asked", "Form", "Turn questions you could not answer into your own curriculum. Your own development"], ["Evidence-to-teaching note", "tools.html#f:evnote", "Form", "Is this paper worth bringing into teaching, and how? Your own development"], ["Closing the loop on residents' feedback", "tools.html#f:feedbackclose", "Form", "After you receive feedback on your teaching. Your own development"], ["Residents' feedback to a teacher or the department", "tools.html#f:resfb", "Form", "A blank form for residents. Collect it in a way that protects them. Your own development"], ["Asking a colleague about a teaching problem", "tools.html#f:consult", "Form", "A consultation format for educational problems, not patients. Across colleges"], ["Peer review of a teaching resource", "tools.html#f:peerreview", "Form", "A brief rubric for a teaching plan, an assessment, an OSCE station or a teaching example. Across colleges"], ["Request for a guest session", "tools.html#f:guestreq", "Form", "A letter inviting a teacher from another college. Across colleges"], ["A case for a faculty help clinic", "tools.html#f:helpclinic", "Form", "An educational problem written up for discussion with other teachers. Across colleges"], ["Invitation to an external mentor", "tools.html#f:extmentor", "Form", "When the department cannot provide a mentor in the resident's area of interest. Across colleges"], ["Teaching collaboration letter", "tools.html#f:collab", "Form", "Two departments agree to share teaching. Across colleges"], ["A faculty circle meeting", "tools.html#f:circleplan", "Form", "Check-in, a teaching problem, a practice exercise and what each person will try. Colleagues"], ["Peer coaching between two colleagues", "tools.html#f:coachpair", "Form", "Agree the focus and the rules, then record what was seen and what to try. The notes belong to the teacher who was observed. Colleagues"], ["Welcoming a new colleague: the department's checklist", "tools.html#f:newcolleague", "Form", "Before they arrive, the first week and the first term. The new colleague's own list is in the Teacher's Academy. Colleagues"], ["Preparing to talk with a colleague", "tools.html#f:colconcern", "Form", "What you saw, what you will say, what you hope for, and when you will go further. Nothing here is kept. Colleagues"], ["When teachers disagree: what residents will hear", "tools.html#f:teachdisagree", "Form", "Settle it between teachers, then agree one message for residents and who gives it. Colleagues"], ["Making work here more sustainable: a department conversation", "tools.html#f:deptwell", "Form", "What drains us, what already helps and one change for this term. It is about how work is organised, not anyone's health. Colleagues"], ["Designing or reviewing a fellowship", "tools.html#f:fellowdesign", "Form", "Twelve questions for a DM course or a fellowship, to design it, or to review it each year with the fellows. Fellows and DM residents"], ["Supervision agreement with a fellow", "tools.html#f:fellowagree", "Form", "What the fellow decides alone, discusses first and always calls about; supervising residents; how you meet and give each other feedback. Fellows and DM residents"], ["Observing a fellow supervise", "tools.html#f:supobs", "Form", "Feedback on the supervision itself, not on the case. Fellows and DM residents"], ["Termly review of a fellow", "tools.html#f:fellowreview", "Form", "Evidence, progress against the programme's outcomes, teaching and supervising, research, workload and next steps. It does not declare anyone competent. Fellows and DM residents"], ["Building a service where there is none: a first-year plan", "tools.html#f:servicestart", "Form", "For a fellow about to leave, or a new specialist anywhere: what exists, the first clinic, referrals, teaching others, counting, and asking for more. Fellows and DM residents"], ["From a teaching problem to a research question", "tools.html#f:edq", "Form", "The problem, the learners, what you will change or study, the comparison, the outcome and its level, and whether it can be done. Education research"], ["One-page education research protocol", "tools.html#f:edprotocol", "Form", "Title, background, question, design, participants, what is done, outcomes, numbers, analysis, ethics, timeline, team and where it will go. Education research"], ["Ethics checklist: research with your own residents", "tools.html#f:edethics", "Form", "Power and consent, anonymity, routine data, recordings, review and reporting. Education research"], ["Quick appraisal of an education paper", "tools.html#f:edappraise", "Form", "Ten questions for any education study, before you change your teaching because of it. Education research"], ["Checking a questionnaire before you use it", "tools.html#f:edsurvey", "Form", "Seven design steps and five sources of validity evidence, as a checklist, with translation. Education research"], ["A teaching plan for a busy OPD day", "tools.html#f:opdplan", "Form", "Five minutes before, a little during and ten minutes after. Clinical teaching"], ["Supervising across languages: a plan for one resident", "tools.html#f:langplan", "Form", "Languages, key phrases, help in the first months, interpreting, questions never left to family, fair assessment and learning. Clinical teaching"], ["Our department's position on artificial intelligence", "tools.html#f:aipolicy", "Form", "What is never done, what is allowed, what must be disclosed and when it is reviewed. The department"], ["OSLER-style mark sheet for a psychiatry long case", "tools.html#f:oslermark", "Form", "Ten items adapted for psychiatry from the OSLER: four on the history, three on the mental state, three on investigations, management and judgement. Examinations"], ["An OSPE station", "tools.html#f:ospestation", "Form", "A station without a patient: the task, the materials, the answer key, the marks and who checked them. Examinations"], ["Examiner's checklist", "tools.html#f:examprep", "Form", "Interests to declare, and what to check before, during and after an examination. Examinations"], ["Organising the examination: the convenor's checklist", "tools.html#f:examorg", "Form", "Who does what, from ten weeks before to the debrief, with a plan for when something goes wrong. Examinations"], ["Co-guide's agreement", "tools.html#f:coguide", "Form", "What the guide and the co-guide each do, how drafts move, how disagreements are settled, authorship and what the co-guide signs. Thesis and research"], ["Observed interview: feedback sheet", "tools.html#f:obsint", "Form", "One real interview, watched. Three areas, what went well, two things to work on. Workplace assessment"], ["After a serious incident: our department's plan", "tools.html#f:postplan", "Form", "Who speaks to the resident, who checks, who covers, and when the review is held. Written before it is needed. Safe learning"], ["Case review: thinking and systems", "tools.html#f:casereview", "Form", "One page for a review meeting that asks what the case can teach. Safe learning"], ["Induction: our department's first 30 days", "tools.html#f:inductkit", "Form", "What every new resident gets on day 1, in week 1 and by day 30, and what a late joiner gets. The department"], ["What went well: a note", "tools.html#f:excnote", "Form", "Two lines when a colleague does something well, so that the department can learn from it. The department"], ["Evidence folder: what we keep, and where", "tools.html#f:evidence", "Form", "A termly check of the records a department is commonly asked to show. The department"], ["My first audit: one page", "tools.html#f:auditplan", "Form", "A standard, a small sample, what you found, what changed and when you look again. Across colleges"], ["After a month of use: what helped", "tools.html#f:pilotfb", "Form", "Two minutes, for someone who has used the toolkit for a month in a department that is trying it. Across colleges"], ["A learning goal: observe, practise, observe again", "tools.html#f:lgoal", "Form", "One thing seen, one goal, the practice agreed and the date to look again. Workplace assessment"], ["Senior resident: twelve weeks from resident to teacher", "tools.html#f:srpath", "Form", "Tick each week as you do it, and note three check-ins with a teacher. Your own development"], ["Feedback from residents: our arrangements", "tools.html#f:upward", "Form", "Who collects it, who sees it, the smallest group reported, and how the department replies. The department"], ["You said, we did: a reply to residents", "tools.html#f:yousaid", "Form", "One page that tells residents what was heard, what will change and what cannot. The department"], ["A small teaching experiment", "tools.html#f:teachexp", "Form", "One thing about your own teaching, one change, and what you saw. Nothing about any resident is recorded. Your own development"], ["Resident on district posting: the weekly call", "tools.html#f:drpcall", "Form", "Fifteen minutes a week with a resident who is posted away from the department. Clinical supervision"], ["A reference letter that says something", "tools.html#f:refletter", "Form", "Notes for a letter about a resident: what you saw, for how long, and what you cannot say. Mentoring"], ["Conference plan", "tools.html#f:confplan", "Form", "What you will submit, what the organisers ask for, and what you mean to learn. Academic practice"], ["Choosing a journal", "tools.html#f:journalpick", "Form", "Three candidate journals, the one you choose, and the checks before you submit. Academic practice"], ["Answering reviewers", "tools.html#f:revresp", "Form", "Each comment, what you changed, and where. Academic practice"], ["Reviewing a manuscript", "tools.html#f:peerrev", "Form", "A worksheet for a peer review. Nothing is kept, and nothing from the manuscript should be typed here beyond your own notes. Academic practice"], ["Judging a paper or poster", "tools.html#f:judging", "Form", "One entry, five ratings and a note. Nothing is kept: the organisers' own system holds the record. Academic practice"], ["Is this opportunity for me?", "tools.html#f:oppfit", "Form", "A fellowship, an award, a grant or a course: what it asks, what it gives, and whether it fits where you are going. Academic practice"], ["One application: the plan", "tools.html#f:applplan", "Form", "Every document, who provides it, and a date for each, counted back from the deadline. Academic practice"], ["An academic CV: what goes where", "tools.html#f:cvcheck", "Form", "The sections a reader looks for, in the order they look, and a check before it goes out. Academic practice"], ["An interview: five answers to prepare", "tools.html#f:intprep", "Form", "For a senior resident post, a fellowship or a faculty post. Write the answers, then say them aloud. Academic practice"], ["Reviewing a conference abstract", "tools.html#f:absrev", "Form", "One abstract, five ratings and a recommendation. Nothing is kept: the organisers' system holds the record. Academic practice"], ["Reviewing a symposium or workshop proposal", "tools.html#f:symprev", "Form", "Does the session hang together, and will the audience leave able to do or decide something? Academic practice"], ["Before I review or judge: conflicts of interest", "tools.html#f:coicheck", "Form", "Seven questions to ask yourself before you open the abstracts. Academic practice"], ["Scientific programme: the blueprint", "tools.html#f:progblue", "Form", "What the meeting is for, who it is for, and how the hours are shared, before any speaker is invited. Academic practice"], ["A first grant: the proposal on one page", "tools.html#f:grant1", "Form", "Ten boxes to fill before you open the funder's form. Academic practice"], ["My promotion file", "tools.html#f:promofile", "Form", "Years in post, publications with their indexing checked, courses completed, and the papers to keep. Your own development"], ["Reviewer's route", "review.html", "Tool", "For reviewers of this draft: a verdict and a comment for each section, sent back as one file. Across colleges"], ["Back up or restore your data", "about.html#data", "About", "backup restore erase data"], ["Sources", "about.html#sources", "About", "references sources nmc pgmer ips itop"], ["What the papers say: the 65 papers behind the notes in the rooms", "about.html#evidence", "About", "evidence papers references research literature studies citation journal what the papers say"], ["Find the fault: twelve chatbot answers, each with one error", "department.html?at=dr-fault#ai", "Tool", "ai chatbot artificial intelligence fabricated invented reference statistics exercise teaching hour find the fault"], ["Heard, not yet read: claims parked until the source is read", "learning.html?at=dr-heard#bridge", "Tool", "conference claim heard podcast social media evidence hold verify source"], ["Show me around: a tour in five stops", "index.html?tour=1", "Tool", "tour show me around new here first visit how to use guide help start"], ["The 45-second film: what this toolkit is", "index.html?film=1", "Film", "film video teaser watch introduction launch what is this minute"], ["How to fill the two-minute feedback card: a 20-second film", "assessment.html?how=form#observe", "Film", "film video how to feedback form card two minute observe fill"], ["How to keep a backup: a 20-second film", "about.html?how=backup#data", "Film", "film video how to backup back up save restore new phone move device copy"], ["Show of phones: a class poll with no server", "teaching.html#phones", "Tool", "poll vote quiz class audience response clicker abcd peer instruction phones up show of hands"], ["Set up your residents: one link for the batch", "department.html#setup", "Tool", "department link batch settings university dates postings rota set up qr residents planner"], ["Presenting the toolkit on a screen: show clicks to the audience", "about.html#presenting", "Page", "present presenter projector screen share webinar clicks pointer demo"], ["Why it is free, and the story of the toolkit", "about.html#free", "Page", "free why free cost money paid fees sponsor story why made who made monetise monetize charge price"], ["Activities residents are trusted with: observe each one", "assessment.html#activities", "Tool", "activities entrustable epa epas entrustment competency competencies observe two minute card trusted alone exposure"], ["Start from your situation: twelve situations, three tools each", "tools.html#situations", "Tool", "situation situations start where to start what do i need help finder tools desk"], ["Where you are as a teacher: a starting set of rooms", "index.html?fit=1", "Tool", "where you are teacher role start starting rooms profile new teacher only teacher suggest"], ["Risk classes on the review stamps", "about.html#withhold", "Page", "risk class classes higher moderate lower review stamp reviewed withhold held back unreviewed"]];/* /GEN:STATIC */
   function loadData() {
     return new Promise(function (res) {
       if (window.DWW_DATA) return res(window.DWW_DATA);
@@ -240,6 +240,7 @@
     snapps: ['snapps', 'ward teaching'], omp: ['one-minute preceptor', 'ward teaching'], preceptor: ['preceptor', 'ward teaching'], pbl: ['problem-based', 'case-based'], tbl: ['team-based', 'session'], balint: ['balint', 'group'],
     qi: ['improvement'], cpd: ['learning', 'portfolio', 'development'], epa: ['entrust', 'supervision plan', 'what residents may do alone'], iep: ['educational plan'], remediation: ['educational plan', 'difficulty', 'stalls'],
     nbe: ['dnb', 'nbems'], dnb: ['dnb', 'nbems'], osce: ['osce', 'short case', 'mock'], mcq: ['mcq', 'question'], notes: ['note'], summary: ['summary'], certificate: ['certificate', 'letter'], stats: ['statistic', 'sample size'],
+    viva: ['viva', 'oral'], oral: ['viva', 'oral'], thesis: ['thesis', 'dissertation'], dpm: ['dpm', 'diploma', 'two-year'], diploma: ['diploma', 'dpm', 'two-year'], documentation: ['note', 'documentation', 'discharge', 'record'], discharge: ['discharge'], entrustment: ['entrust', 'activities'], entrustable: ['entrust', 'activities'], exposure: ['exposure', 'activities'], competency: ['competenc', 'passport', 'activities'], bias: ['thinking error', 'reasoning', 'bias'], reasoning: ['reasoning'], spin: ['claim', 'spin'], claim: ['claim'], abstract: ['abstract', 'claim'], recover: ['lost', 'recover'], reflection: ['reflect'], free: ['free'], 
     burnout: ['burnout', 'wellbeing', 'heavy week', 'needs support', 'some support'], tired: ['heavy week', 'wellbeing', 'rest'], leave: ['leave'], logbook: ['logbook', 'log '], roster: ['roster', 'rota'], rota: ['roster', 'rota']
   };
   function alts(t) { var s = SYN[t]; return s ? (s.indexOf(t) < 0 && t.length > 4 ? s.concat([t]) : s) : [t]; }
@@ -263,7 +264,7 @@
      The rules are strict on purpose, so that a correctly spelt word is left alone: five letters or more; the same first letter; one slip (two in a word of eleven letters or more); the whole word, not the start of one; and never a word on the list below.
      The list holds real words that sit that close to a search word: words from the toolkit's own text, and words from the commonest English words. The second group was picked out with the help of SCOWL (Spell Checker Oriented Word Lists), sizes 10 and 20. Its notice, which stays with this list:
      Copyright 2000-2016 by Kevin Atkinson. Permission to use, copy, modify, distribute and sell these word lists, the associated scripts, the output created from the scripts, and its documentation for any purpose is hereby granted without fee, provided that the above copyright notice appears in all copies and that both that copyright notice and this permission notice appear in supporting documentation. Kevin Atkinson makes no representations about the suitability of this array for any purpose. It is provided "as is" without express or implied warranty. */
-  var REAL_WORDS = 'abuser accents addition additions adopt adopted aiims along amuse apple arena assets attribution audio aware baked bashed basis beard beside biased binding bitter black bland blink bloody bones booth bores boring brien brush built butter cabled cakes caller calmed carrier carter caste castes casts cater cease ceases celebrating celebration cells chain chaining chance chances chapter charged charges chari charm chars chase chases cheat cheek choir chuck chucked chucking chucks clarification clash clashes clause clauses clean clues coarse coast coding coincidence committed competed compilation compression concert conservation consolation contend contest convictions coping costa county covert crass crises crisps crops curry curse dalys daring death decade decades decode decodes designating devise distract doing drags drama drift drifts drops drums dusty eighth eighty eraser eternal exclamation exits experts exploration exploratory factory fairy farther fatness faulty fender filmv fines finger firms fiver flame flapped flood flour folded follows formication forum fraud freed froom fully funded garbling generic genre giant giles glowing goody gopal grace grady grand grands grave groping guess hanging hangover heading heart heating helper herring holes homer ideal ideals imagine impatient inane indeed indent injections integration intend intersection intersections intervening inverted invested isaac jains joined joint joints lager laser latter layer leading leaned leaning learnt least libel liking lining litter lived livest locking locks loner loses lover loves loving loyal lunch madrs magic maker master masters mayor meant median mediation merry messed messing metal mined misled modal modes moher morality morning mouth movie mutter mutters neher nodes norman noses noting novice paces packed paint palace papez parks parsed parsons party paste pasted patent patil peace pearson plane planes plant planting plants plate plates plays plots plugs police porter porters posing powder preventing processor processors professions projection prone prosecution prospective quite rabid racing ranting raped raping rater raving realm reddy relaxed relies remove render rending repent resort resorted resorting resorts reworded rewording rises rolls roots routing routs ruining ruler rulers safer sales scare scared scares scaring scope scorers scream seats sects seeing seeks seeming seems semen sensor settling sexes shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shell shirt shoot shopping shops shore shout shown sides simple simulation simulations sings sites sitting sixes skull slave slices smart smell snaps sneaks snores spare spelt spend spent spill stack stair stake stakes stale stare stared stares staring stark starring stars startling starving stating stays steam steep stepping stick stock stole stored stores streak struck sweep sweet swore tacking tacks taken taker taking tanks tapes tasting teased testes thank thanking theme thick thinks thorough threat threw tiger tiring toddy track trade trail trailing trails transaction tread treaty triad tribal trick tried turned tying unable undid users valves verses waist waiting white whole woken woods worded wording world worlds worms worthy wright writer';
+  var REAL_WORDS = 'abuser accents addition additions adopt adopted aiims along amuse apple arena assets attribution audio aware baked bashed basis beard beside biased binding bitter black bland blink bloody bones booth bores boring brien brush built butter cabled cakes caller calmed carrier carter caste castes casts cater cease ceases celebrating celebration cells chain chaining chance chances chapter charged charges chari charm chars chase chases cheat cheek choir chuck chucked chucking chucks clarification clash clashes clause clauses clean clocks clues coarse coast coding coincidence committed competed compilation compression concert conservation consolation contend contest convictions coping costa county covert crass crises crisps crops curry curse dalys dares daring death decade decades decode decodes designating devise distract doing drags drama drift drifts drops drums dubey dusty eighth eighty eraser eternal exclamation exits experts exploration exploratory factory fairy farther fatness faulty feeds feels fender filmv fines finger firms fiver flame flapped flood flour folded follows formication forum fraud froom fully funded garbling generic genre giant giles glowing goody gopal grace grady grand grands grave groping guess handy hanging hangover heading heart heating helper herring holes homer ideal ideals imagine impatient inane indeed indent injections integration intend intersection intersections intervening inverted invested isaac jains joined joint joints lager laser latter layer leading leaned leaning learnt least libel liking lining litter lived livest locking locks loner loses lover loves loving loyal lunch madrs magic maker master masters mayor meant median mediation meditation merry messed messing metal mined misled modal modes moher monkey morality morning mouth movie mutter mutters neher nodes norman noses noting novice paces packed paint palace papez parks parsed parsons party paste pasted patent patil peace pearson plainer plane planes plant planting plants plate plates plays plots plugs police porter porters posing powder preventing pride prime prince printer prite prize processor processors professions projection prone prosecution prospective quite rabid racing ranting raped raping rater raving realm reddy relaxed relies remove render rending repent resort resorted resorting resorts reworded rewording rises rolls roots routing routs ruining ruler rulers safer sales scare scared scares scaring scope scorers scream seats sects seeing seeks seeming seems semen sensor serves settling sexes shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shell shirt shoot shopping shops shore shout shown sides simple simulation simulations sings sites sitting sixes skull slave slices smart smell snaps sneaks snores spare spelt spend spent spill stack stair stake stakes stale stare stared stares staring stark starring stars startling starving stating stays steam steep stepping stick stock stole stored stores storm streak struck swamp swamps sweep sweet swore tacking tacks taken taker taking tanks tapes tasting teased testes thank thanking theme thick thinks thorough threat threw tiger tiring toddy track trade trail trailing trails transaction tread treaty triad tribal trick tried turned tying unable undid users valves verses voter waist waiting white whole woken woods worded wording world worlds worms worthy wright writer';
   var VOCAB = null, VOCAB_OF = null, HAY = null, REAL = null;
   function vocab() {
     if (VOCAB && VOCAB_OF === INDEX) return VOCAB;
@@ -1370,7 +1371,7 @@
     { sel: ['.foot a[href="about.html#data"]'], h: 'Keep a copy', film: 'backup',
       t: 'Your notes live only in this browser. Save a backup file now and then, and before you change phones. The same file carries your work to another device.' },
     { sel: ['.foot [data-report]'], h: 'Tell us what is wrong',
-      t: 'This is a draft that teachers are still checking. If something is wrong or unclear, report it from the foot of any page. Where the toolkit differs from your department, follow your department.' }
+      t: 'This is a draft that teachers are still checking. If something is wrong or unclear, report it from the foot of any page. Where the toolkit differs from your department, follow your department; the law and binding regulations come first.' }
   ];
   var tour = null;
   function pick(list) { for (var i = 0; i < list.length; i++) { var e = document.querySelector(list[i]); if (shown(e)) return e; } return null; }
@@ -1701,13 +1702,26 @@
       voice = loc.filter(function (v) { return /^en[-_]IN/i.test(v.lang); })[0] || loc.filter(function (v) { return v.default; })[0] || loc[0] || null;
       btn.hidden = !voice; if (!voice && on) end();
     }
-    var SKIPS = 'script, style, noscript, template, button, input, select, textarea, nav, svg, canvas, [data-stamp], .stamp, .wrapstamp, .favrow, .filmrow, .howrow, .chgnote, .ftnote, .noprint, .sr-only, [aria-hidden="true"]';
-    function textOf() {
-      var el = openTab() || document.querySelector('main') || document.body, c = el.cloneNode(true);
-      Array.prototype.forEach.call(c.querySelectorAll(SKIPS), function (x) { x.parentNode.removeChild(x); });
-      var box = document.createElement('div'); box.style.cssText = 'position:absolute;left:-9999px;top:0;width:760px'; c.hidden = false; box.appendChild(c); document.body.appendChild(box);
-      var t = box.innerText || ''; document.body.removeChild(box); return t;
+    var SKIPS = 'script, style, noscript, template, button, input, select, textarea, label, legend, nav, svg, canvas, [data-stamp], .stamp, .wrapstamp, .favrow, .filmrow, .howrow, .chgnote, .ftnote, .noprint, .sr-only, [aria-hidden="true"]';
+    /* Since 0.27 (Faculty 0.19) the page is read block by block, and the block being read is marked on the screen, so that the eye can follow the voice.
+       A block is any element that holds text of its own: its own words are read once, and the blocks inside it are read in their turn. */
+    var BLOCKS = 'h1, h2, h3, h4, h5, p, li, dt, dd, th, td, blockquote, figcaption, summary, caption, div';
+    function own(el) {
+      var c = el.cloneNode(true);
+      Array.prototype.forEach.call(c.querySelectorAll(SKIPS + ', ' + BLOCKS), function (x) { if (x.parentNode) x.parentNode.removeChild(x); });
+      return (c.textContent || '').replace(/\s+/g, ' ').trim();
     }
+    function blocks() {
+      var root = openTab() || document.querySelector('main') || document.body, out = [];
+      Array.prototype.forEach.call(root.querySelectorAll(BLOCKS), function (el) {
+        if (el.closest(SKIPS)) return;
+        var dd = el.closest('details'); if (dd && !dd.open && !el.closest('summary')) return;   // a closed fold: its summary only
+        if (!el.getClientRects().length || el.closest('[hidden]')) return;
+        var t = own(el); if (/[a-z0-9]/i.test(t)) out.push({ el: el, t: t });
+      });
+      return out;
+    }
+    function textOf() { return blocks().map(function (b) { return b.t; }).join('\n'); }
     /* short pieces at the ends of sentences: long ones stop early in some browsers */
     function pieces(t) {
       var out = [];
@@ -1722,15 +1736,27 @@
       });
       return out.filter(function (x) { return /[a-z0-9]/i.test(x); });
     }
-    function paint() { btn.textContent = !on ? 'Listen' : paused ? 'Go on reading' : 'Pause'; btn.classList.toggle('on', on && !paused); stopB.hidden = !on; }
+    var lit = null;
+    function mark(el) {
+      if (lit && lit !== el) lit.classList.remove('lisnow');
+      lit = el || null; if (!lit) return;
+      lit.classList.add('lisnow');
+      var r = lit.getBoundingClientRect();
+      if (r.top < 90 || r.bottom > innerHeight - 40) { try { lit.scrollIntoView({ block: 'center', behavior: still() ? 'auto' : 'smooth' }); } catch (e) {} }
+    }
+    function paint() { btn.textContent = !on ? 'Listen' : paused ? 'Go on reading' : 'Pause'; btn.classList.toggle('on', on && !paused); stopB.hidden = !on; if (!on) mark(null); }
     function say(id) {
       if (id !== run || !on || paused) return;
       cur = q.shift(); if (!cur) { end(); return; }
-      var u = new SpeechSynthesisUtterance(cur); u.voice = voice; u.lang = voice.lang; u.rate = 1;
+      mark(cur.el);
+      var u = new SpeechSynthesisUtterance(cur.t); u.voice = voice; u.lang = voice.lang; u.rate = 1;
       u.onend = function () { say(id); }; u.onerror = function () { say(id); };
       try { S.speak(u); } catch (e) { end(); }
     }
-    function start() { q = pieces(textOf()); if (!q.length || !voice) return; on = true; paused = false; run++; try { S.cancel(); } catch (e) {} paint(); say(run); }
+    function start() {
+      q = []; blocks().forEach(function (b) { pieces(b.t).forEach(function (t) { q.push({ el: b.el, t: t }); }); });
+      if (!q.length || !voice) return; on = true; paused = false; run++; try { S.cancel(); } catch (e) {} paint(); say(run);
+    }
     function end() { on = false; paused = false; q = []; cur = ''; run++; try { S.cancel(); } catch (e) {} paint(); }
     /* a pause stops after the words being said and goes on from them: pause() itself does nothing on some phones */
     btn.addEventListener('click', function () {
@@ -1742,7 +1768,7 @@
     window.addEventListener('hashchange', function () { if (on) end(); });
     window.addEventListener('pagehide', function () { if (on) end(); });
     pick(); try { S.addEventListener('voiceschanged', pick); } catch (e) { S.onvoiceschanged = pick; }
-    D.listen = { start: start, end: end, pieces: pieces, text: textOf, state: function () { return { on: on, paused: paused, left: q.length, voice: voice && voice.name }; } };
+    D.listen = { start: start, end: end, pieces: pieces, text: textOf, blocks: blocks, state: function () { return { on: on, paused: paused, left: q.length, voice: voice && voice.name, at: lit ? lit.tagName.toLowerCase() : '' }; } };
   })();
 
   /* ================= 5. Pocket cards (Case Studio, Presentations): the on-call lists, eight to an A4 sheet =================
@@ -1834,4 +1860,1107 @@
   if (D.film) D.film.how = how;
   var mh = /[?&]how=([a-z]+)/.exec(location.search);
   if (mh && how[mh[1]] && D.film) later(function () { var x = how[mh[1]]; D.film.open(x.src, { title: x.title, says: x.says, poster: x.poster, how: 1 }); });
+})();
+/* ---- MORE27: added in PG 0.27 and Faculty 0.19. Keeping work safe; presenter taps; Show of phones; teachers' pocket cards; the two-minute card between the editions;
+   a floating clock for chairing; the department link. Home-made; nothing is loaded from another website, and nothing leaves the device unless the reader sends it. ---- */
+(function () {
+  'use strict';
+  var D = window.DWW; if (!D) return;
+  var CFG = D.CFG || {}, file = (location.pathname.split('/').pop() || 'index.html') || 'index.html', VER = CFG.version || '';
+  var edEl = document.querySelector('.top .edition'), FA = !!(edEl && /faculty/i.test(edEl.textContent)), PRE = FA ? 'dwwf.' : 'dww.';
+  /* the two editions' addresses: the Faculty Edition knows the PG one from config.js (pg); the PG Edition knows the Faculty one from here */
+  var PG_URL = FA ? (CFG.pg || 'https://suhaschandran4.github.io/Department-without-walls/') : location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
+  var FA_URL = FA ? location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '') : 'https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/';
+  function esc(s) { return D.esc ? D.esc(s) : String(s); }
+  function still() { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+  function own() { try { return !!(D.store && D.device && D.device() === 'own'); } catch (e) { return false; } }
+  function later(fn) { if (document.readyState === 'complete') setTimeout(fn, 0); else window.addEventListener('load', function () { setTimeout(fn, 0); }); }
+  function $(id) { return document.getElementById(id); }
+  function toast(t) { if (D.toast) D.toast(t); }
+  function copy(t) { if (D.copy) D.copy(t); }
+  function bar(id, cls, html) {   // a line across the top of the page, under the toolkit's own bars
+    if ($(id)) return $(id);
+    var b = document.createElement('div'); b.id = id; b.className = cls; b.innerHTML = '<div class="wrap">' + html + '</div>';
+    var at = document.querySelector('.draftbar') || document.querySelector('.initbar');
+    if (at && at.parentNode) at.parentNode.insertBefore(b, at.nextSibling); else document.body.insertBefore(b, document.body.firstChild);
+    return b;
+  }
+
+  /* ================= 1. Keeping work safe =================
+     a. A save that fails (the browser is full, or will not keep anything) is said at once, with the way out: before 0.27 it failed without a word.
+     b. On the reader's own device, the browser is asked to keep the site's data when space runs short (Chrome, Edge and Safari decide for themselves without asking;
+        Firefox asks the reader, so there only when the reader presses the button on the About page).
+     c. The About page says how much room the saved work takes, and offers to send the backup file through the phone's share sheet.
+     d. Inside Instagram, Facebook or LinkedIn, whose built-in browsers keep their own storage, the page says so: work saved there can vanish with the app. */
+  if (D.store && D.store.set && !D.store.guarded) {
+    var set0 = D.store.set, told = false;
+    D.store.set = function () {
+      var ok = set0.apply(D.store, arguments);
+      if (ok === false && !told && D.store.ok && D.store.ok()) { told = true; setTimeout(saveFailed, 0); }
+      return ok;
+    };
+    D.store.guarded = true;
+  }
+  function saveFailed() {
+    var b = bar('saveFail', 'savefail', '<b>Your last change was not saved.</b> This browser has no room left for the site, or will not let it keep anything. Save a backup file now, then delete entries you no longer need. ' +
+      '<span class="sfrow"><button type="button" class="small primary" id="sfSave">Save a backup file</button> <a href="about.html#data">What to do</a> <button type="button" class="small" id="sfX">Close</button></span>');
+    b.setAttribute('role', 'alert');
+    $('sfSave').addEventListener('click', function () { if (D.saveBackup) D.saveBackup(); });
+    $('sfX').addEventListener('click', function () { b.parentNode.removeChild(b); });
+  }
+  D.saveFailed = saveFailed;
+  function kept() { var S = navigator.storage; return S && S.persisted ? S.persisted().then(function (x) { return !!x; }, function () { return null; }) : Promise.resolve(null); }
+  function keep() { var S = navigator.storage; return S && S.persist ? S.persist().then(function (x) { return !!x; }, function () { return null; }) : Promise.resolve(null); }
+  later(function () {
+    if (!own() || /Firefox\//.test(navigator.userAgent || '')) return;
+    try { if (sessionStorage.getItem(PRE + 'kept')) return; sessionStorage.setItem(PRE + 'kept', '1'); } catch (e) {}
+    kept().then(function (k) { if (k === false) keep(); });
+  });
+  function used(mine) {
+    var n = 0;
+    try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (mine ? k.indexOf(PRE) === 0 : k.indexOf(PRE) !== 0) n += (k.length + (localStorage.getItem(k) || '').length) * 2; } } catch (e) {}
+    return n;
+  }
+  function size(n) { return n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(1) + ' MB'; }
+  var ss = $('storeState');
+  if (ss && D.store && D.store.ok && D.store.ok() && own()) later(function () {
+    var p = document.createElement('p'); p.className = 'small muted'; p.id = 'storeMore';
+    ss.parentNode.insertBefore(p, ss.nextSibling);
+    function paint(k) {
+      var mine = used(true), other = used(false);
+      p.innerHTML = 'Your saved work takes about ' + size(mine) + ' of the 5 MB or so that this browser keeps for the site' + (other > 2048 ? '; other pages at the same web address use another ' + size(other) : '') + '. ' +
+        (k === true ? 'This browser has agreed to keep it even when the device runs short of space.' :
+         k === false ? 'This browser may clear it when the device runs short of space, so keep a backup. <button type="button" class="link" id="keepAsk">Ask this browser to keep it</button>' : '');
+      var b = $('keepAsk'); if (b) b.addEventListener('click', function () { keep().then(function (r) { paint(r); if (r === false) toast('The browser said no. Keep a backup file.'); }); });
+    }
+    kept().then(paint);
+  });
+  var bCopy = $('bCopy');
+  if (bCopy && navigator.share && navigator.canShare && window.File) {
+    var probe = null; try { probe = new File(['{}'], 'probe.json', { type: 'application/json' }); } catch (e) {}
+    var can = false; try { can = !!(probe && navigator.canShare({ files: [probe] })); } catch (e) {}
+    if (can) {
+      var bs = document.createElement('button'); bs.type = 'button'; bs.id = 'bShare'; bs.textContent = 'Send the backup to yourself';
+      bs.title = 'Opens the share sheet: choose Drive, Files or your own email';
+      bCopy.parentNode.insertBefore(bs, bCopy.nextSibling);
+      bs.addEventListener('click', function () {
+        var f = new File([D.backupText()], (FA ? 'Department Without Walls Faculty Edition backup ' : 'Department Without Walls backup ') + D.iso(D.today()) + '.json', { type: 'application/json' });
+        navigator.share({ files: [f], title: 'Department Without Walls backup' }).then(function () { if (D.markBackup) D.markBackup(); toast('Sent. Keep it where only you can open it.'); }, function () {});
+      });
+    }
+  }
+  (function () {
+    var ua = navigator.userAgent || '';
+    if (!/\b(FBAN|FBAV|FB_IAB|FBIOS|Instagram|LinkedInApp|Snapchat|MicroMessenger)\b|Line\/|; wv\)/.test(ua)) return;
+    try { if (sessionStorage.getItem(PRE + 'iab')) return; } catch (e) {}
+    var b = bar('iabar', 'iabar', '<b>You are reading this inside another app\u2019s browser.</b> Work you save here stays inside that app and can disappear. To keep it, open this page in Chrome or Safari: in the app\u2019s menu, choose Open in browser. ' +
+      '<button type="button" class="small" id="iaCopy">Copy the link</button> <button type="button" class="small" id="iaX">Close</button>');
+    b.setAttribute('role', 'note');
+    $('iaCopy').addEventListener('click', function () { copy(location.href); });
+    $('iaX').addEventListener('click', function () { try { sessionStorage.setItem(PRE + 'iab', '1'); } catch (e) {} b.parentNode.removeChild(b); });
+  })();
+
+  /* ================= 2. Showing taps to an audience =================
+     For a screen share or a projector: ?present=1 on any page draws a ring where the presenter clicks or taps, and a soft spot under the mouse pointer, until ?present=0 or Stop. */
+  (function () {
+    var K = PRE + 'present', m = /[?&]present=([01])\b/.exec(location.search), on = false;
+    try { if (m) { if (m[1] === '1') sessionStorage.setItem(K, '1'); else sessionStorage.removeItem(K); } on = sessionStorage.getItem(K) === '1'; } catch (e) {}
+    if (!on) return;
+    var halo = document.createElement('div'); halo.className = 'tphalo'; halo.setAttribute('aria-hidden', 'true');
+    var chip = document.createElement('button'); chip.type = 'button'; chip.className = 'tpchip'; chip.textContent = 'Showing your taps to the audience. Stop';
+    function mv(e) { if (e.pointerType === 'mouse') { halo.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)'; halo.classList.add('on'); } }
+    function dn(e) {
+      if (e.target === chip) return;
+      var r = document.createElement('span'); r.className = 'tpring'; r.setAttribute('aria-hidden', 'true'); r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px';
+      document.body.appendChild(r); setTimeout(function () { if (r.parentNode) r.parentNode.removeChild(r); }, 800);
+    }
+    function go() { document.body.appendChild(halo); document.body.appendChild(chip); document.addEventListener('pointermove', mv, { passive: true }); document.addEventListener('pointerdown', dn, true); document.documentElement.classList.add('presenting'); }
+    chip.addEventListener('click', function () {
+      try { sessionStorage.removeItem(K); } catch (e) {}
+      document.removeEventListener('pointermove', mv); document.removeEventListener('pointerdown', dn, true);
+      [halo, chip].forEach(function (x) { if (x.parentNode) x.parentNode.removeChild(x); }); document.documentElement.classList.remove('presenting');
+    });
+    if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+    D.presenting = true;
+  })();
+
+  /* ================= 3. Show of phones: a poll with no server =================
+     The resident's side (PG, With your teachers): choose an answer and the screen fills with one large letter, its colour and its shape, to hold up.
+     The teacher's side (Faculty, Teaching Studio): the question on the projector, a QR code to the resident's side, thinking time, counts and the answer. */
+  var SP = { A: ['#1f5fbf', 'circle'], B: ['#b45309', 'triangle'], C: ['#15803d', 'square'], D: ['#7e22ce', 'diamond'], E: ['#be123c', 'star'], Yes: ['#15803d', 'tick'], No: ['#be123c', 'cross'], 'Not sure': ['#52525b', 'dash'] };
+  function shape(k, px) {
+    var s = px || 40, w = 'width="' + s + '" height="' + s + '" viewBox="0 0 40 40" aria-hidden="true" focusable="false"', f = 'fill="currentColor"';
+    var d = { circle: '<circle cx="20" cy="20" r="16" ' + f + '/>', triangle: '<path d="M20 4 37 35H3z" ' + f + '/>', square: '<rect x="5" y="5" width="30" height="30" ' + f + '/>',
+      diamond: '<path d="M20 2 38 20 20 38 2 20z" ' + f + '/>', star: '<path d="M20 2l5.3 11.6 12.7 1.4-9.5 8.6 2.7 12.4L20 29.6 8.8 36l2.7-12.4L2 15l12.7-1.4z" ' + f + '/>',
+      tick: '<path d="M6 21l9 9 19-20" fill="none" stroke="currentColor" stroke-width="6"/>', cross: '<path d="M8 8l24 24M32 8 8 32" fill="none" stroke="currentColor" stroke-width="6"/>', dash: '<path d="M6 20h28" stroke="currentColor" stroke-width="6"/>' }[(SP[k] || [])[1]] || '';
+    return '<svg ' + w + '>' + d + '</svg>';
+  }
+  D.spShape = shape;
+  var spWake = null;
+  function spLeave(to) {   // leave full screen, then put the focus back where it was: leaving full screen drops the focus to the page
+    function put() { if (to && document.contains(to)) try { to.focus(); } catch (e) {} }
+    try { if (document.fullscreenElement && document.exitFullscreen) { document.exitFullscreen().then(put, put); return; } } catch (e) {}
+    put();
+  }
+  function spLock(on) { try { if (on && navigator.wakeLock) navigator.wakeLock.request('screen').then(function (w) { spWake = w; }, function () {}); else if (!on && spWake) { spWake.release(); spWake = null; } } catch (e) {} }
+  var spRoot = $('spGrid');
+  if (spRoot) {
+    spRoot.innerHTML = ['A', 'B', 'C', 'D', 'E'].map(function (k) { return '<button type="button" class="spbtn" data-sp="' + k + '" style="--sp:' + SP[k][0] + '">' + shape(k, 34) + '<b>' + k + '</b></button>'; }).join('') +
+      ['Yes', 'No', 'Not sure'].map(function (k) { return '<button type="button" class="spbtn sw" data-sp="' + k + '" style="--sp:' + SP[k][0] + '">' + shape(k, 26) + '<b>' + k + '</b></button>'; }).join('');
+    var card = null, back = null;
+    function hide() {
+      if (!card || card.hidden) return; card.hidden = true; document.documentElement.classList.remove('spon'); spLock(false);
+      var to = back; back = null; spLeave(to);
+    }
+    function showCard(k, from) {
+      if (!card) {
+        card = document.createElement('div'); card.id = 'spCard'; card.className = 'spcard'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-label', 'Your answer, to hold up');
+        document.body.appendChild(card);
+        card.addEventListener('click', hide);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && card && !card.hidden) hide(); });
+      }
+      back = from || null;
+      card.style.setProperty('--sp', SP[k][0]);
+      card.innerHTML = '<div class="spbig">' + shape(k, 120) + '<span' + (k.length > 1 ? ' class="w"' : '') + '>' + esc(k) + '</span></div><button type="button" class="spback">Tap anywhere to change your answer</button>';
+      card.hidden = false; document.documentElement.classList.add('spon'); spLock(true);
+      try { if (card.requestFullscreen && !document.fullscreenElement) card.requestFullscreen().catch(function () {}); } catch (e) {}
+      card.querySelector('.spback').focus();
+    }
+    spRoot.addEventListener('click', function (e) { var b = e.target.closest('[data-sp]'); if (b) showCard(b.getAttribute('data-sp'), b); });
+    D.spShow = showCard;
+  }
+  var spForm = $('spForm');
+  if (spForm) {
+    var spLet = ['A', 'B', 'C', 'D', 'E'], spRight = '', spCounts = {}, spTimer = 0, spShowEl = null;
+    function spData() { return { q: $('spQ').value.trim(), o: spLet.map(function (k) { return [k, ($('sp' + k) || {}).value ? $('sp' + k).value.trim() : '']; }).filter(function (x) { return x[1]; }), r: $('spRight').value, s: +$('spSecs').value || 0 }; }
+    $('spEx').addEventListener('click', function () {
+      $('spQ').value = 'A resident freezes when the examiner asks a question in the viva. What helps most in the next ten seconds? (A made-up example)';
+      var ex = ['Repeat the question in your own words', 'Answer anything, quickly', 'Ask for the next question', 'Say "I do not know" and stop'];
+      spLet.forEach(function (k, i) { if ($('sp' + k)) $('sp' + k).value = ex[i] || ''; }); $('spRight').value = 'A'; $('spMsg').textContent = 'A made-up example. Change it, or write your own.';
+    });
+    $('spClear').addEventListener('click', function () { ['spQ'].concat(spLet.map(function (k) { return 'sp' + k; })).forEach(function (id) { if ($(id)) $(id).value = ''; }); $('spRight').value = ''; $('spMsg').textContent = 'No patient details. Nothing typed here is saved or sent.'; $('spQ').focus(); });
+    function spClose() {
+      if (!spShowEl || spShowEl.hidden) return; clearInterval(spTimer); spShowEl.hidden = true; document.documentElement.classList.remove('spon'); spLock(false);
+      spLeave(spForm.querySelector('button[type=submit]'));
+    }
+    function spPaint(x) {
+      var total = 0; x.o.forEach(function (o) { total += spCounts[o[0]] || 0; });
+      spShowEl.querySelector('.spopts').innerHTML = x.o.map(function (o) {
+        var n = spCounts[o[0]] || 0, pct = total ? Math.round(100 * n / total) : 0, right = spRight && spRight === o[0];
+        return '<li class="' + (right ? 'right' : spRight ? 'dim' : '') + '" style="--sp:' + SP[o[0]][0] + '"><span class="spbadge">' + shape(o[0], 30) + '<b>' + o[0] + '</b></span><span class="sptext">' + esc(o[1]) + '</span>' +
+          '<span class="spcount"><button type="button" class="small" data-spn="' + o[0] + '" aria-label="Add one to ' + o[0] + '">+</button><b>' + n + '</b><span class="sptrack" aria-hidden="true"><span class="spbarv" style="width:' + pct + '%"></span></span></span></li>';
+      }).join('');
+      spShowEl.querySelector('#spReveal').textContent = spRight ? 'Hide the answer' : 'Show the answer';
+    }
+    spForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var x = spData();
+      if (!x.q || x.o.length < 2) { $('spMsg').textContent = 'Write the question and at least two answers.'; (x.q ? $('spA') : $('spQ')).focus(); return; }
+      if (D.idCheck && D.idCheck([x.q].concat(x.o.map(function (o) { return o[1]; })).join(' '))) { $('spMsg').textContent = 'That looks like a hospital number or ID. Take it out: no patient identifiers.'; return; }
+      spCounts = {}; spRight = '';
+      if (!spShowEl) {
+        spShowEl = document.createElement('div'); spShowEl.id = 'spShow'; spShowEl.className = 'spshow'; spShowEl.setAttribute('role', 'dialog'); spShowEl.setAttribute('aria-modal', 'true'); spShowEl.setAttribute('aria-labelledby', 'spShowQ');
+        document.body.appendChild(spShowEl);
+        spShowEl.addEventListener('click', function (ev) {
+          var n = ev.target.closest('[data-spn]'); if (n) { var k = n.getAttribute('data-spn'); spCounts[k] = (spCounts[k] || 0) + 1; spPaint(spData()); return; }
+          if (ev.target.closest('#spReveal')) { var d = spData(); spRight = spRight ? '' : (d.r || ''); if (!d.r) toast('No best answer was chosen: say it aloud, or choose it in the form.'); spPaint(d); return; }
+          if (ev.target.closest('#spZero')) { spCounts = {}; spPaint(spData()); return; }
+          if (ev.target.closest('#spDone')) spClose();
+        });
+        document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && spShowEl && !spShowEl.hidden) spClose(); });
+      }
+      spShowEl.innerHTML = '<div class="spwrap"><div class="sphead"><h2 id="spShowQ">' + esc(x.q) + '</h2><div class="spqr"><div id="spQr"></div><small>Answer on your phone</small></div></div>' +
+        '<ol class="spopts"></ol><div class="spfoot"><span class="sptime" id="spTime" aria-live="off"></span>' +
+        '<button type="button" id="spReveal" class="primary">Show the answer</button><button type="button" id="spZero">Clear the counts</button><button type="button" id="spDone">Close</button></div></div>';
+      spPaint(x);
+      try { var c = window.qrcode(0, 'M'); c.addData(PG_URL + 'common.html#phones'); c.make(); $('spQr').innerHTML = c.createSvgTag({ cellSize: 4, margin: 1, scalable: true }); } catch (er) { $('spQr').textContent = PG_URL + 'common.html#phones'; }
+      spShowEl.hidden = false; document.documentElement.classList.add('spon'); spLock(true);
+      try { if (spShowEl.requestFullscreen && !document.fullscreenElement) spShowEl.requestFullscreen().catch(function () {}); } catch (er) {}
+      clearInterval(spTimer);
+      var left = x.s, tEl = $('spTime');
+      function tick() { if (!left) { tEl.textContent = x.s ? 'Phones up' : ''; tEl.classList.toggle('up', !!x.s); clearInterval(spTimer); return; } tEl.textContent = 'Thinking time: ' + Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2); tEl.classList.remove('up'); left--; }
+      tick(); if (x.s) spTimer = setInterval(tick, 1000);
+      $('spReveal').focus();
+    });
+    if (!window.qrcode) { var qs = document.createElement('script'); qs.src = 'qr.js?v=' + encodeURIComponent(VER); document.head.appendChild(qs); }
+  }
+
+  /* ================= 4. Pocket cards, any set: build them from pages of this site, fit each to its card, print eight to an A4 sheet =================
+     The PG Edition's on-call cards (MORE26) stay as they were; the Faculty Edition's teachers' cards use this. Pages other than this one are read from the site (or the offline copy). */
+  function cleanPart(nodes) {
+    var box = document.createElement('div');
+    nodes.forEach(function (n) { box.appendChild(n.cloneNode(true)); });
+    Array.prototype.forEach.call(box.querySelectorAll('button, form, input, select, textarea, script, style, .noprint, .row, [data-stamp], .howrow, details:not([open]) > :not(summary)'), function (x) { x.parentNode.removeChild(x); });
+    Array.prototype.forEach.call(box.querySelectorAll('[id]'), function (x) { x.removeAttribute('id'); });
+    Array.prototype.forEach.call(box.querySelectorAll('[hidden]'), function (x) { x.parentNode.removeChild(x); });
+    return box.innerHTML;
+  }
+  function partAfter(doc, sid, head) {   // the elements after the heading that starts with `head`, up to the next heading of the same or a higher level
+    var sec = doc.getElementById(sid); if (!sec) return null;
+    var hs = sec.querySelectorAll('h2, h3, h4'), h = null;
+    var want = String(head).replace(/[\u2018\u2019]/g, "'");
+    for (var i = 0; i < hs.length; i++) if (hs[i].textContent.replace(/\s+/g, ' ').replace(/[\u2018\u2019]/g, "'").trim().indexOf(want) === 0) { h = hs[i]; break; }
+    if (!h) return null;
+    var lvl = +h.tagName.slice(1), out = [], n = h.nextElementSibling;
+    while (n && !(/^H[1-4]$/.test(n.tagName) && +n.tagName.slice(1) <= lvl) && !n.hasAttribute('data-stamp')) { out.push(n); n = n.nextElementSibling; }
+    return out;
+  }
+  function formLabels(doc, sid, field) {
+    var f = doc.getElementById(field), form = f && (f.closest('form') || f.closest('.panel')); if (!form) return null;
+    var items = [];
+    Array.prototype.forEach.call(form.querySelectorAll('label'), function (l) { var c = l.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll('.hint'), function (x) { x.parentNode.removeChild(x); }); var t = c.textContent.replace(/\s+/g, ' ').trim(); if (t) items.push('<li>' + esc(t) + '</li>'); });
+    return items.length ? '<ol>' + items.join('') + '</ol>' : null;
+  }
+  function formCard(spec) {   // a card from one of the Faculty Edition's forms: its tick lists (all, or those named after a colon), or else its questions
+    var bits = String(spec).split(':'), only = bits[1] ? bits[1].split(',') : null;
+    var F = window.DWWF_FORMS || {}, x = F[bits[0]]; if (!x || !x.fields) return null;
+    var ticks = x.fields.filter(function (f) { return f.t === 'check' && f.o && f.o.length && (!only || only.indexOf(f.k) >= 0); });
+    if (ticks.length) return ticks.map(function (f) { return '<h4>' + esc(f.l) + '</h4><ul class="pcticks">' + f.o.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul>'; }).join('');
+    return '<ol>' + x.fields.map(function (f) { return '<li>' + esc(f.l) + '</li>'; }).join('') + '</ol>';
+  }
+  function pages(list) {
+    var want = {}; list.forEach(function (d) { if (d[0] !== file && d[2].charAt(0) !== '#') want[d[0]] = 1; });
+    var docs = {}; docs[file] = document;
+    return Promise.all(Object.keys(want).map(function (p) {
+      return fetch(p).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) { docs[p] = t ? new DOMParser().parseFromString(t, 'text/html') : null; }, function () { docs[p] = null; });
+    })).then(function () { return docs; });
+  }
+  function fitCards(box) {   // shrink the type of a card that would overflow, down to 6.4 pt, and say which still do not fit
+    var probe = document.createElement('div'); probe.className = 'pcprobe'; document.body.appendChild(probe); var bad = [];
+    Array.prototype.forEach.call(box.querySelectorAll('.pcard'), function (c) {
+      var k = c.cloneNode(true); probe.innerHTML = ''; probe.appendChild(k);
+      var pt = 7.7; k.style.fontSize = pt + 'pt';
+      while (k.scrollHeight > k.clientHeight + 1 && pt > 6.45) { pt -= 0.3; k.style.fontSize = pt.toFixed(1) + 'pt'; }
+      c.style.fontSize = k.style.fontSize;
+      if (k.scrollHeight > k.clientHeight + 1) bad.push((c.querySelector('h3') || {}).textContent || '?');
+    });
+    document.body.removeChild(probe);
+    return bad;
+  }
+  D.pocketCards = function (defs, opt) {
+    opt = opt || {};
+    return pages(defs).then(function (docs) {
+      var now = D.fmt(D.today()), foot = '<p class="pcfoot">Department Without Walls, ' + (FA ? 'Faculty' : 'PG') + ' version ' + esc(VER) + ', printed ' + esc(now) + '. An unreviewed draft: follow your institution\u2019s rules.</p>', cards = [], miss = [];
+      defs.forEach(function (d) {
+        var doc = docs[d[0]], html = null;
+        if (d[2].charAt(0) === '#') html = formCard(d[2].slice(1));
+        else if (doc) html = d[2].charAt(0) === '@' ? formLabels(doc, d[1], d[2].slice(1)) : (function () { var p = partAfter(doc, d[1], d[2]); return p && p.length ? cleanPart(p) : null; })();
+        if (html) cards.push('<div class="pcard"><h3>' + esc(d[3]) + '</h3>' + html + foot + '</div>'); else miss.push(d[3]);
+      });
+      if (opt.qr) cards.push('<div class="pcard pcqr"><h3>' + esc(opt.qr[1]) + '</h3><div id="pcQr" aria-hidden="true"></div><p>' + esc(opt.qr[2]).replace('{date}', esc(now)) + '</p>' + foot + '</div>');
+      if (opt.about) cards.push('<div class="pcard"><h3>About these cards</h3>' + opt.about.map(function (p) { return '<p>' + esc(p).replace('{date}', esc(now)) + '</p>'; }).join('') + foot + '</div>');
+      var old = $('pcards'); if (old) old.parentNode.removeChild(old);
+      var box = document.createElement('div'); box.id = 'pcards'; box.innerHTML = cards.slice(0, 8).join(''); document.body.appendChild(box);
+      var bad = fitCards(box);
+      return new Promise(function (res) {
+        function qr() { try { var c = window.qrcode(0, 'M'); c.addData(opt.qr[0]); c.make(); $('pcQr').innerHTML = c.createSvgTag({ cellSize: 3, margin: 1, scalable: true }); } catch (e) {} res({ n: box.children.length, missing: miss, tight: bad }); }
+        if (!opt.qr) res({ n: box.children.length, missing: miss, tight: bad });
+        else if (window.qrcode) qr(); else { var sc = document.createElement('script'); sc.src = 'qr.js?v=' + encodeURIComponent(VER); sc.onload = qr; sc.onerror = function () { res({ n: box.children.length, missing: miss, tight: bad }); }; document.head.appendChild(sc); }
+      }).then(function (r) {
+        var H = document.documentElement, done = false;
+        function clean() { if (done) return; done = true; H.classList.remove('pcprint'); if (box.parentNode) box.parentNode.removeChild(box); window.removeEventListener('afterprint', clean); }
+        H.classList.add('pcprint'); window.addEventListener('afterprint', clean);
+        try { window.print(); } catch (e) {}
+        setTimeout(function () { if (!(window.matchMedia && matchMedia('print').matches)) clean(); }, 1500);
+        return r;
+      });
+    });
+  };
+  var tpc = $('tpcBtn');
+  if (tpc) tpc.addEventListener('click', function () {
+    tpc.disabled = true;
+    D.pocketCards([
+      ['teaching.html', 'chair', 'A chair\u2019s card', 'Chairing a session'],
+      ['teaching.html', 'chair', 'When a session is going badly', 'When a session goes badly'],
+      ['assessment.html', 'feedback', 'A frame that usually works', 'Feedback that helps'],
+      ['assessment.html', 'observe', '@omGood', 'The two-minute card'],
+      ['exams.html', 'examiner', '#examprep:Before', 'Examining: before the day'],
+      ['exams.html', 'examiner', '#examprep:During,After', 'Examining: on the day and after'],
+      ['teaching.html', 'opd', 'During: a little, often', 'Teaching in a crowded OPD']
+    ], { qr: [FA_URL + 'teaching.html#chair', 'The full pages', 'Each card in full, with its sources: Teaching Studio, Assessment Lab and Examiner\u2019s Room. Printed from the pages as they stood on {date}; no reviewer has checked them yet. Where your university\u2019s regulations or your department\u2019s policy say otherwise, follow them. Write no names of residents or patients on the cards.'] })
+      .then(function (r) { tpc.disabled = false; if (r.missing.length) toast('Some cards could not be made: ' + r.missing.join(', ')); }, function () { tpc.disabled = false; });
+  });
+
+  /* ================= 5. The two-minute card between the editions =================
+     The teacher's card (Faculty, Assessment Lab, Observe, "Copy to send") pastes into the resident's Seen today, Feedback I was given: its next step and the day to look again come with it.
+     The resident's side (With your teachers, Be observed) makes a request with a link that opens the teacher's card with what to watch already filled in. */
+  D.teacherCard = function (text) {
+    var t = String(text || '').replace(/\r/g, ''), L = t.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+    if (!L.length || !/^Feedback, \d{1,2} [A-Z][a-z]{2} \d{4}$/.test(L[0]) || !L.some(function (x) { return /^(Done well|To change): /.test(x); })) return null;
+    var M = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 }, m = /^Feedback, (\d{1,2}) ([A-Z][a-z]{2}) (\d{4})$/.exec(L[0]);
+    var d = m && M[m[2]] ? m[3] + '-' + ('0' + M[m[2]]).slice(-2) + '-' + ('0' + m[1]).slice(-2) : '';
+    var r = { d: d, keep: [], next: '', where: '', days: 14 };
+    L.slice(1).forEach(function (x) {
+      var n = /^Next step: (.+)$/.exec(x), w = /^Where to practise: (.+)$/.exec(x), a = /^I will look again (.+)\.$/.exec(x);
+      if (n) r.next = n[1]; else if (w) r.where = w[1];
+      else if (a) r.days = /month/.test(a[1]) ? 30 : /two weeks|fortnight/.test(a[1]) ? 14 : /week/.test(a[1]) ? 7 : /tomorrow|next (case|patient|opd|clinic)/.test(a[1]) ? 3 : 14;
+      else r.keep.push(x);
+    });
+    r.txt = r.keep.join('\n');
+    if (r.where && r.next) r.next += ' (practise it in ' + r.where.replace(/^in /, '') + ')';
+    return r;
+  };
+  var fbT = $('fbT');
+  if (fbT) fbT.addEventListener('input', function () {
+    var c = D.teacherCard(fbT.value), msg = $('fbMsg');
+    if (c && msg) msg.textContent = 'A teacher\u2019s two-minute card: when you save it, its next step and the day to look again come with it.';
+  });
+  var obBox = $('obAsk');
+  if (obBox) {
+    $('obCopy').addEventListener('click', function () {
+      var w = $('obWhat').value.trim();
+      if (!w) { $('obMsg').textContent = 'Say what you would like your teacher to watch.'; $('obWhat').focus(); return; }
+      if (D.idCheck && D.idCheck(w)) { $('obMsg').textContent = 'That looks like a hospital number or ID. Take it out: no patient identifiers.'; return; }
+      var link = FA_URL + 'assessment.html#observe:w=' + encodeURIComponent(w);
+      copy('Could you watch me ' + w + ' this week, and give me two minutes of feedback afterwards? The two-minute card opens here, with this already filled in: ' + link);
+      $('obMsg').textContent = 'Copied. Send it to your teacher. When the card comes back, paste it into Seen today, under Feedback I was given.';
+    });
+  }
+  if (FA && file === 'assessment.html') {
+    var obFill = function () {
+      var h = location.hash || '', m = /^#observe:w=(.*)$/.exec(h); if (!m || !$('omSkill')) return;
+      var w = ''; try { w = decodeURIComponent(m[1]).slice(0, 200); } catch (e) { w = ''; }
+      if (!w || (D.idCheck && D.idCheck(w))) return;
+      $('omSkill').value = w; if ($('omMsg')) $('omMsg').textContent = 'A resident asked you to watch: ' + w + '. Fill in the rest after you have watched.';
+    };
+    later(obFill); window.addEventListener('hashchange', obFill);
+  }
+
+  /* ================= 6. A clock for chairing, which can float above the slides =================
+     Faculty, Teaching Studio, Chairing and moderating. Amber when the warning time comes, red at the end with "Please wind up", then the minutes over. No sound.
+     On a computer with Chrome or Edge it can float in its own small window above the slides or the video call (Document Picture-in-Picture). */
+  var clk = $('clkBox');
+  if (clk) {
+    var cRun = false, cEnd = 0, cLeft = 0, cTimer = 0, pipWin = null, cWake = null;
+    function cTotal() { return Math.max(1, Math.min(180, +$('clkMin').value || 10)) * 60000; }
+    function cFmt(ms) { var s = Math.round(Math.abs(ms) / 1000), t = Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); return ms < 0 ? '+' + t + ' over' : t; }
+    function cState(ms) { var w = Math.max(0, +$('clkWarn').value || 0) * 60000; return ms <= 0 ? 'end' : (w && ms <= w ? 'warn' : 'run'); }
+    function cPaint() {
+      var ms = cRun ? cEnd - Date.now() : cLeft, st = cState(ms), txt = cFmt(ms), note = st === 'end' ? 'Please wind up' : st === 'warn' ? 'Time to start closing' : '';
+      $('clkFace').textContent = txt; $('clkFace').className = 'clkface ' + st; $('clkNote').textContent = note;
+      if (pipWin && !pipWin.closed) { var f = pipWin.document.getElementById('f'), n = pipWin.document.getElementById('n'); if (f) { f.textContent = txt; pipWin.document.body.className = st; n.textContent = note; } }
+    }
+    function cWakeOn(on) { try { if (on && navigator.wakeLock) navigator.wakeLock.request('screen').then(function (w) { cWake = w; }, function () {}); else if (!on && cWake) { cWake.release(); cWake = null; } } catch (e) {} }
+    function cStart() { if (cRun) { cLeft = cEnd - Date.now(); cRun = false; clearInterval(cTimer); $('clkGo').textContent = 'Go on'; cWakeOn(false); cPaint(); return; }
+      if (!cLeft) cLeft = cTotal(); cEnd = Date.now() + cLeft; cRun = true; $('clkGo').textContent = 'Pause'; cTimer = setInterval(cPaint, 250); cWakeOn(true); cPaint(); }
+    function cReset() { cRun = false; clearInterval(cTimer); cLeft = 0; $('clkGo').textContent = 'Start'; cWakeOn(false); var ms = cTotal(); $('clkFace').textContent = cFmt(ms); $('clkFace').className = 'clkface'; $('clkNote').textContent = ''; if (pipWin && !pipWin.closed) { pipWin.document.getElementById('f').textContent = cFmt(ms); pipWin.document.body.className = ''; pipWin.document.getElementById('n').textContent = ''; } }
+    $('clkGo').addEventListener('click', cStart); $('clkReset').addEventListener('click', cReset);
+    $('clkMin').addEventListener('input', function () { if (!cRun) { cLeft = 0; cReset(); } });
+    if (window.documentPictureInPicture && documentPictureInPicture.requestWindow) {
+      var fl = $('clkFloat'); fl.hidden = false;
+      fl.addEventListener('click', function () {
+        if (pipWin && !pipWin.closed) { pipWin.close(); return; }
+        documentPictureInPicture.requestWindow({ width: 300, height: 160 }).then(function (w) {
+          pipWin = w; fl.textContent = 'Bring the clock back';
+          var st = w.document.createElement('style');
+          st.textContent = 'body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:system-ui,sans-serif;background:#1e2147;color:#fff}' +
+            'body.warn{background:#b45309}body.end{background:#b91c1c}#f{font-size:58px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}#n{font-size:18px;margin-top:8px;min-height:22px}';
+          w.document.head.appendChild(st); w.document.title = 'Session clock';
+          w.document.body.innerHTML = '<div id="f"></div><div id="n"></div>';
+          w.addEventListener('pagehide', function () { pipWin = null; fl.textContent = 'Float it above my slides'; });
+          cPaint();
+        }, function () { toast('This browser would not open a floating window.'); });
+      });
+    }
+    cReset();
+  }
+
+  /* ================= 7. The department link =================
+     Faculty, Department Builder, Set up your residents: one link and QR code that set up every resident's PG copy for the batch (university, course, dates, the examination paper, internal examinations,
+     the District Residency semester and the posting order). The settings travel after the # in the link, which browsers never send to the website; the resident sees each change and chooses.
+     The data is short names only: u university, c college, k course, t type of university, j joining date, e examination month, p protocol due, h thesis due, i internal examinations,
+     q the theory paper [long count, long marks, short count, short marks], s District Residency semester, b its start, r postings [name, kind, start month, months]. */
+  var KINDS = [['gen', 'General psychiatry'], ['cap', 'Child and adolescent'], ['add', 'Addiction'], ['cl', 'Consultation-liaison'], ['neuro', 'Neurology'], ['comm', 'Community'], ['elect', 'Elective'], ['med', 'Emergency and medicine'],
+    ['foren', 'Psychiatric hospital and forensic'], ['psy', 'Clinical psychology'], ['drp', 'District Residency'], ['other', 'Other']];
+  var ROTA = [['General psychiatry (ward and OPD)', 'gen', 1, 6], ['Clinical psychology', 'psy', 7, 1], ['Emergency and internal medicine', 'med', 8, 1], ['Neurology', 'neuro', 9, 2], ['General psychiatry (ward and OPD)', 'gen', 11, 2],
+    ['Child and adolescent psychiatry', 'cap', 13, 3], ['Addiction psychiatry', 'add', 16, 3], ['District Residency Programme', 'drp', 19, 3], ['Consultation-liaison psychiatry', 'cl', 22, 3], ['Community psychiatry', 'comm', 25, 2],
+    ['Psychiatric hospital and forensic psychiatry', 'foren', 27, 1], ['Elective', 'elect', 28, 2], ['General psychiatry (ward and OPD)', 'gen', 30, 7]];   // the same as the PG Edition's core.js
+  var ROTA2 = [['General psychiatry (ward and OPD)', 'gen', 1, 5], ['Clinical psychology', 'psy', 6, 1], ['Emergency and internal medicine', 'med', 7, 1], ['Neurology', 'neuro', 8, 1], ['Child and adolescent psychiatry', 'cap', 9, 2],
+    ['Addiction psychiatry', 'add', 11, 2], ['Consultation-liaison psychiatry', 'cl', 13, 2], ['Community psychiatry', 'comm', 15, 1], ['Psychiatric hospital and forensic psychiatry', 'foren', 16, 1], ['Elective', 'elect', 17, 1],
+    ['General psychiatry (ward and OPD)', 'gen', 18, 7]];   // two-year courses: the same as the PG Edition's core.js (0.28)
+  /* the four courses: months, protocol and thesis rules (the same as the PG Edition's core.js) */
+  var CRS = { md: ['MD Psychiatry', 36, 'p6', 'e6'], dnb: ['DNB Psychiatry', 36, 'd180', 'm26'], dnb2: ['DNB Psychiatry after a diploma', 24, 'd90', 'm15'], dpm: ['DPM', 24, 'p6', 'e6'] };
+  function crs(k) { return CRS[k] ? k : 'md'; }
+  var UNI = { '': 'Not set', state: 'State health university', deemed: 'Deemed university', ini: 'Institute of national importance', nbems: 'NBEMS', other: 'Other' };
+  function b64e(o) { var s = unescape(encodeURIComponent(JSON.stringify(o))); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function b64d(s) { s = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return JSON.parse(decodeURIComponent(escape(atob(s)))); }
+  function okDate(s) { return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !!D.parseD(s) ? s : ''; }
+  function okMonth(s) { return typeof s === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(s) ? s : ''; }
+  function okText(s, n) { return typeof s === 'string' ? s.replace(/[\u0000-\u001f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n || 120) : ''; }
+  function clean(x) {   // only what is known, in its expected form; anything else is dropped
+    if (!x || typeof x !== 'object' || x.v !== 1) return null;
+    var o = { u: okText(x.u), c: okText(x.c), k: crs(x.k), t: UNI.hasOwnProperty(x.t) ? x.t : '', j: okDate(x.j), e: okMonth(x.e), p: okDate(x.p), h: okDate(x.h), i: ['', '6', '12'].indexOf(String(x.i || '')) >= 0 ? String(x.i || '') : '',
+      s: ['', '3', '4', '5'].indexOf(String(x.s || '')) >= 0 ? String(x.s || '') : '', b: okDate(x.b), q: null, r: null };
+    if (Array.isArray(x.q) && x.q.length === 4) { var q = x.q.map(function (n) { return Math.max(0, Math.min(100, Math.round(+n || 0))); }); if ((q[0] && q[1]) || (q[2] && q[3])) o.q = q; }
+    if (Array.isArray(x.r) && x.r.length) {
+      var keys = KINDS.map(function (k) { return k[0]; });
+      o.r = x.r.filter(Array.isArray).slice(0, 30).map(function (r) { return { n: okText(r[0], 80) || 'Posting', k: keys.indexOf(r[1]) >= 0 ? r[1] : 'other', s: Math.max(1, Math.min(36, Math.round(+r[2] || 1))), d: Math.max(1, Math.min(36, Math.round(+r[3] || 1))) }; });
+      if (!o.r.length) o.r = null;
+    }
+    return o.j ? o : null;
+  }
+  D.deptLink = { encode: b64e, decode: function (s) { try { return clean(b64d(s)); } catch (e) { return null; } }, rota: ROTA, rota2: ROTA2, kinds: KINDS, courses: CRS };
+  /* ---- the teacher's side ---- */
+  var dl = $('dlForm');
+  if (dl) {
+    var DK = 'deptLink';
+    function kindOpts(v) { return KINDS.map(function (k) { return '<option value="' + k[0] + '"' + (k[0] === v ? ' selected' : '') + '>' + esc(k[1]) + '</option>'; }).join(''); }
+    function rotaRows(R) {
+      $('dlRota').innerHTML = R.map(function (r, i) { return '<tr data-i="' + i + '"><td><input aria-label="Posting ' + (i + 1) + ': name" data-f="0" value="' + esc(r[0]) + '"></td><td><select aria-label="Posting ' + (i + 1) + ': kind" data-f="1">' + kindOpts(r[1]) + '</select></td>' +
+        '<td><input aria-label="Posting ' + (i + 1) + ': starts in month" data-f="2" type="number" min="1" max="36" value="' + r[2] + '"></td><td><input aria-label="Posting ' + (i + 1) + ': for how many months" data-f="3" type="number" min="1" max="36" value="' + r[3] + '"></td>' +
+        '<td><button type="button" class="small" data-del="' + i + '" aria-label="Remove posting ' + (i + 1) + '">Remove</button></td></tr>'; }).join('');
+    }
+    function readRota() { return Array.prototype.map.call($('dlRota').querySelectorAll('tr'), function (tr) { var f = tr.querySelectorAll('[data-f]'); return [f[0].value.trim(), f[1].value, +f[2].value || 1, +f[3].value || 1]; }); }
+    function defaults() {
+      var j = D.parseD($('dlJoin').value); if (!j) return;
+      var c = CRS[crs($('dlCourse').value)], ex = $('dlExam').value || D.ym(D.addMonths(j, c[1] - 1)); $('dlExam').value = ex;
+      var e = D.parseD(ex + '-01'), r = function (s) { return s === 'p6' ? D.addDays(D.addMonths(j, 6), -1) : s === 'e6' ? D.addMonths(e, -6) : s.charAt(0) === 'd' ? D.addDays(j, +s.slice(1)) : D.addMonths(j, +s.slice(1)); };
+      $('dlProto').value = D.iso(r(c[2])); $('dlThesis').value = D.iso(r(c[3]));
+    }
+    var saved = D.store.get(DK, null);
+    function put(o) {
+      $('dlUni').value = o.u || ''; $('dlCollege').value = o.c || ''; $('dlCourse').value = o.k || 'md'; $('dlType').value = o.t || ''; $('dlJoin').value = o.j || ''; $('dlExam').value = o.e || '';
+      $('dlProto').value = o.p || ''; $('dlThesis').value = o.h || ''; $('dlInternal').value = o.i || ''; $('dlDrp').value = o.s || ''; $('dlDrpStart').value = o.b || '';
+      ['dlLn', 'dlLm', 'dlSn', 'dlSm'].forEach(function (id, n) { $(id).value = o.q ? o.q[n] : ''; });
+      $('dlUseRota').checked = !!o.r; $('dlRotaBox').hidden = !o.r; rotaRows((o.r || ROTA).map(function (r) { return Array.isArray(r) ? r : [r.n, r.k, r.s, r.d]; }));
+    }
+    function rotaFor() { return CRS[crs($('dlCourse').value)][1] === 24 ? ROTA2 : ROTA; }
+    if (saved) put(saved); else rotaRows(ROTA);
+    $('dlJoin').addEventListener('change', function () { if (!$('dlProto').value || !$('dlThesis').value) defaults(); });
+    $('dlCourse').addEventListener('change', function () {
+      var k = $('dlCourse').value; if (k === 'dnb' || k === 'dnb2') $('dlType').value = 'nbems';
+      var R = readRota(), same = function (A) { return JSON.stringify(R) === JSON.stringify(A); };
+      if (same(ROTA) || same(ROTA2)) rotaRows(rotaFor());   // the usual order follows the course's length, unless it was changed by hand
+      if ($('dlJoin').value) { $('dlExam').value = ''; $('dlProto').value = ''; $('dlThesis').value = ''; defaults(); }
+    });
+    $('dlDefaults').addEventListener('click', function () { if (!$('dlJoin').value) { $('dlMsg').textContent = 'Enter the joining date first.'; $('dlJoin').focus(); return; } defaults(); $('dlMsg').textContent = 'The usual dates are filled in. Change any that your university sets differently.'; });
+    $('dlUseRota').addEventListener('change', function () { $('dlRotaBox').hidden = !$('dlUseRota').checked; });
+    $('dlAdd').addEventListener('click', function () { var R = readRota(); R.push(['New posting', 'other', 1, 1]); rotaRows(R); });
+    $('dlRotaReset').addEventListener('click', function () { rotaRows(rotaFor()); });
+    $('dlRota').addEventListener('click', function (e) { var b = e.target.closest('[data-del]'); if (!b) return; var R = readRota(); R.splice(+b.getAttribute('data-del'), 1); rotaRows(R); });
+    dl.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!$('dlJoin').value) { $('dlMsg').textContent = 'Enter the batch\u2019s joining date. Everything else is worked out from it.'; $('dlJoin').focus(); return; }
+      var q = ['dlLn', 'dlLm', 'dlSn', 'dlSm'].map(function (id) { return +$(id).value || 0; });
+      var o = { v: 1, u: $('dlUni').value.trim(), c: $('dlCollege').value.trim(), k: $('dlCourse').value, t: $('dlType').value, j: $('dlJoin').value, e: $('dlExam').value, p: $('dlProto').value, h: $('dlThesis').value,
+        i: $('dlInternal').value, s: $('dlDrp').value, b: $('dlDrpStart').value, q: ((q[0] && q[1]) || (q[2] && q[3])) ? q : null, r: $('dlUseRota').checked ? readRota() : null };
+      var all = [o.u, o.c].concat(o.r ? o.r.map(function (r) { return r[0]; }) : []).join(' ');
+      if (D.idCheck && D.idCheck(all)) { $('dlMsg').textContent = 'That looks like a phone, hospital or ID number. The link carries settings only: take it out.'; return; }
+      var c = clean(o); if (!c) { $('dlMsg').textContent = 'Some dates are not valid. Check them and try again.'; return; }
+      D.store.set(DK, o);
+      var link = PG_URL + 'start.html#dept:' + b64e(o);
+      $('dlOut').hidden = false; $('dlLink').value = link; $('dlOpen').href = link;
+      try { var qc = window.qrcode(0, 'M'); qc.addData(link); qc.make(); $('dlQr').innerHTML = qc.createSvgTag({ cellSize: 3, margin: 2, scalable: true }); } catch (er) { $('dlQr').textContent = ''; }
+      $('dlMsg').textContent = 'The link is ready. It holds these settings and nothing else: no names, and nothing about any resident.';
+      $('dlLink').focus(); $('dlLink').select();
+    });
+    $('dlCopy').addEventListener('click', function () { copy($('dlLink').value); });
+    if (navigator.share) { $('dlShare').hidden = false; $('dlShare').addEventListener('click', function () { navigator.share({ title: 'Department Without Walls: our settings', text: 'Open this to set up your Department Without Walls for our batch:', url: $('dlLink').value }).catch(function () {}); }); }
+    if (!window.qrcode) { var q2 = document.createElement('script'); q2.src = 'qr.js?v=' + encodeURIComponent(VER); document.head.appendChild(q2); }
+  }
+  /* ---- the resident's side: the link arrives ---- */
+  if (!FA && /^#dept:/.test(location.hash || '')) later(function () {
+    var o = D.deptLink.decode((location.hash || '').slice(6));
+    function clear() { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+    if (!o) { clear(); toast('That department link is not complete. Ask for it again.'); return; }
+    clear();   // at once, so that a reload does not ask again; the link itself still works if the resident wants it later
+    var P = D.getProfile && D.getProfile(), mine = !!(P && P.join && !P.example);
+    var j = D.parseD(o.j), course = (CRS[o.k] || CRS.md)[0] + ((CRS[o.k] || CRS.md)[1] === 24 ? ', two years' : ', three years');
+    var dt = function (s) { var d = D.parseD(s); return d ? D.fmt(d) : ''; }, mon = function (s) { var d = s ? D.parseD(s + '-01') : null; return d ? D.fmtMY(d) : ''; };
+    var G = [
+      ['uni', 'Your university and college', [o.u, o.c].filter(Boolean).join(', ') + (o.t ? ' (' + UNI[o.t] + ')' : ''), mine ? [P.university, P.college].filter(Boolean).join(', ') : ''],
+      ['dates', 'Your course and dates', course + '; joined ' + dt(o.j) + (o.e ? '; examination ' + mon(o.e) : '') + (o.p ? '; protocol due ' + dt(o.p) : '') + (o.h ? '; thesis due ' + dt(o.h) : ''),
+        mine ? (CRS[crs(P.course)][0]) + '; joined ' + dt(P.join) + (P.exam ? '; examination ' + mon(P.exam) : '') + (P.protocolDue ? '; protocol due ' + dt(P.protocolDue) : '') + (P.thesisDue ? '; thesis due ' + dt(P.thesisDue) : '') : ''],
+      ['exam', 'The theory paper and internal examinations', (o.q ? (o.q[0] ? o.q[0] + ' long questions of ' + o.q[1] + ' marks' : '') + (o.q[0] && o.q[2] ? ', ' : '') + (o.q[2] ? o.q[2] + ' short questions of ' + o.q[3] + ' marks' : '') : '') +
+        (o.i ? (o.q ? '; ' : '') + 'internal examinations every ' + (o.i === '6' ? 'six months' : 'year') : '') + (o.s ? ((o.q || o.i) ? '; ' : '') + 'District Residency in semester ' + o.s + (o.b ? ', from ' + dt(o.b) : '') : ''), ''],
+      ['rota', 'The posting order', o.r ? o.r.length + (o.r.length === 1 ? ' posting' : ' postings') + ', starting with ' + o.r.slice().sort(function (a, b) { return a.s - b.s; })[0].n + ' for ' + o.r.slice().sort(function (a, b) { return a.s - b.s; })[0].d + ' month' + (o.r.slice().sort(function (a, b) { return a.s - b.s; })[0].d === 1 ? '' : 's') : '', mine && P.rota ? P.rota.length + ' postings now' : '']
+    ].filter(function (g) { return g[2]; });
+    var html = '<p>Your department has sent the settings for your batch. Choose what to use; nothing is sent anywhere, and you can change any of it later in My 36 Months.</p>' +
+      (own() ? '' : '<p class="small"><b>This device is not marked as yours,</b> so the settings will last only until you close this tab.</p>') +
+      '<ul class="dlpick">' + G.map(function (g) { return '<li><label><input type="checkbox" data-g="' + g[0] + '" checked> <b>' + esc(g[1]) + '</b><span class="hint">' + esc(g[2]) + (g[3] && g[3] !== g[2] ? '<br>Now: ' + esc(g[3]) : '') + '</span></label></li>'; }).join('') + '</ul>' +
+      (mine ? '<p class="small muted">Your name, the steps you have ticked off and your own entries stay as they are.</p>' : '');
+    var m = D.modal('Your department\u2019s settings', html, [{ label: 'Use these settings', primary: true, fn: function () {
+      var pick = {}; Array.prototype.forEach.call(document.querySelectorAll('.dlpick input[data-g]'), function (c) { pick[c.getAttribute('data-g')] = c.checked; });
+      var base = mine ? JSON.parse(JSON.stringify(P)) : D.profileDefaults(j, o.k);
+      if (pick.uni) { base.university = o.u || base.university || ''; base.college = o.c || base.college || ''; if (o.t) base.uniType = o.t; }
+      if (pick.dates) { base.course = o.k; base.join = o.j; if (o.e) base.exam = o.e; if (o.p) { base.protocolDue = o.p; base.protoCustom = true; } if (o.h) { base.thesisDue = o.h; base.thesisCustom = true; } }
+      if (pick.exam) { if (o.q) base.pat = { ln: o.q[0] && o.q[1] ? o.q[0] : 0, lm: o.q[0] && o.q[1] ? o.q[1] : 0, sn: o.q[2] && o.q[3] ? o.q[2] : 0, sm: o.q[2] && o.q[3] ? o.q[3] : 0 }; if (o.i) base.internal = o.i; if (o.s) base.drpSem = o.s; if (o.b) base.drpStart = o.b; }
+      if (pick.rota && o.r) base.rota = o.r.map(function (r) { return { n: r.n, k: r.k, s: r.s, d: r.d }; });
+      delete base.example; base.dept = D.iso(D.today());
+      D.store.set('profile', base); clear();
+      toast('Done. Your plan follows your department\u2019s settings.');
+      setTimeout(function () { if (file === 'planner.html') location.reload(); else location.href = 'planner.html'; }, 700);   // to the plan, to see it
+    } }, { label: 'Not now', fn: clear }]);
+    if (!m) clear();
+  });
+})();
+/* ---- MORE28: added in PG 0.28 and Faculty 0.20, from the "next decade" review of 18 December 2026.
+   Four courses with their own lengths; a reason and a confirmation for "does not apply"; who sets each date; a self-reported line on every export;
+   a risk class on every review stamp; Seen today in the phone bar and a line for the day on the home page; the programme form's example values;
+   what was lost and how it is recovered; "Fit it to your training"; the activities map from the published Indian list; a reasoning sheet;
+   checking a claim. Home-made; nothing is loaded from another website, and nothing leaves the device unless the reader sends it. ---- */
+(function () {
+  'use strict';
+  var D = window.DWW; if (!D) return;
+  var CFG = D.CFG || {}, file = (location.pathname.split('/').pop() || 'index.html') || 'index.html', VER = CFG.version || '';
+  var edEl = document.querySelector('.top .edition'), FA = !!(edEl && /faculty/i.test(edEl.textContent));
+  var PG_URL = FA ? (CFG.pg || 'https://suhaschandran4.github.io/Department-without-walls/') : '';
+  var FA_URL = FA ? '' : 'https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/';
+  var IDS = /\b(\d{6,}|uhid|ip no|op no|mrd|aadhaar)\b/i;
+  function esc(s) { return D.esc ? D.esc(s) : String(s); }
+  function $(id) { return document.getElementById(id); }
+  function toast(t) { if (D.toast) D.toast(t); }
+  function own() { try { return !!(D.store && D.device && D.device() === 'own'); } catch (e) { return false; } }
+  function later(fn) { if (document.readyState === 'complete') setTimeout(fn, 0); else window.addEventListener('load', function () { setTimeout(fn, 0); }); }
+  function idBad(t) { return IDS.test(String(t || '')); }
+  function get(k, d) { try { var v = D.store.get(k, d); return v === undefined || v === null ? d : v; } catch (e) { return d; } }
+  function put(k, v) { try { D.store.set(k, v); } catch (e) {} }
+  function fmtD(s) { var d = D.parseD(s); return d ? D.fmt(d) : ''; }
+
+  /* ================= 1. Courses, and dates that do not apply (PG) ================= */
+  var NA_R = ['My course does not have it', 'My university or board has its own rule instead', 'My department does it another way', 'Another reason'];
+  function isReq(m) { return !!m && (m.ty === 'rule' || m.ty === 'uni'); }
+  function naRec(v) { return v && typeof v === 'object' ? v : (v ? { r: '', n: '', w: '', d: '' } : null); }
+  D.naAsk = function (m, rec, cb) {
+    rec = naRec(rec) || {};
+    var body = '<p class="small muted" style="margin-top:0">' + esc(m ? m.t : '') + '</p>' +
+      '<fieldset class="napick"><legend>Why does it not apply to you?</legend><ul class="napick">' +
+      NA_R.map(function (r, i) { return '<li><label><input type="radio" name="naR" id="naR' + i + '" value="' + esc(r) + '"' + (rec.r === r ? ' checked' : '') + '> <span>' + esc(r) + '</span></label></li>'; }).join('') + '</ul></fieldset>' +
+      '<div class="field"><label for="naNote">In a few words<span class="hint">Optional. For example: the diploma here has no thesis.</span></label><input id="naNote" maxlength="160" value="' + esc(rec.n || '') + '"></div>' +
+      '<div class="field"><label for="naW">Where it was confirmed<span class="hint">A notice, your university\'s guide, a letter or email from the department, with its date. Leave it empty if nobody has confirmed it yet.</span></label><input id="naW" maxlength="200" value="' + esc(rec.w || '') + '"></div>' +
+      '<p class="small muted" style="margin:0">It leaves your counts but is not recorded as done, and it is not evidence of anything. Until you add where it was confirmed, it shows as not confirmed.</p>';
+    D.modal('Does not apply to me', body, [{ label: 'Cancel' }, { label: rec.d ? 'Save' : 'Leave it out', primary: true, fn: function () {
+      var r = document.querySelector('input[name="naR"]:checked');
+      if (!r) { toast('Choose a reason first'); return true; }
+      var n = (($('naNote') || {}).value || '').trim(), w = (($('naW') || {}).value || '').trim();
+      if (idBad(n) || idBad(w)) { toast('Leave out numbers that could identify a person'); return true; }
+      cb({ r: r.value, n: n, w: w, d: rec.d || D.iso(D.today()), c: w ? D.iso(D.today()) : '' });
+    } }]);
+  };
+  D.naLine = function (v, m) {
+    var rec = naRec(v); if (!rec) return '';
+    if (!isReq(m)) return '';
+    var why = rec.r ? esc(rec.r) + (rec.n ? ': ' + esc(rec.n) : '') : 'No reason recorded';
+    return '<span class="nanote small">' + why + '. ' + (rec.w ? '<span class="badge ok">Confirmed</span> ' + esc(rec.w) + ' ' : '<span class="badge warn">Not confirmed</span> ') +
+      '<button type="button" class="link small" data-na="' + esc(m.id) + '" data-na-confirm>' + (rec.w ? 'Change' : (rec.r ? 'Add where it was confirmed' : 'Add a reason')) + '</button></span>';
+  };
+  D.naSummary = function (p) {
+    var na = p && p.na; if (!na || !D.milestones) return [];
+    var out = [];
+    D.milestones(p, true).forEach(function (m) {
+      if (!na[m.id]) return; var r = naRec(na[m.id]);
+      out.push('- ' + m.t + ': ' + (r.r || 'no reason recorded') + (r.n ? ' (' + r.n + ')' : '') + (isReq(m) ? (r.w ? '; confirmed: ' + r.w : '; not confirmed') : ''));
+    });
+    return out.length ? ['', 'Marked as not applying to me (not evidence that it was done):'].concat(out) : [];
+  };
+  /* Who sets each date, from what, for whom, and when the toolkit last checked it (the facts register in config.js). */
+  var FACTS = Array.isArray(CFG.facts) ? CFG.facts : [];
+  function fact(re) { if (!re) return null; for (var i = 0; i < FACTS.length; i++) if (re.test(FACTS[i].t)) return FACTS[i]; return null; }
+  var PG23 = 'PGMER-2023', GL = 'the NMC guideline for the MD in Psychiatry (2022)';
+  var REG = {
+    elog: ['NMC', PG23, /e-log book/i], rm: ['NMC', PG23, null], ethics: ['NMC', PG23, null], bcls: ['NMC', PG23, null],
+    drp: ['NMC', PG23, /District Residency/i], drpend: ['NMC', PG23, /District Residency/i],
+    thesis: ['NMC and your university', GL, /NMC guideline for the MD/i], eligible: ['NMC', PG23, /eligibility for the examination/i],
+    cme: ['NMC', GL, /NMC guideline for the MD/i], pt100: ['NMC', GL, /NMC guideline for the MD/i],
+    ctri: ['the Clinical Trials Registry, India, and your ethics committee', '', null],
+    protocol: ['your university', '', /thesis protocol, thesis submission/i], exam: ['your university', '', null]
+  };
+  var WHO = { md: 'MD residents', dnb: 'three-year DNB residents', dnb2: 'DNB residents after a diploma', dpm: 'DPM residents' };
+  function checked(f) { return f && f.d ? 'Last checked ' + esc(fmtD(f.d)) + ' (<a href="about.html#facts">how</a>).' : 'Not yet checked against its source.'; }
+  D.regLine = function (m, p) {
+    if (!m || !p || !D.courseOf) return '';
+    var c = D.courseOf(p), r = REG[m.id], nb = c === 'dnb' || c === 'dnb2';
+    if (m.ty === 'con') return '<span class="regl">Set by a consensus of the IPS and IToP, not by a regulation. For ' + WHO[c] + '.</span>';
+    if (!r || !isReq(m)) return '';
+    var f;
+    if (nb && (m.id === 'protocol' || m.id === 'thesis')) { f = fact(/DNB protocol and thesis/i); return '<span class="regl">Set by NBEMS, in its notices of November 2023 and 2026, for ' + WHO[c] + '. ' + checked(f) + '</span>'; }
+    if (c === 'dpm') return '<span class="regl">Set by your university or board for ' + WHO[c] + '. The NMC rule for MD is given for comparison.</span>';
+    f = fact(r[2]);
+    if (nb && r[0].indexOf('NMC') === 0) return '<span class="regl">Set for MD by the NMC' + (r[1] ? ' (' + esc(r[1]) + ')' : '') + '. NBEMS sets the rule for your course: check its current notice. ' + checked(f) + '</span>';
+    var who = /^(your|the) /.test(r[0]) ? r[0] : 'the ' + r[0];
+    return '<span class="regl">Set by ' + esc(who) + (r[1] ? ', in ' + esc(r[1]) : '') + '. For ' + WHO[c] + '. ' + checked(f) + '</span>';
+  };
+  /* The planner names itself after the course's length. */
+  D.courseHead = function (p) {
+    if (file !== 'planner.html' || !D.courseMonths) return;
+    var n = D.courseMonths(p || {}), h = document.querySelector('main h1');
+    if (h && /^My (24|36) Months$/.test(h.textContent.trim())) h.textContent = 'My ' + n + ' Months';
+    document.title = document.title.replace(/My (24|36) Months/, 'My ' + n + ' Months');
+  };
+  if (file === 'planner.html') later(function () { var p = D.getProfile && D.getProfile(); if (p) D.courseHead(p); });
+
+  /* ================= 2. Every export says that what it records is self-reported ================= */
+  var SELF = FA ? 'Made with Department Without Walls, Faculty Edition ' + VER + '. It holds what its user typed on their own device; the toolkit has not checked or verified it. It is not an NMC, NBEMS or university record.'
+    : 'Made with Department Without Walls, PG Edition ' + VER + '. What it records was typed by its user on their own device and is self-reported: the toolkit has not checked or verified it. It is not an NMC, NBEMS or university record.';
+  var GAP = 'Missing evidence is a gap in what has been seen or recorded so far, not a sign of incompetence. Often the opportunity has not come yet, or nobody has watched.';
+  var PROGRESS = /record of training|competency passport|portfolio|exposure|activities|training map|appraisal|supervision record|graded responsibility|quarterly review|observed encounter|educational plan|my record/i;
+  D.selfLine = SELF; D.gapLine = GAP;
+  if (D.docx && !D.docx.m28) {
+    var dx0 = D.docx;
+    D.docx = function (blocks) {
+      var b = Array.isArray(blocks) ? blocks.slice() : [];
+      var txt = JSON.stringify(b).toLowerCase(), head = String((b[0] && (b[0].t || b[0].p)) || '') + ' ' + String((b[1] && (b[1].t || b[1].p)) || '');
+      if (txt.indexOf('has not checked or verified') < 0) {
+        if (PROGRESS.test(head) && txt.indexOf('not a sign of incompetence') < 0) b.push({ p: GAP });
+        b.push({ p: '' }); b.push({ p: SELF + ' Saved on ' + D.fmt(D.today()) + '.' });
+      }
+      return dx0(b);
+    };
+    D.docx.m28 = true;
+  }
+  if (D.saveFile && !D.saveFile.m28) {
+    var sf0 = D.saveFile;
+    D.saveFile = function (name, data, mime) {
+      if (typeof data === 'string' && /\.csv$/i.test(String(name || '')) && /(log|roster)/i.test(String(name)) && data.indexOf('has not checked or verified') < 0) {
+        var nl = data.indexOf('\r\n') >= 0 ? '\r\n' : '\n';
+        data = data.replace(/\s+$/, '') + nl + '"' + SELF.replace(/"/g, '""') + '"' + nl;
+      }
+      return sf0.call(this, name, data, mime);
+    };
+    D.saveFile.m28 = true;
+  }
+  later(function () {
+    var main = document.querySelector('main'); if (!main || $('pfoot') || file === 'start.html') return;
+    var p = document.createElement('div'); p.id = 'pfoot'; p.className = 'printonly pfoot';
+    function fill() {
+      p.textContent = 'Printed from Department Without Walls, ' + (FA ? 'Faculty' : 'PG') + ' Edition ' + VER + ', on ' + D.fmt(D.today()) + '. Its guidance is a draft for review: the stamp on each section of the page says who drafted it and who, if anyone, has reviewed it. ' +
+        (FA ? 'What its user typed is their own and' : 'What its user typed is self-reported and') + ' has not been verified by the toolkit. It is not an NMC, NBEMS or university document; the law and binding regulations come first.';
+    }
+    fill(); main.appendChild(p); window.addEventListener('beforeprint', fill);
+  });
+
+  /* ================= 3. A risk class on every review stamp =================
+     Higher: bears on safety in real care or on the law (emergencies, medicines, suicide risk, the Mental Healthcare Act and other laws, after a serious event).
+     Moderate: other clinical facts, rules and deadlines. Lower: structure, prompts and planning. With withhold: true in config.js, a section of the higher
+     class is held back until a reviewer is recorded for it, as the parts marked to be held already are. */
+  var HIGH = FA ? /^(supervision\.(calls|matrix)|safe\.(distress|after|errors)|commons\.concern)$/ : /^(enc|post\.emer|ph|first|cm\.after|lab\.sensitive|lab\.ethics|rc\.play)$/;
+  var HIGHSEC = FA ? /^(supervision\.html#(calls|matrix)|safe\.html#(distress|after|errors)|commons\.html#concern)$/ : /^(practice\.html#(paperwork|calls)|seen\.html#first|labs\.html#(sensitive|ethics)|common\.html#after|cases\.html#play|postings\.html#emer)$/;
+  var NOHOLD = /^(seen\.html#hard|safe\.html#distress)$/;   /* parts that point a person in difficulty to help are never held back */
+  var RKN = ['', 'lower', 'moderate', 'higher'];
+  var RKT = ['', 'Structure, prompts and planning.', 'Clinical facts, rules or deadlines.', 'Bears on safety in real care or on the law. Checked first.'];
+  D.riskOf = function (sid, key) { if (HIGH.test(sid || '') || HIGHSEC.test(key || '')) return 3; return D.tier && D.tier(sid || '') === 1 ? 2 : 1; };
+  if (D.stamp && !D.stamp.m28) {
+    var st0 = D.stamp;
+    D.stamp = function (id, what) { return String(st0.apply(this, arguments)).replace('<div class="stamp noprint">', '<div class="stamp noprint" data-sid="' + esc(id || '') + '">'); };
+    D.stamp.m28 = true;
+  }
+  function rkPass() {
+    Array.prototype.forEach.call(document.querySelectorAll('.stamp:not([data-rk])'), function (s) {
+      var sid = s.getAttribute('data-sid') || '', sec = s.closest('section[id]'), key = file + '#' + (sec ? sec.id : '');
+      var k = D.riskOf(sid, key), reviewed = !!((CFG.credits || {})[sid] || {}).r;
+      s.setAttribute('data-rk', k);
+      var sp = document.createElement('span'); sp.className = 'rk rk' + k; sp.title = RKT[k]; sp.textContent = 'Risk class: ' + RKN[k];
+      var btn = s.querySelector('[data-report]'); s.insertBefore(sp, btn || null);
+      var direct = sec && (s.parentNode === sec || s.classList.contains('stampdef') || (s.parentNode && s.parentNode.parentNode === sec && s.parentNode.hasAttribute('data-stamp')));
+      var own = sec && (sec.querySelector('[data-held]') || /^(rc\.play|cards)$/.test(sid));   /* a section that already holds back its own risky parts keeps doing so */
+      if (CFG.withhold && k === 3 && !reviewed && direct && !own && !NOHOLD.test(key) && !sec.classList.contains('rkheld')) {
+        sec.classList.add('rkheld');
+        var n = document.createElement('div'); n.className = 'note warn rknote';
+        n.innerHTML = '<p><b>Held back until a teacher has checked it.</b> This part bears on safety in real care or on the law, and no reviewer has been recorded for it yet. Follow your consultant, your unit\'s protocols and the law.</p>';
+        var h = sec.querySelector('h2'); if (h && h.parentNode === sec) sec.insertBefore(n, h.nextSibling); else sec.insertBefore(n, sec.firstChild);
+      }
+    });
+  }
+  var rkT = 0; function rkSoon() { if (!rkT) rkT = setTimeout(function () { rkT = 0; rkPass(); }, 80); }
+  later(function () { rkPass(); try { new MutationObserver(rkSoon).observe(document.querySelector('main') || document.body, { childList: true, subtree: true }); } catch (e) {} });
+
+  /* ================= 4. Seen today in the phone bar, and a line for the day on the home page (PG) ================= */
+  if (!FA) later(function () {
+    var bb = document.querySelector('nav.botbar');
+    if (bb && !bb.querySelector('[data-bbl="seen"]')) {
+      var a = document.createElement('a'); a.href = 'seen.html'; a.setAttribute('data-bbl', 'seen');
+      if (file === 'seen.html') a.setAttribute('aria-current', 'page');
+      a.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Seen today</span>';
+      var home = bb.querySelector('a[href="index.html"]'); bb.insertBefore(a, home ? home.nextSibling : bb.firstChild); bb.classList.add('has5');
+    }
+    if (file !== 'index.html' || !own() || $('dayStrip')) return;
+    var P = D.getProfile && D.getProfile(); if (!P || !P.join || P.example || !D.milestones) return;
+    var t = D.today(), k = D.monthOf(P, t), L = D.courseMonths ? D.courseMonths(P) : 36;
+    if (k < 1 || k > L) return;
+    var ms = D.milestones(P), open = ms.filter(function (m) { return D.msStatus(m, P, t) !== 'done'; });
+    var late = open.filter(function (m) { return D.msStatus(m, P, t) === 'late'; }), next = open.filter(function (m) { return m.d >= t; })[0], post = D.postingAt(P, k);
+    var el = document.createElement('p'); el.className = 'resume daystrip'; el.id = 'dayStrip';
+    el.innerHTML = '<b>Month ' + k + ' of ' + L + '</b>' + (post ? ' \u00b7 ' + esc(post.n) : '') +
+      (next ? ' \u00b7 Next: <a href="planner.html#plan">' + esc(next.t) + '</a>, ' + esc(D.fmt(next.d)) : '') +
+      (late.length ? ' \u00b7 <a href="planner.html#plan">' + late.length + (late.length === 1 ? ' date has' : ' dates have') + ' passed</a>' : '') + ' \u00b7 <a href="seen.html">Seen today</a>';
+    var at = $('resume'); if (at && at.parentNode) at.parentNode.insertBefore(el, at);
+  });
+
+  /* ================= 5. The year's programme: the example numbers, one teacher, or an empty form (Faculty) ================= */
+  if (FA) document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#apOne, #apZero'); if (!b) return;
+    var set = b.id === 'apOne' ? { apFac: 1, apR1: 1, apR2: 0, apR3: 0, apSlots: '1' } : { apFac: 0, apR1: 0, apR2: 0, apR3: 0 };
+    Object.keys(set).forEach(function (k) { var el = $(k); if (!el) return; el.value = String(set[k]); el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); });
+    var f = $('apFac'); if (f) f.focus();
+    toast(b.id === 'apOne' ? 'One teacher, one first-year resident, one session a week' : 'Emptied. Put in your own numbers');
+  });
+
+  /* ================= 6. What was lost, and how it is recovered (Faculty, Department Builder) ================= */
+  if (FA) later(function () {
+    var box = $('ldBox'); if (!box) return;
+    var ST = [['owed', 'Still to recover'], ['post', 'Postponed to a new date'], ['repl', 'Replaced by another session'], ['none', 'Will not be recovered']];
+    var acts = ((window.DWWF_T || {}).lostActs || []).slice();
+    var L = get('lostdebt', []); if (!Array.isArray(L)) L = [];
+    L = L.filter(function (x) { return x && typeof x === 'object' && !Array.isArray(x); }).map(function (x) { return { m: /^\d{4}-\d{2}$/.test(x.m || '') ? x.m : '', a: String(x.a || '').slice(0, 80), w: String(x.w || '').slice(0, 120), s: ['owed', 'post', 'repl', 'none'].indexOf(x.s) >= 0 ? x.s : 'owed', dt: D.parseD(x.dt || '') ? x.dt : '', r: String(x.r || '').slice(0, 160) }; });
+    function save() { put('lostdebt', L); }
+    function name(s) { for (var i = 0; i < ST.length; i++) if (ST[i][0] === s) return ST[i][1]; return ST[0][1]; }
+    function paint() {
+      var t = D.iso(D.today()), owed = L.filter(function (x) { return x.s === 'owed'; }), post = L.filter(function (x) { return x.s === 'post'; }), passed = post.filter(function (x) { return x.dt && x.dt < t; });
+      var oldest = owed.map(function (x) { return x.m; }).filter(Boolean).sort()[0];
+      box.innerHTML = '<div class="fform"><div class="fgrid">' +
+        '<div class="field"><label for="ldM">Month it was lost</label><input id="ldM" type="month" value="' + esc(t.slice(0, 7)) + '"></div>' +
+        '<div class="field"><label for="ldA">What kind of session</label>' + (acts.length ? '<select id="ldA">' + acts.map(function (a) { return '<option>' + esc(a) + '</option>'; }).join('') + '</select>' : '<input id="ldA" maxlength="80">') + '</div>' +
+        '<div class="field"><label for="ldW">The topic<span class="hint">Optional. No names.</span></label><input id="ldW" maxlength="120"></div>' +
+        '<div class="field"><label for="ldS">Where it stands</label><select id="ldS">' + ST.map(function (s) { return '<option value="' + s[0] + '">' + esc(s[1]) + '</option>'; }).join('') + '</select></div>' +
+        '<div class="field"><label for="ldDt">New date<span class="hint">If it was postponed</span></label><input id="ldDt" type="date"></div>' +
+        '<div class="field"><label for="ldR">Replaced by, or why not<span class="hint">If it was replaced, or will not be recovered</span></label><input id="ldR" maxlength="160"></div></div>' +
+        '<div class="row"><button type="button" class="primary" id="ldAdd">Add to the list</button></div></div>' +
+        (L.length ? '<p id="ldSay" aria-live="polite" style="margin-top:14px"><b>' + L.length + ' on the list.</b> Still to recover: ' + owed.length + (oldest ? ' (the oldest from ' + esc(D.fmtMY(D.parseD(oldest + '-01'))) + ')' : '') + '. Postponed: ' + post.length + (passed.length ? ', of which ' + passed.length + (passed.length === 1 ? ' has a date that has passed' : ' have dates that have passed') : '') + '. Replaced: ' + L.filter(function (x) { return x.s === 'repl'; }).length + '. Will not be recovered: ' + L.filter(function (x) { return x.s === 'none'; }).length + '.</p>' +
+          '<div class="scroll"><table class="stack"><thead><tr><th>Month</th><th>Session</th><th>Where it stands</th><th></th></tr></thead><tbody>' +
+          L.slice().sort(function (a, b) { return (a.m || '').localeCompare(b.m || ''); }).map(function (x) {
+            var i = L.indexOf(x);
+            return '<tr><td data-l="Month">' + esc(x.m ? D.fmtMY(D.parseD(x.m + '-01')) : '') + '</td><td data-l="Session">' + esc(x.a || '') + (x.w ? ': ' + esc(x.w) : '') + '</td><td data-l="Where it stands"><select data-ld="' + i + '" aria-label="Where it stands: ' + esc(x.a || '') + '">' + ST.map(function (s) { return '<option value="' + s[0] + '"' + (x.s === s[0] ? ' selected' : '') + '>' + esc(s[1]) + '</option>'; }).join('') + '</select>' +
+              (x.s === 'post' && x.dt ? '<div class="small' + (x.dt < t ? ' flag' : ' muted') + '">' + (x.dt < t ? 'Date passed: ' : 'New date: ') + esc(fmtD(x.dt)) + '</div>' : '') + (x.r ? '<div class="small muted">' + esc(x.r) + '</div>' : '') + '</td>' +
+              '<td><button type="button" class="link small" data-ldx="' + i + '">Remove</button></td></tr>';
+          }).join('') + '</tbody></table></div><div class="row" style="margin-top:10px"><button type="button" id="ldWord">Download Word file</button><button type="button" id="ldClear">Clear the list</button></div>'
+          : '<p class="muted" style="margin-top:12px">Nothing on the list yet. Add a session that was lost, and say where it stands.</p>');
+    }
+    box.addEventListener('change', function (e) { var i = e.target.getAttribute('data-ld'); if (i === null || !L[+i]) return; L[+i].s = e.target.value; save(); paint(); });
+    box.addEventListener('click', async function (e) {
+      var t = e.target;
+      if (t.id === 'ldAdd') {
+        var a = ($('ldA').value || '').trim(), w = ($('ldW').value || '').trim(), r = ($('ldR').value || '').trim();
+        if (!a) { toast('Say what kind of session was lost'); return; }
+        if (idBad(w) || idBad(r)) { toast('Leave out numbers that could identify a person'); return; }
+        L.push({ m: $('ldM').value || '', a: a, w: w, s: $('ldS').value, dt: $('ldDt').value || '', r: r }); save(); paint(); toast('Added'); return;
+      }
+      if (t.hasAttribute('data-ldx')) { L.splice(+t.getAttribute('data-ldx'), 1); save(); paint(); return; }
+      if (t.id === 'ldWord') {
+        var b = [{ h: 1, t: 'Lost teaching: what is recovered' }, { p: 'Kept by the department. Residents are not asked to make up teaching the institution did not provide.' }];
+        ST.forEach(function (s) { var g = L.filter(function (x) { return x.s === s[0]; }); if (!g.length) return; b.push({ h: 2, t: s[1] }); g.forEach(function (x) { b.push({ li: (x.m ? D.fmtMY(D.parseD(x.m + '-01')) + ': ' : '') + x.a + (x.w ? ', ' + x.w : '') + (x.dt ? '. New date ' + fmtD(x.dt) : '') + (x.r ? '. ' + x.r : '') }); }); });
+        D.saveFile('Lost teaching recovery list.docx', D.docx(b)); return;
+      }
+      if (t.id === 'ldClear' && await D.confirmBox('Clear the list?', 'Every item will be removed from this device.', 'Clear')) { L = []; save(); paint(); }
+    });
+    paint();
+  });
+
+  /* ================= 7. Fit it to your training (PG), and Where you are as a teacher (Faculty) =================
+     A private two-minute questionnaire that suggests a starting set of rooms. It never asks for the name of a college and never rates one. Kept on this device. */
+  var FIT = FA ? {
+    key: 'fitf', title: 'Where you are as a teacher',
+    q: [
+      ['role', 'Your part in teaching', 'r', ['New to teaching residents', 'An experienced teacher', 'Head of a department or unit', 'A senior resident who teaches', 'Mostly a thesis guide or examiner']],
+      ['many', 'Teachers in your department', 'r', ['Several of us', 'Two or three', 'I am the only one']],
+      ['time', 'Time for teaching', 'r', ['Protected time most weeks', 'Squeezed between clinics', 'Almost none']],
+      ['want', 'What you want to do first (up to three)', 'c', ['Plan sessions', 'Observe residents and give feedback', 'Guide a thesis', 'Help a resident who is struggling', 'Examine or set papers', 'Build the department\'s programme', 'Develop myself as a teacher']]
+    ],
+    out: function (a) {
+      var L = [], add = function (u, t, why) { if (!L.some(function (x) { return x[0] === u; })) L.push([u, t, why]); };
+      var role = a.role || '', many = a.many || '', time = a.time || '', want = a.want || [];
+      if (/^New/.test(role)) add('academy.html#first100', 'Teacher\'s Academy: First 100 days', 'a plan for your first months as a teacher');
+      if (/^Head/.test(role)) { add('department.html#check', 'Department Builder: Self-check', 'where the department stands, in twenty minutes'); add('department.html#programme', 'Department Builder: The year\'s programme', 'a year of sessions and a roster'); }
+      if (/^A senior/.test(role)) add('academy.html#senior', 'Teacher\'s Academy: Senior residents', 'twelve weeks from resident to teacher');
+      if (/^Mostly/.test(role)) { add('research.html#first', 'Research Guides\' Desk: Your first student', 'the first meeting and every stage'); add('exams.html#examiner', 'Examiner\'s Room: Being an examiner', 'before, during and after'); }
+      if (/only one/.test(many)) { add('commons.html#solo', 'Faculty Commons: The only one', 'teaching when nobody shares the work'); add('department.html#resources', 'Department Builder: Few resources', 'what to keep when there is little'); }
+      if (/^Squeezed|^Almost/.test(time)) { add('teaching.html#time', 'Teaching Studio: How much time?', 'what to do with two, five or fifteen minutes'); add('teaching.html#opd', 'Teaching Studio: A busy OPD', 'teaching in a crowded clinic'); }
+      var W = { 'Plan sessions': ['teaching.html#build', 'Teaching Studio: Plan a session', 'a timed plan for any topic'], 'Observe residents and give feedback': ['assessment.html#observe', 'Assessment Lab: Observe', 'the two-minute card, or a full form'],
+        'Guide a thesis': ['research.html#stages', 'Research Guides\' Desk: Each stage', 'what to ask at each stage'], 'Help a resident who is struggling': ['development.html#stalls', 'Resident Development: When progress stalls', 'explore the difficulty, then plan together'],
+        'Examine or set papers': ['exams.html#blueprint', 'Examiner\'s Room: Blueprint', 'what the paper should cover'], 'Build the department\'s programme': ['department.html#programme', 'Department Builder: The year\'s programme', 'a year of sessions and a roster'],
+        'Develop myself as a teacher': ['academy.html#reflect', 'Teacher\'s Academy: Reflection', 'a debrief, and one small change'] };
+      want.slice(0, 3).forEach(function (w) { if (W[w]) add(W[w][0], W[w][1], W[w][2]); });
+      if (L.length < 3) { add('teaching.html#build', 'Teaching Studio: Plan a session', 'a timed plan for any topic'); add('assessment.html#observe', 'Assessment Lab: Observe', 'the two-minute card'); }
+      return L.slice(0, 6);
+    }
+  } : {
+    key: 'fit', title: 'Fit it to your training',
+    q: [
+      ['course', 'Your course', 'r', ['MD Psychiatry', 'DNB after MBBS', 'DNB after a diploma', 'DPM']],
+      ['stage', 'Where you are in it', 'r', ['Just joined', 'In the first year', 'In the middle', 'In the final months']],
+      ['teach', 'Teaching where you train', 'r', ['Regular sessions most weeks', 'Some, but irregular', 'Rarely or none']],
+      ['ask', 'Someone to ask', 'r', ['Several teachers', 'One or two', 'Hard to reach']],
+      ['miss', 'Postings that are hard to get where you train', 'c', ['Child and adolescent', 'Addiction', 'Consultation-liaison', 'Neurology', 'Community', 'Forensic or psychiatric hospital', 'Clinical psychology']],
+      ['most', 'What weighs most right now', 'r', ['The thesis', 'The examination', 'Clinical work and nights on call', 'Keeping my record', 'Feeling behind', 'How I am coping']]
+    ],
+    out: function (a) {
+      /* the first of each kind goes in first, in order of urgency; the second ones fill what room is left (seven at most) */
+      var A = [], B = [];
+      var M = { 'The thesis': ['thesis.html#feasibility', 'Thesis Navigator: Feasibility check', 'start, or restart, the thesis from what is possible'], 'The examination': ['atlas.html#writing', 'Past Paper Atlas: Answer writing', 'answers planned and marked the way examiners mark'],
+        'Clinical work and nights on call': ['postings.html#emer', 'Posting guides: Emergency and on-call', 'the first hour of the common emergencies'], 'Keeping my record': ['record.html#log', 'My record: Log an activity', 'a line a day, ready for your logbook'],
+        'Feeling behind': ['seen.html#restart', 'Seen today: A focused week', 'one week, planned from where you are'], 'How I am coping': ['seen.html#hard', 'Seen today: When the training is the hard part', 'what helps, and where to find help'] };
+      if (M[a.most]) A.push(M[a.most]);
+      if (/diploma|DPM/.test(a.course || '')) A.push(['planner.html#two', 'My 36 Months: A two-year course', 'a plan laid out over 24 months']);
+      if ((a.miss || []).length) { A.push(['record.html#activities', 'My record: Activities and exposure', 'mark what is not available where you train, and what to do about it']); B.push(['planner.html#apply', 'My 36 Months: Applications', 'observerships and electives elsewhere']); }
+      var ST = { 'Just joined': [['seen.html#first', 'Seen today: Before your first', 'before the first night, ward round and OPD'], ['common.html#first30', 'With your teachers: First 30 days', 'what to settle with your teachers'], ['planner.html#plan', 'My 36 Months: My plan', 'your dates, worked back from the exam']],
+        'In the final months': [['atlas.html#mock', 'Past Paper Atlas: Mock paper', 'a paper against the clock'], ['cases.html#timer', 'Case Studio: Long-case timer', 'the long case in the time allowed'], ['planner.html#after', 'My 36 Months: After residency', 'the first hundred days after the result']] };
+      var st = ST[a.stage]; if (st) { A.push(st[0]); B.push(st[1], st[2]); }
+      if (a.teach === 'Rarely or none') { A.push(['academics.html#circles', 'Seminar in a Box: Batch Circles', 'teach each other, with a kit for every session']); B.push(['academics.html#openclinic', 'Seminar in a Box: Open Clinic', 'a case discussion across colleges']); }
+      if (a.teach === 'Some, but irregular') A.push(['academics.html#calendar', 'Seminar in a Box: Calendar', 'the kits that fit the seminars you get']);
+      if (a.ask === 'Hard to reach') { A.push(['common.html#observe', 'With your teachers: Be observed', 'a two-minute card a busy teacher can fill in']); B.push(['common.html#group', 'With your teachers: A case group', 'a group of residents that meets without a teacher']); }
+      var L = [], add = function (x) { if (L.length < 7 && !L.some(function (y) { return y[0] === x[0]; })) L.push(x); };
+      A.forEach(add);
+      var last = ['seen.html', 'Seen today', 'five minutes after work: one topic becomes questions, a log line and a reminder'];
+      if (L.length < 7) add(last);
+      B.forEach(function (x) { if (L.length < 7) add(x); });
+      if (!L.some(function (y) { return y[0] === 'seen.html'; })) { L = L.slice(0, 6); L.push(last); }
+      /* the plan's tab is named after the course's length */
+      var two = /diploma|DPM/.test(a.course || '');
+      return L.map(function (x) { return [x[0], two ? x[1].replace('My 36 Months', 'My 24 Months') : x[1], x[2]]; });
+    }
+  };
+  function fitShow(where) {
+    var S = get(FIT.key, null), el = $(where); if (!el) return;
+    if (!S || !S.a || !own()) { el.hidden = true; el.innerHTML = ''; return; }
+    var L = FIT.out(S.a);
+    el.innerHTML = '<h2 style="margin-top:0">' + esc(FA ? 'A starting set of rooms for you' : 'A starting set of rooms for you') + '</h2><ul class="fitlist">' + L.map(function (x) { return '<li><a href="' + esc(x[0]) + '">' + esc(x[1]) + '</a>: ' + esc(x[2]) + '</li>'; }).join('') + '</ul>' +
+      '<p class="small muted" style="margin:0">From your answers on ' + esc(fmtD(S.d)) + '. Kept on this device only. <button type="button" class="link" data-fit="open">Change the answers</button> <button type="button" class="link" data-fit="forget">Forget them</button></p>';
+    el.hidden = false;
+  }
+  D.fitOpen = function () {
+    var S = get(FIT.key, null) || {}, a = S.a || {};
+    if (!FA && !a.course) { var P = D.getProfile && D.getProfile(); if (P && P.course) a.course = { md: 'MD Psychiatry', dnb: 'DNB after MBBS', dnb2: 'DNB after a diploma', dpm: 'DPM' }[P.course]; }
+    var body = '<p class="small muted" style="margin-top:0">Two minutes. It never asks for the name of your college and never rates it. ' + (own() ? 'The answers stay on this device, and you can change them at any time.' : 'On a shared device nothing is kept after you close the page.') + '</p>' +
+      FIT.q.map(function (q) {
+        return '<fieldset class="fitq"><legend>' + esc(q[1]) + '</legend><ul class="napick">' + q[3].map(function (o, i) {
+          var on = q[2] === 'c' ? (a[q[0]] || []).indexOf(o) >= 0 : a[q[0]] === o, id = 'fq_' + q[0] + i;
+          return '<li><label for="' + id + '"><input type="' + (q[2] === 'c' ? 'checkbox' : 'radio') + '" id="' + id + '" name="fq_' + q[0] + '" value="' + esc(o) + '"' + (on ? ' checked' : '') + '> <span>' + esc(o) + '</span></label></li>';
+        }).join('') + '</ul></fieldset>';
+      }).join('');
+    D.modal(FIT.title, body, [{ label: 'Cancel' }, { label: 'Show my starting rooms', primary: true, fn: function () {
+      var ans = {};
+      FIT.q.forEach(function (q) {
+        var on = Array.prototype.map.call(document.querySelectorAll('input[name="fq_' + q[0] + '"]:checked'), function (x) { return x.value; });
+        ans[q[0]] = q[2] === 'c' ? on : (on[0] || '');
+      });
+      if (ans.want && ans.want.length > 3) { toast('Choose up to three'); return true; }
+      put(FIT.key, { a: ans, d: D.iso(D.today()) });
+      if (!own()) { var L = FIT.out(ans); setTimeout(function () { D.modal('A starting set of rooms for you', '<ul class="fitlist">' + L.map(function (x) { return '<li><a href="' + esc(x[0]) + '">' + esc(x[1]) + '</a>: ' + esc(x[2]) + '</li>'; }).join('') + '</ul>'); }, 30); }
+      fitShow('fitOut');
+      var o = $('fitOut'); if (o && !o.hidden) { o.scrollIntoView({ block: 'nearest' }); var l = o.querySelector('a'); if (l) l.focus(); }
+    } }]);
+  };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-fit], #fitBtn'); if (!b) return;
+    var k = b.getAttribute('data-fit') || 'open';
+    if (k === 'open') D.fitOpen();
+    if (k === 'forget') { try { D.store.del(FIT.key); } catch (x) { put(FIT.key, null); } fitShow('fitOut'); toast('Forgotten'); var f = $('fitBtn'); if (f) f.focus(); }
+  });
+  if (file === 'index.html') later(function () { fitShow('fitOut'); if (/[?&]fit=1/.test(location.search)) D.fitOpen(); });
+
+  /* ================= 8. Activities: a shared map from the published Indian list =================
+     Chauhan VS, Chatterjee K, Prakash J, et al. Identifying entrustable professional activities for postgraduation in psychiatry. Ind Psychiatry J 2022;31(1):49-55.
+     A selection of 44 of the activities the authors class as vital, reworded and grouped by the paper's sections. Stable ids: the same id names the same activity
+     in both editions. The PG Edition keeps a private record of how far the resident has got with each; the Faculty Edition shows how to observe each.
+     Neither ever says who may do what alone: that is the department's decision. */
+  var ACTS = [
+    ['General psychiatry', 'Simulation can rehearse the words and the order of an assessment. It cannot give you a real person\u2019s silence, distress or changing story, or the judgement of when to stop and call for help.', [
+      ['gp.rel', 'Build a working relationship with a patient, with gender sensitivity, confidentiality and boundaries', ['labs.html#talk', 'labs.html#sensitive']],
+      ['gp.consent', 'Take informed consent', ['labs.html#ethics', 'thesis.html#ethics']],
+      ['gp.hist', 'Take a psychiatric history', ['cases.html#record', 'labs.html#judgment']],
+      ['gp.mse', 'Elicit psychopathology and examine the mental state', ['cases.html#phenomenology', 'cases.html#record']],
+      ['gp.cog', 'Assess cognition', ['practice.html#scales', 'postings.html#geri']],
+      ['gp.form', 'Make a diagnostic and cultural formulation', ['cases.html#formulation', 'labs.html#culture']],
+      ['gp.risk', 'Assess risk', ['labs.html#judgment', 'practice.html#notes']],
+      ['gp.suicide', 'Assess and manage a person at risk of suicide', ['labs.html#judgment', 'cases.html#play']],
+      ['gp.delirium', 'Assess, investigate and manage delirium', ['postings.html#cl', 'postings.html#emer']],
+      ['gp.violence', 'Assess and manage violence and aggression', ['postings.html#emer', 'labs.html#ward']],
+      ['gp.rxemerg', 'Recognise and manage emergencies caused by psychotropic drugs, such as neuroleptic malignant syndrome and serotonin syndrome', ['postings.html#emer', 'labs.html#rx']],
+      ['gp.psyed', 'Explain an illness and its treatment to a patient and to a carer', ['labs.html#talk', 'practice.html#phrases']],
+      ['gp.tests', 'Use common rating scales and psychological tests', ['practice.html#scales', 'postings.html#psy']],
+      ['gp.research', 'Plan and carry out research', ['thesis.html#feasibility', 'labs.html#research']],
+      ['gp.grief', 'Counsel a person who is grieving', ['labs.html#talk']]
+    ]],
+    ['Neuropsychiatry', 'Reading EEGs and scans can be practised on examples. Examining the nervous system is learnt only on patients, with someone checking what you found.', [
+      ['np.exam', 'Examine the nervous system and reach a four-tier diagnosis in a neuropsychiatric syndrome', ['postings.html#neuro', 'labs.html#exam']],
+      ['np.illness', 'Assess and manage psychiatric symptoms in head injury, epilepsy, movement disorders and stroke', ['postings.html#neuro', 'postings.html#cl']],
+      ['np.tests', 'Order and interpret EEG and neuroimaging, and use what they show', ['postings.html#neuro']]
+    ]],
+    ['Psychiatric aspects of medical disorders', 'Liaison work is learnt on real referrals: the other team\u2019s question, the ward\u2019s pace and the medical notes.', [
+      ['md.medical', 'Assess and manage psychiatric symptoms in endocrine disorders and in cancer', ['postings.html#cl', 'postings.html#med']],
+      ['md.donor', 'Assess a person who may donate or receive an organ', ['postings.html#cl']]
+    ]],
+    ['Adult psychiatry', 'Knowing the guideline is not the same as carrying a treatment through months. Following real patients over time is what a simulation cannot give.', [
+      ['ad.alcohol', 'Assess and manage alcohol use disorder, including delirium tremens', ['postings.html#add', 'postings.html#emer']],
+      ['ad.subst', 'Assess and manage opioid, cannabis, tobacco and other substance use disorders', ['postings.html#add']],
+      ['ad.psychosis', 'Assess and manage schizophrenia, delusional disorder and acute and transient psychotic disorders', ['postings.html#gen', 'cases.html#change']],
+      ['ad.mood', 'Assess and manage depression, mania and bipolar disorder', ['postings.html#gen', 'labs.html#year']],
+      ['ad.anxiety', 'Assess and manage panic, generalised and phobic anxiety, OCD, PTSD and adjustment disorder', ['postings.html#gen', 'labs.html#skills']],
+      ['ad.somatic', 'Assess and manage somatoform disorders and sexual dysfunction without an organic cause', ['postings.html#cl', 'postings.html#gen']]
+    ]],
+    ['Child and adolescent psychiatry', 'Talking with a child and the family together, and with a school, needs real families and a supervisor\u2019s feedback.', [
+      ['ch.dev', 'Recognise and manage the psychosocial problems of normal development, such as school refusal and sibling rivalry', ['postings.html#cap']],
+      ['ch.ndd', 'Assess and plan care for intellectual disability, autism and hyperkinetic disorder', ['postings.html#cap', 'practice.html#paperwork']]
+    ]],
+    ['Old age psychiatry', 'Assessing cognition in an older person with poor hearing, poor sight or a different language needs real patients.', [
+      ['ge.dementia', 'Assess and manage mild cognitive impairment and dementia', ['postings.html#geri']],
+      ['ge.late', 'Assess and manage psychiatric disorders in older people', ['postings.html#geri']]
+    ]],
+    ['Treatments', 'Prescribing reasoning can be practised. Adjusting a real dose, watching for adverse effects and keeping a patient engaged cannot; psychotherapy and ECT need supervised practice with patients.', [
+      ['tx.prescribe', 'Prescribe antidepressants, antipsychotics, mood stabilisers, sedatives and anticraving drugs: titrate the dose, check adherence and watch for adverse effects', ['labs.html#rx']],
+      ['tx.special', 'Prescribe for children, for older people, and for people with liver or kidney disease', ['labs.html#rx', 'postings.html#cl']],
+      ['tx.brief', 'Give a brief intervention and motivational enhancement therapy', ['postings.html#add', 'labs.html#skills']],
+      ['tx.therapy', 'Deliver behaviour therapy, group therapy and family therapy', ['labs.html#skills', 'cases.html#therapy']],
+      ['tx.ect', 'Give ECT', ['postings.html#gen']]
+    ]],
+    ['Community psychiatry', 'Rehabilitation and outreach are learnt by doing them with a team, in the community.', [
+      ['co.rehab', 'Plan psychosocial rehabilitation for a person with mental illness', ['postings.html#comm']],
+      ['co.outreach', 'Plan and run community outreach and school mental health work', ['postings.html#comm', 'postings.html#drp']]
+    ]],
+    ['Forensic psychiatry and ethics', 'Paperwork can be rehearsed. A real assessment for a court or a certificate needs a senior\u2019s supervision and the law as it stands.', [
+      ['fo.mhca', 'Work within the Mental Healthcare Act, 2017', ['practice.html#paperwork', 'labs.html#ethics']],
+      ['fo.law', 'Assess and document as the NDPS Act, the POCSO Act and the Juvenile Justice Act require', ['labs.html#sensitive', 'postings.html#foren']],
+      ['fo.disab', 'Assess for a disability certificate under the RPwD Act, 2016', ['practice.html#paperwork']],
+      ['fo.court', 'Assess criminal responsibility on referral, assess testamentary capacity, and give an opinion as an expert witness', ['postings.html#foren']],
+      ['fo.ethics', 'Keep to professional ethics, and prevent negligence', ['labs.html#ethics', 'common.html#after']],
+      ['fo.reseth', 'Carry out research within the rules of research ethics', ['thesis.html#ethics']]
+    ]],
+    ['Special populations', 'Care in pregnancy and after birth needs real patients and joint work with obstetric teams.', [
+      ['sp.perinatal', 'Assess and manage psychiatric symptoms in pregnancy and while breastfeeding', ['postings.html#cl', 'labs.html#rx']]
+    ]]
+  ];
+  D.ACTS28 = ACTS;
+  var XP = [['', 'Not yet'], ['seen', 'Watched a senior do it'], ['prac', 'Practised it, not yet with a patient'], ['sup', 'Done under direct supervision'], ['fb', 'Had feedback and acted on it'], ['na', 'Not available where I train']];
+  var XPS = { '': 'Not yet', seen: 'Watched', prac: 'Practised', sup: 'Done under supervision', fb: 'Feedback acted on', na: 'Not available here' };
+  var ROOMN = { 'labs.html': 'Skills Lab', 'cases.html': 'Case Studio', 'practice.html': 'Practice toolkit', 'postings.html': 'Posting guides', 'thesis.html': 'Thesis Navigator', 'common.html': 'With your teachers', 'record.html': 'My record' };
+  function linkName(u) { var p = u.split('#'), r = ROOMN[p[0]] || p[0]; return r + (p[1] ? ': ' + p[1] : ''); }
+  var TABN = /*TABN28*/{}/*TABN28*/;   /* the tab and guide names, written in by the build from the pages themselves */
+  function tabName(u) { return TABN[u] || linkName(u); }
+  if (!FA) later(function () {
+    var box = $('xpBox'); if (!box) return;
+    var S = get('exposure', {}); if (!S || typeof S !== 'object') S = {};
+    function count() { var c = {}; XP.forEach(function (x) { c[x[0]] = 0; }); ACTS.forEach(function (g) { g[2].forEach(function (a) { var s = (S[a[0]] || {}).s || ''; c[s] = (c[s] || 0) + 1; }); }); return c; }
+    function paint(openG) {
+      var c = count();
+      box.innerHTML = '<p class="xpsum" aria-live="polite">' + XP.map(function (x) { return '<span class="badge ' + (x[0] === 'na' ? 'warn' : x[0] === '' ? 'sug' : 'ok') + '">' + esc(XPS[x[0]]) + ': ' + (c[x[0]] || 0) + '</span>'; }).join(' ') + '</p>' +
+        '<p class="small xphow">For an activity not yet begun: ask to watch it, then to be watched doing it (<a href="common.html#observe">With your teachers: Be observed</a>), and practise it in the rooms named under it. ' +
+        'The steps are those of the <a href="#passport">Competency passport</a>, where a supervisor\'s review can be recorded too.</p>' +
+        ACTS.map(function (g, gi) {
+          var n = g[2].filter(function (a) { var s = (S[a[0]] || {}).s || ''; return s && s !== 'na'; }).length;
+          return '<details class="xpg" data-g="' + gi + '"' + (openG === gi ? ' open' : '') + '><summary>' + esc(g[0]) + ' <span class="badge sug">' + n + ' of ' + g[2].length + ' begun</span></summary><div>' +
+            '<ol class="xplist">' + g[2].map(function (a) {
+              var r = S[a[0]] || {}, s = r.s || '', id = 'xp_' + a[0].replace('.', '_');
+              return '<li><label for="' + id + '">' + esc(a[1]) + '</label><div class="row" style="gap:8px;align-items:center"><select id="' + id + '" data-xp="' + esc(a[0]) + '">' + XP.map(function (x) { return '<option value="' + x[0] + '"' + (s === x[0] ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select>' +
+                (r.d ? '<span class="small muted">' + esc(fmtD(r.d)) + '</span>' : '') + '</div>' +
+                '<div class="xpgap small">Practise: ' + a[2].map(function (u) { return '<a href="' + esc(u) + '">' + esc(tabName(u)) + '</a>'; }).join(', ') + '.' +
+                (s === 'na' ? ' <b>Not available is about where you train, not about you.</b> Ask your department about a posting, an observership or a joint session elsewhere (<a href="planner.html#apply">My plan: Applications</a>).' : '') + '</div></li>';
+            }).join('') + '</ol><p class="small muted xpsim"><b>What practice here cannot replace.</b> ' + esc(g[1]) + '</p></div></details>';
+        }).join('') +
+        '<div class="row" style="margin-top:14px"><button type="button" id="xpWord">Download Word file</button><button type="button" id="xpClear">Clear the map</button></div>';
+    }
+    box.addEventListener('change', function (e) {
+      var k = e.target.getAttribute('data-xp'); if (!k) return;
+      if (e.target.value) S[k] = { s: e.target.value, d: D.iso(D.today()) }; else delete S[k];
+      put('exposure', S); var g = e.target.closest('details'); paint(g ? +g.getAttribute('data-g') : -1);
+      var el = $(e.target.id); if (el) el.focus();
+    });
+    box.addEventListener('click', async function (e) {
+      if (e.target.id === 'xpWord') {
+        var b = [{ h: 1, t: 'Activities and exposure' }, { p: 'How far I have got with each activity, by my own account. From the vital activities listed by Chauhan and colleagues (Ind Psychiatry J 2022;31:49-55), reworded. Who may do what alone is decided by my department, not by this record.' }];
+        ACTS.forEach(function (g) { b.push({ h: 2, t: g[0] }); g[2].forEach(function (a) { var r = S[a[0]] || {}; b.push({ li: a[1] + ': ' + XPS[r.s || ''] + (r.d ? ' (' + fmtD(r.d) + ')' : '') }); }); });
+        D.saveFile('My activities and exposure.docx', D.docx(b)); return;
+      }
+      if (e.target.id === 'xpClear' && await D.confirmBox('Clear the map?', 'Every activity goes back to Not yet, on this device.', 'Clear')) { S = {}; put('exposure', S); paint(-1); }
+    });
+    paint(-1);
+  });
+  if (FA) later(function () {
+    var box = $('amBox'); if (!box) return;
+    box.innerHTML = ACTS.map(function (g) {
+      return '<details class="xpg"><summary>' + esc(g[0]) + ' <span class="badge sug">' + g[2].length + '</span></summary><div><ul class="amlist">' + g[2].map(function (a) {
+        return '<li><span>' + esc(a[1]) + '</span> <a class="small" href="assessment.html#observe:a=' + encodeURIComponent(a[1]) + '">Observe it</a></li>';
+      }).join('') + '</ul><p class="small muted xpsim"><b>What simulation cannot replace.</b> ' + esc(g[1]) + '</p></div></details>';
+    }).join('');
+  });
+
+  if (FA && file === 'assessment.html') {
+    var amFill = function () {
+      var m = /^#observe:a=(.*)$/.exec(location.hash || ''); if (!m || !$('omSkill')) return;
+      var w = ''; try { w = decodeURIComponent(m[1]).slice(0, 200); } catch (e) { w = ''; }
+      if (!w || idBad(w)) return;
+      $('omSkill').value = w; if ($('omMsg')) $('omMsg').textContent = 'From the activities map: ' + w + '. Watch for two minutes, then fill in the rest.';
+    };
+    later(amFill); window.addEventListener('hashchange', amFill);
+  }
+
+  /* ================= 9. A reasoning sheet for any case (PG, Case Studio). Nothing is kept. ================= */
+  if (!FA) later(function () {
+    var box = $('rsBox'); if (!box) return;
+    var F = [
+      ['one', 'The case in one line', 'i', 'Age group, sex, setting and the main problem. No name, initials or numbers.'],
+      ['fit', 'What fits your working diagnosis', 'a', ''],
+      ['not', 'What does not fit, or is not yet explained', 'a', 'The finding you would rather ignore is often the important one.'],
+      ['else', 'What else could it be? At least three', 'a', 'Include one you think unlikely.'],
+      ['miss', 'What must not be missed', 'a', 'A medical cause, delirium, intoxication or withdrawal, and risk to the person or to others.'],
+      ['change', 'What would change your mind', 'a', ''],
+      ['decide', 'The question, examination or test that would decide', 'i', ''],
+      ['dx', 'Your working diagnosis', 'i', ''],
+      ['sure', 'How sure you are', 's', ['Not sure', 'Fairly sure', 'Sure']],
+      ['next', 'What you will check next, and with whom', 'a', '']
+    ];
+    var CK = ['I have looked for a medical cause', 'I have asked about alcohol and other substances', 'I have thought about risk', 'I have told my senior what I am unsure of'];
+    box.innerHTML = '<div class="fform">' + F.map(function (f) {
+      var id = 'rs_' + f[0], lab = '<label for="' + id + '">' + esc(f[1]) + (f[2] !== 's' && f[3] ? '<span class="hint">' + esc(f[3]) + '</span>' : '') + '</label>';
+      if (f[2] === 's') return '<div class="field">' + lab + '<select id="' + id + '"><option value=""></option>' + f[3].map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('') + '</select></div>';
+      return '<div class="field">' + lab + (f[2] === 'a' ? '<textarea id="' + id + '" rows="' + (f[0] === 'else' ? 3 : 2) + '"></textarea>' : '<input id="' + id + '" maxlength="200">') + '</div>';
+    }).join('') + '<fieldset class="fitq"><legend>Before you act</legend><ul class="napick">' + CK.map(function (c, i) { return '<li><label for="rsck' + i + '"><input type="checkbox" id="rsck' + i + '"> <span>' + esc(c) + '</span></label></li>'; }).join('') + '</ul></fieldset>' +
+      '<p class="small muted" id="rsWarn" role="status"></p><div class="row"><button type="button" id="rsCopy">Copy as text</button><button type="button" id="rsWord">Download Word file</button><button type="button" id="rsPrint">Print</button><button type="button" id="rsClear">Clear</button></div>' +
+      '<p class="small muted" style="margin:8px 0 0">Nothing here is kept: close the page and it is gone. It is for your thinking and your senior\'s, not the patient\'s file.</p></div>';
+    function lines(word) {
+      var L = []; F.forEach(function (f) { var v = ($('rs_' + f[0]).value || '').trim(); if (v) { if (word) { L.push({ h: 2, t: f[1] }); L.push({ p: v }); } else L.push(f[1] + ': ' + v); } });
+      var ck = CK.filter(function (c, i) { return $('rsck' + i).checked; });
+      if (ck.length) { if (word) { L.push({ h: 2, t: 'Before acting' }); ck.forEach(function (c) { L.push({ li: c }); }); } else L.push('Before acting: ' + ck.join('; ')); }
+      return L;
+    }
+    function bad() { var all = F.map(function (f) { return $('rs_' + f[0]).value || ''; }).join(' '); if (idBad(all)) { $('rsWarn').textContent = 'Something you typed looks like a hospital number or another identifier. Take it out before you copy or save.'; return true; } $('rsWarn').textContent = ''; return false; }
+    box.addEventListener('click', function (e) {
+      var id = e.target.id;
+      if (id === 'rsCopy') { if (bad()) return; var L = lines(false); if (!L.length) { toast('Nothing written yet'); return; } D.copy('Reasoning sheet\n' + L.join('\n')); }
+      if (id === 'rsWord') { if (bad()) return; var B = lines(true); if (!B.length) { toast('Nothing written yet'); return; } D.saveFile('Reasoning sheet.docx', D.docx([{ h: 1, t: 'Reasoning sheet' }].concat(B))); }
+      if (id === 'rsPrint') { if (bad()) return; D.printPage(); }
+      if (id === 'rsClear') { F.forEach(function (f) { $('rs_' + f[0]).value = ''; }); CK.forEach(function (c, i) { $('rsck' + i).checked = false; }); $('rsWarn').textContent = ''; $('rs_one').focus(); }
+    });
+    box.addEventListener('input', function () { bad(); });
+  });
+
+  /* ================= 10. Check the claim (PG, Skills Lab): fictional abstracts and chatbot answers, each with one main fault ================= */
+  var CLAIMS = [
+    { t: 'An abstract', x: 'In a randomised trial of 600 adults with remitted depression, adding drug Z halved relapse at one year (relative risk 0.50, 95% CI 0.25 to 0.98). Drug Z should be offered to everyone in remission.', q: 'What is the main problem?',
+      o: ['The confidence interval is too wide to mean anything', 'Only the relative risk is given. If relapse fell from 8% to 4%, about 25 people must take it for a year to prevent one relapse, and the harms are not weighed', 'A trial of 600 people is too small to show anything'], c: 1,
+      e: 'Halving a risk sounds large whatever the starting point. Ask for the absolute risks in each group, and work out the number needed to treat (one divided by the absolute difference: 1 / 0.04 = 25). Then weigh that against the harms, which the abstract does not mention.' },
+    { t: 'An abstract', x: 'Eight weeks of the supplement raised serum BDNF by 30% compared with placebo (p = 0.01). The supplement is an effective treatment for depression.', q: 'What is the main problem?',
+      o: ['A change in a blood marker is reported as if it were improvement in depression', 'Eight weeks is too long for a trial of depression', 'A p value of 0.01 is not significant'], c: 0,
+      e: 'BDNF is a surrogate: a laboratory marker, not the outcome a patient feels. A treatment can move a marker without helping anyone. Look for the outcomes that matter (symptoms on a validated scale, remission, function) and check whether they changed.' },
+    { t: 'An abstract', x: 'The new psychotherapy did not reduce symptoms more than usual care (difference 0.8 points, p = 0.41). In women under 30, however, it was clearly superior (p = 0.03).', q: 'What is the main problem?',
+      o: ['Women under 30 were probably too few to include', 'A subgroup result is offered as the finding when the main comparison showed no difference', 'Usual care is a poor comparison'], c: 1,
+      e: 'When a trial finds no overall difference, a "significant" subgroup is often chance: test enough subgroups and one will cross p = 0.05. Ask whether the subgroup was named before the trial, whether the difference between subgroups was tested formally, and whether it has been found again.' },
+    { t: 'An abstract', x: 'In a survey of 1,200 students, those who meditated daily had fewer depressive symptoms. Daily meditation prevents depression in students.', q: 'What is the main problem?',
+      o: ['A survey of 1,200 is too small', 'An association from a cross-sectional survey is reported as cause and effect', 'Depressive symptoms cannot be measured by questionnaire'], c: 1,
+      e: 'Students who are already less depressed may find it easier to meditate, and other things (sleep, money, support) may drive both. A survey at one point in time shows that two things go together, not which causes which. "Prevents" needs a trial.' },
+    { t: 'An abstract', x: 'The intervention showed a trend towards benefit (p = 0.09) and is promising for clinical practice.', q: 'What is the main problem?',
+      o: ['A result that did not meet the trial\u2019s own test is described as a benefit', 'p = 0.09 proves that there is no effect', 'The abstract should give a p value to three decimal places'], c: 0,
+      e: '"A trend towards benefit" is spin. The honest reading is that the trial did not show a difference; it neither proves benefit nor rules it out. Look at the confidence interval: it will include no effect, and may include harm.' },
+    { t: 'An abstract', x: 'Twenty patients with severe OCD received the new programme. Their scores fell by 40% over twelve weeks. The programme is highly effective.', q: 'What is the main problem?',
+      o: ['There is no comparison group, so improvement from time, attention and regression to the mean cannot be separated from the programme', 'Twelve weeks is too short for OCD', 'OCD scores cannot fall by 40%'], c: 0,
+      e: 'People are often enrolled when their symptoms are at their worst, and many improve anyway. Without a comparison group, a fall in scores tells you that patients got better, not that the programme made them better.' },
+    { t: 'A chatbot\u2019s answer', x: '"Yes. Rao and Menon (2021, Southern Journal of Mood Disorders, 9:112\u20138) showed that the drug doubles remission rates in Indian patients." (Fictional: this reference does not exist; it was invented for this exercise.)', q: 'What should you do before using this?',
+      o: ['Cite it: the details look complete', 'Find the paper yourself, in PubMed or the journal, and read it; a reference that cannot be found must not be used', 'Ask the chatbot whether it is sure'], c: 1,
+      e: 'Chatbots can produce references that look real and do not exist, or attach real authors to claims they never made. Asking the chatbot again is not a check. Find the paper, read at least the abstract and the result, and cite only what you have read.' },
+    { t: 'A chatbot\u2019s answer', x: '"Studies prove that this therapy works for everyone with social anxiety, so you can tell the patient it will definitely help."', q: 'What is the main problem?',
+      o: ['Nothing: the therapy is well studied', 'It turns average effects in trials into a promise for one patient', 'It should have named the therapy'], c: 1,
+      e: 'Trials show average effects across groups, and some people do not respond. "Prove" and "definitely" do not belong in an honest answer about treatment. Tell the patient what the evidence suggests, how likely benefit is, and what happens if it does not help.' }
+  ];
+  if (!FA) later(function () {
+    var box = $('ckBox'); if (!box) return;
+    box.innerHTML = CLAIMS.map(function (c, i) {
+      return '<div class="panel ckitem" data-ck="' + i + '"><p class="small muted" style="margin:0 0 4px">' + (i + 1) + ' of ' + CLAIMS.length + ' \u00b7 ' + esc(c.t) + ' \u00b7 fictional, written for this exercise</p>' +
+        '<blockquote class="ckx">' + esc(c.x) + '</blockquote><fieldset class="fitq"><legend>' + esc(c.q) + '</legend><ul class="napick">' + c.o.map(function (o, j) {
+          return '<li><label for="ck' + i + '_' + j + '"><input type="radio" id="ck' + i + '_' + j + '" name="ck' + i + '" value="' + j + '"> <span>' + esc(o) + '</span></label></li>';
+        }).join('') + '</ul></fieldset><div class="ckout" id="cko' + i + '" aria-live="polite"></div></div>';
+    }).join('');
+    box.addEventListener('change', function (e) {
+      var m = /^ck(\d+)$/.exec(e.target.name || ''); if (!m) return;
+      var i = +m[1], c = CLAIMS[i], j = +e.target.value, out = $('cko' + i);
+      out.innerHTML = '<p style="margin:8px 0 4px"><b>' + (j === c.c ? 'Yes.' : 'Not the main problem.') + '</b> ' + (j === c.c ? '' : 'The main one: ' + esc(c.o[c.c]) + '.') + '</p><p class="small" style="margin:0">' + esc(c.e) + '</p>';
+    });
+  });
 })();

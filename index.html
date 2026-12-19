@@ -14,7 +14,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.18">
+<link rel="stylesheet" href="styles.css?v=0.20">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -81,9 +81,11 @@ ol.rules li{margin-bottom:10px}
 <div class="wrap">
 <h1>Department Without Walls</h1>
 <p class="tagline">Faculty Edition</p>
-<p class="lead">Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, including in small departments with few teachers and missing services.</p>
+<p class="lead">Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, including in small departments with few teachers and missing services. Free, with no fees and no sponsor. <a class="herolink" href="about.html#free">Why it is free</a></p>
 <p class="filmrow onhero"><a class="film" href="film.mp4" data-film><img src="film.jpg" alt="" width="45" height="80" decoding="async"><span><b>Watch the 45-second film</b><small>Silent. 0.7 MB, loaded only when you tap.</small></span></a></p>
 <p class="resume" id="resume" hidden></p>
+<p class="resume"><button type="button" class="link fitbtn" id="fitBtn">Where you are as a teacher: two minutes</button></p>
+<div class="panel fitout" id="fitOut" hidden></div>
 <h2 style="color:#fff;margin:0 0 12px;font-size:22px">What do you need to do?</h2>
 <h3 class="taskh">Teaching and academic work</h3>
 <ul class="tasks"><li><a href="teaching.html#build"><b>I am teaching in twenty minutes</b><span>A timed plan for any topic and format.</span></a></li><li><a href="teaching.html#opd"><b>The OPD is too crowded to teach</b><span>Five minutes before, a little during, ten minutes after.</span></a></li><li><a href="edresearch.html#question"><b>I want to study my own teaching</b><span>From a problem to a question, and ethics with your own residents.</span></a></li><li><a href="teaching.html#chair"><b>I am chairing a seminar or journal club</b><span>Prepare, moderate and close, with a card to print.</span></a></li><li><a href="teaching.html#time"><b>I have a few minutes to teach</b><span>Two minutes, five, fifteen or an hour: what to do with each.</span></a></li><li><a href="academy.html#reflect"><b>I want to change one thing about my teaching</b><span>A small experiment: one change, what to watch, what happened.</span></a></li><li><a href="academy.html#session"><b>I am chairing a conference session</b><span>What to do before, the clock, and what to say when it goes wrong.</span></a></li><li><a href="academy.html#peer"><b>I have been asked to review a paper</b><span>Confidentiality, sorting your comments, and a worksheet.</span></a></li><li><a href="learning.html#check"><b>I want to keep learning myself</b><span>A private knowledge check, and what I no longer teach.</span></a></li><li><a href="teaching.html#send"><b>I want residents to do something before the session</b><span>Pick an exercise, and send a link or a QR code.</span></a></li><li><a href="teaching.html#watch"><b>How much do I talk when I teach?</b><span>A tap timer for one session, and two transcripts to read.</span></a></li><li><a href="academy.html#committee"><b>I am on a scientific committee</b><span>The programme, abstracts, proposals and conflicts of interest.</span></a></li><li><a href="academy.html#apply"><b>I am applying for a grant, a fellowship or an award</b><span>Is it for me, the plan, a first grant on one page, a CV.</span></a></li><li><a href="academy.html#nmc"><b>What does the NMC ask of me as a teacher?</b><span>Eligibility, promotion, publications and who may guide.</span></a></li></ul>
@@ -136,16 +138,16 @@ ol.rules li{margin-bottom:10px}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.18, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow your department.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.20, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.18"></script>
-<script src="core.js?v=0.18"></script>
-<script src="shell.js?v=0.18"></script>
-<script src="faculty.js?v=0.18"></script>
-<script src="faculty2.js?v=0.18"></script>
-<script src="fhome.js?v=0.18"></script>
+<script src="config.js?v=0.20"></script>
+<script src="core.js?v=0.20"></script>
+<script src="shell.js?v=0.20"></script>
+<script src="faculty.js?v=0.20"></script>
+<script src="faculty2.js?v=0.20"></script>
+<script src="fhome.js?v=0.20"></script>
 </body>
 </html>

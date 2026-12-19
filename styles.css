@@ -856,3 +856,158 @@ a.howlink small{display:block;font-weight:400;font-size:.86rem;color:var(--muted
   .pcard.pcqr{align-items:flex-start}
   .pcard.pcqr svg{width:30mm;height:30mm;margin:1mm 0 2mm}
 }
+
+/* ---- added in PG 0.27 and Faculty 0.19 ---- */
+/* A save that failed, and a page opened inside another app's browser: a line across the top. */
+.savefail,.iabar{padding:10px 0;font-size:15.5px;line-height:1.45}
+.savefail{background:#fde8e6;color:#5c1410;border-bottom:2px solid #b91c1c}
+.iabar{background:#fff4d6;color:#3b2a00;border-bottom:2px solid #b45309}
+.savefail button,.iabar button{margin-left:4px}
+.savefail a{color:#5c1410}
+.sfrow{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;margin-top:8px}
+/* Presenter taps: a ring where the presenter clicks, a soft spot under the pointer. */
+.tpring{position:fixed;width:58px;height:58px;margin:-29px 0 0 -29px;border:4px solid #d6403a;border-radius:50%;pointer-events:none;z-index:2147483000;animation:tpring .7s ease-out forwards}
+@keyframes tpring{from{transform:scale(.3);opacity:1}to{transform:scale(1.15);opacity:0}}
+@media (prefers-reduced-motion: reduce){.tpring{animation:tpfade .8s linear forwards}}
+@keyframes tpfade{from{opacity:1}to{opacity:0}}
+.tphalo{position:fixed;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#f8ee4a59;box-shadow:0 0 0 2px #e3cf80;pointer-events:none;z-index:2147482999;opacity:0;transition:opacity .2s}
+.tphalo.on{opacity:1}
+.tpchip{position:fixed;left:12px;bottom:12px;z-index:2147483001;min-height:44px;border-radius:22px;padding:6px 14px;font-weight:600;background:#23245f;color:#fff;border:2px solid #e3cf80}
+@media (max-width:760px){.tpchip{bottom:78px}}
+/* Show of phones. */
+.spgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:12px 0 14px;max-width:640px}
+.spbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:96px;border-radius:12px;border:2px solid var(--sp);background:var(--sp);color:#fff;font-size:26px;font-weight:700;padding:8px}
+.spbtn.sw{grid-column:span 5;flex-direction:row;min-height:56px;font-size:19px}
+@media (min-width:520px){.spbtn.sw{grid-column:auto / span 1}.spgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.spbtn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.spcard{position:fixed;inset:0;z-index:2147483002;background:var(--sp);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vh;cursor:pointer}
+.spcard[hidden]{display:none}
+.spbig{display:flex;flex-direction:column;align-items:center;gap:2vh;line-height:1}
+.spbig svg{width:min(28vh,40vw);height:min(28vh,40vw)}
+.spbig span{font-size:min(30vh,46vw);font-weight:800;text-align:center}
+.spbig span.w{font-size:min(20vh,30vw);line-height:1.05}
+.spcard .spback{background:#ffffff26;color:#fff;border:2px solid #fff;border-radius:24px;padding:8px 18px;font-size:16px;min-height:44px}
+html.spon,html.spon body{overflow:hidden}
+.spshow{position:fixed;inset:0;z-index:2147483002;background:var(--bg);color:var(--ink);overflow:auto}
+.spshow[hidden]{display:none}
+.spwrap{max-width:1200px;margin:0 auto;padding:3vh 3vw;display:flex;flex-direction:column;gap:2.4vh;min-height:100%;box-sizing:border-box}
+.sphead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3vw;align-items:start}
+.sphead h2{font-size:clamp(24px,3.6vw,46px);line-height:1.2;margin:0}
+.spqr{text-align:center;color:var(--muted)}
+.spqr svg{width:clamp(110px,12vw,170px);height:auto;background:#fff;padding:4px;border-radius:6px}
+.spqr small{display:block;font-size:14px}
+.spopts{list-style:none;margin:0;padding:0;display:grid;gap:1.4vh}
+.spopts li{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(150px,26%);gap:16px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:clamp(18px,2.4vw,30px)}
+.spopts li.right{border-color:var(--sp);box-shadow:0 0 0 3px var(--sp)}
+.spopts li.dim{opacity:.45}
+.spbadge{display:inline-flex;align-items:center;gap:8px;background:var(--sp);color:#fff;border-radius:10px;padding:6px 12px;font-weight:800}
+.spcount{display:flex;align-items:center;gap:10px}
+.spcount button{min-width:44px;font-size:20px}
+.spcount b{min-width:2ch;text-align:right}
+.sptrack{flex:1;min-width:40px;height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.spbarv{display:block;height:100%;background:var(--sp);border-radius:6px}
+.spfoot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:auto}
+.sptime{font-size:clamp(18px,2.2vw,28px);font-weight:700;margin-right:auto}
+.sptime.up{color:#15803d}
+/* Pocket cards: the box used to fit each card before printing (the same size as a printed card). */
+.pcprobe{position:absolute;left:-10000px;top:0;width:99mm}
+.pcprobe .pcard{box-sizing:border-box;width:99mm;height:71mm;padding:4mm 5mm 3mm;overflow:hidden;display:flex;flex-direction:column;line-height:1.27}
+.pcprobe .pcard h3{margin:0 0 1.6mm;font-size:10.5pt;line-height:1.15}
+.pcprobe .pcard ul,.pcprobe .pcard ol{margin:0;padding-left:4.2mm}
+.pcprobe .pcard li{margin:0 0 .7mm}
+.pcprobe .pcard p{margin:0 0 1.2mm}
+.pcprobe .pcard .pcfoot{margin-top:auto;padding-top:1.2mm;font-size:6.3pt}
+@media print{.pcard table{border-collapse:collapse;width:100%}.pcard td,.pcard th{border:.2mm solid #999;padding:.6mm 1mm;font-size:inherit;text-align:left;vertical-align:top}}
+/* Inside a card, on the sheet and in the box used to fit it: type set by the card, no panels, grids kept as columns, tick boxes for checklists. */
+.pcprobe .pcard p,.pcprobe .pcard li,.pcprobe .pcard div,.pcprobe .pcard span,.pcprobe .pcard b,.pcprobe .pcard i,.pcprobe .pcard em,.pcprobe .pcard strong{font-size:inherit}
+.pcard h4{margin:0 0 .8mm;font-size:inherit;line-height:1.2;font-weight:700}
+.pcard .panel{border:0;padding:0;margin:0;background:none;box-shadow:none;border-radius:0}
+.pcard .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 2.6mm}
+.pcard .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.6mm}
+.pcard ul.pcticks{list-style:none;padding-left:0;margin-bottom:1mm}
+.pcard ul.pcticks li{padding-left:3.4mm;text-indent:-3.4mm}
+.pcard ul.pcticks li::before{content:'';display:inline-block;width:2mm;height:2mm;border:.25mm solid #000;margin-right:1.4mm;vertical-align:-.25mm}
+/* The clock for chairing. */
+#clkBox{max-width:760px}
+.clkface{font-size:clamp(44px,8vw,72px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1;margin:10px 0 4px;color:var(--ink)}
+.clkface.warn{color:#b45309}
+.clkface.end{color:#b91c1c}
+.clknote{min-height:1.4em;margin:0 0 10px;font-weight:600}
+/* The department link. */
+.dlset{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:10px 0}
+.dlset legend{font-weight:600;padding:0 6px}
+.dlrota input,.dlrota select{width:100%;min-width:70px}
+.dlrota td{padding:4px}
+.dlrota th,.dlrota td{position:relative}   /* keeps the hidden column label inside the scrolling box */
+.dlqr{max-width:220px;margin:12px 0}
+.dlqr svg{width:100%;height:auto;background:#fff;padding:6px;border-radius:8px}
+.dlpick{list-style:none;padding:0;margin:10px 0}
+.dlpick li{border-top:1px solid var(--line);padding:8px 0}
+.dlpick label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.dlpick .hint{display:block;font-weight:400;color:var(--muted);font-size:14.5px}
+/* Listen: the block being read. */
+.lisnow{background:#f8ee4a33;box-shadow:0 0 0 4px #f8ee4a33;border-radius:4px}
+
+/* ---- added in PG 0.28 and Faculty 0.20 ---- */
+/* A focused control never sits under the phone bar (WCAG 2.2, focus not obscured). The top is kept clear by the earlier rule (122px). */
+html{scroll-padding-bottom:96px}
+.hero .lead a.herolink{color:#fff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.printonly{display:none}
+@media print{.printonly{display:block}}
+.nanote{display:block;margin-top:4px;overflow-wrap:anywhere}
+.regl,.xpgap,#ldBox td,.fitlist li{overflow-wrap:anywhere}
+.nanote .badge{margin-right:6px}
+.napick{list-style:none;padding:0;margin:8px 0 12px}
+.napick li{padding:6px 0}
+.napick label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.gapnote{border-left:3px solid var(--line);padding:4px 0 4px 12px;margin:6px 0 14px;color:var(--muted);font-size:15px;max-width:76ch}
+.regl{display:block;margin-top:3px;font-size:13.5px;color:var(--muted)}
+.stamp .rk{font-weight:600}
+.stamp .rk3{color:var(--bad)}
+.stamp .rk2{color:var(--warn)}
+.rkheld>*:not(h2):not(.stamp):not(.stampdef):not(.rknote):not([data-stamp]){display:none!important}
+.botbar.has5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.botbar.has5 a span,.botbar.has5 button span{font-size:11.5px;line-height:1.15;text-align:center}
+.daystrip b{font-weight:700}
+.fitbtn{font-weight:600}
+.fitout{margin:12px 0 18px;max-width:80ch;color:var(--ink,#1a1a1a);background:var(--bg,#fff)}
+.fitout h2{font-size:19px;color:var(--ink,#1a1a1a)}
+.fitout a,.fitout a:visited,.fitout button.link,.hero .fitout a:not(.btn),.hero .fitout button.link{color:var(--ink,#1a1a1a)}
+.fitout .muted{color:var(--muted)}
+.fitlist{margin:8px 0 10px;padding-left:1.2em}
+.fitlist li{margin:4px 0}
+fieldset.fitq,fieldset.napick{border:0;margin:0 0 12px;padding:0;min-width:0}
+fieldset.fitq legend,fieldset.napick legend{font-weight:600;padding:0;margin:0 0 4px}
+.xpsum .badge{margin:0 4px 6px 0}
+details.xpg{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;background:var(--bg)}
+details.xpg>summary{cursor:pointer;font-weight:600}
+ol.xplist{margin:10px 0 6px;padding-left:1.4em}
+ol.xplist>li{margin:0 0 12px}
+ol.xplist label{display:block;font-weight:500;margin:0 0 4px}
+ol.xplist select{max-width:100%}
+.xpgap{margin-top:6px;color:var(--muted);max-width:72ch}
+.xpsim{max-width:76ch}
+ul.amlist{margin:10px 0 6px;padding-left:1.2em}
+ul.amlist li{margin:0 0 8px}
+details.errcard{border-left:3px solid var(--line);padding:6px 0 6px 12px;margin:8px 0;max-width:82ch}
+details.errcard>summary,details.exframe>summary{cursor:pointer}
+details.exframe{border-left:3px solid var(--line);padding:6px 0 6px 12px;margin:10px 0;max-width:82ch}
+ol.frame5{max-width:80ch;padding-left:1.4em}
+ol.frame5 li{margin:4px 0}
+blockquote.ckx{margin:6px 0 10px;padding:10px 14px;border-left:3px solid var(--line);background:var(--soft,rgba(0,0,0,.03));max-width:78ch}
+.ckitem{margin:0 0 14px;max-width:84ch}
+.ckout p{max-width:76ch}
+.framegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:10px}
+.frame{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.frame h4{margin:0 0 6px}
+.frame ol{margin:0;padding-left:1.2em}
+.frame li{margin:2px 0}
+.sitsec{margin:6px 0 30px}
+.sitsec>h2{margin-top:6px}
+.sitgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:10px 0 4px}
+.sit{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--bg)}
+.sit h3{font-size:16.5px;margin:0 0 6px}
+.sit ol{margin:0;padding-left:1.3em}
+.sit li{margin:3px 0}
+.sit li:first-child a{font-weight:700}
+@media print{.pfoot{margin-top:18pt;border-top:1px solid #000;padding-top:6pt;font-size:9.5pt;color:#000}body.pk .pfoot{display:none!important}}

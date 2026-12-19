@@ -402,10 +402,11 @@
       let S = D.store.get('programme', null) || {};
       const first = () => { const t = D.today(); return D.iso(new Date(t.getFullYear(), t.getMonth() + 1, 1)); };
       const num = (id, v) => '<div class="field"><label for="' + id + '">' + v[0] + (v[2] ? '<span class="hint">' + esc(v[2]) + '</span>' : '') + '</label><input id="' + id + '" type="number" min="0" max="' + v[3] + '" value="' + esc(S[id] != null ? S[id] : v[1]) + '"></div>';
-      $('apBox').innerHTML = '<div class="fform"><div class="fgrid">' +
+      $('apBox').innerHTML = '<p class="small muted" id="apNote">The numbers start as an example: four teachers, two residents in each year and three sessions a week. Put in your own, or start from <button type="button" class="link" id="apOne">one teacher and one resident</button> or <button type="button" class="link" id="apZero">an empty form</button>.</p>' +
+        '<div class="fform"><div class="fgrid">' +
         '<div class="field"><label for="apStart">The academic year starts</label><input id="apStart" type="date" value="' + esc(S.apStart || first()) + '"></div>' +
         num('apFac', ['Teachers who share the teaching', 4, 'Faculty and senior residents', 40]) + num('apR1', ['First-year residents', 2, '', 40]) + num('apR2', ['Second-year residents', 2, '', 40]) + num('apR3', ['Third-year residents', 2, '', 40]) +
-        '<div class="field"><label for="apSlots">Academic sessions a week</label><select id="apSlots">' + opt([['2', 'Two'], ['3', 'Three'], ['4', 'Four'], ['5', 'Five']], S.apSlots || '3') + '</select></div>' +
+        '<div class="field"><label for="apSlots">Academic sessions a week</label><select id="apSlots">' + opt([['1', 'One'], ['2', 'Two'], ['3', 'Three'], ['4', 'Four'], ['5', 'Five']], S.apSlots || '3') + '</select></div>' +
         '<div class="field"><label for="apExam">Final examination for the senior batch<span class="hint">Month and year, if known</span></label><input id="apExam" type="month" value="' + esc(S.apExam || '') + '"></div>' +
         '<div class="field"><label for="apOut">Teaching from another college</label><select id="apOut">' + opt([['0', 'Not arranged'], ['1', 'A joint session once a month']], S.apOut || '0') + '</select></div></div>' +
         '<div class="row"><button type="button" class="primary" id="apGo">Make the year\'s plan</button></div></div><div id="apRes" style="margin-top:14px"></div>';

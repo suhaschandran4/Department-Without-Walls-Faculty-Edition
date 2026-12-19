@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this toolkit, please cite the version you used."
+title: "Department Without Walls: Faculty Edition"
+version: "0.20"
+date-released: 2026-12-18
+type: software
+authors:
+  - family-names: "Chandran"
+    given-names: "Suhas"
+    affiliation: "Department of Psychiatry, St. John's Medical College, Bengaluru"
+url: "https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/"
+abstract: "A free toolkit for psychiatry training in India (MD, DNB and DPM), an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry. Everything a reader types stays on their own device."
+keywords: ["psychiatry", "postgraduate medical education", "residency", "India"]
