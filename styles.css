@@ -1011,3 +1011,42 @@ blockquote.ckx{margin:6px 0 10px;padding:10px 14px;border-left:3px solid var(--l
 .sit li{margin:3px 0}
 .sit li:first-child a{font-weight:700}
 @media print{.pfoot{margin-top:18pt;border-top:1px solid #000;padding-top:6pt;font-size:9.5pt;color:#000}body.pk .pfoot{display:none!important}}
+
+/* ---- added in PG 0.29 and Faculty 0.21 ---- */
+details.stframe{border-left:3px solid var(--line);padding:6px 0 6px 12px;margin:10px 0;max-width:82ch}details.stframe>summary{cursor:pointer}
+dl.mqdims{display:grid;grid-template-columns:minmax(8rem,14rem) 1fr;gap:6px 14px;margin:6px 0;max-width:82ch}
+dl.mqdims dt{font-weight:600}
+dl.mqdims dd{margin:0;min-width:0;overflow-wrap:anywhere}
+dl.mqdims dd ul,dl.mqdims dd ol{margin:0;padding-left:1.2em}
+@media(max-width:560px){dl.mqdims{grid-template-columns:1fr;gap:2px}dl.mqdims dd{margin:0 0 8px}}
+.mqbtns button[aria-pressed="true"],.ocyears button[aria-pressed="true"],.twcard button[aria-pressed="true"]{outline:2px solid var(--focus);outline-offset:1px}
+.mqmore,.stout,.twout,.jnout,#exqOut,#mqfOut,#tpOut{max-width:82ch}
+.tchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.tchip{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.92em}
+dl.exqdl{display:grid;grid-template-columns:7rem 1fr;gap:6px 12px;max-width:82ch;margin:8px 0}
+dl.exqdl dt{font-weight:600}
+dl.exqdl dd{margin:0;min-width:0}
+@media(max-width:560px){dl.exqdl{grid-template-columns:1fr;gap:2px}dl.exqdl dd{margin:0 0 8px}}
+fieldset.throw{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0;max-width:90ch;min-width:0}
+.thgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:8px 12px}
+.thgrid .field{margin:0;min-width:0}
+.ocpart{border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:10px 0;max-width:82ch}
+details.octask{border-left:3px solid var(--line);padding:6px 0 6px 12px;margin:8px 0;max-width:82ch}
+details.octask>summary,details.ctd>summary{cursor:pointer}
+.twcard,.jncard,.tpcard{max-width:82ch;margin:10px 0}
+.jnsteps{margin:4px 0;padding-left:1.4em}
+.jnsteps li{margin:0 0 6px}
+ul.cblist{list-style:none;padding:0;margin:6px 0}
+li.cbitem{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;max-width:82ch}
+li.cbdue{border-color:var(--warn)}
+fieldset.lfp{margin:8px 0;min-width:0}
+ul.lfrow{display:flex;flex-wrap:wrap;gap:4px 16px}
+details.ctd{border-top:1px solid var(--line);padding:8px 0;max-width:86ch}
+.ctbody ul{margin:0 0 4px}
+.rdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:12px;margin:12px 0}
+.rdcard{margin:0;min-width:0}
+.twqr{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+.twqr figure{margin:0;text-align:center;width:min(240px,40vw)}
+.twqr svg{width:100%;height:auto;background:#fff;display:block}
+#cbDueTip a{font-weight:600}
+@media print{.mqbtns,.ocyears,#stNext,#ctRandom,.twrev{display:none}}

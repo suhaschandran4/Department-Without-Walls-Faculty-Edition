@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.20">
+<link rel="stylesheet" href="styles.css?v=0.21">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -63,7 +63,7 @@ ul.plain li:first-child{border-top:0}
 <p class="lead">Turn routine clinical and academic work into learning. Most tools here take less time than the session itself.</p>
 </div>
 
-<nav class="tabs" id="tabs" aria-label="Teaching Studio sections"><a href="#build">Plan a session</a><a href="#time">How much time?</a><a href="#ward">Ward and OPD</a><a href="#opd">A busy OPD</a><a href="#language">Languages</a><a href="#chair">Chairing and moderating</a><a href="#teach">Session kits</a><a href="#send">Send an exercise</a><a href="#shelf">Open shelf</a><a href="#methods">Beyond the slides</a><a href="#reuse">One session, eight uses</a><a href="#mdt">Teaching with others</a><a href="#rehearse">Rehearse</a><a href="#watch">Watch yourself teach</a><a href="#phones">Show of phones</a></nav>
+<nav class="tabs" id="tabs" aria-label="Teaching Studio sections"><a href="#build">Plan a session</a><a href="#time">How much time?</a><a href="#onecase">One case, three years</a><a href="#ward">Ward and OPD</a><a href="#opd">A busy OPD</a><a href="#language">Languages</a><a href="#chair">Chairing and moderating</a><a href="#teach">Session kits</a><a href="#send">Send an exercise</a><a href="#shelf">Open shelf</a><a href="#methods">Beyond the slides</a><a href="#reuse">One session, eight uses</a><a href="#mdt">Teaching with others</a><a href="#rehearse">Rehearse</a><a href="#watch">Watch yourself teach</a><a href="#phones">Show of phones</a></nav>
 
 <section id="build" data-h="0d7ec2f2ac">
 <h2>Plan a session in five minutes</h2>
@@ -76,14 +76,18 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="teaching.build" data-what="Plan a session"></div>
 </section>
 
-<section id="time" hidden data-h="8d3ea52e25">
+<section id="time" hidden data-h="94f6a2005f">
 <h2>How much time do you have?</h2>
 <p class="lead2">From two minutes to a full hour: what to do with the time you have, and where the tool for it is.</p>
+<h3 style="margin-top:18px" id="readycard">A ready activity for the time you have</h3>
+<p class="muted" style="max-width:76ch">Open this at 8.55 for a round at 9. Say how long you have, who is there and whether there is a patient to use, and get a card: the aim, an opening question, how it runs, common errors, what good reasoning includes, a closing question and a line of feedback. No slides, and no clinical details to enter.</p>
+<div id="tpBox"></div>
+
 <p>Teaching does not need a free hour. Start from the time you have today.</p><div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Two minutes</h3><p>Ask one question about a patient the resident has just seen. Then say one thing you noticed them do well, or one thing to try next time.</p><p class="small" style="margin-bottom:0">See <a href="#ward">Ward and OPD</a> and <a href="assessment.html#feedback">Feedback</a>.</p></div><div class="panel"><h3 style="margin-top:0">Five minutes</h3><p>One teaching point from one patient: what the resident thinks, why, and one rule to take away.</p><p class="small" style="margin-bottom:0">The five-minute planner is in <a href="#ward">Ward and OPD</a>.</p></div><div class="panel"><h3 style="margin-top:0">Fifteen minutes</h3><p>Take one misconception, or one short situation, and talk it through.</p><p class="small" style="margin-bottom:0"><a href="lab.html#misconceptions">Misconceptions</a>, <a href="lab.html#dilemmas">Dilemmas</a>, <a href="learning.html#unlearn">No longer taught</a>.</p></div><div class="panel"><h3 style="margin-top:0">Thirty minutes</h3><p>Run a ready session, or an unseen case.</p><p class="small" style="margin-bottom:0"><a href="#teach">Session kits</a>, <a href="#methods">Beyond the slides</a>.</p></div><div class="panel"><h3 style="margin-top:0">A full hour</h3><p>A seminar, journal club or case conference, with a plan for the discussion.</p><p class="small" style="margin-bottom:0"><a href="#build">Plan a session</a>, <a href="#chair">Chairing and moderating</a>, <a href="#reuse">One session, eight uses</a>.</p></div><div class="panel"><h3 style="margin-top:0">No separate time</h3><p>Teach while you work. Think aloud as you see a patient. Give the resident one thing to look for, and ask about it afterwards.</p><p class="small" style="margin-bottom:0"><a href="#opd">A busy OPD</a>, <a href="#language">Languages</a>.</p></div><div class="panel"><h3 style="margin-top:0">You cannot be there</h3><p>Hand the session to a senior resident, or let the residents run it themselves. Record it as moved, and say when you will make it up.</p><p class="small" style="margin-bottom:0"><a href="academy.html#senior">Senior residents</a>, <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/academics.html#circles">Batch Circles in the PG Edition</a>, <a href="department.html#lost">Lost teaching</a>.</p></div><div class="panel"><h3 style="margin-top:0">Residents of different years in one session</h3><p style="margin-bottom:0">Give each year a different task on the same case. First-years describe what they see. Second-years offer diagnoses and a formulation. Final-years deal with what is uncertain. A senior resident leads part of the discussion.</p></div></div>
 <div data-stamp="teaching.time" data-what="How much time do you have?"></div>
 </section>
 
-<section id="ward" hidden data-h="111bd658f3">
+<section id="ward" hidden data-h="3b09aa0de1">
 <h2>Teaching on the ward and in the OPD</h2>
 <p class="lead2">Nine short methods for a busy clinic. Each fits into the time you already have with a patient. Print the cards for the duty room or the OPD.</p>
 <div id="wardCards"><div class="gcard"><h4>One-Minute Preceptor</h4><p class="small muted" style="margin:0 0 6px">A resident presents a patient in the OPD and you have a few minutes.</p><ol><li><b>Get a commitment.</b> "What do you think is going on?"</li><li><b>Probe for the reasons.</b> "What makes you think so? What else did you consider?"</li><li><b>Teach one general rule</b> that applies beyond this patient.</li><li><b>Say what was done well</b>, specifically.</li><li><b>Correct a mistake</b>, specifically and in private.</li></ol><p><b>In psychiatry:</b> A resident presents a young woman with low mood and says "depression". You ask what else it could be. She mentions a spell last year when the patient hardly slept and felt unusually energetic. The general rule: ask about past highs before starting an antidepressant.</p><p class="small muted" style="margin-bottom:0">Neher JO, et al. J Am Board Fam Pract. 1992;5(4):419-24. In a randomised trial, a one-hour session on the model led to modest improvements in residents' teaching skills, though learners' ratings of overall effectiveness did not differ: Furney SL, et al. J Gen Intern Med. 2001;16(9):620-4.</p></div><div class="gcard"><h4>SNAPPS</h4><p class="small muted" style="margin:0 0 6px">The resident leads the presentation and brings their uncertainty to you.</p><ol><li><b>Summarise</b> the history and findings briefly.</li><li><b>Narrow</b> the differential to two or three possibilities.</li><li><b>Analyse</b> the differential by comparing and contrasting them.</li><li><b>Probe</b> the teacher about what is uncertain or difficult.</li><li><b>Plan</b> the management.</li><li><b>Select</b> one issue from the case for self-directed reading.</li></ol><p><b>In psychiatry:</b> A resident summarises a 55-year-old man with new forgetfulness, narrows it to depression, early dementia or alcohol use, and asks how to tell the cognitive symptoms of depression from early dementia. The plan includes cognitive testing, blood tests and an account from his wife. The reading: cognitive assessment of older adults.</p><p class="small muted" style="margin-bottom:0">Wolpaw TM, et al. Acad Med. 2003;78(9):893-8. In a randomised trial with medicine residents in India, SNAPPS helped residents express their reasoning and uncertainties: Jain V, et al. BMC Med Educ. 2019;19:224.</p></div><div class="gcard"><h4>Thinking aloud</h4><p class="small muted" style="margin:0 0 6px">You see a patient together and want the resident to learn how you reason, not only what you decide.</p><ol><li>Say what you notice: "He has not looked at me once."</li><li>Say what you are considering, and why you are asking the next question.</li><li>Say what you are unsure about, and how you will find out.</li><li>Say what you ruled out, and what made you rule it out.</li><li>Afterwards, ask the resident which moment changed their thinking.</li></ol><p><b>In psychiatry:</b> "I am asking about sleep now because the irritability could belong to a mood episode, and sleep is often the first thing to change."</p></div><div class="gcard"><h4>Demonstrate, then supervised practice</h4><p class="small muted" style="margin:0 0 6px">Teaching a skill that a resident has not yet done well.</p><ol><li>Name the skill and why it matters.</li><li>Demonstrate it, explaining what you are doing.</li><li>Watch the resident do it with the next suitable patient, with consent.</li><li>Give feedback straight away: one strength, one change.</li><li>Watch them do it again.</li></ol><p><b>In psychiatry:</b> Asking directly about suicidal thoughts: you show the words you use, then watch the resident use their own words with the next patient.</p></div><div class="gcard"><h4>Contrasting cases</h4><p class="small muted" style="margin:0 0 6px">Two patients who look alike on the surface but differ in one feature that matters.</p><ol><li>Choose two patients, or two fictional cases, that share a presenting complaint.</li><li>Ask residents to list what is the same, then what is different.</li><li>Name the feature that separates them, and why it matters for treatment.</li><li>Ask for a third example from their own patients.</li></ol><p><b>In psychiatry:</b> Two people who both say they "hear voices": one hears voices talking about him in the third person; the other describes her own thoughts, recognised as coming from her own mind, which she tries to resist. What separates them, and why does it change the plan?</p></div><div class="gcard"><h4>Teaching through an observed mistake</h4><p class="small muted" style="margin:0 0 6px">You notice an error during the encounter.</p><ol><li>If the patient's safety needs it, correct it at once, calmly.</li><li>Otherwise wait until you are alone with the resident.</li><li>Describe what you saw, and ask what they noticed.</li><li>Explain the risk, and agree what to do now and next time.</li><li>Check later that the change happened.</li></ol><p><b>In psychiatry:</b> A resident plans to start valproate for a young woman without asking about pregnancy or contraception. You raise it before the prescription is finalised, then later talk through why it matters.</p></div><div class="gcard"><h4>Questioning without intimidation</h4><p class="small muted" style="margin:0 0 6px">You want residents to think aloud in a group without fear.</p><ol><li>Ask the whole group, wait, then invite an answer.</li><li>Ask open questions: "What would you look for?" rather than "What is the third cause of...?"</li><li>Start with the most junior resident, so seniors do not set the answer.</li><li>Thank a wrong answer for what it shows about the problem.</li><li>Never use questions to rank or to shame.</li></ol><p><b>In psychiatry:</b> "Before anyone answers: what would make you worried about this patient tonight? Take thirty seconds."</p></div><div class="gcard"><h4>Feedback at the bedside</h4><p class="small muted" style="margin:0 0 6px">Straight after the resident sees a patient.</p><ol><li>Ask how they think it went.</li><li>Name one thing done well, and one thing to change, each tied to something you saw.</li><li>Agree a next step and when you will look again.</li><li>Send it as a note if there is no time to talk: use the two-minute card.</li></ol><p><b>In psychiatry:</b> "You let her finish before asking about sleep; she relaxed after that. When she said she could not go on, you moved on. Ask directly next time. I will sit in on Thursday."</p></div><div class="gcard"><h4>Closing with a learning point</h4><p class="small muted" style="margin:0 0 6px">At the end of any clinical encounter.</p><ol><li>Ask the resident for the one thing to remember from this patient.</li><li>Add yours if it differs, in a sentence.</li><li>Suggest one thing to read or check before the next clinic.</li></ol><p><b>In psychiatry:</b> "The learning point from this patient: a new psychiatric presentation after fifty needs a medical explanation looked for first."</p></div></div><div class="row noprint" style="margin-top:10px"><button type="button" class="small" data-print data-of="wardCards">Print</button><button type="button" class="small" data-copy data-of="wardCards">Copy</button><button type="button" class="small" data-word="Ward and OPD teaching cards" data-of="wardCards">Download Word file</button></div>
@@ -94,6 +98,10 @@ ul.plain li:first-child{border-top:0}
 <li>At the end, the memory test usually fails. Ask what each of them wrote down in the last real hour on the ward.</li>
 <li>For the next week, at handover, look at the resident's list and not at their memory: what is open, who owns it, and when it will be looked at again.</li></ol>
 <p class="small muted">The exercise is fictional and scores nothing. It does not decide clinical priorities.</p>
+<h3 style="margin-top:26px" id="fityear">The question that fits the year</h3>
+<p class="muted" style="max-width:76ch">On a ward round, choose what the patient came with. You get one question for each year of training, and the angles to probe further. A first-year is asked what more they need to know; a third-year, what would change their management.</p>
+<div id="mqFa"></div>
+<h3 style="margin-top:22px" id="uncertteach">Talking about uncertainty without humiliating anyone</h3><ul><li>Ask the uncertainty questions of every resident, not only of those who struggle.</li><li>Answer one yourself first: say what you are unsure of in this case.</li><li>Thank the resident for naming a doubt, and do not treat it as weakness.</li><li>Keep the discussion on the case, not on what the resident should have known.</li><li>End with what will be checked, by whom, and when.</li></ul><p class="small muted">Residents have three uncertainty questions after their formulation in the Case Studio: What remains unexplained?; What is the strongest argument against my formulation?; What would make me reconsider the diagnosis?</p>
 <div data-stamp="teaching.ward" data-what="Ward and OPD teaching cards"></div>
 </section>
 
@@ -291,31 +299,39 @@ ul.plain li:first-child{border-top:0}
 </div></div>
 <div data-stamp="teaching.phones" data-what="Show of phones"></div>
 </section>
+<section id="onecase" hidden data-h="42ad919211">
+<h2 style="margin-top:14px">One case, three years</h2>
+<p class="muted" style="max-width:76ch">The same fictional case that residents work through in the PG Edition, with a page for the teacher at each year: the aim, what to listen for, common errors, one line of feedback, and when to look again. One case can serve all three years of a batch, and you.</p>
+<div class="note" style="max-width:80ch"><p style="margin:0">Fictional, and an unreviewed draft. It teaches reasoning, not treatment protocols.</p></div>
+<div id="ocFa"></div>
+<div data-stamp="teaching.onecase" data-what="One case, three years"></div>
+</section>
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.20, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.21, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.20"></script>
-<script src="core.js?v=0.20"></script>
-<script src="shell.js?v=0.20"></script>
-<script src="learn.js?v=0.20"></script>
-<script src="curriculum.js?v=0.20"></script>
-<script src="clinical.js?v=0.20"></script>
-<script src="fdata1.js?v=0.20"></script>
-<script src="fdata4.js?v=0.20"></script>
-<script src="fdata5.js?v=0.20"></script>
-<script src="fdata6.js?v=0.20"></script>
-<script src="faculty.js?v=0.20"></script>
-<script src="faculty2.js?v=0.20"></script>
-<script src="faculty3.js?v=0.20"></script>
-<script src="faculty4.js?v=0.20"></script>
-<script src="faculty5.js?v=0.20"></script>
-<script src="qr.js?v=0.20"></script>
-<script src="exercises.js?v=0.20"></script>
-<script src="faculty7.js?v=0.20"></script>
+<script src="config.js?v=0.21"></script>
+<script src="core.js?v=0.21"></script>
+<script src="shell.js?v=0.21"></script>
+<script src="library.js?v=0.21"></script>
+<script src="learn.js?v=0.21"></script>
+<script src="curriculum.js?v=0.21"></script>
+<script src="clinical.js?v=0.21"></script>
+<script src="fdata1.js?v=0.21"></script>
+<script src="fdata4.js?v=0.21"></script>
+<script src="fdata5.js?v=0.21"></script>
+<script src="fdata6.js?v=0.21"></script>
+<script src="faculty.js?v=0.21"></script>
+<script src="faculty2.js?v=0.21"></script>
+<script src="faculty3.js?v=0.21"></script>
+<script src="faculty4.js?v=0.21"></script>
+<script src="faculty5.js?v=0.21"></script>
+<script src="qr.js?v=0.21"></script>
+<script src="exercises.js?v=0.21"></script>
+<script src="faculty7.js?v=0.21"></script>
 </body>
 </html>

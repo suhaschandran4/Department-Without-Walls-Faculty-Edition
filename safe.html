@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.20">
+<link rel="stylesheet" href="styles.css?v=0.21">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -201,7 +201,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="safe.after" data-what="After a serious incident"></div>
 </section>
 
-<section id="review" hidden data-h="76e77d657f">
+<section id="review" hidden data-h="4b52fd723f">
 <h2>A case review meeting</h2>
 <p class="lead2">A meeting that asks what a case can teach, and ends in something the unit will do differently.</p>
 <p>Many departments discuss a bad outcome in an ordinary case conference, where the talk drifts to blame or to an interesting diagnosis. The Ottawa Hospital rebuilt its morbidity and mortality rounds around a few rules. After the change, meetings discussed thinking errors and system problems more often, and led to changes in hospital policy.</p>
@@ -211,7 +211,7 @@ ul.plain li:first-child{border-top:0}
 <div class="grid2" style="align-items:start;margin-top:16px"><div class="panel"><h3 style="margin-top:0">Cases worth choosing</h3><ul><li>A medical cause found late in a patient referred as psychiatric</li><li>A patient who left the ward unnoticed</li><li>A medication error, caught before or after it reached the patient</li><li>A restraint that went badly</li><li>A discharge followed by early readmission or self-harm</li><li>A handover in which something important was lost</li><li>A good outcome in a case that could easily have gone wrong</li></ul></div><div class="panel"><h3 style="margin-top:0">Before the meeting</h3><ul><li>A teacher goes through the case with the presenter first.</li><li>Anyone closely involved is told beforehand that the case will be discussed.</li><li>After a patient's suicide, support comes first. Hold the review later: see <a href="#after">After a serious incident</a>.</li><li>Residents can prepare with the same sheet in the PG Edition: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/common.html#review">Common room: Case review</a>.</li></ul></div></div>
 <h3 style="margin-top:22px">The review sheet</h3>
 <div data-form="casereview"></div><p class="small muted">Sources: Calder LA, Kwok ESH, Cwinn AA, Worthington J, Yelle JD, Waggott M, et al. Enhancing the quality of morbidity and mortality rounds: the Ottawa M&amp;M model. Acad Emerg Med. 2014;21(3):314-21. Kwok ESH, Calder LA, Barlow-Krelina E, Mackie C, Seely AJ, Cwinn AA, et al. Implementation of a structured hospital-wide morbidity and mortality rounds model. BMJ Qual Saf. 2017;26(6):439-48.</p>
-<div data-stamp="safe.review" data-what="A case review meeting"></div>
+<h3 style="margin-top:26px" id="sysfail">Four fictional system failures, for practice</h3><div class="note" style="max-width:80ch"><p style="margin:0">These are fictional. Real incidents go through your institution's own reporting and review systems, not through this toolkit, and are not discussed with details that identify anyone.</p></div><details class="exframe"><summary><b>A referral that was never made</b></summary><div><p style="margin:6px 0">A 50-year-old man seen in the psychiatry OPD for low mood mentions chest pain on climbing stairs. The resident writes "refer to medicine" in the notes. Three weeks later he is admitted with a heart attack. No referral was ever sent, and nobody had told him to go.</p><ul><li>Where did responsibility for the referral sit?</li><li>What in the system made it easy to miss?</li><li>What would make it harder to happen again?</li></ul><p class="small muted" style="margin:0">Discuss the system, not the person.</p></div></details><details class="exframe"><summary><b>A handover that broke</b></summary><div><p style="margin:6px 0">At night a ward patient is agitated and is given an extra medicine. The morning team is not told, and gives the usual morning medicines. By midday the patient is drowsy, and falls on the way to the bathroom.</p><ul><li>What was handed over, how, and by whom?</li><li>What should a handover always include?</li><li>What would make it harder to happen again?</li></ul><p class="small muted" style="margin:0">Discuss the system, not the person.</p></div></details><details class="exframe"><summary><b>A follow-up that came too late</b></summary><div><p style="margin:6px 0">A young woman discharged after a suicide attempt is given a follow-up date six weeks away because the clinic is full. She does not come, and nobody notices until she returns two months later, after another attempt.</p><ul><li>Who decides how soon people are seen after a high-risk discharge?</li><li>Who checks that they come?</li><li>What would make it harder to happen again?</li></ul><p class="small muted" style="margin:0">Discuss the system, not the person.</p></div></details><details class="exframe"><summary><b>Advice that nobody acted on</b></summary><div><p style="margin:6px 0">A patient on a medical ward is reviewed by psychiatry, who advise a change in treatment. The medical team thinks psychiatry will write the prescription; psychiatry thinks the medical team will. The change is made five days later.</p><ul><li>Who owned the decision, and who owned the action?</li><li>How should a consulting team write and hand over its advice?</li><li>What would make it harder to happen again?</li></ul><p class="small muted" style="margin:0">Discuss the system, not the person.</p></div></details><div data-stamp="safe.review" data-what="A case review meeting"></div>
 </section>
 
 <section id="repair" hidden data-h="fcc9b5bc5b">
@@ -223,12 +223,12 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="safe.repair" data-what="Repairing a working relationship"></div>
 </section>
 
-<section id="equity" hidden data-h="cec4b4e26e">
+<section id="equity" hidden data-h="ccf1c2bed7">
 <h2>Who gets which opportunities?</h2>
 <p class="lead2">Residents in the same department can have very different chances: one presents at conferences and works with a productive teacher; another is mostly on service. Record opportunities by resident code, and look at the pattern twice a year.</p>
 <div id="eqBox"></div>
 <div class="note" style="margin-top:14px"><p>Not every resident needs identical opportunities. The aim is to see persistent gaps. Use codes, not names; review the pattern in confidence through your educational committee; never rank residents or compare them in public.</p></div>
-<div data-stamp="safe.equity" data-what="Who gets which opportunities?"></div>
+<h3 style="margin-top:22px" id="kinds">Beyond counting diagnoses</h3><p class="muted" style="max-width:76ch">A resident may have seen a hundred people with the same diagnosis and still have gaps. Eight kinds of experience to plan for, whatever the diagnosis:</p><ul><li>Discussed uncertainty about the diagnosis</li><li>Held or joined a family meeting</li><li>Assessed work, study or daily functioning</li><li>Explored supported decisions, such as an advance directive or a nominated representative</li><li>Managed a move between services, such as a discharge or a transfer</li><li>Discussed the person's own goals for recovery</li><li>Reviewed an earlier diagnosis or formulation</li><li>Followed the person over several months</li></ul><p class="small muted">Residents can keep track of these privately in the PG Edition, under Seen today, What I have seen, and may choose to share their own summary with you as a file. The toolkit never collects them.</p><div data-stamp="safe.equity" data-what="Who gets which opportunities?"></div>
 </section>
 
 <section id="charter" hidden data-h="74a850c7ce">
@@ -241,22 +241,22 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.20, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.21, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.20"></script>
-<script src="core.js?v=0.20"></script>
-<script src="shell.js?v=0.20"></script>
-<script src="fdata2.js?v=0.20"></script>
-<script src="fdata1.js?v=0.20"></script>
-<script src="fdata4.js?v=0.20"></script>
-<script src="fdata6.js?v=0.20"></script>
-<script src="faculty.js?v=0.20"></script>
-<script src="faculty2.js?v=0.20"></script>
-<script src="faculty3.js?v=0.20"></script>
-<script src="faculty4.js?v=0.20"></script>
-<script src="faculty5.js?v=0.20"></script>
+<script src="config.js?v=0.21"></script>
+<script src="core.js?v=0.21"></script>
+<script src="shell.js?v=0.21"></script>
+<script src="fdata2.js?v=0.21"></script>
+<script src="fdata1.js?v=0.21"></script>
+<script src="fdata4.js?v=0.21"></script>
+<script src="fdata6.js?v=0.21"></script>
+<script src="faculty.js?v=0.21"></script>
+<script src="faculty2.js?v=0.21"></script>
+<script src="faculty3.js?v=0.21"></script>
+<script src="faculty4.js?v=0.21"></script>
+<script src="faculty5.js?v=0.21"></script>
 </body>
 </html>
