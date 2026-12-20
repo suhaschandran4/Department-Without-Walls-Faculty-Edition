@@ -45,7 +45,7 @@
           a.innerHTML = '<h4>Every response</h4>' + x.o.map((o) => '<div class="fb ' + o.k + '"><p style="margin:0 0 4px"><b>' + esc(o.t) + '</b></p><p class="verdict ' + o.k + '" style="margin:0 0 4px">' + VERDICT[o.k] + '</p>' + para(o.f) + '</div>').join('') +
             (x.p && x.p.length ? '<h4>Principles</h4><ul>' + x.p.map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul>' : '') +
             (x.a && x.a.length ? '<h4>Avoid</h4><ul>' + x.a.map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul>' : '') +
-            (x.c ? '<h4>Commentary</h4><div class="note">' + para(x.c) + '<p class="small muted">Written by the toolkit team as a draft. Experienced teachers\' commentary will replace it after review.</p></div>' : '') +
+            (x.c ? '<h4>Commentary</h4><div class="note">' + para(x.c) + '<p class="small muted">Written by the toolkit team. Experienced teachers\' commentary will replace it after review.</p></div>' : '') +
             (x.l && x.l.length ? '<p class="small">' + x.l.map((l) => { const pg = /^pg:/.test(l[1]), u = pg ? ((D.CFG && D.CFG.pg) || '') + l[1].slice(3) : l[1]; return '<a href="' + esc(u) + '"' + (pg || /^https?:/.test(u) ? ' class="pg" target="_blank" rel="noopener"' : '') + '>' + esc(l[0]) + (pg ? ' (PG version)' : '') + '</a>'; }).join(' · ') + '</p>' : '');
           return;
         }

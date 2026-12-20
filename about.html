@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.22">
+<link rel="stylesheet" href="styles.css?v=0.24">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -66,10 +66,21 @@ ul.plain li:first-child{border-top:0}
 <div class="grid2" style="align-items:start">
 <div>
 <h2 id="status">Status</h2>
-<p><b>Version 0.22.</b> A draft for review. No part of it has yet been checked by reviewers. Each section says who drafted it and whether it has been reviewed, and has a button to report an error. Parts that state clinical facts, rules or law, or that speak to a resident in difficulty, are marked as first in the review queue.</p>
+<p><b>Version 0.24.</b> Review by teachers is under way and is not finished. Each section says who drafted it and whether it has been reviewed, and has a button to report an error; none is shown as reviewed until a reviewer is recorded for that part. Parts that state clinical facts, rules or law, or that speak to a resident in difficulty, are marked as first in the review queue.</p>
 <p>Department Without Walls: Faculty Edition is an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). It grew out of the Faculty room in the PG version and is kept separate so that residents and teachers each have a version written for them.</p>
 <p>One possible future, offered as an idea rather than a plan: a resident edition, a faculty edition and, later, tools for institutions, sharing reviewed content so that the same facts are never kept in two versions.</p>
-<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.22</summary><div><ul>
+<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.24</summary><div><ul>
+<li>Home page: the six things teachers need most come first, above the film and the tour: a resident who needs support, a call at night, giving feedback, teaching in twenty minutes, a resident's progress, organising the department. Every task is still listed below, by kind of work.</li>
+<li>Report an error opens an email to the author in your own mail app, with the page and the part already filled in, and copies the report as well. Nothing is sent until you send it.</li>
+<li>The line at the top of every page that called the toolkit a draft for review has been taken off, and footers, printed sheets and saved files no longer carry those words. Review is not finished: every section still says whether a teacher has checked it, none is shown as reviewed until a reviewer is recorded for it, and the foot of every page says to check every rule against current NMC, NBEMS and university notices.</li>
+<li>This page names the reviewers so far.</li>
+</ul></div></details><details style="margin-top:10px"><summary>What changed in version 0.23</summary><div><ul>
+<li>Forms: a draft is never kept while it holds what looks like a hospital or ID number; a fictional example asks before it replaces what you typed, is not kept as your draft, and marks every file, copy, print and shared file made from it; an empty form no longer makes a dated Word file; a shared file says in which edition it opens. In Observed procedure, each step now carries what you saw of it, and the example no longer contradicts itself.</li>
+<li>Department Builder, Set up your residents: no link is made until every date fits the course; a two-year course offers four semesters; NBEMS does not stay behind when the course changes; a date you type is kept and a date worked out here follows the joining date; Start a new batch clears the dates; the link is dated, and the page says what differs from the last link.</li>
+<li>Duty roster check: a number that cannot be right stops the check and is named; a blank is left out, not read as zero; rows left out are listed; each line says how many residents it rests on.</li>
+<li>Examiner's Room, After the examination: two rows with one candidate code, a question without a name, and marks with no question stop the analysis; the result says how the table was read, calls partial credit by its name, and warns when each comparison group holds one candidate.</li>
+<li>Search and the Tools desk: more of the words people type (DOPS, 360, distress, handoff), help first when a search is about a resident's safety, and the Tools desk looks in the whole edition before it says nothing was found.</li>
+</ul></div></details><details style="margin-top:10px"><summary>What changed in version 0.22</summary><div><ul>
 <li>Room and tool pages have a new look, chosen on 20 December 2026: Source Serif 4 for titles, Inter for text, an ivory background, and red kept for warnings. The home page keeps the first look.</li>
 <li>Examiner's Room, After the examination: marks above full marks, below zero or not numbers stop the analysis and are listed; blank marks need a decision; tied totals are kept together, so the order of the rows never changes a result; and when the totals do not separate an upper and a lower group, discrimination is not estimated.</li>
 <li>Examiner's Room, Blueprint: the same areas as the paper check, whole numbers that keep the totals, how far the questions drift from the plan, and a button that carries the blueprint into the paper check. The paper check lists marks with an unknown level as unclassified and holds back the balance by level.</li>
@@ -272,7 +283,7 @@ ul.plain li:first-child{border-top:0}
 <p id="devState"></p>
 <p><button type="button" id="bDev"></button></p>
 <p>Save a backup file once a month. A backup holds your notes about residents, so keep it where only you can open it, and do not send it to a group.</p>
-<p class="howrow noprint"><a class="howlink" href="howbackup.mp4" data-film="backup"><span><b>Watch how to keep a backup</b><small>16 seconds, silent, 0.4 MB, loaded only when you tap</small></span></a></p>
+<p class="howrow noprint"><a class="howlink" href="howbackup.mp4" data-film="backup"><span><b>Watch how to keep a backup</b><small>16 seconds, silent, 0.5 MB, loaded only when you tap</small></span></a></p>
 <p class="small muted" id="storeState"></p>
 <p class="small" id="originNote"><b>One web address for several toolkits.</b> Both editions, and other toolkits by the same author, are served from one web address, suhaschandran4.github.io. A browser keeps what every page at one address saves in one place. Each toolkit uses its own names for what it saves, and the Clear button here clears only this edition’s work, but the names are not a security boundary. So do not clear the browser’s data for this whole address unless you mean to clear all of them, and keep a backup.</p>
 </div>
@@ -293,7 +304,8 @@ ul.plain li:first-child{border-top:0}
 <h2>Corrections</h2>
 <p>Facts this version stated wrongly, what it says now and when it changed. Where the person who reported an error agrees, they are named here. None yet.</p>
 <h2 id="credits">Credits</h2>
-<p>Drafted by the toolkit team, Department of Psychiatry, St. John's Medical College, Bengaluru, with the Indian Teachers of Psychiatry. Reviewers will be named here and on each section they check.</p>
+<p>Drafted by the toolkit team, Department of Psychiatry, St. John's Medical College, Bengaluru, with the Indian Teachers of Psychiatry. Reviewers are named here, and on each section once it is recorded that they checked it.</p>
+<p id="reviewers"><b>Reviewers so far.</b> Reviews of Department Without Walls have come from Dr Sharanya Mohan, Senior Resident, and Dr Priya Sridharan, Professor, both of the Department of Psychiatry, St. John's Medical College, Bengaluru. Other reviews are awaited. Which parts each reviewer checked is not yet recorded, so no section carries a reviewer's name yet.</p>
 </div>
 </section>
 
@@ -309,8 +321,8 @@ ul.plain li:first-child{border-top:0}
 <p>What I get from it is what academic work usually brings: the chance to present it, and to write about it.</p>
 <p class="small muted">Suhas Chandran</p>
 <h2 id="cite" style="margin-top:30px">How to cite this edition</h2>
-<p>Chandran S. Department Without Walls: Faculty Edition [Internet]. Version 0.22, draft for review. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/</p>
-<p class="small muted">Cite the version you used. This is a draft, and it changes.</p>
+<p>Chandran S. Department Without Walls: Faculty Edition [Internet]. Version 0.24. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/</p>
+<p class="small muted">Cite the version you used: the toolkit changes with each release.</p>
 <h2 id="presenting" style="margin-top:30px">Presenting it on a screen</h2>
 <p>Showing the toolkit to a group, on a projector or a video call? <a href="index.html?present=1">Show my clicks and pointer to the audience</a>: each click draws a ring and a soft spot follows the mouse, on every page, until you press Stop. Nothing is recorded.</p>
 <h2 id="phone" style="margin-top:30px">Keeping your work safe on a phone</h2>
@@ -345,14 +357,14 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.22, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.24. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.22"></script>
-<script src="core.js?v=0.22"></script>
-<script src="shell.js?v=0.22"></script>
+<script src="config.js?v=0.24"></script>
+<script src="core.js?v=0.24"></script>
+<script src="shell.js?v=0.24"></script>
 <script>
 {
   const D = window.DWW;

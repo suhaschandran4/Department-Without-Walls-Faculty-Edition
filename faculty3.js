@@ -14,7 +14,7 @@
     const fname = (s) => String(s || '').replace(/[^\w\s]/g, ' ').replace(/[_\s]+/g, ' ').trim().slice(0, 60);
     const fmtD = (v) => (v && D.parseD(v) ? D.fmt(D.parseD(v)) : '');
     const today = D.iso(D.today());
-    const FOOT = 'From Department Without Walls: Faculty Edition, a draft for review. Your department\'s practice comes first. No patient identifiers.';
+    const FOOT = 'From Department Without Walls: Faculty Edition. Your department\'s practice comes first. No patient identifiers.';
     const asText = (b) => b.map((x) => x.h ? '\n' + x.t.toUpperCase() : x.kv ? x.kv[0] + ': ' + x.kv[1] : (x.li !== undefined ? '- ' + x.li : x.p)).join('\n').trim();
     const opt = (list, cur) => list.map((o) => { const v = Array.isArray(o) ? o[0] : o, l = Array.isArray(o) ? o[1] : o; return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(l) + '</option>'; }).join('');
     function printOnly(el) {
@@ -37,7 +37,7 @@
       const key = 'f.' + id;
       const fields = F.fields.filter((x) => x.k);
       let L = keep === 'log' ? (D.store.get(key, null) || []) : [];
-      let cur = null;
+      let cur = null, fict = false;   /* PG 0.31 and Faculty 0.23: a fictional example marks everything made from it until the form is cleared */
       const fid = (k) => P + (k === 'Msg' || k === 'List' ? k + 'Field' : k);   /* PG 0.30 and Faculty 0.22: a field called Msg or List keeps an id of its own */
       const field = (x) => {
         if (x.h) return '<h4 class="fh" style="grid-column:1/-1;margin:8px 0 0">' + esc(x.h) + '</h4>';
@@ -57,7 +57,7 @@
       const exBtns = (F.ex || []).map((e, n) => '<button type="button" class="small" data-ex="' + n + '">' + esc(e.label || 'Fill a fictional example') + '</button>').join('');
       box.innerHTML = '<div class="fform" data-fid="' + esc(id) + '">' +
         (F.lead ? '<p style="margin-top:0">' + esc(F.lead) + '</p>' : '') +
-        (exBtns ? '<div class="row noprint" style="margin-bottom:10px">' + exBtns + '</div>' : '') +
+        (exBtns ? '<div class="row noprint" style="margin-bottom:10px">' + exBtns + '</div><p class="fict" id="' + P + 'Fict" hidden>Fictional example. It is not kept, and everything made from it says so. Clear the form to start your own.</p>' : '') +
         '<div class="fgrid">' + F.fields.map(field).join('') + '</div>' +
         '<p class="small muted" style="margin:8px 0">' + esc(F.note || (keep === 'none' ? 'Nothing you type here is kept after you leave the page. Use initials, never patient details.' : keep === 'draft' ? 'Your draft is kept on this device only. Use initials, never patient details.' : 'Saved entries stay on this device only. Use initials, never patient details.')) + '</p>' +
         '<p class="small" role="status" id="' + P + 'Msg" style="min-height:1.3em;margin:0 0 8px"></p>' +
@@ -94,6 +94,16 @@
         D.autogrow(box);
       };
       const textOf = (r) => fields.filter((x) => !x.t || x.t === 'text' || x.t === 'area').map((x) => r[x.k] || '').join(' ');
+      const FICT = 'FICTIONAL EXAMPLE. Not a record of a real resident, patient or observation.';
+      const FA_ED = /Faculty Edition/.test(FOOT), HERE = FA_ED ? 'Faculty Edition' : 'PG Edition', OTHER = FA_ED ? 'PG Edition' : 'Faculty Edition';
+      const isEmpty = (r) => !fields.some((x) => { const v = r[x.k]; return Array.isArray(v) ? v.some(Boolean) : (x.t === 'date' ? false : (v || '') !== (x.def || '')); });
+      const setFict = (on) => { fict = !!on; const b = $(P + 'Fict'); if (b) b.hidden = !fict; };
+      const keepDraft = () => {   /* a draft is kept only while it holds nothing that looks like a hospital or ID number, and a fictional example is never kept as one */
+        if (keep !== 'draft') return;
+        const r = read();
+        if (IDS.test(textOf(r))) { $(P + 'Msg').textContent = 'That looks like a hospital or ID number. What you type now is not kept on this device until you take it out. Describe a case by its type, never by who the patient is.'; return; }
+        if (!fict) D.store.set(key, isEmpty(r) ? null : r);
+      };
       const label = (r) => {
         const t = fields.find((x) => (!x.t || x.t === 'text') && r[x.k]);
         const d = fields.find((x) => x.t === 'date' && r[x.k]);
@@ -101,6 +111,7 @@
       };
       const blocks = (r, blank) => {
         const b = [{ h: 1, t: F.doc || F.t }];
+        if (!blank && r && r._ex) b.push({ p: FICT });
         if (blank && F.lead) b.push({ p: F.lead });
         F.fields.forEach((x) => {
           if (x.h) { b.push({ h: 2, t: x.h }); return; }
@@ -123,34 +134,41 @@
       };
       const list = () => {
         const ul = $(P + 'List'); if (!ul) return;
-        ul.innerHTML = L.length ? L.slice().reverse().map((r) => '<li><span>' + esc(label(r)) + '</span><span class="row" style="gap:6px"><button type="button" class="small" data-lopen="' + esc(r.id) + '">Open</button><button type="button" class="small" data-ldel="' + esc(r.id) + '">Delete</button></span></li>').join('') : '<li class="muted">' + esc(F.empty || 'Nothing saved yet.') + '</li>';
+        ul.innerHTML = L.length ? L.slice().reverse().map((r) => '<li><span>' + esc((r._ex ? 'Fictional example: ' : '') + label(r)) + '</span><span class="row" style="gap:6px"><button type="button" class="small" data-lopen="' + esc(r.id) + '">Open</button><button type="button" class="small" data-ldel="' + esc(r.id) + '">Delete</button></span></li>').join('') : '<li class="muted">' + esc(F.empty || 'Nothing saved yet.') + '</li>';
       };
       const msg = (t) => { $(P + 'Msg').textContent = t; };
       const guard = (r) => { if (IDS.test(textOf(r))) { msg('That looks like a hospital or ID number. Remove it: describe a case by its type, never by who the patient is.'); return false; } return true; };
       box.addEventListener('click', async (e) => {
-        const chip = e.target.closest('[data-chip]'); if (chip) { chip.setAttribute('aria-pressed', chip.getAttribute('aria-pressed') !== 'true'); if (keep === 'draft') D.store.set(key, read()); return; }
-        const ex = e.target.closest('[data-ex]'); if (ex) { cur = null; fill(F.ex[+ex.dataset.ex].v); msg('Fictional example filled in. Change it, or clear it, before you use the form.'); if (keep === 'draft') D.store.set(key, read()); return; }
-        const o = e.target.closest('[data-lopen]'); if (o) { const r = L.find((z) => z.id === o.dataset.lopen); cur = r ? r.id : null; fill(r); box.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+        const chip = e.target.closest('[data-chip]'); if (chip) { chip.setAttribute('aria-pressed', chip.getAttribute('aria-pressed') !== 'true'); keepDraft(); return; }
+        const ex = e.target.closest('[data-ex]'); if (ex) {
+          if (!fict && !isEmpty(read()) && !(await D.confirmBox('Replace what is typed here?', 'The fictional example will take the place of everything in this form.', 'Replace'))) return;
+          cur = null; fill(F.ex[+ex.dataset.ex].v); setFict(true); if (keep === 'draft') D.store.set(key, null);
+          msg('Fictional example filled in. Everything made from it is marked as a fictional example. Clear the form to start your own.'); return;
+        }
+        const o = e.target.closest('[data-lopen]'); if (o) { const r = L.find((z) => z.id === o.dataset.lopen); cur = r ? r.id : null; fill(r); setFict(r && r._ex); box.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
         const dl = e.target.closest('[data-ldel]');
         if (dl && await D.confirmBox('Delete this entry?', 'It will be removed from this device.', 'Delete')) { L = L.filter((z) => z.id !== dl.dataset.ldel); D.store.set(key, L); if (cur === dl.dataset.ldel) { cur = null; fill(null); } list(); return; }
         const a = e.target.closest('[data-act]'); if (!a) return;
         const act = a.dataset.act, r = read();
+        if (fict) r._ex = 1;
+        if ((act === 'word' || act === 'copy' || act === 'print' || act === 'share') && isEmpty(r)) { msg('Nothing is filled in yet.' + (F.blank === false ? '' : ' For an empty sheet to print or hand out, use Blank form as Word.')); return; }
         if (act === 'save') {
           const miss = fields.find((x) => x.req && !(Array.isArray(r[x.k]) ? r[x.k].some(Boolean) : r[x.k]));
           if (miss) { msg('Add ' + miss.l.toLowerCase() + ' first.'); const m = el(miss.k); if (m && m.focus) m.focus(); return; }
           if (!guard(r)) return;
-          r.id = cur || ('e' + Date.now().toString(36)); cur = r.id;
+          r.id = cur || ('e' + Date.now().toString(36)); cur = r.id;   /* r._ex travels with an entry saved from a fictional example */
           L = L.filter((z) => z.id !== r.id).concat([r]); D.store.set(key, L); list(); msg('Saved on this device.'); D.toast('Saved on this device');
-        } else if (act === 'word') { if (!guard(r)) return; D.saveFile(fn2(F.file || F.t) + (label(r) !== F.t ? ' ' + fname(label(r)) : '') + '.docx', D.docx(blocks(r, false))); }
+        } else if (act === 'word') { if (!guard(r)) return; D.saveFile(fn2(F.file || F.t) + (fict ? ' fictional example' : (label(r) !== F.t ? ' ' + fname(label(r)) : '')) + '.docx', D.docx(blocks(r, false))); }
         else if (act === 'blank') { D.saveFile(fn2(F.file || F.t) + ' blank.docx', D.docx(blocks({}, true))); }
         else if (act === 'copy') { if (!guard(r)) return; D.copy(asText(blocks(r, false))); }
         else if (act === 'print') { if (!guard(r)) return; printOnly(box); }
-        else if (act === 'clear') { if (await D.confirmBox('Clear this form?', 'Everything typed here will be removed.', 'Clear')) { fill(null); if (keep === 'draft') D.store.set(key, null); } }
-        else if (act === 'new') { cur = null; fill(null); }
+        else if (act === 'clear') { if (await D.confirmBox('Clear this form?', 'Everything typed here will be removed.', 'Clear')) { fill(null); setFict(false); if (keep === 'draft') D.store.set(key, null); } }
+        else if (act === 'new') { cur = null; fill(null); setFict(false); }
         else if (act === 'share') {
           if (!guard(r)) return;
-          D.saveFile(fn2(F.file || F.t) + ' shared.json', JSON.stringify({ app: 'dww-form', v: 1, form: id, title: F.t, saved: today, values: r }, null, 1), 'application/json');
-          msg('File made. Send it to the person you are working with. It opens in this same form, in the PG Edition or the Faculty Edition.');
+          D.saveFile(fn2(F.file || F.t) + (fict ? ' fictional example' : '') + ' shared.json', JSON.stringify({ app: 'dww-form', v: 1, form: id, title: F.t, saved: today, made: HERE, fictional: fict || undefined, values: r }, null, 1), 'application/json');
+          msg((D.FORM_PEERS || []).indexOf(id) >= 0 ? 'File made. Send it to the person you are working with. It opens in this same form, in the PG Edition or the Faculty Edition, with Open a shared file.'
+            : 'File made. It opens in this same form in the ' + HERE + ' only, with Open a shared file. The ' + OTHER + ' has no reader for this form: for comments from a ' + (FA_ED ? 'resident' : 'teacher or guide') + ', send the Word file instead.');
         } else if (act === 'open') { const pick = box.querySelector('[data-openfile]'); if (pick) pick.click(); }
         else if (act === 'all') {
           if (!L.length) { D.toast('Nothing saved yet'); return; }
@@ -164,16 +182,19 @@
       if (pickFile) pickFile.addEventListener('change', async () => {
         try {
           const o = JSON.parse(await D.readFile(pickFile));
-          if (!o || o.app !== 'dww-form' || o.form !== id || !o.values || typeof o.values !== 'object') throw new Error('not this form');
-          cur = null; fill(o.values); if (keep === 'draft') D.store.set(key, read());
-          msg('Opened. Read it through, then save, print or share it.');
-        } catch (err) { msg('That file is not a shared copy of this form.'); }
+          if (!o || o.app !== 'dww-form' || !o.values || typeof o.values !== 'object') throw new Error('not a form');
+          if (o.form !== id) { msg('That file is a shared copy of another form' + (typeof o.title === 'string' ? ' (' + o.title.slice(0, 80) + ')' : '') + '. Open it from that form.'); pickFile.value = ''; return; }
+          if (!isEmpty(read()) && !(await D.confirmBox('Replace what is typed here?', 'The shared copy will take the place of everything in this form.', 'Replace'))) { pickFile.value = ''; return; }
+          cur = null; fill(o.values); setFict(!!(o.fictional || o.values._ex)); keepDraft();
+          msg('Opened' + (o.made === 'PG Edition' || o.made === 'Faculty Edition' ? ', made in the ' + o.made : '') + (fict ? '. It is a fictional example' : '') + '. Read it through, then save, print or share it.');
+        } catch (err) { msg('That file is not a shared copy of a Department Without Walls form.'); }
         pickFile.value = '';
       });
       if (keep === 'draft') {
-        box.addEventListener('input', () => D.store.set(key, read()));
-        box.addEventListener('change', () => D.store.set(key, read()));
-        fill(D.store.get(key, null));
+        box.addEventListener('input', keepDraft);
+        box.addEventListener('change', keepDraft);
+        const d0 = D.store.get(key, null); fill(d0);
+        if (d0 && IDS.test(textOf(d0))) { D.store.set(key, null); msg('This draft holds what looks like a hospital or ID number, so it is no longer kept on this device. Take the number out to keep the draft.'); }
       } else fill(null);
       list();
     }
@@ -194,7 +215,7 @@
       let cat = 'All';
       const paint = () => {
         const q = ($('tlQ').value || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
-        const hit = all.filter((x) => (cat === 'All' || x.cat === cat) && q.every((w) => (x.t + ' ' + x.d + ' ' + x.cat).toLowerCase().indexOf(w) >= 0));
+        const hit = all.filter((x) => (cat === 'All' || x.cat === cat) && q.every((w) => (D.searchAlts ? D.searchAlts(w) : [w]).some((t) => (x.t + ' ' + x.d + ' ' + x.cat).toLowerCase().indexOf(t) >= 0)));   /* the same other words as the search at the top */
         $('tlN').textContent = hit.length + (hit.length === 1 ? ' tool' : ' tools');
         $('tlOut').innerHTML = CATS.filter((c) => hit.some((x) => x.cat === c)).map((c) => '<h3 style="margin:22px 0 8px">' + esc(c) + '</h3><div class="tgrid">' +
           hit.filter((x) => x.cat === c).map((x) => '<a class="tcard" href="' + esc(x.url) + '"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span>' + (x.room && ROOM[x.room] && x.url.charAt(0) !== '#' ? '<small>In ' + esc(/^The /.test(ROOM[x.room]) ? ROOM[x.room].replace(/^The /, 'the ') : 'the ' + ROOM[x.room]) + '</small>' : '<small>' + (x.id && FORMS[x.id].keep === 'log' ? 'Form, saved on this device' : x.id ? 'Form' : 'Tool') + '</small>') + '</a>').join('') + '</div>').join('') ||
@@ -317,8 +338,8 @@
       const btn = e.target.closest && e.target.closest('[data-of]'); if (!btn) return;
       const el = document.getElementById(btn.dataset.of); if (!el) return;
       if (btn.hasAttribute('data-print')) printOnly(el);
-      else if (btn.hasAttribute('data-copy')) D.copy(asText(blocksOf(el).concat([{ p: 'From Department Without Walls: Faculty Edition, a draft for review. Your department\'s practice comes first.' }])));
-      else if (btn.hasAttribute('data-word')) D.saveFile((btn.dataset.word || 'Guide') + '.docx', D.docx(blocksOf(el).concat([{ p: 'From Department Without Walls: Faculty Edition, a draft for review. Your department\'s practice comes first.' }])));
+      else if (btn.hasAttribute('data-copy')) D.copy(asText(blocksOf(el).concat([{ p: 'From Department Without Walls: Faculty Edition. Your department\'s practice comes first.' }])));
+      else if (btn.hasAttribute('data-word')) D.saveFile((btn.dataset.word || 'Guide') + '.docx', D.docx(blocksOf(el).concat([{ p: 'From Department Without Walls: Faculty Edition. Your department\'s practice comes first.' }])));
     });
   }
 }

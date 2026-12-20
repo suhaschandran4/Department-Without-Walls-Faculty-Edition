@@ -66,7 +66,7 @@
       if (b.id === 'sendPrint') {
         var w = window.open('', '_blank'); if (!w) { D.toast('Allow pop-ups to print the code'); return; }
         var svg = ($('sendOut').querySelector('svg') || {}).outerHTML || '';
-        w.document.write('<!DOCTYPE html><title>' + esc(a[1]) + '</title><body style="font-family:Arial,sans-serif;text-align:center;padding:30px"><h1 style="font-size:26px">' + esc(a[1]) + '</h1><p style="font-size:16px">' + esc(a[2]) + '</p><div style="width:320px;margin:20px auto">' + svg + '</div><p style="font-size:14px;overflow-wrap:anywhere">' + esc(PGB + a[0]) + '</p><p style="font-size:13px;color:#444">Department Without Walls, a draft for review</p></body>');
+        w.document.write('<!DOCTYPE html><title>' + esc(a[1]) + '</title><body style="font-family:Arial,sans-serif;text-align:center;padding:30px"><h1 style="font-size:26px">' + esc(a[1]) + '</h1><p style="font-size:16px">' + esc(a[2]) + '</p><div style="width:320px;margin:20px auto">' + svg + '</div><p style="font-size:14px;overflow-wrap:anywhere">' + esc(PGB + a[0]) + '</p><p style="font-size:13px;color:#444">Department Without Walls</p></body>');
         w.document.close(); w.focus(); w.print();
       }
     });

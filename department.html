@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.22">
+<link rel="stylesheet" href="styles.css?v=0.24">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -354,7 +354,7 @@ ul.plain li:first-child{border-top:0}
 <div class="panel" style="margin-top:18px;max-width:900px"><h3 style="margin-top:0">Reading for departments</h3><p style="margin-top:0">The September 2024 issue of the Indian Journal of Psychological Medicine (volume 46, issue 5) collects Indian work on psychiatry training. Page numbers are given after each title.</p><ul><li><b>Narasimha VL, Suhas S, Kishor M, Dixit A, Murthy P. Advances in psychiatry training and faculty development in India. 391-9.</b> Training at every level, its challenges, faculty development programmes, and the gap between senior residency and a faculty post.</li><li><b>Kumar A, Singh LK, Somani A, Laxmi Nirisha P. Formative assessment practices of psychiatry postgraduate residency from a general hospital psychiatry unit in India. 466-70.</b> A semester-by-semester model of formative assessment, summarised under Quarterly appraisal.</li><li><b>Serrao S, Keerthana LT, Vibha KV, Chandran S, Kishor M. Summative assessments in psychiatry postgraduation in India: a teacher's perspective on current situation and the way forward. 485-8.</b> Problems with the mandatory thesis and the final examination, with proposals for both.</li><li><b>Verma N, Gupta S, Shatadal P. Research in psychiatry medical education through the MUST Enrich grant: a scoping review. 382-90.</b> Eleven education research projects funded by IToP since 2020, most led by junior faculty.</li><li><b>Pal A, Parmar A, Nath S, Chawla N, Gupta S, Vinay HR, Kishor M. Survey of felt needs among teachers of psychiatry in institutes of national importance. 439-44.</b> Teachers want training in teaching, and residents want it as much as faculty do.</li><li><b>Allison J, DeSousa A, Howlett P, Engward H. So why do they not engage? Medical students and undergraduate psychiatry education in India. 408-16.</b> Interns want psychiatry skills, and disengage when the skills are not taught.</li><li><b>Sethuraman B, Chari U, Perugu S, Salazar LJ, Sreedaran P. Students' perspectives of competency-based medical education in undergraduate psychiatry clinical training. 400-7.</b> Students ask for skills to be shown with patients rather than in theory classes.</li><li><b>Perugu S, Sreedaran P, Chari U, Sethuraman B, Salazar LJ. An evaluation of the first clinical posting in psychiatry of the CBME curriculum. 452-8.</b> How one college evaluated its posting: skills, knowledge, attitudes, confidence and satisfaction.</li><li><b>Kumar A, Gupta S, Jain J, Ghosh S, Basera D, Pakhre A, Modak T. Perceived learning and feedback of students following the competency-based clinical rotation in psychiatry. 429-38.</b> Students' learning and feedback after a CBME-informed rotation.</li><li><b>Murthy V, Mohanram A. From dependent to self-directed learning in medical education: can online modular intervention facilitate the transition? 459-65.</b> Online modules were feasible, but did not make students more self-directed in the short term.</li><li><b>Singh A, Kishor M, Kar SK. A survey among psychiatrists to assess the need for psychiatry sub/super-specialization courses in India. 425-8.</b> Need rated highest for child and adolescent psychiatry, addiction psychiatry and psychotherapy.</li><li><b>Ganjekar S, Arasappa R, Reddy PV and colleagues. Women's mental health post-doctoral fellowship program. 489-93.</b> A one-year fellowship model, and the areas where young psychiatrists report gaps in training.</li></ul></div>
 <div data-stamp="department.check" data-what="Department self-check"></div>
 </section>
-<section id="setup" hidden data-h="7a1b1a754f">
+<section id="setup" hidden data-h="ecf167dbee">
 <h2>Set up your residents</h2>
 <p class="lead2">One link, or one QR code on the notice board, sets up every resident's PG Edition for your batch: the university, the course, the dates, the theory paper, internal examinations, the District Residency semester and your posting order. Each resident sees what will change and chooses. The settings travel after the # in the link, which browsers never send to any website, and the link carries no names.</p>
 <form class="panel" id="dlForm" novalidate>
@@ -363,7 +363,8 @@ ul.plain li:first-child{border-top:0}
 <div class="field"><label for="dlType">Type of university</label><select id="dlType"><option value="">Not set</option><option value="state">State health university</option><option value="deemed">Deemed university</option><option value="ini">Institute of national importance</option><option value="nbems">NBEMS</option><option value="other">Other</option></select></div></div>
 <div class="fields"><div class="field"><label for="dlJoin">The batch joined on</label><input id="dlJoin" type="date"></div><div class="field"><label for="dlExam">Final examination (month)</label><input id="dlExam" type="month"></div></div>
 <div class="fields"><div class="field"><label for="dlProto">Thesis protocol due</label><input id="dlProto" type="date"></div><div class="field"><label for="dlThesis">Thesis due</label><input id="dlThesis" type="date"></div></div>
-<p><button type="button" class="small" id="dlDefaults">Fill in the usual dates from the joining date</button></p>
+<p class="row"><button type="button" class="small" id="dlDefaults">Fill in the usual dates from the joining date</button><button type="button" class="small" id="dlNew">Start a new batch</button></p>
+<p class="small muted" style="max-width:76ch">The usual dates are a draft worked out from the course and the joining date. A date you type stays as typed when the course or the joining date changes. Confirm each date against your university's or the NBEMS notice for this batch before you send the link.</p>
 <fieldset class="dlset"><legend>The theory paper</legend><div class="fields">
 <div class="field"><label for="dlLn">Long questions</label><input id="dlLn" type="number" min="0" max="20" inputmode="numeric"></div><div class="field"><label for="dlLm">Marks for each</label><input id="dlLm" type="number" min="0" max="100" inputmode="numeric"></div>
 <div class="field"><label for="dlSn">Short questions</label><input id="dlSn" type="number" min="0" max="30" inputmode="numeric"></div><div class="field"><label for="dlSm">Marks for each</label><input id="dlSm" type="number" min="0" max="100" inputmode="numeric"></div></div></fieldset>
@@ -378,6 +379,7 @@ ul.plain li:first-child{border-top:0}
 </form>
 <div class="panel" id="dlOut" hidden>
 <h3 style="margin-top:0">The link for your residents</h3>
+<p class="note" id="dlChanged" hidden></p>
 <div class="field"><label for="dlLink">Send this to the batch, or put the QR code on the notice board</label><input id="dlLink" readonly></div>
 <div class="row"><button type="button" class="primary" id="dlCopy">Copy the link</button><button type="button" id="dlShare" hidden>Share</button><a class="btn" id="dlOpen" href="#" target="_blank" rel="noopener">Open it as a resident would</a></div>
 <div id="dlQr" class="dlqr" role="img" aria-label="QR code of the link"></div>
@@ -395,26 +397,26 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.22, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.24. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.22"></script>
-<script src="core.js?v=0.22"></script>
-<script src="shell.js?v=0.22"></script>
-<script src="learn.js?v=0.22"></script>
-<script src="curriculum.js?v=0.22"></script>
-<script src="clinical.js?v=0.22"></script>
-<script src="fdata1.js?v=0.22"></script>
-<script src="fdata4.js?v=0.22"></script>
-<script src="fdata5.js?v=0.22"></script>
-<script src="fdata6.js?v=0.22"></script>
-<script src="faculty.js?v=0.22"></script>
-<script src="faculty2.js?v=0.22"></script>
-<script src="faculty3.js?v=0.22"></script>
-<script src="faculty4.js?v=0.22"></script>
-<script src="faculty5.js?v=0.22"></script>
-<script src="faculty6.js?v=0.22"></script>
+<script src="config.js?v=0.24"></script>
+<script src="core.js?v=0.24"></script>
+<script src="shell.js?v=0.24"></script>
+<script src="learn.js?v=0.24"></script>
+<script src="curriculum.js?v=0.24"></script>
+<script src="clinical.js?v=0.24"></script>
+<script src="fdata1.js?v=0.24"></script>
+<script src="fdata4.js?v=0.24"></script>
+<script src="fdata5.js?v=0.24"></script>
+<script src="fdata6.js?v=0.24"></script>
+<script src="faculty.js?v=0.24"></script>
+<script src="faculty2.js?v=0.24"></script>
+<script src="faculty3.js?v=0.24"></script>
+<script src="faculty4.js?v=0.24"></script>
+<script src="faculty5.js?v=0.24"></script>
+<script src="faculty6.js?v=0.24"></script>
 </body>
 </html>

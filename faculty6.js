@@ -17,10 +17,12 @@
         '<button type="button" class="small" data-dutydel="1" aria-label="Remove resident ' + n + '">Remove</button></div>';
     };
     var add = function (v) { box.insertAdjacentHTML('beforeend', rowHTML(v)); };
-    var read = function () {
-      return [].map.call(box.children, function (r) {
-        var o = {}; [].forEach.call(r.querySelectorAll('[data-k]'), function (i) { var k = i.getAttribute('data-k'); o[k] = (k === 'who' || k === 'yr') ? i.value.trim() : (i.value === '' ? null : Math.max(0, +i.value)); }); return o;
-      }).filter(function (o) { return o.who && o.nights !== null; });
+    /* 0.23: every row is read as typed. A blank stays a blank, a number that cannot be right stops the check, and a row that is left out is named. */
+    var LAB = { nights: 'night duties', wk: 'weekend or holiday duties', off: 'weekly days off', hrs: 'hours in the busiest week' };
+    var readAll = function () {
+      return [].map.call(box.children, function (r, n) {
+        var o = { row: n + 1, raw: {} }; [].forEach.call(r.querySelectorAll('[data-k]'), function (i) { var k = i.getAttribute('data-k'), v = i.value.trim(); if (k === 'who' || k === 'yr') o[k] = v; else { o.raw[k] = v; o[k] = v === '' ? null : +v; } }); return o;
+      });
     };
     for (var i0 = 0; i0 < 4; i0++) add();
     $('dutyAdd').addEventListener('click', function () { add(); });
@@ -28,30 +30,48 @@
     $('dutyEx').addEventListener('click', function () {
       box.innerHTML = '';
       [['AK', 'First year', 9, 3, 2, 82], ['RS', 'First year', 5, 2, 4, 66], ['MJ', 'Second year', 5, 2, 4, 64], ['PT', 'Second year', 4, 1, 4, null], ['VN', 'Third year', 2, 1, 4, 52], ['SD', 'Third year', 2, 0, 4, null]].forEach(function (x) { add({ who: x[0], yr: x[1], nights: x[2], wk: x[3], off: x[4], hrs: x[5] === null ? undefined : x[5] }); });
-      $('dutyOut').innerHTML = '<p class="fict">Fictional example: six invented residents</p>'; check(true);
+      check(true);
     });
     var check = function (keep) {
-      var R = read(), out = $('dutyOut'), weeks = Math.max(1, Math.min(6, +$('dutyWeeks').value || 4));
-      if (R.length < 2) { out.innerHTML = '<p class="small">Enter at least two residents, each with initials and the number of night duties.</p>'; return; }
-      var lines = [], flags = [];
+      var out = $('dutyOut'), wRaw = $('dutyWeeks').value.trim(), weeks = +wRaw, A = readAll(), errs = [], left = [];
+      var days = weeks * 7, LIM = { nights: days, wk: days, off: days, hrs: 168 };
+      if (!(wRaw !== '' && weeks >= 1 && weeks <= 6 && Math.floor(weeks) === weeks)) errs.push('Weeks covered must be a whole number from 1 to 6.');
+      else A.forEach(function (o) {
+        var any = o.who || Object.keys(o.raw).some(function (k) { return o.raw[k] !== ''; }), name = 'Row ' + o.row + (o.who ? ' (' + o.who + ')' : '');
+        if (!any) return;
+        Object.keys(LAB).forEach(function (k) {
+          var v = o[k]; if (v === null) return;
+          if (!isFinite(v) || v < 0 || Math.floor(v) !== v || v > LIM[k]) errs.push(name + ': ' + LAB[k] + ' is "' + o.raw[k] + '". It must be a whole number from 0 to ' + LIM[k] + (k === 'hrs' ? '.' : ' for ' + weeks + (weeks === 1 ? ' week.' : ' weeks.')));
+        });
+        if (!o.who) left.push(name + ' has no initials or code.'); else if (o.nights === null) left.push(name + ' has no number of night duties.');
+      });
+      var keepEx = keep ? '<p class="fict">Fictional example: six invented residents</p>' : '';
+      if (errs.length) { out.innerHTML = keepEx + '<p class="note warn"><b>Correct these first. Nothing has been worked out.</b></p><ul>' + errs.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>'; return; }
+      var R = A.filter(function (o) { return o.who && o.nights !== null; });
+      var leftHTML = left.length ? '<p class="note warn"><b>Left out of every number below:</b> ' + esc(left.join(' ')) + '</p>' : '';
+      if (R.length < 2) { out.innerHTML = keepEx + leftHTML + '<p class="small">Enter at least two residents, each with initials and the number of night duties.</p>'; return; }
+      var lines = [], flags = [], of = function (n, G) { return n === G.length ? 'all ' + n : n + ' of ' + G.length; };
       YEARS.forEach(function (y) {
         var G = R.filter(function (r) { return r.yr === y; }); if (!G.length) return;
-        var nn = G.map(function (r) { return r.nights; }), ww = G.map(function (r) { return r.wk || 0; });
+        var nn = G.map(function (r) { return r.nights; }), ww = G.filter(function (r) { return r.wk !== null; }).map(function (r) { return r.wk; });
         var mn = Math.min.apply(null, nn), mx = Math.max.apply(null, nn), avg = nn.reduce(function (a, b) { return a + b; }, 0) / G.length;
-        lines.push(y + ': ' + G.length + (G.length === 1 ? ' resident' : ' residents') + ', ' + (mn === mx ? mn + ' nights each' : mn + ' to ' + mx + ' nights') + ', ' + avg.toFixed(1) + ' on average.');
-        if (G.length > 1 && mx - mn >= 3) flags.push('Within the ' + y.toLowerCase() + ' group, night duties range from ' + mn + ' to ' + mx + '.');
-        if (G.length > 1 && Math.max.apply(null, ww) - Math.min.apply(null, ww) >= 2) flags.push('Within the ' + y.toLowerCase() + ' group, weekend and holiday duties range from ' + Math.min.apply(null, ww) + ' to ' + Math.max.apply(null, ww) + '.');
+        lines.push(y + ': ' + G.length + (G.length === 1 ? ' resident' : ' residents') + ', ' + (mn === mx ? mn + ' nights each' : mn + ' to ' + mx + ' nights') + ', ' + avg.toFixed(1) + ' on average' +
+          (ww.length ? '; weekend and holiday duties entered for ' + of(ww.length, G) + (ww.length < G.length ? ' (a blank is not counted as zero)' : '') : '; no weekend or holiday duties entered') + '.');
+        if (G.length > 1 && mx - mn >= 3) flags.push('Within the ' + y.toLowerCase() + ' group, night duties range from ' + mn + ' to ' + mx + ' (' + G.length + ' residents).');
+        if (ww.length > 1 && Math.max.apply(null, ww) - Math.min.apply(null, ww) >= 2) flags.push('Within the ' + y.toLowerCase() + ' group, weekend and holiday duties range from ' + Math.min.apply(null, ww) + ' to ' + Math.max.apply(null, ww) + ' (' + of(ww.length, G) + ' residents with a number entered).');
       });
+      var offN = R.filter(function (r) { return r.off !== null; }).length, hrsN = R.filter(function (r) { return r.hrs !== null; }).length;
+      lines.push('Weekly days off were entered for ' + of(offN, R) + ' residents, and the busiest week for ' + of(hrsN, R) + '. A blank is left out, not read as zero.');
       R.forEach(function (r) {
         if (r.off !== null && r.off < weeks) flags.push(r.who + ' had ' + r.off + (r.off === 1 ? ' weekly day off' : ' weekly days off') + ' in ' + weeks + ' weeks.');
         if (r.hrs !== null && r.hrs > 74) flags.push(r.who + '\'s busiest week was ' + r.hrs + ' hours. The Task Force recommended no more than 74.');
       });
       var tot = R.reduce(function (a, r) { return a + r.nights; }, 0), first = R.filter(function (r) { return r.yr === YEARS[0]; }), ft = first.reduce(function (a, r) { return a + r.nights; }, 0);
       if (first.length && first.length < R.length && tot && ft / tot > first.length / R.length * 1.5) flags.push('First-year residents are ' + Math.round(100 * first.length / R.length) + '% of those listed and do ' + Math.round(100 * ft / tot) + '% of the nights.');
-      var text = 'Duty roster check, ' + weeks + ' weeks, ' + R.length + ' residents\n' + lines.join('\n') + '\n' + (flags.length ? 'To look at:\n- ' + flags.join('\n- ') : 'Nothing stands out in these numbers.');
-      out.innerHTML = (keep ? out.innerHTML : '') + '<h3 style="margin:14px 0 6px">What the numbers show</h3><ul>' + lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' +
+      var text = (keep ? 'FICTIONAL EXAMPLE: six invented residents\n' : '') + 'Duty roster check, ' + weeks + ' weeks, ' + R.length + ' residents\n' + (left.length ? 'Left out: ' + left.join(' ') + '\n' : '') + lines.join('\n') + '\n' + (flags.length ? 'To look at:\n- ' + flags.join('\n- ') : 'Nothing stands out in these numbers.');
+      out.innerHTML = keepEx + leftHTML + '<h3 style="margin:14px 0 6px">What the numbers show</h3><ul>' + lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' +
         (flags.length ? '<h3 style="margin:14px 0 6px">To look at</h3><ul>' + flags.map(function (f) { return '<li class="flag">' + esc(f) + '</li>'; }).join('') + '</ul>' : '<p>Nothing stands out in these numbers.</p>') +
-        '<p class="small muted">The numbers cannot see leave, examinations, swaps that residents asked for, or how heavy each night was. Ask before you conclude, and look at the roster together with the residents.</p>' +
+        '<p class="small muted">The numbers cannot see leave, examinations, swaps that residents asked for, or how heavy each night was. A flag is a reason to talk, not a finding: ask before you conclude, look at the roster together with the residents, and note what you agreed. This check certifies nothing.</p>' +
         '<div class="row noprint"><button type="button" class="small" id="dutyCopy">Copy the summary</button></div>';
       $('dutyCopy').addEventListener('click', function () { D.copy(text); });
     };

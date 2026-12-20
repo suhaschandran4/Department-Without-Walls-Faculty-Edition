@@ -1,7 +1,7 @@
 /* Department Without Walls: Faculty Edition. The one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.22',
+  version: '0.24',
   updated: '2026-12-20',
   /* When you change the version, change V at the top of sw.js and the ?v= on every page to match (see README). */
 
@@ -12,14 +12,15 @@ window.DWW_CONFIG = {
      email: an address that the toolkit team reads.
      form:  the link to an online form, if you prefer one.
      Leave both empty and the report opens as text to copy or share. */
-  feedback: { email: '', form: '' },
+  feedback: { email: 'suhas.c@stjohns.in', form: '' },
 
-  /* The line at the top of every page saying this is a draft for review.
-     Set to false only for a release that reviewers have checked. */
-  draft: true,
+  /* The line at the top of every page that called the toolkit a draft for review. Off since version 0.24, 20 December 2026, on the
+     author's decision, while review continues: each section's stamp still says whether a teacher has checked it.
+     true brings the line back. */
+  draft: false,
 
   /* Hold back parts that state clinical facts until a reviewer is recorded for each (see about.html#withhold).
-     Keep false while reviewers read the draft. Held parts: learning.check, learning.unlearn, learning.bridge, learning.challenge, lab.misconceptions, lab.fiveways, lab.topics, exams.calibrate. */
+     Keep false while reviewers are reading. Held parts: learning.check, learning.unlearn, learning.bridge, learning.challenge, lab.misconceptions, lab.fiveways, lab.topics, exams.calibrate. */
   withhold: false,
   clinic: { next: '', time: '', link: '', contact: '' },
 
@@ -31,7 +32,7 @@ window.DWW_CONFIG = {
      'supervision.calls': { a: 'Dr A. Author, College', r: 'Dr R. Reviewer, College', d: '2027-01-15' } */
   team: "Toolkit team, Department of Psychiatry, St. John's Medical College",
   /* One line shown on the home page to someone who used an earlier version. Rewrite it at each release. */
-  news: 'Room and tool pages have a new look, the examination analysis and blueprint check what you enter, and supervision is planned task by task.',
+  news: 'The six things teachers need most now come first on the home page, and Report an error opens an email.',
   /* Facts that go out of date, shown on the About page. d is the day each was last checked against its source (YYYY-MM-DD); leave it empty if it has not been checked since it was written. */
   facts: [
     {"t": "The awards of the Indian Psychiatric Society: who may enter, what is sent, and the zonal awards", "where": "Teacher's Academy: IPS awards", "src": "Indian Psychiatric Society, Awards page and notices; the ANCIPS 2027 website; the awards pages of the five zonal branches", "d": "2026-12-13", "how": "Read through a web reader on that day and reworded. The national page was read twice. Zonal rules were read for the South, North and Central zones; for the East and West zones the names alone. State branches were not read. Nothing was checked with the Society."},

@@ -8,7 +8,7 @@
     const today = D.iso(D.today());
     const fmtD = (v) => (v && D.parseD(v) ? D.fmt(D.parseD(v)) : '');
     const asText = (b) => (D.asText ? D.asText(b) : b.map((x) => x.p || x.t || (x.kv ? x.kv.join(': ') : x.li)).join('\n'));
-    const FOOT = { p: 'From Department Without Walls: Faculty Edition, a draft for review. Your department\'s practice comes first. No patient identifiers.' };
+    const FOOT = { p: 'From Department Without Walls: Faculty Edition. Your department\'s practice comes first. No patient identifiers.' };
     const opt = (list, cur) => list.map((o) => { const v = Array.isArray(o) ? o[0] : o, l = Array.isArray(o) ? o[1] : o; return '<option value="' + esc(v) + '"' + (String(v) === String(cur) ? ' selected' : '') + '>' + esc(l) + '</option>'; }).join('');
     const lines = (t) => String(t || '').split('\n').map((s) => s.trim()).filter(Boolean);
     const idBad = (t) => (D.idCheck ? D.idCheck(t) : false);
@@ -175,6 +175,20 @@
         if (rows.length < 4 || rows[0].length < 2) { out.innerHTML = '<p class="muted">Add a heading row and at least three candidates.</p>'; return; }
         if (rows.some((r) => /[a-z]{3,}\s+[a-z]{3,}/i.test(r[0]))) { out.innerHTML = '<p class="flagbad">The first column looks like names. Use candidate codes instead.</p>'; return; }
         const items = rows[0].slice(1);
+        /* PG 0.31 and Faculty 0.23: the table is checked before any mark is read: every question named, every candidate once, no marks without a question */
+        const shape = [];
+        items.forEach((it, i) => { if (!it) shape.push('The question in column ' + (i + 2) + ' has no name in the first row.'); });
+        items.forEach((it, i) => { if (it && items.findIndex((z) => z.toLowerCase() === it.toLowerCase()) !== i) shape.push('Two questions are both called ' + it + '.'); });
+        const seenCode = {};
+        rows.slice(1).forEach((r, ri) => {
+          const code = (r[0] || '').toLowerCase(), n = ri + 2;
+          if (!code) shape.push('Row ' + n + ' has no candidate code.');
+          else if (seenCode[code]) shape.push('Rows ' + seenCode[code] + ' and ' + n + ' share the candidate code ' + r[0] + '. Each candidate needs a code of their own.');
+          else seenCode[code] = n;
+          const extra = r.slice(items.length + 1).filter((c) => c !== '').length;
+          if (extra) shape.push('Row ' + n + (r[0] ? ' (' + r[0] + ')' : '') + ' has ' + (r.length - 1) + ' marks for ' + items.length + ' named ' + (items.length === 1 ? 'question' : 'questions') + '.');
+        });
+        if (shape.length) { out.innerHTML = '<p class="note warn"><b>Correct the table first.</b> Nothing has been analysed.</p><ul class="small">' + shape.slice(0, 12).map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>' + (shape.length > 12 ? '<p class="small">And ' + (shape.length - 12) + ' more.</p>' : ''); return; }
         const mx = $('iaMax').value.split(/[,\s]+/).filter(Boolean).map(Number);
         if (!mx.length || mx.some((x) => !(x > 0)) || (mx.length > 1 && mx.length !== items.length)) { out.innerHTML = '<p class="flagbad">Full marks: give one number above 0 for all the questions, or one for each of the ' + items.length + ' questions.</p>'; return; }
         const maxOf = (i) => (mx.length > 1 ? mx[i] : mx[0]), errs = [], blanks = [];
@@ -198,8 +212,11 @@
         const up = C.filter((c) => c.t >= hiCut), lo = C.filter((c) => c.t <= loCut), sep = hiCut > loCut;
         const res = items.map((it, i) => { const mean = (g) => g.reduce((a, c) => a + c.m[i], 0) / g.length; const p = mean(C) / maxOf(i) * 100; const d = sep ? (mean(up) - mean(lo)) / maxOf(i) : null; return { it, p: Math.round(p), d: d === null ? null : Math.round(d * 100) / 100 }; });
         const note = (r) => [r.p < 30 ? 'Hard: check the key, the wording and whether it was taught' : r.p > 80 ? 'Easy: fine for core knowledge, weak at separating' : '', r.d === null ? '' : r.d < 0 ? 'Negative: stronger candidates did worse. Check the key first' : r.d < 0.2 ? 'Separates poorly' : ''].filter(Boolean).join('. ');
-        out.innerHTML = (sep ? '' : '<p class="note warn"><b>Discrimination cannot be estimated from these scores.</b> The totals do not separate an upper and a lower group: the same candidates would be in both. Difficulty is still shown.</p>') +
-          '<div class="scroll"><table class="stack iaquest"><thead><tr><th>Question</th><th class="num">Difficulty (per cent correct)</th><th class="num">Discrimination</th><th>Look at</th></tr></thead><tbody>' +
+        const partial = mx.some((x) => x > 1), tiny = sep && (up.length < 2 || lo.length < 2);
+        out.innerHTML = '<p class="small" id="iaRead">Read as ' + C.length + ' candidates and ' + items.length + (items.length === 1 ? ' question' : ' questions') + ' (' + esc(items.slice(0, 8).join(', ')) + (items.length > 8 ? ', and ' + (items.length - 8) + ' more' : '') + '), full marks ' + esc(mx.join(', ')) + (mx.length === 1 && items.length > 1 ? ' each' : '') + '.</p>' +
+          (tiny ? '<p class="note warn"><b>Each comparison group holds one candidate.</b> A discrimination figure from two people moves with a single answer. Read the answers themselves, and treat the figures below as a description of this small group only.</p>' : '') +
+          (sep ? '' : '<p class="note warn"><b>Discrimination cannot be estimated from these scores.</b> The totals do not separate an upper and a lower group: the same candidates would be in both. Difficulty is still shown.</p>') +
+          '<div class="scroll"><table class="stack iaquest"><thead><tr><th>Question</th><th class="num">' + (partial ? 'Mean mark, as per cent of full marks' : 'Difficulty (per cent correct)') + '</th><th class="num">Discrimination</th><th>Look at</th></tr></thead><tbody>' +
           res.map((r) => '<tr><td data-l="Question">' + esc(r.it) + '</td><td data-l="Difficulty" class="num">' + r.p + '%</td><td data-l="Discrimination" class="num">' + (r.d === null ? 'Not estimable' : r.d.toFixed(2)) + '</td><td data-l="Look at">' + (note(r) ? '<span class="flag">' + esc(note(r)) + '</span>' : 'Nothing unusual') + '</td></tr>').join('') + '</tbody></table></div>' +
           '<p class="small muted">' + C.length + ' candidates. ' + (sep ? 'The upper group is everyone with a total of ' + hiCut + ' or more (' + up.length + '), and the lower group everyone with ' + loCut + ' or less (' + lo.length + ')' + (up.length > k || lo.length > k ? ': candidates tied at the edge of a group are all kept together, so the groups are larger than the usual 27% (' + k + ')' : ', about 27% each') + '. ' : '') +
           (blanks.length ? (pol === 'zero' ? (blanks.length === 1 ? 'One blank mark was counted as zero. ' : blanks.length + ' blank marks were counted as zero. ') : 'Candidates with blank marks were left out. ') : '') +
