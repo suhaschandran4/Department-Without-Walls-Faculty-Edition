@@ -1050,3 +1050,29 @@ details.ctd{border-top:1px solid var(--line);padding:8px 0;max-width:86ch}
 .twqr svg{width:100%;height:auto;background:#fff;display:block}
 #cbDueTip a{font-weight:600}
 @media print{.mqbtns,.ocyears,#stNext,#ctRandom,.twrev{display:none}}
+
+/* ---- added in PG 0.30 and Faculty 0.22 ---- */
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/sourceserif600.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/sourceserif700.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter400.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter500.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter600.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter700.woff2) format('woff2')}
+/* Room and tool pages: the palette and fonts chosen on 20 December 2026. The home page keeps the first look. Red is kept for warnings. */
+:root[data-look=new]{--bg:light-dark(#F5F3EE,#0f1130);--panel:light-dark(#ffffff,#15183d);--soft:light-dark(#EFEBE1,#151845);--line:light-dark(#E2DCCD,#2d3062);--ink:light-dark(#273142,#eceefb);--muted:light-dark(#535C6B,#aeb2cf);--plan:light-dark(#164B48,#0c2f2d);--plan2:light-dark(#3B726B,#8fd3cb);--gold:light-dark(#CBB78D,#e3cf80);--accent:light-dark(#164B48,#8fd3cb);--accentInk:light-dark(#ffffff,#0c2f2d);--focus:light-dark(#3B726B80,#8fd3cb88);--warn:light-dark(#7a6000,#e8c35a);--ok:light-dark(#176b43,#53c88f)}
+:root[data-look=new] body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+:root[data-look=new] h1,:root[data-look=new] .brand{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:0}
+:root[data-look=new] h2,:root[data-look=new] h3,:root[data-look=new] .cond,:root[data-look=new] .tile .n,:root[data-look=new] .dates time,:root[data-look=new] .desk label,:root[data-look=new] .f3 .fn,:root[data-look=new] .tagline,:root[data-look=new] a.door b{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.005em}
+:root[data-look=new] .brand{font-size:17px}:root[data-look=new] .top .edition{white-space:nowrap;flex-shrink:0}
+:root[data-look=new] .pagehead,:root[data-look=new] .fplan{background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px)}
+:root[data-look=new] table,:root[data-look=new] .num,:root[data-look=new] time{font-variant-numeric:tabular-nums}
+:root[data-look=new] .due,:root[data-look=new] .signals{border-left-color:var(--bad)}:root[data-look=new] .meter.coral>i{background:var(--coral)}
+.kindtag{display:inline-block;font-size:12.5px;font-weight:600;line-height:1.35;padding:1px 8px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--muted);margin-left:6px;vertical-align:1px}
+.kindtag.req{border-color:var(--plan2);color:var(--ink)}
+.toptool{display:flex;flex-wrap:wrap;gap:8px;align-items:end;max-width:640px;margin:4px 0 18px}.toptool .field{flex:1 1 280px;margin:0}
+.iaquest td:first-child{white-space:nowrap}
+.badtext{color:var(--bad)}
+:root[data-look=new] .pcard{font-family:Barlow,"Segoe UI",system-ui,Arial,sans-serif;line-height:1.27}:root[data-look=new] .pcard h3{font-family:"Barlow Condensed","Arial Narrow",Barlow,sans-serif;font-weight:700;letter-spacing:-.01em}
+:root[data-look=new] #nextList .s a{display:inline-block;min-height:24px;line-height:24px}
+:root[data-look=new] .pI{color:light-dark(#146b61,#45c2b3)}:root[data-look=new] .pII{color:light-dark(#285f9e,#5b95dd)}:root[data-look=new] .pIII{color:light-dark(#8a4d0f,#eea055)}:root[data-look=new] .pIV{color:light-dark(#9b335f,#e46aa0)}
+@media (max-width:600px){:root[data-look=new] td,:root[data-look=new] th{overflow-wrap:anywhere}}

@@ -99,7 +99,7 @@
         '<div class="scroll"><table class="stack mtx"><thead><tr><th>Activity</th><th>Supervision now</th><th>Evidence so far</th><th>Review by</th></tr></thead><tbody>' +
         ACT.map((a, i) => '<tr><td data-l="Activity">' + esc(a[0]) + (a[1] ? '<br><span class="small muted">' + esc(a[1]) + '</span>' : '') + '</td><td data-l="Supervision now"><select data-r="' + i + '" data-c="l" aria-label="Supervision for ' + esc(a[0]) + '">' + opt([['', 'Not decided']].concat(LV)) + '</select></td>' +
           '<td data-l="Evidence so far"><select data-r="' + i + '" data-c="e" aria-label="Evidence for ' + esc(a[0]) + '">' + opt([['', 'Not recorded']].concat(EV)) + '</select></td><td data-l="Review by"><input type="date" data-r="' + i + '" data-c="d" aria-label="Review date for ' + esc(a[0]) + '"></td></tr>').join('') +
-        '</tbody></table></div><p class="small" role="status" id="smMsg"></p>' +
+        '</tbody></table></div><p class="small muted" style="max-width:80ch">Only "Observed by me directly" is your own observation. Notes, a discussion and the team\'s reports are evidence you have read or heard; a resident\'s own report is not verified until someone has checked it; and a simulation is practice, not clinical work.</p><p class="small" role="status" id="smMsg"></p>' +
         '<div class="row"><button type="button" class="primary" id="smSave">Save on this device</button><button type="button" id="smWord">Download Word file</button><button type="button" id="smCopy">Copy</button><button type="button" id="smDel">Delete this resident\'s plan</button></div></div>';
       const list = () => { $('smList').innerHTML = Object.keys(ALL).map((k) => '<option value="' + esc(k) + '">').join(''); };
       const read = () => { const o = { year: $('smYear').value, post: $('smPost').value.trim(), by: $('smBy').value.trim(), rows: {} }; $('smBox').querySelectorAll('[data-r]').forEach((el) => { const r = el.dataset.r; o.rows[r] = o.rows[r] || {}; o.rows[r][el.dataset.c] = el.value; }); return o; };
@@ -138,12 +138,13 @@
         '<div class="field"><label for="pcQ">The questions in the paper<span class="hint">One on each line: question number, area, level, marks. For example: 3, Clinical psychiatry, Application, 10</span></label><textarea id="pcQ" style="min-height:220px" placeholder="1, Foundation sciences, Understanding, 10">' + esc(S.q || '') + '</textarea></div></div>' +
         '<p class="small muted">Levels: ' + LEV.join(', ') + '. Areas must match the names on the left.</p><div id="pcOut" aria-live="polite"></div><div class="row"><button type="button" id="pcWord">Download Word file</button><button type="button" id="pcEx">Fill a fictional example</button></div></div>';
       const W = () => lines($('pcW').value).map((l) => { const m = l.match(/^(.*?)[,\t]\s*(\d+(?:\.\d+)?)\s*%?$/); return m ? [m[1].trim(), +m[2]] : null; }).filter(Boolean);
-      const Q = () => lines($('pcQ').value).map((l) => { const p = l.split(/\s*,\s*/); return p.length >= 4 ? { n: p[0], a: p[1], lv: p[2], m: +p[3] || 0 } : null; }).filter(Boolean);
+      const Q = () => lines($('pcQ').value).map((l) => { const p = l.split(/\s*,\s*/); return p.length >= 4 ? { n: p[0], a: p[1], lv: p[2], m: p[3] === '' ? NaN : Number(p[3]) } : null; }).filter(Boolean);   /* Faculty 0.22: marks and levels checked */
       const calc = () => {
-        const w = W(), q = Q(), tot = q.reduce((s, x) => s + x.m, 0) || 0, rows = w.map(([a, p]) => { const got = q.filter((x) => x.a.toLowerCase() === a.toLowerCase()).reduce((s, x) => s + x.m, 0); return { a, p, got, gp: tot ? Math.round(got / tot * 1000) / 10 : 0 }; });
+        const w = W(), q0 = Q(), badm = q0.filter((x) => !(isFinite(x.m) && x.m >= 0)), q = q0.filter((x) => isFinite(x.m) && x.m >= 0), tot = q.reduce((s, x) => s + x.m, 0) || 0, rows = w.map(([a, p]) => { const got = q.filter((x) => x.a.toLowerCase() === a.toLowerCase()).reduce((s, x) => s + x.m, 0); return { a, p, got, gp: tot ? Math.round(got / tot * 1000) / 10 : 0 }; });
         const stray = q.filter((x) => !w.some(([a]) => a.toLowerCase() === x.a.toLowerCase()));
         const lv = LEV.map((l) => [l, q.filter((x) => x.lv.toLowerCase() === l.toLowerCase()).reduce((s, x) => s + x.m, 0)]);
-        return { w, q, tot, rows, stray, lv, wsum: w.reduce((s, x) => s + x[1], 0) };
+        const unk = q.filter((x) => !LEV.some((l) => l.toLowerCase() === String(x.lv).toLowerCase())), unkM = unk.reduce((s, x) => s + x.m, 0);
+        return { w, q, tot, rows, stray, lv, unk, unkM, badm, wsum: w.reduce((s, x) => s + x[1], 0) };
       };
       const paint = () => {
         const c = calc(); D.store.set('pc', { w: $('pcW').value, q: $('pcQ').value });
@@ -151,8 +152,8 @@
         const flag = (r) => (r.p > 0 && r.got === 0 ? '<span class="flagbad">Missing</span>' : r.gp > r.p * 1.5 && r.gp - r.p >= 5 ? '<span class="flag">Over-represented</span>' : r.gp < r.p * 0.5 && r.p - r.gp >= 5 ? '<span class="flag">Under-represented</span>' : 'Close to plan');
         $('pcOut').innerHTML = '<div class="scroll"><table class="stack"><thead><tr><th>Area</th><th class="num">Planned</th><th class="num">In the paper</th><th>Check</th></tr></thead><tbody>' +
           c.rows.map((r) => '<tr><td data-l="Area">' + esc(r.a) + '</td><td data-l="Planned" class="num">' + r.p + '%</td><td data-l="In the paper" class="num">' + r.gp + '% (' + r.got + ' marks)</td><td data-l="Check">' + flag(r) + '</td></tr>').join('') + '</tbody></table></div>' +
-          '<p class="small">' + c.tot + ' marks in all. ' + (c.wsum === 100 ? '' : '<b>The planned shares add up to ' + c.wsum + '%, not 100%.</b> ') + 'By level: ' + c.lv.map(([l, m]) => esc(l) + ' ' + (c.tot ? Math.round(m / c.tot * 100) : 0) + '%').join(', ') + '.' +
-          (c.lv[0][1] / (c.tot || 1) > 0.5 ? ' <span class="flag">More than half the marks test recall.</span>' : '') + '</p>' +
+          '<p class="small">' + c.tot + ' marks in all. ' + (c.wsum === 100 ? '' : '<b>The planned shares add up to ' + c.wsum + '%, not 100%.</b> ') + (c.unk.length ? '<b class="badtext">' + c.unkM + ' marks unclassified.</b> ' + c.unk.map((x) => 'Question ' + esc(x.n) + ' ("' + esc(x.lv) + '")').join(', ') + (c.unk.length === 1 ? ' names a level' : ' name levels') + ' not on the list. The balance by level is held back until every question has one of the levels.' : 'By level: ' + c.lv.map(([l, m]) => esc(l) + ' ' + (c.tot ? Math.round(m / c.tot * 100) : 0) + '%').join(', ') + '.' +
+          (c.lv[0][1] / (c.tot || 1) > 0.5 ? ' <span class="flag">More than half the marks test recall.</span>' : '')) + '</p>' + (c.badm.length ? '<p class="small"><b class="badtext">These lines have marks that are not a number</b>, and are left out until corrected: ' + c.badm.map((x) => esc(x.n)).join(', ') + '.</p>' : '') +
           (c.stray.length ? '<p class="small flagbad">These questions name an area that is not on the plan: ' + c.stray.map((x) => esc(x.n)).join(', ') + '.</p>' : '') +
           '<p class="small muted">A check of balance, not of quality. Read each question with the quality checker below, and keep real papers in your university\'s secure system, not here.</p>';
       };
@@ -165,22 +166,44 @@
     /* ======================= exams: item analysis after a local test ======================= */
     if ($('iaBox')) {
       $('iaBox').innerHTML = '<div class="fform"><div class="field"><label for="iaData">Marks, pasted from a spreadsheet<span class="hint">First row: a heading, then the question names. Each next row: a candidate code (never a name), then the marks. Commas or tabs.</span></label><textarea id="iaData" style="min-height:180px" placeholder="Code, Q1, Q2, Q3\nA1, 1, 0, 1\nA2, 1, 1, 0"></textarea></div>' +
-        '<div class="field" style="max-width:420px"><label for="iaMax">Full marks for each question<span class="hint">One number for all, or one per question separated by commas</span></label><input id="iaMax" value="1" autocomplete="off"></div>' +
+        '<div class="field" style="max-width:420px"><label for="iaMax">Full marks for each question<span class="hint">One number for all, or one per question separated by commas</span></label><input id="iaMax" value="1" autocomplete="off"></div><div class="field" style="max-width:420px"><label for="iaBlank">A blank mark means<span class="hint">Decide before you analyse: a mark left blank by mistake is not the same as a zero</span></label><select id="iaBlank"><option value="stop">Stop and show me the blanks</option><option value="zero">The candidate scored zero</option><option value="drop">Leave that candidate out</option></select></div>' +
         '<div class="row"><button type="button" class="primary" id="iaRun">Analyse</button><button type="button" id="iaEx">Fill fictional marks</button></div><div id="iaOut" aria-live="polite" style="margin-top:12px"></div>' +
         '<p class="small muted">Nothing here is kept. Use candidate codes, and only for internal or formative tests.</p></div>';
-      const run = () => {
-        const rows = $('iaData').value.trim().split(/\n+/).map((l) => l.split(/[,\t]/).map((s) => s.trim()));
-        if (rows.length < 4 || rows[0].length < 2) { $('iaOut').innerHTML = '<p class="muted">Add a heading row and at least three candidates.</p>'; return; }
-        if (rows.some((r) => /[a-z]{3,}\s+[a-z]{3,}/i.test(r[0]))) { $('iaOut').innerHTML = '<p class="flagbad">The first column looks like names. Use candidate codes instead.</p>'; return; }
-        const items = rows[0].slice(1), C = rows.slice(1).map((r) => ({ id: r[0], m: items.map((_, i) => +r[i + 1] || 0) }));
-        const mx = $('iaMax').value.split(/[,\s]+/).filter(Boolean).map(Number), maxOf = (i) => (mx.length > 1 ? mx[i] : mx[0]) || 1;
+      const run = () => {   /* Faculty 0.22: marks are checked, blanks need a decision, and tied totals never decide a group by their order */
+        const out = $('iaOut'), raw = $('iaData').value.trim();
+        const rows = raw ? raw.split(/\n+/).map((l) => l.split(/[,\t]/).map((s) => s.trim())) : [];
+        if (rows.length < 4 || rows[0].length < 2) { out.innerHTML = '<p class="muted">Add a heading row and at least three candidates.</p>'; return; }
+        if (rows.some((r) => /[a-z]{3,}\s+[a-z]{3,}/i.test(r[0]))) { out.innerHTML = '<p class="flagbad">The first column looks like names. Use candidate codes instead.</p>'; return; }
+        const items = rows[0].slice(1);
+        const mx = $('iaMax').value.split(/[,\s]+/).filter(Boolean).map(Number);
+        if (!mx.length || mx.some((x) => !(x > 0)) || (mx.length > 1 && mx.length !== items.length)) { out.innerHTML = '<p class="flagbad">Full marks: give one number above 0 for all the questions, or one for each of the ' + items.length + ' questions.</p>'; return; }
+        const maxOf = (i) => (mx.length > 1 ? mx[i] : mx[0]), errs = [], blanks = [];
+        let C = rows.slice(1).map((r, ri) => ({ id: r[0] || 'row ' + (ri + 2), m: items.map((it, i) => {
+          const cell = r[i + 1] === undefined ? '' : r[i + 1];
+          if (cell === '') { blanks.push((r[0] || 'row ' + (ri + 2)) + ', ' + it); return null; }
+          const x = Number(cell);
+          if (!isFinite(x)) errs.push((r[0] || 'row ' + (ri + 2)) + ', ' + it + ': "' + cell + '" is not a number');
+          else if (x < 0 || x > maxOf(i)) errs.push((r[0] || 'row ' + (ri + 2)) + ', ' + it + ': ' + x + ' is outside 0 to ' + maxOf(i));
+          return x;
+        }) }));
+        const list = (a) => '<ul class="small">' + a.slice(0, 12).map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>' + (a.length > 12 ? '<p class="small">And ' + (a.length - 12) + ' more.</p>' : '');
+        if (errs.length) { out.innerHTML = '<p class="note warn"><b>Correct these marks first.</b> Nothing has been analysed.</p>' + list(errs); return; }
+        const pol = $('iaBlank').value;
+        if (blanks.length && pol === 'stop') { out.innerHTML = '<p class="note warn"><b>' + blanks.length + (blanks.length === 1 ? ' mark is blank.' : ' marks are blank.') + '</b> A blank may be a missed answer or a mark not entered. Fill them in, or choose above what a blank means, then analyse again.</p>' + list(blanks); return; }
+        if (pol === 'zero') C.forEach((c) => { c.m = c.m.map((x) => (x === null ? 0 : x)); });
+        if (pol === 'drop') C = C.filter((c) => c.m.every((x) => x !== null));
+        if (C.length < 3) { out.innerHTML = '<p class="muted">Fewer than three candidates with complete marks are left.</p>'; return; }
         C.forEach((c) => { c.t = c.m.reduce((a, b) => a + b, 0); });
-        const s = C.slice().sort((a, b) => b.t - a.t), k = Math.max(1, Math.round(C.length * 0.27)), up = s.slice(0, k), lo = s.slice(-k);
-        const res = items.map((it, i) => { const mean = (g) => g.reduce((a, c) => a + c.m[i], 0) / g.length; const p = mean(C) / maxOf(i) * 100, d = (mean(up) - mean(lo)) / maxOf(i); return { it, p: Math.round(p), d: Math.round(d * 100) / 100 }; });
-        const note = (r) => [r.p < 30 ? 'Hard: check the key, the wording and whether it was taught' : r.p > 80 ? 'Easy: fine for core knowledge, weak at separating' : '', r.d < 0 ? 'Negative: stronger candidates did worse. Check the key first' : r.d < 0.2 ? 'Separates poorly' : ''].filter(Boolean).join('. ');
-        $('iaOut').innerHTML = '<div class="scroll"><table class="stack"><thead><tr><th>Question</th><th class="num">Difficulty (per cent correct)</th><th class="num">Discrimination</th><th>Look at</th></tr></thead><tbody>' +
-          res.map((r) => '<tr><td data-l="Question">' + esc(r.it) + '</td><td data-l="Difficulty" class="num">' + r.p + '%</td><td data-l="Discrimination" class="num">' + r.d.toFixed(2) + '</td><td data-l="Look at">' + (note(r) ? '<span class="flag">' + esc(note(r)) + '</span>' : 'Nothing unusual') + '</td></tr>').join('') + '</tbody></table></div>' +
-          '<p class="small muted">' + C.length + ' candidates; the top and bottom ' + k + ' (about 27%) were compared. Many teachers treat 30 to 70% correct and a discrimination above about 0.25 as good working ranges for single-best-answer questions; with small groups these numbers move a lot, so use them to decide what to reread, not to judge a question alone.</p>';
+        const k = Math.max(1, Math.round(C.length * 0.27)), tot = C.map((c) => c.t).sort((a, b) => b - a), hiCut = tot[k - 1], loCut = tot[tot.length - k];
+        const up = C.filter((c) => c.t >= hiCut), lo = C.filter((c) => c.t <= loCut), sep = hiCut > loCut;
+        const res = items.map((it, i) => { const mean = (g) => g.reduce((a, c) => a + c.m[i], 0) / g.length; const p = mean(C) / maxOf(i) * 100; const d = sep ? (mean(up) - mean(lo)) / maxOf(i) : null; return { it, p: Math.round(p), d: d === null ? null : Math.round(d * 100) / 100 }; });
+        const note = (r) => [r.p < 30 ? 'Hard: check the key, the wording and whether it was taught' : r.p > 80 ? 'Easy: fine for core knowledge, weak at separating' : '', r.d === null ? '' : r.d < 0 ? 'Negative: stronger candidates did worse. Check the key first' : r.d < 0.2 ? 'Separates poorly' : ''].filter(Boolean).join('. ');
+        out.innerHTML = (sep ? '' : '<p class="note warn"><b>Discrimination cannot be estimated from these scores.</b> The totals do not separate an upper and a lower group: the same candidates would be in both. Difficulty is still shown.</p>') +
+          '<div class="scroll"><table class="stack iaquest"><thead><tr><th>Question</th><th class="num">Difficulty (per cent correct)</th><th class="num">Discrimination</th><th>Look at</th></tr></thead><tbody>' +
+          res.map((r) => '<tr><td data-l="Question">' + esc(r.it) + '</td><td data-l="Difficulty" class="num">' + r.p + '%</td><td data-l="Discrimination" class="num">' + (r.d === null ? 'Not estimable' : r.d.toFixed(2)) + '</td><td data-l="Look at">' + (note(r) ? '<span class="flag">' + esc(note(r)) + '</span>' : 'Nothing unusual') + '</td></tr>').join('') + '</tbody></table></div>' +
+          '<p class="small muted">' + C.length + ' candidates. ' + (sep ? 'The upper group is everyone with a total of ' + hiCut + ' or more (' + up.length + '), and the lower group everyone with ' + loCut + ' or less (' + lo.length + ')' + (up.length > k || lo.length > k ? ': candidates tied at the edge of a group are all kept together, so the groups are larger than the usual 27% (' + k + ')' : ', about 27% each') + '. ' : '') +
+          (blanks.length ? (pol === 'zero' ? (blanks.length === 1 ? 'One blank mark was counted as zero. ' : blanks.length + ' blank marks were counted as zero. ') : 'Candidates with blank marks were left out. ') : '') +
+          'The order of the rows never changes the result. Many teachers treat 30 to 70% correct and a discrimination above about 0.25 as good working ranges for single-best-answer questions; with small groups these numbers move a lot, so use them to decide what to reread, not to judge a question alone.</p>';
       };
       $('iaRun').addEventListener('click', run);
       $('iaEx').addEventListener('click', () => { $('iaData').value = (T.iaExample || []).join('\n'); $('iaMax').value = '1'; run(); });

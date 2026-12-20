@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-look="new">
 <head>
 <meta charset="utf-8">
 <script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.21">
+<link rel="stylesheet" href="styles.css?v=0.22">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -66,10 +66,16 @@ ul.plain li:first-child{border-top:0}
 <div class="grid2" style="align-items:start">
 <div>
 <h2 id="status">Status</h2>
-<p><b>Version 0.21.</b> A draft for review. No part of it has yet been checked by reviewers. Each section says who drafted it and whether it has been reviewed, and has a button to report an error. Parts that state clinical facts, rules or law, or that speak to a resident in difficulty, are marked as first in the review queue.</p>
+<p><b>Version 0.22.</b> A draft for review. No part of it has yet been checked by reviewers. Each section says who drafted it and whether it has been reviewed, and has a button to report an error. Parts that state clinical facts, rules or law, or that speak to a resident in difficulty, are marked as first in the review queue.</p>
 <p>Department Without Walls: Faculty Edition is an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). It grew out of the Faculty room in the PG version and is kept separate so that residents and teachers each have a version written for them.</p>
 <p>One possible future, offered as an idea rather than a plan: a resident edition, a faculty edition and, later, tools for institutions, sharing reviewed content so that the same facts are never kept in two versions.</p>
-<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.21</summary><div><ul>
+<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.22</summary><div><ul>
+<li>Room and tool pages have a new look, chosen on 20 December 2026: Source Serif 4 for titles, Inter for text, an ivory background, and red kept for warnings. The home page keeps the first look.</li>
+<li>Examiner's Room, After the examination: marks above full marks, below zero or not numbers stop the analysis and are listed; blank marks need a decision; tied totals are kept together, so the order of the rows never changes a result; and when the totals do not separate an upper and a lower group, discrimination is not estimated.</li>
+<li>Examiner's Room, Blueprint: the same areas as the paper check, whole numbers that keep the totals, how far the questions drift from the plan, and a button that carries the blueprint into the paper check. The paper check lists marks with an unknown level as unclassified and holds back the balance by level.</li>
+<li>Supervision Room: What residents may do alone is now Task-specific supervision and entrustment planning, and the evidence choices say who saw what; a resident's own report is marked as not verified.</li>
+<li>Assessment Lab: a suggestion is marked as one, and a rule names its source. Tools desk: Find a tool comes first. About and the home page say precisely what no server means and what the shared web address does not separate.</li>
+</ul></div></details><details style="margin-top:10px"><summary>What changed in version 0.21</summary><div><ul>
 <li>A shared library that both editions read, each in its own way: the same fictional cases, contradictions and questions serve teachers here and residents in the PG Edition.</li>
 <li>Teaching Studio, How much time do you have?: a ready activity for two minutes to an hour, with or without a patient, for the year in front of you.</li>
 <li>Teaching Studio, Ward and OPD: the question that fits the year, for twelve presentations, and how to talk about uncertainty without humiliating anyone.</li>
@@ -231,7 +237,7 @@ ul.plain li:first-child{border-top:0}
 <div class="panel">
 <h2 style="margin-top:0">What it is not</h2>
 <ul>
-<li>Not an NMC, NBEMS or university document. Where it differs from your department or university, follow them. Suggestions are not regulations.</li>
+<li>Not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first. Suggestions are not regulations.</li>
 <li>Not a surveillance system. It does not monitor, rank or compare residents or teachers, in public or in private.</li>
 <li>It never declares a resident competent or not competent, never grants clinical privileges and never authorises unsupervised practice.</li>
 <li>It does not replace official workplace assessments, logbooks or examinations.</li>
@@ -261,8 +267,8 @@ ul.plain li:first-child{border-top:0}
 <div class="wrap grid2">
 <div>
 <h2>Your data</h2>
-<p>There is no login, no server and no tracking. On your own device, everything you type is kept in this browser. It does not move to your other devices, and clearing your browser data erases it. On a shared computer, nothing is kept after you close the tab.</p>
-<p>The Faculty Edition keeps its data, its offline copy and its backup files apart from the PG version's, so a teacher who also opens the PG version on the same phone never mixes the two. A backup from one cannot be restored into the other.</p>
+<p>There is no login and no tracking, and nothing you type is sent to a server: the pages come from GitHub Pages, and your work stays in this browser. On your own device, everything you type is kept in this browser. It does not move to your other devices, and clearing your browser data erases it. On a shared computer, nothing is kept after you close the tab.</p>
+<p>The Faculty Edition stores its data, its offline copy and its backup files under names of its own, so a teacher who also opens the PG Edition on the same phone does not mix the two. This keeps them tidy; it is not a security wall, because pages at the same web address share one store in the browser. A backup from one cannot be restored into the other.</p>
 <p id="devState"></p>
 <p><button type="button" id="bDev"></button></p>
 <p>Save a backup file once a month. A backup holds your notes about residents, so keep it where only you can open it, and do not send it to a group.</p>
@@ -303,7 +309,7 @@ ul.plain li:first-child{border-top:0}
 <p>What I get from it is what academic work usually brings: the chance to present it, and to write about it.</p>
 <p class="small muted">Suhas Chandran</p>
 <h2 id="cite" style="margin-top:30px">How to cite this edition</h2>
-<p>Chandran S. Department Without Walls: Faculty Edition [Internet]. Version 0.21, draft for review. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/</p>
+<p>Chandran S. Department Without Walls: Faculty Edition [Internet]. Version 0.22, draft for review. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/</p>
 <p class="small muted">Cite the version you used. This is a draft, and it changes.</p>
 <h2 id="presenting" style="margin-top:30px">Presenting it on a screen</h2>
 <p>Showing the toolkit to a group, on a projector or a video call? <a href="index.html?present=1">Show my clicks and pointer to the audience</a>: each click draws a ring and a soft spot follows the mouse, on every page, until you press Stop. Nothing is recorded.</p>
@@ -339,14 +345,14 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.21, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.22, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.21"></script>
-<script src="core.js?v=0.21"></script>
-<script src="shell.js?v=0.21"></script>
+<script src="config.js?v=0.22"></script>
+<script src="core.js?v=0.22"></script>
+<script src="shell.js?v=0.22"></script>
 <script>
 {
   const D = window.DWW;

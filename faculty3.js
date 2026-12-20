@@ -38,7 +38,7 @@
       const fields = F.fields.filter((x) => x.k);
       let L = keep === 'log' ? (D.store.get(key, null) || []) : [];
       let cur = null;
-      const fid = (k) => P + k;
+      const fid = (k) => P + (k === 'Msg' || k === 'List' ? k + 'Field' : k);   /* PG 0.30 and Faculty 0.22: a field called Msg or List keeps an id of its own */
       const field = (x) => {
         if (x.h) return '<h4 class="fh" style="grid-column:1/-1;margin:8px 0 0">' + esc(x.h) + '</h4>';
         if (x.p) return '<p class="small muted" style="grid-column:1/-1;margin:0">' + esc(x.p) + '</p>';

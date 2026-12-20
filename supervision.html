@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-look="new">
 <head>
 <meta charset="utf-8">
 <script>try{if(!/claude/i.test(location.hostname)){var m=document.createElement('meta');m.httpEquiv='Content-Security-Policy';m.content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";document.head.appendChild(m);}}catch(e){}</script>
@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.21">
+<link rel="stylesheet" href="styles.css?v=0.22">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -63,9 +63,9 @@ ul.plain li:first-child{border-top:0}
 <p class="lead">Supervise clinical work safely, and teach while you do it. The decisions are always yours and your department's; the tools help you write them down.</p>
 </div>
 
-<nav class="tabs" id="tabs" aria-label="Supervision Room sections"><a href="#agreement">Agreement</a><a href="#matrix">What residents may do alone</a><a href="#log">Day to day</a><a href="#calls">Night calls</a><a href="#chat">WhatsApp group</a><a href="#handover">Handover</a><a href="#district">District posting</a><a href="#passport">The passport</a></nav>
+<nav class="tabs" id="tabs" aria-label="Supervision Room sections"><a href="#agreement">Agreement</a><a href="#matrix">Supervision by task</a><a href="#log">Day to day</a><a href="#calls">Night calls</a><a href="#chat">WhatsApp group</a><a href="#handover">Handover</a><a href="#district">District posting</a><a href="#passport">The passport</a></nav>
 
-<section id="agreement" data-h="1f1c53b9c9">
+<section id="agreement" data-h="4e7748a5d4">
 <h2>Start each posting with an agreement</h2>
 <p class="lead2">Ten minutes at the start of a posting saves weeks of confusion: what the resident wants to learn, what they may do, when to call, how feedback will happen and what goes into the formal record.</p>
 <div data-form="supagree"></div>
@@ -74,8 +74,8 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="supervision.agreement" data-what="Supervision agreement"></div>
 </section>
 
-<section id="matrix" hidden data-h="22818ec698">
-<h2>What residents may do alone</h2>
+<section id="matrix" hidden data-h="b6e8f2a074">
+<h2>Task-specific supervision and entrustment planning</h2>
 <p class="lead2">The year of training guides what is usual. It should never decide, on its own, what a particular resident may do unsupervised. A second-year resident who has never worked in an emergency may need more supervision there than a first-year resident who has.</p>
 <h3 style="margin-top:6px">The department's usual expectations, by year</h3>
 <p style="max-width:75ch">Every department should decide this and write it down, so that a first-year resident at night and a consultant at home work to the same rule. Choose a code for each task and year, then print the table for the duty room. The year is a guide to what is usual, not a rule for any one resident. The Mental Healthcare Act 2017 and your hospital's rules come first.</p>
@@ -86,10 +86,10 @@ ul.plain li:first-child{border-top:0}
 <p style="max-width:76ch">For each activity, the supervising consultant decides the level of supervision for now, from what they have seen, the complexity of the work, patient safety and the department's rules, and sets a date to look again. Saved on this device by initials.</p>
 <div id="smBox"></div>
 <div class="grid2" style="align-items:start;margin-top:18px"><div class="panel"><h3 style="margin-top:0">The levels</h3><ul><li><b>Watches:</b> the resident watches the supervisor do it.</li><li><b>Direct:</b> the supervisor is present throughout.</li><li><b>Indirect, immediately available:</b> the supervisor is on site and can come at once.</li><li><b>Indirect, by phone:</b> the supervisor is reachable and comes in when asked.</li><li><b>Oversight:</b> the resident acts, and the supervisor reviews it afterwards.</li></ul><p class="small muted" style="margin-bottom:0">These follow the supervision categories in the ACGME's common programme requirements in the United States: an educational precedent, not an Indian rule.</p></div><div class="panel"><h3 style="margin-top:0">What this plan is not</h3><ul><li>It does not grant clinical privileges or permit unsupervised practice. The website never declares anyone competent.</li><li>It does not replace the hospital's rules, the Mental Healthcare Act 2017 or the university's requirements.</li><li>It is not a rating of the resident. It records a decision about supervision, with the evidence for it, and a date to look again.</li></ul></div></div><p class="small muted">Sources: Accreditation Council for Graduate Medical Education. Common Program Requirements (Residency), section VI.A.2. Chicago: ACGME; 2022. ten Cate O. Med Educ. 2005;39(12):1176-7.</p>
-<div data-stamp="supervision.matrix" data-what="What residents may do alone"></div>
+<div data-stamp="supervision.matrix" data-what="Task-specific supervision and entrustment planning"></div>
 </section>
 
-<section id="log" hidden data-h="e5aee456b5">
+<section id="log" hidden data-h="1ecb5343d3">
 <h2>Supervising day to day</h2>
 <p class="lead2">One protected hour a week teaches more than many hurried answers in the corridor. Residents learn most from talking through what they actually did.</p>
 <div class="grid2" style="align-items:start">
@@ -120,7 +120,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="supervision.log" data-what="Supervising day to day"></div>
 </section>
 
-<section id="calls" hidden data-h="42b379504b">
+<section id="calls" hidden data-h="8771ee973d">
 <h2>When a resident calls you</h2>
 <p class="lead2">Residents are taught to call with a short structured summary: who the patient is, what is happening now, the background, what they think, and what they need from you. Whether they call at all depends on how the last call went.</p>
 <div class="grid2" style="align-items:start">
@@ -175,7 +175,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="supervision.chat" data-what="The department WhatsApp group"></div>
 </section>
 
-<section id="handover" hidden data-h="ed131e28ff">
+<section id="handover" hidden data-h="c576a4429c">
 <h2>Handover between postings</h2>
 <p class="lead2">When a resident moves on, what they learned, what is still open and what the posting could not offer should move with them, through your department's usual channel. Only educational information travels.</p>
 <div class="rule"><b>What stays out.</b> Anything said in mentoring, health and family matters, and complaints about colleagues. Show the resident the handover before it goes.</div>
@@ -184,7 +184,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="supervision.handover" data-what="Handover between postings"></div>
 </section>
 
-<section id="district" hidden data-h="76c0da2167">
+<section id="district" hidden data-h="85a3831c5f">
 <h2>A resident on district posting</h2>
 <p class="lead2">Supervision at a distance: what to settle before a resident leaves, a short weekly call, and a debrief on return.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Before they go</h3><ul><li>Name one teacher who will call each week, and agree the day and time.</li><li>Find out who supervises them there, and speak to that person once.</li><li>Agree what they will log, and how it reaches the department.</li><li>Tell them whom to call, at any hour, if something goes wrong.</li><li>Ask about travel and where they will stay.</li></ul></div><div class="panel"><h3 style="margin-top:0">When they come back</h3><ul><li>Half an hour within the first week: what they saw that the department never shows them.</li><li>One thing the department could learn from the district.</li><li>What was missed while they were away, and a plan to cover it.</li><li>Ask whether the next resident should be told anything.</li></ul></div></div>
@@ -221,23 +221,23 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.21, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.22, a draft for review. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.21"></script>
-<script src="core.js?v=0.21"></script>
-<script src="shell.js?v=0.21"></script>
-<script src="fdata1.js?v=0.21"></script>
-<script src="fdata2.js?v=0.21"></script>
-<script src="fdata4.js?v=0.21"></script>
-<script src="fdata6.js?v=0.21"></script>
-<script src="faculty.js?v=0.21"></script>
-<script src="faculty2.js?v=0.21"></script>
-<script src="faculty3.js?v=0.21"></script>
-<script src="faculty4.js?v=0.21"></script>
-<script src="faculty5.js?v=0.21"></script>
-<script src="faculty6.js?v=0.21"></script>
+<script src="config.js?v=0.22"></script>
+<script src="core.js?v=0.22"></script>
+<script src="shell.js?v=0.22"></script>
+<script src="fdata1.js?v=0.22"></script>
+<script src="fdata2.js?v=0.22"></script>
+<script src="fdata4.js?v=0.22"></script>
+<script src="fdata6.js?v=0.22"></script>
+<script src="faculty.js?v=0.22"></script>
+<script src="faculty2.js?v=0.22"></script>
+<script src="faculty3.js?v=0.22"></script>
+<script src="faculty4.js?v=0.22"></script>
+<script src="faculty5.js?v=0.22"></script>
+<script src="faculty6.js?v=0.22"></script>
 </body>
 </html>

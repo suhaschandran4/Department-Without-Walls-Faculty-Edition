@@ -285,26 +285,31 @@
 
   /* ---------- a test blueprint ---------- */
   if ($('bpBox')) {
-    const DEF = 'Psychoses, 20\nMood disorders, 20\nAnxiety and related disorders, 15\nSubstance use, 15\nPersonality and behaviour, 10\nEmergencies and the law, 10\nOther areas, 10';
+    const DEF = (window.DWWF_T && (window.DWWF_T.paperDomains || []).length) ? window.DWWF_T.paperDomains.map((d) => d[0] + ', ' + d[1]).join('\n') : 'Psychoses, 20\nMood disorders, 20\nAnxiety and related disorders, 15\nSubstance use, 15\nPersonality and behaviour, 10\nEmergencies and the law, 10\nOther areas, 10';   /* the same areas as the paper check */
     const O = D.store.get('blueprint', null) || {};
     $('bpBox').innerHTML = '<div class="fform"><div class="fgrid"><div class="field"><label for="bpTotal">Total marks</label><input id="bpTotal" type="number" min="10" max="400" value="' + esc(O.total || '100') + '"></div>' +
       '<div class="field"><label for="bpQ">Number of questions</label><input id="bpQ" type="number" min="1" max="60" value="' + esc(O.q || '10') + '"></div></div>' +
       '<div class="field"><label for="bpAreas">Areas and their weight in the syllabus<span class="hint">One area on each line, then a comma and its share in per cent</span></label><textarea id="bpAreas" style="min-height:150px">' + esc(O.areas || DEF) + '</textarea></div>' +
       '<div id="bpOut"></div><div class="row"><button type="button" class="primary" id="bpWord">Download Word file</button><button type="button" id="bpCopy">Copy</button></div></div>';
     const rows = () => $('bpAreas').value.split('\n').map((l) => { const m = l.match(/^(.*?)[,\t]\s*(\d+(?:\.\d+)?)\s*%?\s*$/); return m ? [m[1].trim(), +m[2]] : null; }).filter(Boolean);
+    const lr = (total, ws) => { const s = ws.reduce((a, b) => a + b, 0) || 1, raw = ws.map((w) => total * w / s), fl = raw.map(Math.floor); let left = total - fl.reduce((a, b) => a + b, 0);
+      raw.map((x, i) => [x - fl[i], i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).forEach(([, i]) => { if (left > 0) { fl[i]++; left--; } }); return fl; };   /* Faculty 0.22: whole numbers that keep the totals */
     const calc = () => {
-      const R = rows(), tot = +$('bpTotal').value || 0, q = +$('bpQ').value || 0, sum = R.reduce((a, r) => a + r[1], 0);
-      return { R: R.map(([a, w]) => [a, w, Math.round(tot * w / 100), q ? Math.round(q * w / 100 * 10) / 10 : 0]), sum, tot, q };
+      const R = rows(), tot = Math.round(+$('bpTotal').value || 0), q = Math.round(+$('bpQ').value || 0), sum = R.reduce((a, r) => a + r[1], 0), ws = R.map((r) => r[1]);
+      const mk = lr(tot, ws), qs = q ? lr(q, ws) : ws.map(() => 0);
+      let worst = ['', 0]; R.forEach(([a, w], i) => { const gap = q ? Math.abs(qs[i] / q * 100 - w / (sum || 1) * 100) : 0; if (gap > worst[1]) worst = [a, gap]; });
+      return { R: R.map(([a, w], i) => [a, w, mk[i], qs[i]]), sum, tot, q, worst };
     };
     const paint = () => {
       const c = calc();
       $('bpOut').innerHTML = '<div class="scroll"><table class="stack"><thead><tr><th>Area</th><th>Weight</th><th>Marks</th><th>Questions</th></tr></thead><tbody>' +
         c.R.map(([a, w, m, n]) => '<tr><td data-l="Area">' + esc(a) + '</td><td data-l="Weight">' + w + '%</td><td data-l="Marks">' + m + '</td><td data-l="Questions">' + n + '</td></tr>').join('') + '</tbody></table></div>' +
-        '<p class="small ' + (c.sum === 100 ? 'muted' : '') + '" style="margin:8px 0 12px">' + (c.sum === 100 ? 'The weights add up to 100%.' : '<b>The weights add up to ' + c.sum + '%, not 100%.</b> Adjust them before you set the paper.') + ' Questions are shown with one decimal: round them to whole questions, and check every paper against this table before you use it.</p>';
+        '<p class="small ' + (c.sum === 100 ? 'muted' : '') + '" style="margin:8px 0 12px">' + (c.sum === 100 ? 'The weights add up to 100%.' : '<b>The weights add up to ' + c.sum + '%, not 100%.</b> Adjust them before you set the paper.') + ' Marks and questions are whole numbers that add up to the totals (the largest remainder method).' + (c.q && c.worst[1] >= 0.5 ? ' With ' + c.q + ' questions, the share of questions differs from the plan by up to ' + (Math.round(c.worst[1] * 10) / 10) + ' percentage points (' + esc(c.worst[0]) + '); change the number of questions or the weights if that matters.' : '') + ' Check every paper against this table before you use it.</p><div class="row" style="margin:0 0 8px"><button type="button" class="small" id="bpCheck">Check a paper against this blueprint</button></div>';
       D.store.set('blueprint', { total: $('bpTotal').value, q: $('bpQ').value, areas: $('bpAreas').value });
     };
     $('bpBox').addEventListener('input', paint);
-    const blocks = () => { const c = calc(); return [{ h: 1, t: 'Blueprint for an internal assessment' }, { kv: ['Total marks', String(c.tot)] }, { kv: ['Questions', String(c.q)] }].concat(c.R.map(([a, w, m, n]) => ({ li: a + ': ' + w + '% of the syllabus, ' + m + ' marks, about ' + n + ' questions' })), [{ p: 'Weights add up to ' + c.sum + '%.' }]); };
+    $('bpBox').addEventListener('click', (e) => { if (e.target.id !== 'bpCheck') return; const pw = $('pcW'); if (!pw) return; pw.value = calc().R.map(([a, w]) => a + ', ' + w).join('\n'); pw.dispatchEvent(new Event('input', { bubbles: true })); pw.scrollIntoView({ block: 'center' }); D.toast('The areas and weights are now in the paper check'); });
+    const blocks = () => { const c = calc(); return [{ h: 1, t: 'Blueprint for an internal assessment' }, { kv: ['Total marks', String(c.tot)] }, { kv: ['Questions', String(c.q)] }].concat(c.R.map(([a, w, m, n]) => ({ li: a + ': ' + w + '% of the syllabus, ' + m + ' marks, ' + n + (n === 1 ? ' question' : ' questions') })), [{ p: 'Weights add up to ' + c.sum + '%.' }]); };
     $('bpWord').addEventListener('click', () => D.saveFile('Assessment blueprint.docx', D.docx(blocks())));
     $('bpCopy').addEventListener('click', () => D.copy(asText(blocks())));
     paint();
