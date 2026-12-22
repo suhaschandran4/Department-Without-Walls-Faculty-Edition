@@ -14,7 +14,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.24">
+<link rel="stylesheet" href="styles.css?v=0.25">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -61,6 +61,9 @@ ol.rules{padding-left:22px;max-width:75ch}
 ol.rules li{margin-bottom:10px}
 .desk table td:first-child{font-weight:600}
 </style>
+<script>/* A script that did not arrive (0.33): say which, and switch off the buttons that would do nothing. Written here so that it works even when the shared scripts are the ones missing. */
+(function(){var M=[];addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!t.src||t.parentNode!==document.body)return;M.push(t.src.split('/').pop().split('?')[0]);},true);
+addEventListener('load',function(){if(!M.length)return;var m=document.querySelector('main')||document.body,p=document.createElement('p');p.id='missNote';p.setAttribute('role','alert');p.style.cssText='margin:12px;padding:12px 14px;border:2px solid #b3261e;border-radius:8px;background:#fff;color:#111;font:600 16px/1.45 system-ui,sans-serif';p.textContent='Part of this page did not load ('+M.join(', ')+'), so its buttons are switched off: they would do nothing, or give a wrong result. Connect to the internet and open the page again.';m.insertBefore(p,m.firstChild);[].forEach.call(m.querySelectorAll('button,input[type=button],input[type=submit],select'),function(b){b.disabled=true;b.title='Switched off: part of this page did not load';});});})();</script>
 <!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
@@ -85,7 +88,7 @@ ol.rules li{margin-bottom:10px}
 <div class="now" id="now">
 <h2 id="nowH">What is in front of you now?</h2>
 <ul class="nowlist" aria-labelledby="nowH">
-<li><a href="safe.html#distress"><b>A resident needs support</b><span>The first conversation, and when to act the same day.</span></a></li>
+<li class="sup"><a href="safe.html#distress"><b>A resident needs support</b><span>The first conversation, and when to act the same day.</span></a></li>
 <li><a href="supervision.html#calls"><b>A resident is calling me at night</b><span>On the call, when to come in, and the next day.</span></a></li>
 <li><a href="assessment.html#observe"><b>I need to give feedback</b><span>The two-minute card, or a full form.</span></a></li>
 <li><a href="teaching.html#build"><b>I am teaching in twenty minutes</b><span>A timed plan for any topic and format.</span></a></li>
@@ -150,16 +153,16 @@ ol.rules li{margin-bottom:10px}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.24. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.25. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.24"></script>
-<script src="core.js?v=0.24"></script>
-<script src="shell.js?v=0.24"></script>
-<script src="faculty.js?v=0.24"></script>
-<script src="faculty2.js?v=0.24"></script>
-<script src="fhome.js?v=0.24"></script>
+<script src="config.js?v=0.25"></script>
+<script src="core.js?v=0.25"></script>
+<script src="shell.js?v=0.25"></script>
+<script src="faculty.js?v=0.25"></script>
+<script src="faculty2.js?v=0.25"></script>
+<script src="fhome.js?v=0.25"></script>
 </body>
 </html>

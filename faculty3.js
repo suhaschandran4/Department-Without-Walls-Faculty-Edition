@@ -9,7 +9,7 @@
     const esc = D.esc;
     const FORMS = window.DWWF_FORMS || {};
     const TOOLS = window.DWWF_TOOLS || [];
-    const IDS = /\b(\d{6,}|uhid|ip no|op no|mrd|aadhaar)\b/i;   /* numbers that look like hospital or ID numbers */
+    const IDS = /\b(\d{6,}|uhid|mrn|ip no|op no|cr no|mrd|aadhaar)\b/i;   /* numbers that look like hospital or ID numbers */
     const fn2 = (s) => String(s || '').replace(/[:\/\\?*"<>|]/g, '').replace(/\s+/g, ' ').trim();   /* a file name without characters that turn into underscores */
     const fname = (s) => String(s || '').replace(/[^\w\s]/g, ' ').replace(/[_\s]+/g, ' ').trim().slice(0, 60);
     const fmtD = (v) => (v && D.parseD(v) ? D.fmt(D.parseD(v)) : '');

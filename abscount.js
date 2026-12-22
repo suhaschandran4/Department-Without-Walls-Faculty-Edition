@@ -4,7 +4,7 @@
   var D = window.DWW, $ = function (id) { return document.getElementById(id); };
   if (!D || !$('absBox')) return;
   var esc = D.esc;
-  var IDS = /\b(\d{6,}|uhid|ip no|op no|mrd|aadhaar)\b/i;
+  var IDS = /\b(\d{6,}|uhid|mrn|ip no|op no|cr no|mrd|aadhaar)\b/i;
   var HEADS = /^\s*(background|introduction|aims? and objectives?|aims?|objectives?|materials? and methods?|methods?|methodology|results?|findings|conclusions?|discussion)\s*[:.\-]?\s*/i;
   var words = function (t) { return (t.trim().match(/\S+/g) || []).length; };
 

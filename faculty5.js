@@ -211,18 +211,23 @@
         const k = Math.max(1, Math.round(C.length * 0.27)), tot = C.map((c) => c.t).sort((a, b) => b - a), hiCut = tot[k - 1], loCut = tot[tot.length - k];
         const up = C.filter((c) => c.t >= hiCut), lo = C.filter((c) => c.t <= loCut), sep = hiCut > loCut;
         const res = items.map((it, i) => { const mean = (g) => g.reduce((a, c) => a + c.m[i], 0) / g.length; const p = mean(C) / maxOf(i) * 100; const d = sep ? (mean(up) - mean(lo)) / maxOf(i) : null; return { it, p: Math.round(p), d: d === null ? null : Math.round(d * 100) / 100 }; });
-        const note = (r) => [r.p < 30 ? 'Hard: check the key, the wording and whether it was taught' : r.p > 80 ? 'Easy: fine for core knowledge, weak at separating' : '', r.d === null ? '' : r.d < 0 ? 'Negative: stronger candidates did worse. Check the key first' : r.d < 0.2 ? 'Separates poorly' : ''].filter(Boolean).join('. ');
-        const partial = mx.some((x) => x > 1), tiny = sep && (up.length < 2 || lo.length < 2);
+        const note = (r) => [r.p < 30 ? 'Hard: check the key, the wording and whether it was taught' : r.p > 80 ? 'Easy: fine for core knowledge, weak at separating' : '', r.d === null || (sep && (up.length < 2 || lo.length < 2)) ? '' : r.d < 0 ? 'Negative: stronger candidates did worse. Check the key first' : r.d < 0.2 ? 'Separates poorly' : ''].filter(Boolean).join('. ');
+        /* 0.33: a mark between nothing and full marks makes the first figure a mean mark, not a share of candidates who were right; the groups are described by their real sizes; and one or two scripts never give a verdict on a question */
+        const partial = mx.some((x) => x > 1) || C.some((c) => c.m.some((x, i) => x > 0 && x < maxOf(i))), tiny = sep && (up.length < 2 || lo.length < 2);
+        res.forEach((r, i) => { r.full = C.filter((c) => c.m[i] === maxOf(i)).length; });
         out.innerHTML = '<p class="small" id="iaRead">Read as ' + C.length + ' candidates and ' + items.length + (items.length === 1 ? ' question' : ' questions') + ' (' + esc(items.slice(0, 8).join(', ')) + (items.length > 8 ? ', and ' + (items.length - 8) + ' more' : '') + '), full marks ' + esc(mx.join(', ')) + (mx.length === 1 && items.length > 1 ? ' each' : '') + '.</p>' +
-          (tiny ? '<p class="note warn"><b>Each comparison group holds one candidate.</b> A discrimination figure from two people moves with a single answer. Read the answers themselves, and treat the figures below as a description of this small group only.</p>' : '') +
+          (tiny ? '<p class="note warn"><b>The comparison groups are very small: ' + up.length + ' in the upper group and ' + lo.length + ' in the lower.</b> A discrimination figure from so few scripts moves with a single answer, so no question is marked as separating well or badly. Read the answers themselves, and treat the figures below as a description of this small group only.</p>' : '') +
           (sep ? '' : '<p class="note warn"><b>Discrimination cannot be estimated from these scores.</b> The totals do not separate an upper and a lower group: the same candidates would be in both. Difficulty is still shown.</p>') +
           '<div class="scroll"><table class="stack iaquest"><thead><tr><th>Question</th><th class="num">' + (partial ? 'Mean mark, as per cent of full marks' : 'Difficulty (per cent correct)') + '</th><th class="num">Discrimination</th><th>Look at</th></tr></thead><tbody>' +
-          res.map((r) => '<tr><td data-l="Question">' + esc(r.it) + '</td><td data-l="Difficulty" class="num">' + r.p + '%</td><td data-l="Discrimination" class="num">' + (r.d === null ? 'Not estimable' : r.d.toFixed(2)) + '</td><td data-l="Look at">' + (note(r) ? '<span class="flag">' + esc(note(r)) + '</span>' : 'Nothing unusual') + '</td></tr>').join('') + '</tbody></table></div>' +
+          res.map((r) => '<tr><td data-l="Question">' + esc(r.it) + '</td><td data-l="' + (partial ? 'Mean mark' : 'Difficulty') + '" class="num">' + r.p + '%' + (partial ? '<br><small>full marks: ' + r.full + ' of ' + C.length + '</small>' : '') + '</td><td data-l="Discrimination" class="num">' + (r.d === null ? 'Not estimable' : r.d.toFixed(2)) + '</td><td data-l="Look at">' + (note(r) ? '<span class="flag">' + esc(note(r)) + '</span>' : 'Nothing unusual') + '</td></tr>').join('') + '</tbody></table></div>' +
           '<p class="small muted">' + C.length + ' candidates. ' + (sep ? 'The upper group is everyone with a total of ' + hiCut + ' or more (' + up.length + '), and the lower group everyone with ' + loCut + ' or less (' + lo.length + ')' + (up.length > k || lo.length > k ? ': candidates tied at the edge of a group are all kept together, so the groups are larger than the usual 27% (' + k + ')' : ', about 27% each') + '. ' : '') +
           (blanks.length ? (pol === 'zero' ? (blanks.length === 1 ? 'One blank mark was counted as zero. ' : blanks.length + ' blank marks were counted as zero. ') : 'Candidates with blank marks were left out. ') : '') +
           'The order of the rows never changes the result. Many teachers treat 30 to 70% correct and a discrimination above about 0.25 as good working ranges for single-best-answer questions; with small groups these numbers move a lot, so use them to decide what to reread, not to judge a question alone.</p>';
       };
       $('iaRun').addEventListener('click', run);
+      /* 0.33: the first change to the marks, the full marks or the rule for blanks takes the last result away */
+      const iaOld = () => { const o = $('iaOut'); if (o.querySelector('table')) o.innerHTML = '<p class="note" role="status">The marks or the settings have changed since the last analysis, so its result has been taken away. Press Analyse again.</p>'; };
+      ['iaData', 'iaMax', 'iaBlank'].forEach((id) => { $(id).addEventListener('input', iaOld); $(id).addEventListener('change', iaOld); });
       $('iaEx').addEventListener('click', () => { $('iaData').value = (T.iaExample || []).join('\n'); $('iaMax').value = '1'; run(); });
     }
 
@@ -349,36 +354,70 @@
     }
 
     /* ======================= department: who gets which opportunities? ======================= */
+    /* 0.33, after the third outside review. A blank is unknown and is never read as zero. Every recorded zero is listed whatever the others
+       had, so that one resident losing access cannot hide another who has none. A whole group with none is a matter for the programme.
+       x marks an opportunity that was not due, or a resident who was not eligible, in the period. An offer is not attendance. */
     if ($('eqBox')) {
       const OPP = T.equityOpps || [];
       let S = D.store.get('equity', null) || { res: ['A', 'B', 'C', 'D'], c: {}, from: '', to: '' };
+      const val = (r, i) => { const t = String((S.c[r] || {})[i] === undefined || (S.c[r] || {})[i] === null ? '' : (S.c[r] || {})[i]).trim().toLowerCase(); return t === '' ? null : t === 'x' ? 'x' : (/^\d{1,2}$/.test(t) ? +t : NaN); };
+      const read = () => OPP.map((o, i) => { const cells = S.res.map((r) => [r, val(r, i)]); return { o, i, miss: cells.filter((c) => c[1] === null).map((c) => c[0]), na: cells.filter((c) => c[1] === 'x').map((c) => c[0]), bad: cells.filter((c) => typeof c[1] === 'number' && isNaN(c[1])).map((c) => c[0]), num: cells.filter((c) => typeof c[1] === 'number' && !isNaN(c[1])) }; });
+      const backwards = () => !!(S.from && S.to && S.from > S.to);
       const paint = () => {
-        $('eqBox').innerHTML = '<div class="fform"><div class="fgrid"><div class="field"><label for="eqRes">Residents, by code, separated by commas<span class="hint">Letters, not names or initials</span></label><input id="eqRes" autocomplete="off" value="' + esc(S.res.join(', ')) + '"></div>' +
+        $('eqBox').innerHTML = '<div class="fform"><div class="fgrid"><div class="field"><label for="eqRes">Residents, by code, separated by commas<span class="hint">Letters, not names or initials. Up to 20, each once</span></label><input id="eqRes" autocomplete="off" value="' + esc(S.res.join(', ')) + '"></div>' +
           '<div class="field"><label for="eqFrom">From</label><input id="eqFrom" type="date" value="' + esc(S.from) + '"></div><div class="field"><label for="eqTo">To</label><input id="eqTo" type="date" value="' + esc(S.to) + '"></div></div>' +
-          '<p class="small muted">How many times each resident was offered each opportunity in this period. This records what the department offered, not how residents performed.</p>' +
+          '<p class="small muted">How many times each resident was offered each opportunity in this period. Type <b>0</b> for none, <b>x</b> where it was not due or the resident was not eligible, and leave a box <b>blank</b> if you do not know. This records what the department offered, not how residents performed, and an offer is not attendance.</p>' +
           '<div class="scroll"><table class="stack"><thead><tr><th>Opportunity</th>' + S.res.map((r) => '<th>' + esc(r) + '</th>').join('') + '</tr></thead><tbody>' +
-          OPP.map((o, i) => '<tr><td data-l="Opportunity">' + esc(o) + '</td>' + S.res.map((r) => '<td data-l="' + esc(r) + '"><input type="number" min="0" max="99" style="max-width:4.5em" data-i="' + i + '" data-r="' + esc(r) + '" aria-label="' + esc(o + ', resident ' + r) + '" value="' + esc(((S.c[r] || {})[i]) || '') + '"></td>').join('') + '</tr>').join('') +
-          '</tbody></table></div><div id="eqSay" aria-live="polite"></div><div class="row"><button type="button" id="eqWord">Download for the committee</button><button type="button" id="eqClear">Clear</button></div></div>';
+          OPP.map((o, i) => '<tr><td data-l="Opportunity">' + esc(o) + '</td>' + S.res.map((r) => '<td data-l="' + esc(r) + '"><input type="text" inputmode="numeric" maxlength="2" autocomplete="off" style="max-width:4.5em" data-i="' + i + '" data-r="' + esc(r) + '" aria-label="' + esc(o + ', resident ' + r + ': a number, x for not due, or blank for not known') + '" value="' + esc((S.c[r] || {})[i] === undefined || (S.c[r] || {})[i] === null ? '' : (S.c[r] || {})[i]) + '"></td>').join('') + '</tr>').join('') +
+          '</tbody></table></div><div id="eqSay" aria-live="polite"></div><div class="row"><button type="button" id="eqWord">Download for the committee (no codes)</button><button type="button" id="eqWordOrg">Download the organiser\'s copy (with codes)</button><button type="button" id="eqClear">Clear</button></div></div>';
         say();
       };
+      const sum = (x) => {   /* one opportunity, in words that do not name a resident */
+        const z = x.num.filter((c) => c[1] === 0).length, pos = x.num.filter((c) => c[1] > 0).map((c) => c[1]), due = S.res.length - x.na.length;
+        return x.o + ': counts for ' + x.num.length + ' of ' + due + (due === 1 ? ' resident' : ' residents') + ' for whom it was due; ' + z + ' offered none' + (pos.length ? '; among those offered it, ' + (Math.min(...pos) === Math.max(...pos) ? Math.min(...pos) + ' each' : Math.min(...pos) + ' to ' + Math.max(...pos)) : '') + (x.miss.length ? '; ' + x.miss.length + ' not recorded' : '') + '.';
+      };
       const say = () => {
-        const out = [];
-        OPP.forEach((o, i) => {
-          const v = S.res.map((r) => +((S.c[r] || {})[i]) || 0), sum = v.reduce((a, b) => a + b, 0);
-          if (!sum) return;
-          const zero = S.res.filter((r, k) => v[k] === 0), others = v.filter((x) => x > 0);
-          if (zero.length && others.length && Math.min.apply(null, others) >= 2) out.push(o + ': ' + zero.join(', ') + ' had none, while others had two or more.');
+        const R = read(), touched = R.filter((x) => x.num.length || x.na.length || x.bad.length), parts = [], ul = (a, cls) => '<ul>' + a.map((t) => '<li' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(t) + '</li>').join('') + '</ul>';
+        const bad = R.filter((x) => x.bad.length);
+        if (bad.length) parts.push('<p class="note warn"><b>Correct these first.</b> A box takes a whole number from 0 to 99, x for not due, or nothing. ' + esc(bad.map((x) => x.o + ' (' + x.bad.join(', ') + ')').join('; ')) + '.</p>');
+        if (backwards()) parts.push('<p class="note warn"><b>The period ends before it begins.</b> Check the two dates.</p>');
+        const miss = touched.filter((x) => x.miss.length), zeros = [], cohort = [], spread = [];
+        if (miss.length) parts.push('<h4>Not recorded</h4>' + ul(miss.map((x) => x.o + ': no count for ' + x.miss.join(', ') + '.')) + '<p class="small">A blank is unknown, not zero. Ask for the missing counts before concluding anything about these residents.</p>');
+        touched.forEach((x) => {
+          const z = x.num.filter((c) => c[1] === 0), pos = x.num.filter((c) => c[1] > 0);
+          if (x.num.length && !pos.length) { cohort.push(x.o + ': none of the ' + x.num.length + (x.num.length === 1 ? ' resident' : ' residents') + ' with a count was offered this' + (x.miss.length ? ', and ' + x.miss.length + (x.miss.length === 1 ? ' is' : ' are') + ' not recorded' : '') + '.'); return; }
+          z.forEach((c) => zeros.push(x.o + ': ' + c[0] + ' was offered none. Others: ' + pos.map((p) => p[0] + ' ' + p[1]).join(', ') + '.'));
+          if (pos.length > 1) { const v = pos.map((p) => p[1]), mn = Math.min(...v), mx = Math.max(...v); if (mx - mn >= 3 && mx >= 2 * mn) spread.push(x.o + ': among those offered it, from ' + mn + ' to ' + mx + '.'); }
         });
-        $('eqSay').innerHTML = out.length ? '<h4>Gaps worth a look</h4><ul>' + out.map((x) => '<li class="flag">' + esc(x) + '</li>').join('') + '</ul><p class="small">Ask first whether there is a reason, such as a posting elsewhere or leave. Then offer the opportunity, rather than asking the resident to find it.</p>' : '<p class="muted">No resident has missed an opportunity that the others had at least twice.</p>';
-        $('eqSay').insertAdjacentHTML('beforeend', '<p class="small muted">No ranking, no totals by resident, and no names. Review patterns in confidence through the department\'s educational committee. Identical opportunities are not the aim; persistent gaps are what this is for.</p>');
+        if (zeros.length) parts.push('<h4>Offered none</h4>' + ul(zeros, 'flag') + '<p class="small">Each is listed whatever the others had. Check first that the resident was eligible and that it was due in this period (type x if not). Then offer the opportunity, rather than asking the resident to find it.</p>');
+        if (cohort.length) parts.push('<h4>Offered to nobody</h4>' + ul(cohort, 'flag') + '<p class="small">If this was due in the period, the whole group needs an opportunity. That is for the programme to arrange, not for any one resident.</p>');
+        if (spread.length) parts.push('<h4>Wide differences</h4>' + ul(spread) + '<p class="small">Identical numbers are not the aim. Ask whether the difference has a reason, such as a posting or a thesis topic.</p>');
+        if (!parts.length) parts.push(touched.length ? '<p class="muted">Every resident with a count was offered each opportunity entered, and no count is missing.</p>' : '<p class="muted">Nothing entered yet, so nothing can be said about who was offered what.</p>');
+        $('eqSay').innerHTML = parts.join('') + '<p class="small muted">An offer is not attendance, and not a piece of observed work. No ranking, no totals by resident, and no names. Review patterns in confidence through the department\'s educational committee.</p>';
       };
       $('eqBox').addEventListener('input', (e) => { const d = e.target.dataset; if (d.i === undefined) return; S.c[d.r] = S.c[d.r] || {}; S.c[d.r][d.i] = e.target.value; D.store.set('equity', S); say(); });
       $('eqBox').addEventListener('change', (e) => {
-        if (e.target.id === 'eqRes') { const v = e.target.value.split(',').map((x) => x.trim().toUpperCase()).filter(Boolean).slice(0, 20); if (v.some((x) => x.length > 3)) { D.toast('Use short codes such as A, B, C'); return; } S.res = v; D.store.set('equity', S); paint(); }
-        if (e.target.id === 'eqFrom' || e.target.id === 'eqTo') { S.from = $('eqFrom').value; S.to = $('eqTo').value; D.store.set('equity', S); }
+        if (e.target.id === 'eqRes') {
+          const v = e.target.value.split(',').map((x) => x.trim().toUpperCase()).filter(Boolean);
+          const stop = v.some((x) => x.length > 3) ? 'Use short codes such as A, B, C' : new Set(v).size !== v.length ? 'A code appears twice: each resident needs a code of their own' : v.length > 20 ? 'Up to 20 residents on one table. The list was not changed: make a second table for the rest' : !v.length ? 'Enter at least one code' : '';
+          if (stop) { D.toast(stop); e.target.value = S.res.join(', '); return; }
+          S.res = v; D.store.set('equity', S); paint();
+        }
+        if (e.target.id === 'eqFrom' || e.target.id === 'eqTo') { S.from = $('eqFrom').value; S.to = $('eqTo').value; D.store.set('equity', S); say(); }
       });
       $('eqBox').addEventListener('click', async (e) => {
-        if (e.target.id === 'eqWord') { const b = [{ h: 1, t: 'Educational opportunities: patterns for the committee' }, { p: 'Period: ' + (fmtD(S.from) || 'not set') + ' to ' + (fmtD(S.to) || 'not set') + '. Residents by code. This records what the department offered, not performance.' }]; OPP.forEach((o, i) => { b.push({ li: o + ': ' + S.res.map((r) => r + ' ' + (+((S.c[r] || {})[i]) || 0)).join(', ') }); }); b.push({ p: 'For the committee: are any gaps persistent, and what will the department change?' }); word('Educational opportunities', b); }
+        if (e.target.id === 'eqWord' || e.target.id === 'eqWordOrg') {
+          const R = read(), touched = R.filter((x) => x.num.length || x.na.length), org = e.target.id === 'eqWordOrg';
+          if (R.some((x) => x.bad.length) || backwards()) { D.toast('Correct what is marked above first'); return; }
+          if (!touched.length) { D.toast('Nothing entered yet'); return; }
+          const gaps = touched.reduce((a, x) => a + x.miss.length, 0);
+          const b = [{ h: 1, t: 'Educational opportunities: ' + (org ? 'the organiser\'s copy' : 'patterns for the committee') }, { p: 'Period: ' + (fmtD(S.from) || 'not set') + ' to ' + (fmtD(S.to) || 'not set') + '. ' + S.res.length + (S.res.length === 1 ? ' resident' : ' residents') + ' on the table. This records what the department offered, not performance. An offer is not attendance, and not a piece of observed work.' }];
+          if (gaps) b.push({ p: 'INCOMPLETE: ' + gaps + (gaps === 1 ? ' count is' : ' counts are') + ' not recorded. A missing count is unknown, not zero. Do not decide from this sheet until they are filled in.' });
+          if (org) { b.push({ p: 'For the person who arranges teaching. Codes can point to one resident in a small department: keep this copy, and take the other one to the committee.' }); touched.forEach((x) => { b.push({ li: x.o + ': ' + S.res.map((r) => { const v = val(r, x.i); return r + ' ' + (v === null ? 'not recorded' : v === 'x' ? 'not due' : v); }).join(', ') }); }); }
+          else touched.forEach((x) => { b.push({ li: sum(x) }); });
+          b.push({ p: 'For the committee: are any gaps persistent, and what will the department change?' }, { kv: ['What the department will do', ''] }, { kv: ['Who will see to it', ''] }, { kv: ['When this will be looked at again', ''] });
+          word('Educational opportunities' + (org ? ' organiser copy' : ''), b);
+        }
         if (e.target.id === 'eqClear' && await D.confirmBox('Clear the table?', 'All the counts will be removed from this device.', 'Clear')) { S = { res: S.res, c: {}, from: '', to: '' }; D.store.set('equity', S); paint(); }
       });
       paint();
@@ -547,3 +586,192 @@
     }
   }
 }
+
+/* ---- MORE33 begin: added in PG 0.33 and Faculty 0.25. Four teaching exercises from the outside reviews of 21 December 2026:
+   the missing sentence (role sheets to print), a bad performance that passes a checklist, a replay without the supervisor's voice,
+   and the last teaching slot. All fictional. Nothing chosen or typed in them is kept, and none of them marks anybody. ---- */
+(function () {
+  'use strict';
+  var D = window.DWW; if (!D) return;
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return D.esc ? D.esc(s) : String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* print one piece of the page by itself: it is copied into a holder that is the only thing a print shows */
+  D.printSheet = function (html) {
+    if (D.idStop && D.idStop('printed')) return;
+    var h = $('printHost'); if (!h) { h = document.createElement('div'); h.id = 'printHost'; document.body.appendChild(h); }
+    h.innerHTML = html; document.documentElement.classList.add('printhost');
+    var done = function () { document.documentElement.classList.remove('printhost'); h.innerHTML = ''; window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done);
+    if (D.inClaude) { done(); if (D.printPage) D.printPage(); return; }
+    try { window.print(); } catch (e) { done(); }
+  };
+
+  /* ================= 1. The missing sentence: four role sheets ================= */
+  var LINES = function (n) { var s = ''; for (var i = 0; i < n; i++) s += '<div class="rs-line"></div>'; return s; };
+  var SHEETS = [
+    ['Resident', 'Give the next person one useful sentence',
+      '<p>This is a fictional exercise. Use this page alone. Your colleague will be out of earshot and will receive only one sentence. Speak and write in the language that works best for the group.</p>' +
+      '<h3>What you know</h3><p>Asha, a 20-year-old apprentice, has missed two follow-up visits. The register says: did not attend twice. A colleague will arrange the next contact. Your task today is to find out what Asha would like them to do.</p>' +
+      '<p>The training clinic offers a morning or a late appointment. It can reach a person by a word at the desk, a call or a short message, each only with permission. Your colleague can ask for clarification. You cannot promise a particular appointment.</p>' +
+      '<h3>Your three minutes</h3><p>Speak with Asha for up to two minutes. Take up to one minute to write a single sentence on a separate slip. Use no name. Hand only the slip to the colleague. Listen to what they plan to do without explaining what you meant.</p>' +
+      '<p>After Asha has heard the plan, invite one change. Ask her permission before you share the revised line. It is fine to keep the first wording if it worked.</p>' +
+      '<h3>My first sentence, if I want to rehearse it here</h3>' + LINES(3) + '<h3>What I would now say differently</h3>' + LINES(3)],
+    ['The person', 'Asha: a private role sheet',
+      '<p>Keep this page to yourself. Play the part in your own words. You never have to act an illness or tell anything from your own life. You may stop, or change roles, at any time.</p>' +
+      '<h3>Your opening line</h3><p>"I do want to come back. The last two times just did not work."</p>' +
+      '<h3>What matters to you</h3><p>Your workshop has moved you to a morning shift. You want to keep the apprenticeship and to attend the clinic. You can get here after 4 pm on Tuesdays. If that cannot be arranged, you want someone to talk through the options with you before anything is booked.</p>' +
+      '<p>The number on file is a phone your family shares. You do not want the clinic to call or message it. You are at the desk today, and you want to talk about a late appointment before you leave. You do not want your employer contacted or told why you attend.</p>' +
+      '<p>Offer these details naturally as the resident asks about the plan. If they have not asked, say "One thing about contacting me" before the conversation ends. This is not a memory trap.</p>' +
+      '<h3>When you hear the colleague\'s plan</h3><p>Think of tomorrow. What would the colleague actually do? Could you come back? Is anything about the way they would reach you uncomfortable? You decide whether your private reasons need to travel with the request.</p>' +
+      '<p>You may confirm the sentence, change it, or ask the resident to take something out. If it helps, begin with "I would like you to keep" or "Please change the part about".</p>' +
+      '<h3>One thing I want the colleague to understand</h3>' + LINES(3) + '<p>"That works for me" is a good outcome too.</p>'],
+    ['Receiving colleague', 'Read only the slip you are given',
+      '<p>Stay out of earshot during the first conversation. Your job is to arrange a next contact in a fictional clinic. Act only in words: contact nobody and book nothing.</p>' +
+      '<h3>What the clinic can do</h3><p>Offer a morning or a late appointment, speak at the desk, or reach someone by telephone or a short message, each only with permission. A time that is asked for may not be free. You may stop and ask a question before you act.</p>' +
+      '<p>When the first slip arrives, read it silently. Then say exactly what you would do next: who you would speak to, by what means, and what you still need to confirm. Do not ask the resident to explain the case before your first answer.</p>' +
+      '<h3>My first action</h3>' + LINES(3) + '<h3>What I assumed, or still need to check</h3>' + LINES(3) +
+      '<h3>After the person has reviewed the plan</h3><p>Wait for a second slip, or for word that the first one stands. Say what you will do now. If a detail changed your action, name it. If the first sentence already worked, say which words made that possible.</p>' +
+      '<h3>My action after the review</h3>' + LINES(3) + '<p>A question you could not settle is a useful finding. You do not need to finish the booking to have done this well.</p>'],
+    ['Facilitator', 'Twelve minutes, then a different case next week',
+      '<p>Print on one side. Give each person only their own page, with two blank slips and a pen. The colleague waits outside for the first conversation. Choose a language everyone shares. Agree that anyone may pause or decline. No clinical decision is being made.</p>' +
+      '<table><thead><tr><th>Minutes</th><th>What you say</th></tr></thead><tbody>' +
+      '<tr><td>0 to 3</td><td>"Asha and the resident have two minutes together. Then the resident sends one line to our colleague."</td></tr>' +
+      '<tr><td>3 to 5</td><td>Bring the colleague back. "From this line alone, what will you do next? What is still unclear?" Ask the resident to listen without correcting.</td></tr>' +
+      '<tr><td>5 to 8</td><td>"Asha, does that work for you? You can change one sentence, or keep it." Let the resident agree the wording with her before it is sent.</td></tr>' +
+      '<tr><td>8 to 10</td><td>"What will happen now? What changed your mind?" If a second reader is free, give them only the revised slip.</td></tr>' +
+      '<tr><td>10 to 12</td><td>"Which detail changed the action? Which personal detail could we have left out?" Agree one question to try next week. Destroy the slips.</td></tr></tbody></table>' +
+      '<h3>What to listen for</h3><p>A way of making contact that the person agreed to, a time that can work, nothing disclosed without need, and a clear next question if the time is not free. One line that would work, to be read out only afterwards: "Discuss Tuesday after 4 pm with her at the desk today, agree alternatives if needed, and do not call or message."</p>' +
+      '<h3>Seven days later: change what the person wants</h3><p>Keep the same opening line and the two missed visits. Tell the role player, in private, that mornings now work, that the desk is too public, and that she wants a call to her own number at an agreed time. These replace the old instructions, and she offers them openly. Does the resident ask again, or copy last week\'s answer?</p>' +
+      '<h3>If the group wants to count</h3><p>Count, without names, the attempts in which the action matched what the person wanted, before and after her change. Count requests for clarification separately. A reader who does better the second time may only have heard the discussion.</p>']
+  ];
+  function sheet(i) {
+    var s = SHEETS[i];
+    return '<article class="rolesheet"><p class="rs-top">The missing sentence. Department Without Walls: a psychiatry teaching exercise. Sheet ' + (i + 1) + ' of 4: ' + esc(s[0]) + '</p><h2>' + esc(s[1]) + '</h2>' + s[2] +
+      '<p class="rs-foot">Fictional. No real cases, no recording, no mark. Give the slips to the facilitator to destroy after the discussion. Not yet checked by a teacher.</p></article>';
+  }
+  D.missingSheets = function (which) { return (which === 'all' ? [0, 1, 2, 3] : [+which]).map(sheet).join(''); };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-msprint]'); if (!b) return;
+    D.printSheet(D.missingSheets(b.getAttribute('data-msprint')));
+  });
+
+  /* ================= 2. Try to pass a bad performance ================= */
+  var fp = $('fpBox');
+  if (fp) {
+    var CHECK = ['Greets the person and says who they are', 'Explains the plan in plain words', 'Asks about concerns', 'Checks understanding by asking the person to say the plan back', 'Agrees a next step'];
+    Array.prototype.forEach.call(fp.querySelectorAll('.fpticks'), function (f) {
+      var n = f.getAttribute('data-fp');
+      f.insertAdjacentHTML('beforeend', CHECK.map(function (c, i) { return '<label for="fp' + n + '_' + i + '"><input type="checkbox" id="fp' + n + '_' + i + '"> <span>' + esc(c) + '</span></label>'; }).join(''));
+    });
+    $('fpShow').addEventListener('click', function () {
+      var n = function (k) { return fp.querySelectorAll('.fpticks[data-fp="' + k + '"] input:checked').length; }, a = n(1), b = n(2);
+      $('fpOut').innerHTML = '<div class="note" style="margin-top:12px"><p style="margin:0 0 6px"><b>Your ticks: script 1, ' + a + ' of 5; script 2, ' + b + ' of 5.</b></p>' +
+        '<p style="margin:0 0 6px">Script 1 was written to earn every tick. The candidate greets, explains, asks about concerns, has the plan said back and "agrees" a next step. The person says once that he cannot come on Mondays, and is given Monday. He will not come.</p>' +
+        '<p style="margin:0 0 6px">Script 2 is hesitant. The candidate never says who they are, never asks about concerns and never has the plan said back. They hear the one thing that decides whether follow-up happens, change the plan, and say what they do not yet know.</p>' +
+        '<p style="margin:0">' + (a >= b ? 'On your ticks the checklist rewards the first script at least as well as the second. ' : 'Your ticks favour the second script, which this checklist does not make easy: look at which lines you refused to credit in script 1, and why. ') +
+        'Nothing on this list asks whether the candidate acted on what the person said. Add one line that does, for example "Changes the plan when the person gives a reason it cannot work", decide how much it weighs, and try both scripts again. Then write the reverse pair, a fluent script that listens and a halting one that does not, so that the station is not simply rewarding hesitation.</p></div>';
+    });
+  }
+
+  /* ================= 3. Replay without the supervisor's voice ================= */
+  var rp = $('rpBox');
+  if (rp) {
+    /* [who, line, key]: key for the resident's lines: own, prompt (it followed the supervisor's words), help (asked for help) */
+    var T = [
+      ['R', 'Thank you for coming. What would you like us to talk about today?', 'own', 'An open start, with nobody\'s help.'],
+      ['P', 'I do not know. Things at home are not good.'],
+      ['S', 'Perhaps ask what she had hoped would change.'],
+      ['R', 'What had you hoped would change by coming here?', 'prompt', 'The question was the supervisor\'s. Asking it well still counts for something: credit it as done after a prompt.'],
+      ['P', 'I wanted my daughter to stop missing school.'],
+      ['R', 'How many days has she missed this month, and what happens on those mornings?', 'own', 'The follow-up was the resident\'s own: specific, and about a recent morning.'],
+      ['P', 'Most days. She says her stomach hurts. Then I shout, and then I feel bad.'],
+      ['S', 'So the mornings end with both of you upset.'],
+      ['R', 'Yes. Both of you upset.', 'prompt', 'The summary was the supervisor\'s, and the resident repeats it. With the supervisor\'s line hidden it reads like the resident\'s own reflection.'],
+      ['P', 'I am the one who is failing her.'],
+      ['R', '(to the supervisor) I am not sure whether to stay with that or go back to the school. What would you do?', 'help', 'The resident noticed a choice and asked at the right moment. That is a skill to credit, not a lapse.'],
+      ['S', 'Stay with it. Ask what failing means to her.'],
+      ['R', 'When you say you are failing her, what do you mean?', 'prompt', 'Again the supervisor\'s question, asked in the resident\'s voice.'],
+      ['P', 'My mother never let me miss a day.'],
+      ['R', 'So part of this is about the kind of mother you want to be. Would it help to plan tomorrow morning together, one step at a time?', 'own', 'The link to her own mother and the offer of a small plan were not given to the resident.']
+    ];
+    var WHO = { R: 'Resident', P: 'Mother', S: 'Supervisor' }, LAB = { own: 'Their own', prompt: 'After a prompt', help: 'Asked for help' }, show = false, picks = {}, checked = false;
+    var paint = function () {
+      rp.innerHTML = T.map(function (t, i) {
+        if (t[0] === 'S') return '<p class="sup' + (show ? '' : ' masked') + '"><b>Supervisor:</b> ' + (show ? esc(t[1]) : '(the supervisor says something here)') + '</p>';
+        if (t[0] === 'P') return '<p><b>' + WHO.P + ':</b> ' + esc(t[1]) + '</p>';
+        return '<div class="res"><p><b>Resident:</b> ' + esc(t[1]) + '</p><div class="pick" role="group" aria-label="This line of the resident\'s">' + ['own', 'prompt', 'help'].map(function (k) { return '<button type="button" data-rp="' + i + '" data-k="' + k + '" aria-pressed="' + (picks[i] === k) + '">' + LAB[k] + '</button>'; }).join('') + '</div>' +
+          (checked ? '<p class="verdict33"><b>' + (picks[i] ? (picks[i] === t[2] ? 'The written view agrees: ' : 'The written view differs: ') : 'The written view: ') + LAB[t[2]].toLowerCase() + '.</b> ' + esc(t[3]) + '</p>' : '') + '</div>';
+      }).join('');
+      $('rpToggle').textContent = show ? 'Hide the supervisor\'s lines' : 'Show the supervisor\'s lines';
+    };
+    rp.addEventListener('click', function (e) { var b = e.target.closest('[data-rp]'); if (!b) return; picks[b.getAttribute('data-rp')] = b.getAttribute('data-k'); paint(); });
+    $('rpToggle').addEventListener('click', function () { show = !show; paint(); });
+    $('rpCheck').addEventListener('click', function () {
+      checked = true; show = true; paint();
+      var res = T.map(function (t, i) { return [t, i]; }).filter(function (x) { return x[0][0] === 'R'; }), done = res.filter(function (x) { return picks[x[1]]; }).length, same = res.filter(function (x) { return picks[x[1]] === x[0][2]; }).length;
+      $('rpOut').innerHTML = '<div class="note" style="margin-top:12px"><p style="margin:0 0 6px"><b>' + (done ? 'You chose for ' + done + ' of the resident\'s ' + res.length + ' lines, and the written view agrees on ' + same + '.' : 'You made no choices, so the written view is shown beside each line.') + '</b> It is one teacher\'s reading, not a key: where you differ, say which words you heard.</p>' +
+        '<p style="margin:0 0 6px">Of seven lines, three were the resident\'s own, three followed the supervisor\'s words, and one was a request for help. Read with the supervisor hidden, the interview seems to show a resident who summarises feeling and explores meaning. Read in full, those two moves were supplied.</p>' +
+        '<p style="margin:0">For the next observed interview, agree beforehand what the supervisor will hold back, and write down what was done unprompted, what was done after a prompt, and what help was asked for. All three are worth knowing.</p></div>';
+    });
+    paint();
+  }
+
+  /* ================= 4. The last teaching slot ================= */
+  var ls = $('lsBox');
+  if (ls) {
+    var ST = { slots: ['Mon', 'Tue', 'Wed', 'Thu'], res: [['A', {}], ['B', {}], ['C', {}], ['D', {}]], ex: false };
+    var draw = function () {
+      ls.innerHTML = (ST.ex ? '<p class="fict">Fictional example: four invented residents' + (ST.edited ? ', changed by hand' : '') + '</p>' : '') +
+        '<div class="scroll"><table class="lsgrid"><thead><tr><th scope="col">Code</th>' + ST.slots.map(function (s, j) { return '<th scope="col"><input type="text" data-idok="1" maxlength="10" data-slot="' + j + '" value="' + esc(s) + '" aria-label="Name of slot ' + (j + 1) + '"></th>'; }).join('') + '</tr></thead><tbody>' +
+        ST.res.map(function (r, i) { return '<tr><td><input type="text" maxlength="4" data-res="' + i + '" value="' + esc(r[0]) + '" aria-label="Code of resident ' + (i + 1) + '"></td>' + ST.slots.map(function (s, j) { return '<td><input type="checkbox" data-can="' + i + '_' + j + '"' + (r[1][j] ? ' checked' : '') + ' aria-label="Resident ' + esc(r[0] || String(i + 1)) + ' could come to slot ' + esc(s || String(j + 1)) + '"></td>'; }).join('') + '</tr>'; }).join('') +
+        '</tbody></table></div><div class="row noprint" style="margin-top:10px"><button type="button" class="primary" id="lsGo">Compare the two ways</button><button type="button" id="lsAddR">Add a resident</button><button type="button" id="lsAddS">Add a slot</button><button type="button" id="lsEx">Fill the example</button><button type="button" id="lsClear">Clear</button></div><div id="lsOut" aria-live="polite"></div>';
+    };
+    var read = function () {
+      Array.prototype.forEach.call(ls.querySelectorAll('[data-slot]'), function (i) { ST.slots[+i.getAttribute('data-slot')] = i.value.trim(); });
+      Array.prototype.forEach.call(ls.querySelectorAll('[data-res]'), function (i) { ST.res[+i.getAttribute('data-res')][0] = i.value.trim().toUpperCase(); });
+      Array.prototype.forEach.call(ls.querySelectorAll('[data-can]'), function (i) { var p = i.getAttribute('data-can').split('_'); ST.res[+p[0]][1][+p[1]] = i.checked; });
+    };
+    /* in the order asked: each resident takes the earliest free slot they can manage */
+    var inOrder = function (R, nS) { var used = {}, got = {}; R.forEach(function (r, i) { for (var j = 0; j < nS; j++) if (r[1][j] && !used[j]) { used[j] = 1; got[i] = j; break; } }); return got; };
+    /* the most that can be reached: each resident in turn looks for a slot, and a resident already placed moves to another of theirs if that frees one (augmenting paths) */
+    var best = function (R, nS) {
+      var slotOf = {}, resOf = {};
+      var tryPlace = function (i, seen) { for (var j = 0; j < nS; j++) { if (!R[i][1][j] || seen[j]) continue; seen[j] = 1; if (resOf[j] === undefined || tryPlace(resOf[j], seen)) { resOf[j] = i; slotOf[i] = j; return true; } } return false; };
+      R.map(function (r, i) { return i; }).sort(function (a, b) { var n = function (k) { var c = 0; for (var j = 0; j < nS; j++) if (R[k][1][j]) c++; return c; }; return n(a) - n(b) || a - b; }).forEach(function (i) { tryPlace(i, {}); });
+      return slotOf;
+    };
+    var say = function () {
+      read();
+      var out = $('lsOut'), R = ST.res.filter(function (r) { return r[0]; }), nS = ST.slots.length, errs = [];
+      var codes = R.map(function (r) { return r[0]; });
+      if (codes.some(function (c, i) { return codes.indexOf(c) !== i; })) errs.push('Two rows have the same code. Each resident needs a code of their own.');
+      if (codes.some(function (c) { return /[a-z]{4,}/i.test(c); })) errs.push('Use short codes, not names.');
+      if (R.length < 2) errs.push('Enter at least two residents, each with a code.');
+      if (ST.slots.some(function (s) { return !s; })) errs.push('Every slot needs a name, such as a day.');
+      if (errs.length) { out.innerHTML = '<p class="note warn" style="margin-top:12px"><b>Correct these first.</b> ' + esc(errs.join(' ')) + '</p>'; return; }
+      var a = inOrder(R, nS), b = best(R, nS), list = function (g) { return R.map(function (r, i) { return g[i] === undefined ? null : r[0] + ' on ' + ST.slots[g[i]]; }).filter(Boolean).join(', ') || 'nobody'; };
+      var left = function (g) { return R.filter(function (r, i) { return g[i] === undefined; }).map(function (r) { return r[0]; }); }, na = R.length - left(a).length, nb = R.length - left(b).length;
+      var never = R.filter(function (r) { return !ST.slots.some(function (s, j) { return r[1][j]; }); }).map(function (r) { return r[0]; });
+      out.innerHTML = '<div class="note" style="margin-top:12px">' + (ST.ex ? '<p class="fict" style="margin:0 0 6px">Fictional example: four invented residents' + (ST.edited ? ', changed by hand' : '') + '</p>' : '') +
+        '<p style="margin:0 0 6px"><b>In the order asked: ' + na + ' of ' + R.length + ' reached.</b> ' + esc(list(a)) + '.' + (left(a).length ? ' Without a time: ' + esc(left(a).join(', ')) + '.' : '') + '</p>' +
+        '<p style="margin:0 0 6px"><b>Placing those with the fewest times first: ' + nb + ' of ' + R.length + ' reached.</b> ' + esc(list(b)) + '.' + (left(b).length ? ' Without a time: ' + esc(left(b).join(', ')) + '.' : '') + '</p>' +
+        (nb > na ? '<p style="margin:0 0 6px">The same ' + nS + ' slots reach ' + (nb - na) + ' more ' + (nb - na === 1 ? 'resident' : 'residents') + ' when nobody takes the only time that someone else could manage.</p>' : '<p style="margin:0 0 6px">Here the order makes no difference to how many are reached.</p>') +
+        (left(b).length ? '<p style="margin:0 0 6px"><b>Still owed an observation: ' + esc(left(b).join(', ')) + '.</b> ' + (never.length ? esc(never.join(', ')) + (never.length === 1 ? ' has' : ' have') + ' no possible time among these slots. ' : '') + 'No arrangement of these slots reaches everyone, so the department needs another time, and a named person to arrange it by a date. Add it to the lost-teaching register above.</p>' : '') +
+        '<p class="small" style="margin:0">A suggestion to check with the people concerned. It moves nobody and changes no roster.</p></div>';
+    };
+    ls.addEventListener('click', function (e) {
+      var id = e.target.id;
+      if (id === 'lsGo') { say(); return; }
+      if (id === 'lsAddR') { read(); if (ST.res.length < 12) ST.res.push(['', {}]); draw(); return; }
+      if (id === 'lsAddS') { read(); if (ST.slots.length < 8) ST.slots.push('Slot ' + (ST.slots.length + 1)); draw(); return; }
+      if (id === 'lsEx') { ST = { slots: ['Mon', 'Tue', 'Wed', 'Thu'], res: [['A', { 0: true, 2: true }], ['B', { 1: true, 3: true }], ['C', { 0: true }], ['D', { 1: true }]], ex: true }; draw(); say(); return; }
+      if (id === 'lsClear') { ST = { slots: ['Mon', 'Tue', 'Wed', 'Thu'], res: [['A', {}], ['B', {}], ['C', {}], ['D', {}]], ex: false }; draw(); }
+    });
+    /* a result belongs to the ticks that made it: the first change takes it away */
+    var gone = function () { if (ST.ex) ST.edited = true; var o = $('lsOut'); if (o && o.innerHTML) o.innerHTML = '<p class="note" role="status" style="margin-top:12px">The table has changed since the last comparison, so its result has been taken away. Press Compare the two ways again.</p>'; };
+    ls.addEventListener('input', gone); ls.addEventListener('change', gone);
+    draw();
+  }
+})();
+/* ---- MORE33 end ---- */

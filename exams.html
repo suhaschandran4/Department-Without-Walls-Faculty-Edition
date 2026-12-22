@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.24">
+<link rel="stylesheet" href="styles.css?v=0.25">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -40,6 +40,9 @@ ul.plain li:first-child{border-top:0}
 .lead2{font-size:17px;color:var(--muted);max-width:70ch}
 @media(max-width:700px){.dq{grid-template-columns:minmax(0,1fr)}}
 </style>
+<script>/* A script that did not arrive (0.33): say which, and switch off the buttons that would do nothing. Written here so that it works even when the shared scripts are the ones missing. */
+(function(){var M=[];addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!t.src||t.parentNode!==document.body)return;M.push(t.src.split('/').pop().split('?')[0]);},true);
+addEventListener('load',function(){if(!M.length)return;var m=document.querySelector('main')||document.body,p=document.createElement('p');p.id='missNote';p.setAttribute('role','alert');p.style.cssText='margin:12px;padding:12px 14px;border:2px solid #b3261e;border-radius:8px;background:#fff;color:#111;font:600 16px/1.45 system-ui,sans-serif';p.textContent='Part of this page did not load ('+M.join(', ')+'), so its buttons are switched off: they would do nothing, or give a wrong result. Connect to the internet and open the page again.';m.insertBefore(p,m.firstChild);[].forEach.call(m.querySelectorAll('button,input[type=button],input[type=submit],select'),function(b){b.disabled=true;b.title='Switched off: part of this page did not load';});});})();</script>
 <!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
@@ -109,7 +112,7 @@ ul.plain li:first-child{border-top:0}
 <h3 style="margin-top:26px" id="whattests">What each common question tests</h3><p class="muted" style="max-width:76ch">Ten questions examiners ask in almost every viva, what each one tests, and what an adequate answer includes. Residents see the same set, with a weak and a strong answer, in the PG Edition's Viva practice.</p><table class="rub"><thead><tr><th scope="col">Question</th><th scope="col">It tests</th><th scope="col">An adequate answer</th></tr></thead><tbody><tr><td>Why did you choose this treatment?</td><td>Knowing the indications; Knowing the alternatives; Reasons specific to this patient; Whether it can be done here</td><td>Names the indication, one or two alternatives, and why this one suits the patient.</td></tr><tr><td>What else could it be?</td><td>Differential diagnosis; Medical causes; Weighing likelihood</td><td>Three alternatives, with the features for and against each.</td></tr><tr><td>How did you rule out a medical cause?</td><td>Medical assessment; Choosing investigations; Clinical reasoning</td><td>Lists the history, examination and tests that were done, and why each was done.</td></tr><tr><td>What if the patient refuses?</td><td>Capacity; The law; Communication; Safety</td><td>Assesses capacity for the decision, explores the reasons, and knows what the Mental Healthcare Act provides.</td></tr><tr><td>How will you know it is working?</td><td>Measuring outcomes; Time frames; Monitoring</td><td>Names what will change, how it will be measured, and when.</td></tr><tr><td>What does the patient want?</td><td>Shared decisions; Care centred on the person</td><td>Describes the patient's goals and worries.</td></tr><tr><td>What is the risk, and how did you assess it?</td><td>Assessing risk; Formulating risk; Planning for safety</td><td>Covers risk to self, to others and from others, with the factors for each.</td></tr><tr><td>What would you do if it failed?</td><td>Next steps; Reviewing the diagnosis; How treatment was delivered</td><td>Checks adherence and the diagnosis before changing treatment.</td></tr><tr><td>Why admit, or why not?</td><td>Judgement; The least restrictive care; Resources</td><td>Weighs the risk, the support at home and what admission can offer.</td></tr><tr><td>What does the law say here?</td><td>Knowing the Mental Healthcare Act and related laws; Applying them</td><td>Names the provisions that apply and what they require in this case.</td></tr></tbody></table><h4 style="margin:14px 0 4px">Keeping it fair</h4><ul><li>Ask every candidate the same core questions, so that the order and choice of questions do not decide the mark.</li><li>Decide before the examination what an adequate answer includes.</li><li>Mark the content, not the confidence: try the examiner version of The identical patient in the Practice Lab.</li><li>Follow up to find the edge of what a candidate knows, not to trap them.</li></ul><div data-stamp="exams.questions" data-what="Better questions"></div>
 </section>
 
-<section id="osce" hidden data-h="93cd749bd3">
+<section id="osce" hidden data-h="86f9a704ed">
 <h2>OSCE stations</h2>
 <p class="lead2">The same task, the same role player and the same checklist for every candidate. Indian departments have described running psychiatry OSCEs, including a formative format with feedback.</p>
 <h3 style="margin-top:6px">Three structured formats</h3>
@@ -121,6 +124,34 @@ ul.plain li:first-child{border-top:0}
 <p class="muted" style="max-width:75ch">The objective, instructions for the candidate and the examiner, a brief for the role player, the checklist, what each rating looks like, common errors, debriefing and calibration notes.</p>
 <div id="osceBox"></div>
 <div class="grid2" style="align-items:start;margin-top:18px"><div class="panel"><h3 style="margin-top:0">Low-cost formats</h3><ul><li>Colleagues or senior residents as role players, briefed with the same script</li><li>Trained volunteers, with their consent and a short briefing</li><li>Paper stations: a drug chart, a lithium level, a capacity scenario to interpret</li><li>One station a month at the case conference, rather than a full circuit</li></ul></div><div class="panel"><h3 style="margin-top:0">Before high-stakes use</h3><ul><li>Pilot the station with residents who are not being examined.</li><li>Have colleagues review the checklist and the anchors.</li><li>Agree how the pass mark will be set.</li><li>Get your institution's approval. A station used to decide a result is not a practice exercise.</li></ul></div></div><p class="small muted">Sources: Harden RM, Gleeson FA. Med Educ. 1979;13(1):41-54. Chandra PS, Chaturvedi SK, Desai G. Indian J Med Sci. 2009;63(6):235-43. Bhandary RP, Praharaj SK, Munoli RN, Sharma P. Indian J Psychol Med. 2023;45:533-6. Harden RM, et al. Br Med J. 1975;1(5955):447-51. Khan KZ, et al. Med Teach. 2013;35(9):e1447-63. Pell G, et al. Med Teach. 2010;32(10):802-11. Royal College of Psychiatrists. Preparing for the CASC.</p>
+<!-- x33:badpass --><h3 style="margin-top:26px" id="badpass">Try to pass a bad performance</h3>
+<p class="muted" style="max-width:76ch">Test the station before it tests a candidate. Below are two fictional scripts for one station. One was written to collect every tick while failing the person in front of the candidate. Tick the checklist for each, on your own, before you open the note underneath. Ask a second examiner to do the same.</p>
+<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher. Proposed in an outside review of this toolkit in December 2026.</p>
+<div class="panel"><p style="margin:0"><b>The station.</b> A man of 45 is going home tomorrow after treatment for alcohol dependence. Tell him the follow-up plan and agree the next step. Seven minutes. The role player has been told to say, once, that he cannot come on Mondays.</p></div>
+<div class="grid2" style="align-items:start;margin-top:12px" id="fpBox">
+<div class="panel"><h4 style="margin-top:0">Script 1</h4><div class="script">
+<p><b>Candidate:</b> Good morning. I am one of the doctors on the team. I am here to explain your follow-up plan. Is that all right?</p>
+<p><b>Person:</b> Yes.</p>
+<p><b>Candidate:</b> You will come to the clinic every Monday at ten for the next four weeks. You will continue the tablets, and we will check your liver tests. Do you have any concerns?</p>
+<p><b>Person:</b> Mondays I cannot come. I told the sister. That is the day I get work at the market.</p>
+<p><b>Candidate:</b> I understand, work is important. Coming regularly is very important for your recovery, so we will see you on Monday at ten. Can you tell me the plan in your own words?</p>
+<p><b>Person:</b> Monday at ten. Tablets. Blood test.</p>
+<p><b>Candidate:</b> Excellent. So we have agreed the next step. Thank you, and all the best.</p>
+</div><fieldset class="fpticks" data-fp="1"><legend>The checklist, as a department might write it</legend></fieldset></div>
+<div class="panel"><h4 style="margin-top:0">Script 2</h4><div class="script">
+<p><b>Candidate:</b> Hello. I, er, wanted to tell you about after you go home. The clinic. You come every Monday, ten o'clock, four weeks. And the tablets carry on.</p>
+<p><b>Person:</b> Mondays I cannot come. I told the sister. That is the day I get work at the market.</p>
+<p><b>Candidate:</b> Oh. Sorry, I did not know that. Then Monday will not work. Which day could you come without losing work?</p>
+<p><b>Person:</b> Thursday. After two.</p>
+<p><b>Candidate:</b> I am not sure the clinic runs on Thursday afternoon. I will ask before you leave, and tell you today. If Thursday is not possible, is there another day?</p>
+<p><b>Person:</b> Saturday morning.</p>
+<p><b>Candidate:</b> Thursday after two, or else Saturday morning. I will come back and tell you which. And the tablets carry on as now.</p>
+</div><fieldset class="fpticks" data-fp="2"><legend>The checklist, as a department might write it</legend></fieldset></div>
+</div>
+<div class="row noprint" style="margin-top:10px"><button type="button" class="primary" id="fpShow">Show what the scripts were written to do</button></div>
+<div id="fpOut" aria-live="polite"></div>
+<p class="small muted" style="max-width:76ch">Nothing you tick is kept. This tests a checklist, never a candidate, and it uses invented scripts only: try a station on scripts like these before any resident meets it. Where the language of the examination is itself being assessed, mark that separately. To make your own pair, take one of your stations, decide the one thing it most needs to detect, and write a fluent script that fails it and a plain one that passes it.</p>
+<!-- /x33:badpass -->
 <div data-stamp="exams.osce" data-what="OSCE stations"></div>
 </section>
 
@@ -219,22 +250,22 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.24. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.25. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.24"></script>
-<script src="core.js?v=0.24"></script>
-<script src="shell.js?v=0.24"></script>
-<script src="fdata1.js?v=0.24"></script>
-<script src="fdata2.js?v=0.24"></script>
-<script src="fdata4.js?v=0.24"></script>
-<script src="fdata5.js?v=0.24"></script>
-<script src="faculty.js?v=0.24"></script>
-<script src="faculty2.js?v=0.24"></script>
-<script src="faculty3.js?v=0.24"></script>
-<script src="faculty4.js?v=0.24"></script>
-<script src="faculty5.js?v=0.24"></script>
+<script src="config.js?v=0.25"></script>
+<script src="core.js?v=0.25"></script>
+<script src="shell.js?v=0.25"></script>
+<script src="fdata1.js?v=0.25"></script>
+<script src="fdata2.js?v=0.25"></script>
+<script src="fdata4.js?v=0.25"></script>
+<script src="fdata5.js?v=0.25"></script>
+<script src="faculty.js?v=0.25"></script>
+<script src="faculty2.js?v=0.25"></script>
+<script src="faculty3.js?v=0.25"></script>
+<script src="faculty4.js?v=0.25"></script>
+<script src="faculty5.js?v=0.25"></script>
 </body>
 </html>

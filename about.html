@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.24">
+<link rel="stylesheet" href="styles.css?v=0.25">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -40,6 +40,9 @@ ul.plain li:first-child{border-top:0}
 .lead2{font-size:17px;color:var(--muted);max-width:70ch}
 @media(max-width:700px){.dq{grid-template-columns:minmax(0,1fr)}}
 </style>
+<script>/* A script that did not arrive (0.33): say which, and switch off the buttons that would do nothing. Written here so that it works even when the shared scripts are the ones missing. */
+(function(){var M=[];addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!t.src||t.parentNode!==document.body)return;M.push(t.src.split('/').pop().split('?')[0]);},true);
+addEventListener('load',function(){if(!M.length)return;var m=document.querySelector('main')||document.body,p=document.createElement('p');p.id='missNote';p.setAttribute('role','alert');p.style.cssText='margin:12px;padding:12px 14px;border:2px solid #b3261e;border-radius:8px;background:#fff;color:#111;font:600 16px/1.45 system-ui,sans-serif';p.textContent='Part of this page did not load ('+M.join(', ')+'), so its buttons are switched off: they would do nothing, or give a wrong result. Connect to the internet and open the page again.';m.insertBefore(p,m.firstChild);[].forEach.call(m.querySelectorAll('button,input[type=button],input[type=submit],select'),function(b){b.disabled=true;b.title='Switched off: part of this page did not load';});});})();</script>
 <!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
@@ -66,10 +69,24 @@ ul.plain li:first-child{border-top:0}
 <div class="grid2" style="align-items:start">
 <div>
 <h2 id="status">Status</h2>
-<p><b>Version 0.24.</b> Review by teachers is under way and is not finished. Each section says who drafted it and whether it has been reviewed, and has a button to report an error; none is shown as reviewed until a reviewer is recorded for that part. Parts that state clinical facts, rules or law, or that speak to a resident in difficulty, are marked as first in the review queue.</p>
+<p><b>Version 0.25.</b> Review by teachers is under way and is not finished. Each section says who drafted it and whether it has been reviewed, and has a button to report an error; none is shown as reviewed until a reviewer is recorded for that part. Parts that state clinical facts, rules or law, or that speak to a resident in difficulty, are marked as first in the review queue.</p>
 <p>Department Without Walls: Faculty Edition is an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). It grew out of the Faculty room in the PG version and is kept separate so that residents and teachers each have a version written for them.</p>
 <p>One possible future, offered as an idea rather than a plan: a resident edition, a faculty edition and, later, tools for institutions, sharing reviewed content so that the same facts are never kept in two versions.</p>
-<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.24</summary><div><ul>
+<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.25</summary><div><ul>
+<li>From two more outside reviews of the live site. Each fault below was first reproduced on version 0.24, then fixed.</li>
+<li>Hospital and ID numbers: a box that holds what looks like one now keeps nothing of it on the device, however slowly it is typed, and says why. What you wrote before it stays kept. No Word file, copy or print is made from the page until the number is taken out. MRN and CR number are caught as well. If work saved by an earlier version holds one, a backup names it and asks before it makes the file.</li>
+<li>A shared device: once you say the device is shared, every tab that is open stops keeping work, and a new tab does not start keeping it again. A restore that cannot finish stops, says so, and leaves everything as it was before.</li>
+<li>Offline: a file that was not kept is no longer answered with the home page. The page names the part that did not load and switches off the buttons that would do nothing.</li>
+<li>Search: help comes first for more of the words people type when a resident is not safe, cannot be found, or is being bullied or harassed. The pages about a resident in difficulty leave no trace in Continue, in recent pages or in the dates of what you read.</li>
+<li>Department Builder, Set up your residents: a link is taken back as soon as a date changes; an examination, protocol or District Residency that falls outside the course is refused; a posting order with an overlap or a hole is named, and no link is made until you confirm it.</li>
+<li>Duty roster check: two rows with one code, and more nights and days off than there are days, stop the check; a fictional example stays marked until you clear it; a result is taken away when the table changes.</li>
+<li>After the examination: part marks are read as partial credit; the note gives the real size of each comparison group, and gives no verdict where the groups are too small.</li>
+<li>Safe Learning, Equity (Who gets which opportunities?): a blank is not read as zero; every zero is listed; there are two Word files, one for the committee without codes and one for the organiser with them.</li>
+<li>Knowledge check and reading claims: the choices come in a new order each time, the first ten questions are spread over the areas, and the right answer is no longer the longest one.</li>
+<li>Home page on a phone: the six first tasks are in view without scrolling. In Safe Learning, A resident in distress, Act the same day comes before Early signs.</li>
+<li>Reviewer's route: comments made in two tabs are both kept; a file holds only the room asked for unless the others are added; the reviewer sees everything that will leave the device before it does. For the editor: the same file given twice is one reviewer, a verdict on an older text is listed to be read again, and Outside my area no longer counts as looked at.</li>
+<li>New, and not yet checked by a teacher: four exercises inside rooms that already exist. The missing sentence, with role sheets to print (Teaching Studio, Beyond the slides); Try to pass a bad performance (Examiner's Room, OSCE stations); Replay without the supervisor's voice (Psychotherapy supervision, A session together); The last teaching slot (Department Builder, Lost teaching). Nine facilitator guides carry a ten-minute insert that draws on a seminar which a course of 24 months does not reach.</li>
+</ul></div></details><details style="margin-top:10px"><summary>What changed in version 0.24</summary><div><ul>
 <li>Home page: the six things teachers need most come first, above the film and the tour: a resident who needs support, a call at night, giving feedback, teaching in twenty minutes, a resident's progress, organising the department. Every task is still listed below, by kind of work.</li>
 <li>Report an error opens an email to the author in your own mail app, with the page and the part already filled in, and copies the report as well. Nothing is sent until you send it.</li>
 <li>The line at the top of every page that called the toolkit a draft for review has been taken off, and footers, printed sheets and saved files no longer carry those words. Review is not finished: every section still says whether a teacher has checked it, none is shown as reviewed until a reviewer is recorded for it, and the foot of every page says to check every rule against current NMC, NBEMS and university notices.</li>
@@ -321,7 +338,7 @@ ul.plain li:first-child{border-top:0}
 <p>What I get from it is what academic work usually brings: the chance to present it, and to write about it.</p>
 <p class="small muted">Suhas Chandran</p>
 <h2 id="cite" style="margin-top:30px">How to cite this edition</h2>
-<p>Chandran S. Department Without Walls: Faculty Edition [Internet]. Version 0.24. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/</p>
+<p>Chandran S. Department Without Walls: Faculty Edition [Internet]. Version 0.25. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/</p>
 <p class="small muted">Cite the version you used: the toolkit changes with each release.</p>
 <h2 id="presenting" style="margin-top:30px">Presenting it on a screen</h2>
 <p>Showing the toolkit to a group, on a projector or a video call? <a href="index.html?present=1">Show my clicks and pointer to the audience</a>: each click draws a ring and a soft spot follows the mouse, on every page, until you press Stop. Nothing is recorded.</p>
@@ -357,14 +374,14 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.24. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.25. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.24"></script>
-<script src="core.js?v=0.24"></script>
-<script src="shell.js?v=0.24"></script>
+<script src="config.js?v=0.25"></script>
+<script src="core.js?v=0.25"></script>
+<script src="shell.js?v=0.25"></script>
 <script>
 {
   const D = window.DWW;
@@ -386,8 +403,8 @@ ul.plain li:first-child{border-top:0}
     D.toast('Changed'); setTimeout(() => location.reload(), 700);
   });
   const name = () => 'Department Without Walls faculty backup ' + D.iso(D.today()) + '.json';
-  document.getElementById('bSave').addEventListener('click', () => { D.saveFile(name(), D.backupText(), 'application/json'); D.markBackup(); });
-  document.getElementById('bCopy').addEventListener('click', () => { D.copy(D.backupText()); D.markBackup(); });
+  document.getElementById('bSave').addEventListener('click', () => D.backupAsk(() => { D.saveFile(name(), D.backupText(), 'application/json'); D.markBackup(); }));
+  document.getElementById('bCopy').addEventListener('click', () => D.backupAsk(() => { D.copy(D.backupText()); D.markBackup(); }));
   document.getElementById('fRestore').addEventListener('change', async (e) => {
     try { const t = await D.readFile(e.target); e.target.value = ''; D.restoreAsk(t); }
     catch (err) { D.modal('Could not restore', '<p>That file is not a backup from the faculty version. A backup from the PG version cannot be restored here.</p>'); }

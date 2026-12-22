@@ -1101,3 +1101,69 @@ details.ctd{border-top:1px solid var(--line);padding:8px 0;max-width:86ch}
 .now + .filmrow.onhero,.now + #tourAsk + .filmrow.onhero{margin-top:0}
 @media (max-width:520px){.nowlist{gap:8px}.nowlist a{padding:11px 14px;display:flex;align-items:center}.nowlist span{display:none}}
 .now{max-width:none}
+
+/* ---- added in PG 0.33 and Faculty 0.25 ---- */
+.idnote{margin:4px 0 8px;padding:8px 10px;border-left:4px solid var(--accent);background:var(--panel);font-size:14.5px;color:var(--ink);max-width:76ch}
+[aria-invalid=true]{outline:2px solid var(--accent);outline-offset:1px}
+.idbar{background:var(--ink);color:var(--bg);padding:8px 16px;font-size:14.5px;line-height:1.45}
+.idbar button{background:none;border:0;padding:0;margin:0 0 0 4px;min-height:0;color:inherit;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+@media print{html.idhold body>*{display:none!important}html.idhold body::before{content:"Not printed: a box on this page holds what looks like a hospital or ID number. Take it out and print again.";display:block;padding:2cm;font-size:14pt;color:#000}}
+/* The first minute on a phone (0.33). Personal support stands apart from the clinical tasks and comes first; on a narrow screen the six
+   tasks come before the long description, and the question about the device takes less room, so that a first visit shows the tasks. */
+.nowlist li.sup a{background:#fff;border-color:#fff;color:#1f2a44}
+.nowlist li.sup a:hover,.nowlist li.sup a:focus-visible{background:#f1f3f9;border-color:#fff}
+.nowlist li.sup a span{color:#44506a}
+.devbar .sht{display:none}
+@media(max-width:520px){
+.hero>.wrap{display:flex;flex-direction:column}
+.hero>.wrap>*{order:2}
+.hero>.wrap>h1,.hero>.wrap>.tagline,.hero>.wrap>.now{order:0}
+.hero>.wrap>.lead{order:1}
+.hero.band{padding-top:16px}
+.hero h1{font-size:28px;margin-bottom:2px}
+.hero .tagline{margin:0 0 10px;font-size:15px}
+.now{margin-bottom:16px}
+.now h2{font-size:18px;margin:0 0 8px}
+.nowlist{gap:6px}
+.nowlist a{padding:9px 12px}
+.nowlist b{font-size:16px}
+.devbar{padding:8px 12px max(8px,env(safe-area-inset-bottom,0px));gap:6px 10px}
+.devbar p{font-size:13.5px;line-height:1.35}
+.devbar .lng{display:none}.devbar .sht{display:inline}
+.devbar .row{gap:8px}
+.devbar .row button{padding:6px 10px;font-size:14px;min-height:36px}
+body.hasdev{padding-bottom:130px}
+}
+/* the four teaching exercises of 0.33 */
+.script p{margin:.35em 0;max-width:70ch}
+.script .sup{border-left:4px solid var(--gold);padding-left:10px}
+.script .sup.masked{color:var(--muted);font-style:italic}
+.script .res{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:start}
+.script .res .pick{display:flex;gap:6px;flex-wrap:wrap}
+@media (max-width:760px){.script .res{grid-template-columns:minmax(0,1fr)}.script .res .pick{margin:0 0 6px}}
+.script .res .pick button{min-height:36px;padding:4px 10px;font-size:14px}
+.script .res .pick button[aria-pressed=true]{background:var(--plan2);border-color:var(--plan2);color:var(--bg)}
+.script .verdict33{grid-column:1/-1;font-size:14.5px;margin:0 0 6px;padding:6px 10px;border-left:4px solid var(--line);background:var(--bg)}
+.fpticks{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:12px 0 0}
+.fpticks legend{font-size:14px;font-weight:600;padding:0 6px}
+.fpticks label{display:flex;gap:8px;align-items:flex-start;padding:5px 0;min-height:32px}
+.lsgrid th,.lsgrid td{text-align:center}
+.lsgrid td:first-child,.lsgrid th:first-child{text-align:left}
+.lsgrid input[type=text]{width:100%;min-width:3.6em;max-width:6.5em;min-height:36px;padding-left:6px;padding-right:6px}
+.lsgrid th input[type=text]{text-align:center}
+.lsgrid th,.lsgrid td{padding-left:4px;padding-right:4px}
+.lsgrid input[type=checkbox]{width:22px;height:22px}
+.insert33{border-left:4px solid var(--gold);padding:2px 14px;margin:6px 0 14px;background:var(--panel);border-radius:0 8px 8px 0;max-width:80ch}
+.ykins{margin:2px 0 10px}
+#printHost{display:none}
+.rolesheet{break-after:page;page-break-after:always;font-size:12pt;line-height:1.45;color:#000}
+.rolesheet:last-child{break-after:auto;page-break-after:auto}
+.rolesheet h2{font-size:17pt;margin:0 0 2pt}
+.rolesheet h3{font-size:12.5pt;margin:12pt 0 3pt}
+.rolesheet .rs-top{font-size:10pt;margin:0 0 8pt;border-bottom:1px solid #000;padding-bottom:4pt}
+.rolesheet .rs-line{border-bottom:1px solid #666;height:22pt;margin:0 0 4pt}
+.rolesheet .rs-foot{font-size:10pt;margin-top:12pt;border-top:1px solid #000;padding-top:4pt}
+.rolesheet table{border-collapse:collapse;width:100%}
+.rolesheet td,.rolesheet th{border:1px solid #666;padding:4pt 6pt;vertical-align:top;text-align:left;font-size:11pt}
+@media print{html.printhost body>*:not(#printHost){display:none!important}html.printhost #printHost{display:block!important}html.printhost body{padding:0!important;margin:0!important;min-height:0!important}}
+/* end of the four teaching exercises of 0.33 */

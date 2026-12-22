@@ -11,7 +11,7 @@
   const YEARS = ['First', 'Second', 'Third'];
   const opt = (list, cur) => list.map((o) => { const v = Array.isArray(o) ? o[0] : o, l = Array.isArray(o) ? o[1] : o; return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(l) + '</option>'; }).join('');
   const SCORE = [['', 'Not seen'], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5'], ['6', '6'], ['7', '7'], ['8', '8'], ['9', '9']];
-  const IDS = /\b(\d{6,}|uhid|ip no|op no|mrd|aadhaar)\b/i;   /* a quick check for numbers that look like hospital or ID numbers */
+  const IDS = /\b(\d{6,}|uhid|mrn|ip no|op no|cr no|mrd|aadhaar)\b/i;   /* a quick check for numbers that look like hospital or ID numbers */
 
   /* review stamps for the sections new in the faculty version: <div data-stamp="id" data-what="..."></div> */
   document.querySelectorAll('[data-stamp]').forEach((el) => { el.outerHTML = D.stamp(el.dataset.stamp, el.dataset.what); });

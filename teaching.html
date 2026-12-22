@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.24">
+<link rel="stylesheet" href="styles.css?v=0.25">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -40,6 +40,9 @@ ul.plain li:first-child{border-top:0}
 .lead2{font-size:17px;color:var(--muted);max-width:70ch}
 @media(max-width:700px){.dq{grid-template-columns:minmax(0,1fr)}}
 </style>
+<script>/* A script that did not arrive (0.33): say which, and switch off the buttons that would do nothing. Written here so that it works even when the shared scripts are the ones missing. */
+(function(){var M=[];addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!t.src||t.parentNode!==document.body)return;M.push(t.src.split('/').pop().split('?')[0]);},true);
+addEventListener('load',function(){if(!M.length)return;var m=document.querySelector('main')||document.body,p=document.createElement('p');p.id='missNote';p.setAttribute('role','alert');p.style.cssText='margin:12px;padding:12px 14px;border:2px solid #b3261e;border-radius:8px;background:#fff;color:#111;font:600 16px/1.45 system-ui,sans-serif';p.textContent='Part of this page did not load ('+M.join(', ')+'), so its buttons are switched off: they would do nothing, or give a wrong result. Connect to the internet and open the page again.';m.insertBefore(p,m.firstChild);[].forEach.call(m.querySelectorAll('button,input[type=button],input[type=submit],select'),function(b){b.disabled=true;b.title='Switched off: part of this page did not load';});});})();</script>
 <!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
@@ -164,7 +167,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="teaching.chair" data-what="Chairing and moderating"></div>
 </section>
 
-<section id="teach" hidden data-h="ac9bcd080a">
+<section id="teach" hidden data-h="4d5ac97a96">
 <h2>Session kits</h2>
 <p class="muted" style="max-width:76ch">Choose a kit and get one page for the person in the chair: what to do in the week before, what to ask and when, how to check that it worked and what to set for next week. A teacher, a senior resident or a Batch Circle chair can use it. Kits whose key points have not yet been checked say so.</p>
 <div class="fields" style="max-width:860px">
@@ -205,7 +208,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="teaching.shelf" data-what="Open shelf"></div>
 </section>
 
-<section id="methods" hidden data-h="26e26f3456">
+<section id="methods" hidden data-h="f80ec41f79">
 <h2>Beyond the slides</h2>
 <p class="lead2">Twelve formats, each with a psychiatry example and when it is worth the effort. In a 2026 survey of psychiatry teachers in India, case-based learning, seminars and journal clubs were the methods most used for postgraduates. These can sit alongside them.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Method</th><th>What it is</th><th>A psychiatry example</th><th>Useful when</th><th>Watch out</th></tr></thead><tbody><tr><td data-l="Method">Problem-based learning</td><td data-l="What it is">A small group works through a case released in stages, setting its own learning questions.</td><td data-l="A psychiatry example">A young man with first-episode psychosis: stage one is the presentation, stage two the family's questions, stage three relapse after stopping medicines.</td><td data-l="Useful when">When you want residents to find and use knowledge, not receive it.</td><td data-l="Watch out">Needs a facilitator who resists lecturing.</td></tr><tr><td data-l="Method">Team-based learning</td><td data-l="What it is">Individual reading, a short test alone, the same test in teams, then an application exercise.</td><td data-l="A psychiatry example">Lithium: residents read beforehand, take a five-question test, then decide in teams how to manage a patient with rising levels.</td><td data-l="Useful when">Larger groups with one teacher.</td><td data-l="Watch out">Questions must test application, or it becomes a quiz.</td></tr><tr><td data-l="Method">Debate</td><td data-l="What it is">Two teams argue opposite sides of a real question, then the room votes.</td><td data-l="A psychiatry example">"Antidepressants should be first-line for mild depression." Teams must use evidence.</td><td data-l="Useful when">Contested topics, and teaching residents to appraise evidence.</td><td data-l="Watch out">Choose questions with genuine disagreement.</td></tr><tr><td data-l="Method">Flipped classroom</td><td data-l="What it is">Residents read or watch beforehand; the session is spent on applying it.</td><td data-l="A psychiatry example">Residents read about capacity beforehand; the session is three fictional capacity assessments.</td><td data-l="Useful when">When time together is short.</td><td data-l="Watch out">Fails if the preparation is not done; keep it short.</td></tr><tr><td data-l="Method">Role-play</td><td data-l="What it is">Residents act out a conversation, with an observer and a debrief.</td><td data-l="A psychiatry example">Breaking a diagnosis to a family; asking about sexual side effects; a family wanting discharge at night.</td><td data-l="Useful when">Communication skills that are hard to practise on patients first.</td><td data-l="Watch out">Brief each role clearly. Debrief the person playing the patient too.</td></tr><tr><td data-l="Method">Simulated patient encounters</td><td data-l="What it is">A trained person plays a patient to a script, often with an examiner.</td><td data-l="A psychiatry example">An OSCE-style station: assessing suicidal thoughts in a man who minimises them.</td><td data-l="Useful when">Standardised practice and formative assessment.</td><td data-l="Watch out">Needs preparation of the role player; low-cost versions use colleagues.</td></tr><tr><td data-l="Method">Reflective case discussion</td><td data-l="What it is">Residents discuss a case focusing on their own reactions and decisions.</td><td data-l="A psychiatry example">A patient who made the resident angry: what happened, what they felt, what they did.</td><td data-l="Useful when">Professional identity and difficult encounters.</td><td data-l="Watch out">Needs confidentiality and a skilled facilitator.</td></tr><tr><td data-l="Method">Balint-style groups</td><td data-l="What it is">A group discusses the doctor-patient relationship in one presented case, led by a trained leader.</td><td data-l="A psychiatry example">A resident presents a patient they dread seeing.</td><td data-l="Useful when">Understanding the relationship, not the diagnosis.</td><td data-l="Watch out">Needs a leader with experience of the method.</td></tr><tr><td data-l="Method">Multidisciplinary meetings</td><td data-l="What it is">Psychiatry, psychology, social work and nursing discuss a case together.</td><td data-l="A psychiatry example">A patient with schizophrenia and repeated admissions: each discipline's view of what keeps him well.</td><td data-l="Useful when">Teaching teamwork and other perspectives.</td><td data-l="Watch out">Each discipline must have time to speak.</td></tr><tr><td data-l="Method">Critical appraisal workshop</td><td data-l="What it is">Residents appraise a paper in small groups with a checklist.</td><td data-l="A psychiatry example">A trial of a new antidepressant: groups appraise selection, outcomes and drop-outs.</td><td data-l="Useful when">Building appraisal skills before journal clubs.</td><td data-l="Watch out">Choose papers with teachable flaws.</td></tr><tr><td data-l="Method">Film, literature and narrative</td><td data-l="What it is">A film, novel or memoir is used to discuss experience and stigma.</td><td data-l="A psychiatry example">A memoir of psychosis, discussed alongside a patient's own account.</td><td data-l="Useful when">Empathy, stigma and the patient's view.</td><td data-l="Watch out">Do not let it replace clinical teaching; check licensing before showing a film.</td></tr><tr><td data-l="Method">Ethics discussions</td><td data-l="What it is">A case with an ethical conflict is discussed using a structured approach.</td><td data-l="A psychiatry example">A competent patient refusing treatment; a family asking you to withhold a diagnosis.</td><td data-l="Useful when">Ethical reasoning and the law.</td><td data-l="Watch out">Bring in the relevant law and guidance, not only opinions.</td></tr></tbody></table></div>
@@ -225,6 +228,20 @@ ul.plain li:first-child{border-top:0}
 <p>The teacher comments on the questions asked, the sources chosen and honesty about what is not known. Recall is not the point, and there are no marks.</p>
 </div>
 <div class="row noprint" style="margin-top:10px"><button type="button" class="small" data-print data-of="unseenCard">Print</button><button type="button" class="small" data-copy data-of="unseenCard">Copy</button><button type="button" class="small" data-word="An unseen case session" data-of="unseenCard">Download Word file</button></div><p class="small muted">Use an invented case. Residents can run this themselves when a teacher is away.</p><p class="small muted">Sources: Mylopoulos M, Brydges R, Woods NN, Manzone J, Schwartz DL. Preparation for future learning: a missing competency in health professions education? Med Educ. 2016;50(1):115-23.</p>
+<!-- x33:missingsentence --><h3 style="margin-top:26px" id="missingsentence">The missing sentence</h3>
+<p class="muted" style="max-width:76ch">Twelve minutes, three people and a facilitator. A resident hears why a person has missed two appointments, and sends a colleague one sentence. The colleague says what they would now do. The person then changes one sentence, and the colleague decides again. What you observe is the action that the handover produced, not how well it was written.</p>
+<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher. Proposed in an outside review of this toolkit in December 2026.</p>
+<ol class="steps">
+<li><b>0 to 3 minutes.</b> The person and the resident talk for two minutes, with the colleague out of earshot. The resident writes one line for the colleague who will arrange the next contact.</li>
+<li><b>3 to 5 minutes.</b> The colleague reads only that line and says what they would do, whom they would contact and what they still need to ask. Nobody fills in the gaps for them.</li>
+<li><b>5 to 8 minutes.</b> The person hears that plan. They may change one sentence, keep it, or decline to share a detail. The resident writes the new line with their permission.</li>
+<li><b>8 to 10 minutes.</b> The same colleague, or a fresh reader, says what they would do now. Compare the two actions, and anything that was disclosed without need.</li>
+<li><b>10 to 12 minutes.</b> Each says what they had assumed. Choose one thing to try again next week. The slips are destroyed.</li>
+</ol>
+<p style="max-width:76ch"><b>What counts as better.</b> The next action respects what the person asked for: how to be contacted, when, and what stays private. The colleague can name what is still unknown. A longer or more polished sentence earns nothing, and asking for clarification can be the best answer.</p>
+<div class="row noprint"><button type="button" class="primary" data-msprint="all">Print the four role sheets</button><button type="button" data-msprint="3">The facilitator's sheet only</button></div>
+<p class="small muted" style="max-width:76ch">No real cases, no recording and no mark. Nobody plays themselves or tells their own story, and anyone may stop or change roles. The slips are destroyed after the discussion. A week later the facilitator's sheet changes what the person wants, to see whether the resident asks again or copies last week's answer. Where a person with lived experience helps to write or run this, they are paid for the work and decide on the wording of their part. Residents see the same exercise in the <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/practice.html#compress">PG version</a>.</p>
+<!-- /x33:missingsentence -->
 <div data-stamp="teaching.methods" data-what="Beyond the slides"></div>
 </section>
 
@@ -309,29 +326,29 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.24. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.25. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.24"></script>
-<script src="core.js?v=0.24"></script>
-<script src="shell.js?v=0.24"></script>
-<script src="library.js?v=0.24"></script>
-<script src="learn.js?v=0.24"></script>
-<script src="curriculum.js?v=0.24"></script>
-<script src="clinical.js?v=0.24"></script>
-<script src="fdata1.js?v=0.24"></script>
-<script src="fdata4.js?v=0.24"></script>
-<script src="fdata5.js?v=0.24"></script>
-<script src="fdata6.js?v=0.24"></script>
-<script src="faculty.js?v=0.24"></script>
-<script src="faculty2.js?v=0.24"></script>
-<script src="faculty3.js?v=0.24"></script>
-<script src="faculty4.js?v=0.24"></script>
-<script src="faculty5.js?v=0.24"></script>
-<script src="qr.js?v=0.24"></script>
-<script src="exercises.js?v=0.24"></script>
-<script src="faculty7.js?v=0.24"></script>
+<script src="config.js?v=0.25"></script>
+<script src="core.js?v=0.25"></script>
+<script src="shell.js?v=0.25"></script>
+<script src="library.js?v=0.25"></script>
+<script src="learn.js?v=0.25"></script>
+<script src="curriculum.js?v=0.25"></script>
+<script src="clinical.js?v=0.25"></script>
+<script src="fdata1.js?v=0.25"></script>
+<script src="fdata4.js?v=0.25"></script>
+<script src="fdata5.js?v=0.25"></script>
+<script src="fdata6.js?v=0.25"></script>
+<script src="faculty.js?v=0.25"></script>
+<script src="faculty2.js?v=0.25"></script>
+<script src="faculty3.js?v=0.25"></script>
+<script src="faculty4.js?v=0.25"></script>
+<script src="faculty5.js?v=0.25"></script>
+<script src="qr.js?v=0.25"></script>
+<script src="exercises.js?v=0.25"></script>
+<script src="faculty7.js?v=0.25"></script>
 </body>
 </html>

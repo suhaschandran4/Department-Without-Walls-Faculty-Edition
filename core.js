@@ -14,34 +14,154 @@ window.DWW = (function () {
   Object.defineProperty(memBox, 'length', { get: function () { return Object.keys(MEM).length; } });
   var DEV = PREFIX + 'device';
   function keysOf(s) { var ks = []; try { for (var i = 0; i < s.length; i++) { var k = s.key(i); if (k && k.indexOf(PREFIX) === 0 && k !== DEV) ks.push(k); } } catch (e) {} return ks; }
+  var ASKED = PREFIX.slice(0, -1) + '_asked';   /* set once the question has been answered on this device. It is not work: it is never moved, erased or backed up. (0.33) */
   function findMode() {
     try {
       if (LS && LS.getItem(DEV) === 'own') return 'own';
-      if (LS && keysOf(LS).length) { LS.setItem(DEV, 'own'); return 'own'; }   // work is already kept here from an earlier version
+      if (LS && !LS.getItem(ASKED) && keysOf(LS).length) { LS.setItem(DEV, 'own'); LS.setItem(ASKED, '1'); return 'own'; }   // work kept here by a version from before the question was asked. Once the question has been answered, old work alone never switches saving back on.
       if (SS && SS.getItem(DEV) === 'shared') return 'shared';
     } catch (e) {}
     return '';
   }
-  var mode = findMode();
-  function back() { return mode === 'own' && LS ? LS : (SS || memBox); }
+  var mode = findMode(), devFns = [];
+  /* The answer in storage wins over the one this page remembers. It is read again before every read and write, so a tab left open
+     cannot go on keeping work on a device that another tab has since set as shared, and cannot switch saving back on. (0.33) */
+  function sync() {
+    var was = mode;
+    try {
+      if (!LS) return;
+      var d = LS.getItem(DEV);
+      if (mode === 'own' && d !== 'own') { mode = 'shared'; if (SS) SS.setItem(DEV, 'shared'); }
+      else if (mode !== 'own' && d === 'own') {
+        var temp = SS || memBox;
+        keysOf(temp).forEach(function (k) { if (LS.getItem(k) === null) LS.setItem(k, temp.getItem(k)); temp.removeItem(k); });   // what the other tab already keeps is left as it is
+        if (SS) SS.removeItem(DEV); mode = 'own';
+      }
+    } catch (e) {}
+    if (mode !== was) setTimeout(function () { devFns.forEach(function (f) { try { f(mode, was); } catch (e) {} }); }, 0);
+  }
+  function back() { sync(); return mode === 'own' && LS ? LS : (SS || memBox); }
+  try { window.addEventListener('storage', function (e) { if (e.key === DEV || e.key === null) sync(); }); } catch (e) {}
   function setDevice(m) {
     try {
       var temp = SS || memBox;
       if (m === 'own') {
         if (!LS) return false;
         keysOf(temp).forEach(function (k) { LS.setItem(k, temp.getItem(k)); temp.removeItem(k); });
-        LS.setItem(DEV, 'own'); if (SS) SS.removeItem(DEV); mode = 'own';
+        LS.setItem(DEV, 'own'); LS.setItem(ASKED, '1'); if (SS) SS.removeItem(DEV); mode = 'own';
       } else {
-        if (LS) { keysOf(LS).forEach(function (k) { temp.setItem(k, LS.getItem(k)); LS.removeItem(k); }); LS.removeItem(DEV); }   // what was kept here moves out, and goes when the tab closes
+        if (LS) { LS.setItem(ASKED, '1'); LS.removeItem(DEV); keysOf(LS).forEach(function (k) { temp.setItem(k, LS.getItem(k)); LS.removeItem(k); }); }   // the answer goes first, so that no other tab writes here while the work moves out. It goes when this tab closes.
         if (SS) SS.setItem(DEV, 'shared'); mode = 'shared';
       }
       return true;
     } catch (e) { return false; }
   }
+  /* ---------- what looks like a hospital or ID number is never kept (0.33) ----------
+     While a box on the page holds such text, nothing typed on that page is written to this device, and whatever was written since the
+     reader went into that box is taken back, so that a number typed one digit at a time leaves no part of itself behind.
+     Copying, Word files and downloads wait as well, and a print shows a notice in place of the page. Display settings are still kept.
+     Boxes that are meant to hold figures (a backup's text, marks, a blueprint) carry data-idok or are named in IDOK. */
+  var IDRE = /\b(\d{6,}|uhid|mrn|ip no|op no|cr no|mrd|aadhaar)\b/i;
+  var FREE = 'textarea, input[type=text], input:not([type])', IDOK = /^(pasteBox|iaData|pcQ|rvIn)$/, FREEKEYS = ['ui', 'meta'];
+  var held = [], edit = null, lastSkip = 0;
+  var IDTEXT = 'This looks like a hospital or ID number. Nothing typed on this page is kept, copied or downloaded until you take it out. A laboratory count can be written with commas.';
+  function isFree(el) { try { return !!(el && el.matches && el.matches(FREE) && !el.readOnly && !IDOK.test(el.id || '') && !el.closest('[data-idok]')); } catch (e) { return false; } }
+  function holding() {
+    held = held.filter(function (el) { return el.isConnected && IDRE.test(el.value || ''); });
+    try { document.documentElement.classList.toggle('idhold', held.length > 0); } catch (e) {}
+    idBar();
+    return held.length > 0;
+  }
+  /* While a box holds a number, nothing on the page is kept. The box may be in a tab that is not showing, so the page's header says so
+     for as long as it lasts, names the tab, and has a button that goes to the box. */
+  function tabOf(el) {
+    var sec = el && el.closest ? el.closest('section[id]') : null, t = sec ? document.querySelector('[data-tab="' + sec.id + '"], [aria-controls="' + sec.id + '"], a[href="#' + sec.id + '"]') : null;
+    return { sec: sec, away: !el.offsetParent, name: t ? (t.textContent || '').replace(/\s+/g, ' ').trim() : '' };
+  }
+  function idShow() {
+    var el = held[0]; if (!el) return; var w = tabOf(el);
+    if (w.away && w.sec) { try { location.hash = '#' + w.sec.id; } catch (e) {} setTimeout(function () { try { el.focus(); } catch (e) {} }, 400); }
+    else { try { el.focus(); } catch (e) {} }
+  }
+  function idBar() {
+    try {
+      var bar = document.getElementById('idBar');
+      if (!held.length) { if (bar) bar.remove(); return; }
+      if (!bar) {
+        bar = document.createElement('div'); bar.id = 'idBar'; bar.className = 'idbar'; bar.setAttribute('role', 'status');
+        bar.innerHTML = '<b>Nothing on this page is being kept.</b> <span></span> <button type="button">Show me the box</button>';
+        bar.querySelector('button').addEventListener('click', idShow);
+        var top = document.querySelector('.top'); if (top) top.appendChild(bar); else document.body.insertBefore(bar, document.body.firstChild);
+      }
+      var w = tabOf(held[0]), s = 'A box ' + (w.away ? (w.name ? 'under ' + w.name : 'in another part of this page') : 'on this page') + ' holds what looks like a hospital or ID number. Take it out, and saving starts again.';
+      var sp = bar.querySelector('span'); if (sp.textContent !== s) sp.textContent = s;
+    } catch (e) {}
+  }
+  function skipped() {
+    var n = Date.now();
+    if (n - lastSkip > 8000 && held[0] && document.activeElement !== held[0]) { lastSkip = n; setTimeout(function () { toast('Not kept: a box on this page holds what looks like a hospital or ID number. Take it out first.'); }, 0); }
+  }
+  function takeBack() {
+    if (!edit) return; var s = back();
+    Object.keys(edit.prior).forEach(function (k) { try { if (edit.prior[k] === null) s.removeItem(PREFIX + k); else s.setItem(PREFIX + k, edit.prior[k]); } catch (e) {} });
+  }
+  function idNote(el, on) {
+    try {
+      if (on && !el._idn) {
+        var n = document.createElement('p'); n.className = 'idnote'; n.setAttribute('role', 'alert'); n.id = 'idn' + Math.random().toString(36).slice(2, 8); n.textContent = IDTEXT;
+        el.insertAdjacentElement('afterend', n); el._idn = n; el.setAttribute('aria-invalid', 'true');
+        el.setAttribute('aria-describedby', ((el.getAttribute('aria-describedby') || '') + ' ' + n.id).trim());
+      } else if (!on && el._idn) {
+        el.setAttribute('aria-describedby', (el.getAttribute('aria-describedby') || '').replace(el._idn.id, '').trim()); if (!el.getAttribute('aria-describedby')) el.removeAttribute('aria-describedby');
+        el.removeAttribute('aria-invalid'); el._idn.remove(); el._idn = null;
+      }
+    } catch (e) {}
+  }
+  /* a refusal that the reader can act on: when the box is in another tab of the page, the message says which, and opens it */
+  function idStop(what) {
+    if (!holding()) return false;
+    var w = tabOf(held[0]);
+    toast(w.away ? 'Nothing is ' + what + ' yet. A box ' + (w.name ? 'under ' + w.name : 'in another part of this page') + ' holds what looks like a hospital or ID number. Take it out first.' : 'Take out the hospital or ID number first. Nothing is ' + what + ' while it is on the page.');
+    idShow();
+    return true;
+  }
+  try {
+    document.addEventListener('focusin', function (e) { var el = e.target; if (isFree(el) && (!edit || edit.el !== el)) edit = { el: el, prior: {} }; }, true);
+    window.addEventListener('hashchange', function () { if (held.length) setTimeout(holding, 350); });
+    document.addEventListener('input', function (e) {   // on the way down, before the tool's own listener saves anything
+      var el = e.target; if (!isFree(el)) return;
+      if (!edit || edit.el !== el) edit = { el: el, prior: {} };
+      var bad = IDRE.test(el.value || ''), i = held.indexOf(el);
+      if (bad && i < 0) { held.push(el); takeBack(); idNote(el, true); holding(); return; }
+      if (!bad && i >= 0) { held.splice(i, 1); idNote(el, false); holding(); }
+      /* A long piece of writing is not all lost to one number at its end: whenever the text before the cursor does not end in a digit,
+         what has been kept so far is taken as safe, and a later number takes back only what was written after that point. */
+      if (!bad) { var c = el.selectionStart, before = (el.value || '').slice(0, typeof c === 'number' ? c : (el.value || '').length); if (!/\d$/.test(before)) edit.prior = {}; }
+    }, true);
+  } catch (e) {}
+  /* which saved parts hold text that looks like an identifier: asked before a backup file is made */
+  function idScan() {
+    var out = [], all = store.all();
+    Object.keys(all).forEach(function (k) {
+      if (FREEKEYS.indexOf(k) >= 0) return; var hit = false;
+      (function walk(v) { if (hit) return; if (typeof v === 'string') { if (v.length < 4000 && IDRE.test(v) && !/^\d{8}$/.test(v) && !/^https?:/.test(v)) hit = true; } else if (v && typeof v === 'object') Object.keys(v).forEach(function (x) { walk(v[x]); }); })(all[k]);
+      if (hit) out.push(k);
+    });
+    return out;
+  }
   var store = {
     get: function (k, d) { try { var v = back().getItem(PREFIX + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set: function (k, v) { try { back().setItem(PREFIX + k, JSON.stringify(v)); return true; } catch (e) { return false; } },
-    del: function (k) { try { back().removeItem(PREFIX + k); } catch (e) {} },
+    set: function (k, v) {
+      try {
+        var s = back(), key = PREFIX + k;
+        if (FREEKEYS.indexOf(k) < 0) {
+          if (holding()) { skipped(); return true; }   // not a failure of the browser: the page says why, beside the box
+          if (edit && !(k in edit.prior)) edit.prior[k] = s.getItem(key);
+        }
+        s.setItem(key, JSON.stringify(v)); return true;
+      } catch (e) { return false; }
+    },
+    del: function (k) { try { var s = back(); if (edit && !(k in edit.prior)) edit.prior[k] = s.getItem(PREFIX + k); s.removeItem(PREFIX + k); } catch (e) {} },
     all: function () { var o = {}, s = back(); try { keysOf(s).forEach(function (k) { o[k.slice(PREFIX.length)] = JSON.parse(s.getItem(k)); }); } catch (e) {} return o; },
     clear: function () { var s = back(); try { keysOf(s).forEach(function (k) { s.removeItem(k); }); } catch (e) {} },
     ok: function () { return !!(LS || SS); }
@@ -128,6 +248,7 @@ window.DWW = (function () {
     toastEl.textContent = msg; toastEl.classList.add('show');
     clearTimeout(toastEl._t); toastEl._t = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
   }
+  devFns.push(function (m) { toast(m === 'own' ? 'This device was set as your own in another tab. Your work is kept here now.' : 'This device was set as shared in another tab. What you type here now lasts only until this tab closes.'); });
   function modal(title, bodyHtml, actions) {
     if (!modalEl) {
       modalEl = document.createElement('div'); modalEl.className = 'modal'; modalEl.setAttribute('role', 'dialog'); modalEl.setAttribute('aria-modal', 'true'); modalEl.setAttribute('aria-labelledby', 'mTitle');
@@ -161,6 +282,7 @@ window.DWW = (function () {
     var ta = document.getElementById('mText'); ta.value = text; ta.focus(); ta.select();
   }
   function copy(text) {
+    if (idStop('copied')) return Promise.resolve();
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         return navigator.clipboard.writeText(text).then(function () { toast('Copied'); }, function () { showText('Copy this text', text, 'Select all and copy.'); });
@@ -174,6 +296,7 @@ window.DWW = (function () {
   if (inClaude) { try { window.claude.use('downloads').then(function (d) { dl = d; }, function () {}); } catch (e) {} }
   var CLAUDE_OK = /\.(txt|json|md|docx|csv|html|pdf|xlsx|zip)$/i;
   function saveFile(name, data, mime) {
+    if (idStop('downloaded')) return Promise.resolve(false);
     if (inClaude) {
       if (dl && CLAUDE_OK.test(name)) {
         return dl.save({ filename: name, data: data }).then(function () { toast('Saved'); return true; }, function (err) {
@@ -196,6 +319,7 @@ window.DWW = (function () {
     }
   }
   function printPage() {
+    if (idStop('printed')) return;
     if (inClaude) { modal('Printing', '<p>Printing is blocked inside the Claude viewer. Open the website version of the toolkit and print from there, or use Copy or Download.</p>'); return; }
     try { window.print(); } catch (e) { toast('Printing is not available here'); }
   }
@@ -296,7 +420,24 @@ window.DWW = (function () {
   function backupText() { return JSON.stringify({ app: APP, version: 1, saved: new Date().toString(), data: store.all() }, null, 1); }
   function restoreText(t) {
     var o = JSON.parse(t); if (!o || !o.data || typeof o.data !== 'object' || (o.app && o.app !== APP)) throw new Error('Not a backup from the faculty version');
-    Object.keys(o.data).forEach(function (k) { store.set(k, o.data[k]); }); return Object.keys(o.data).length;
+    /* Write every part, read each one back, and if any part was not kept put all of them back as they were. (0.33)
+       The error says whether what was here before is intact, so that the page never reports a restore that did not happen. */
+    var keys = Object.keys(o.data), s = back(), prior = {}, tried = [];
+    keys.forEach(function (k) { try { prior[k] = s.getItem(PREFIX + k); } catch (e) { prior[k] = null; } });
+    try {
+      keys.forEach(function (k) {
+        var t2 = JSON.stringify(o.data[k]); tried.push(k); s.setItem(PREFIX + k, t2);
+        if (s.getItem(PREFIX + k) !== t2) throw new Error('not kept');
+      });
+    } catch (e) {
+      var intact = true;
+      tried.forEach(function (k) {
+        try { if (prior[k] === null) s.removeItem(PREFIX + k); else s.setItem(PREFIX + k, prior[k]); } catch (x) {}
+        try { if (s.getItem(PREFIX + k) !== prior[k]) intact = false; } catch (x) { intact = false; }
+      });
+      var err = new Error('Restore stopped'); err.stopped = true; err.intact = intact; throw err;
+    }
+    return keys.length;
   }
   function readFile(input) {
     return new Promise(function (res, rej) { var f = input.files && input.files[0]; if (!f) return rej(new Error('No file')); var r = new FileReader(); r.onload = function () { res(String(r.result)); }; r.onerror = rej; r.readAsText(f); });
@@ -409,6 +550,8 @@ window.DWW = (function () {
     profileDefaults: profileDefaults, exampleProfile: exampleProfile, getProfile: getProfile, monthOf: monthOf, monthStart: monthStart, monthEnd: monthEnd, postingAt: postingAt,
     toast: toast, modal: modal, closeModal: closeModal, confirmBox: confirmBox, showText: showText, copy: copy, saveFile: saveFile, printPage: printPage, inClaude: inClaude,
     ics: ics, gcal: gcal, docx: docx, toCSV: toCSV, parseCSV: parseCSV, backupText: backupText, restoreText: restoreText, hashArg: hashArg, readFile: readFile, tabs: tabs,
-    device: function () { return mode; }, setDevice: setDevice, canKeep: function () { return !!LS; }
+    device: function () { sync(); return mode; }, setDevice: setDevice, canKeep: function () { return !!LS; },
+    onDevice: function (f) { devFns.push(f); }, idCheck: function (t) { return IDRE.test(String(t || '')); }, holding: holding, idScan: idScan, idStop: idStop,
+    mix: function (A) { var a = A.slice(), i, j, t; for (i = a.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; }   /* a new order each time: answer options are never shown in the order they were written */
   };
 })();

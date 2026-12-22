@@ -110,16 +110,19 @@
         kc.innerHTML = '<div class="fform"><span class="lbl" id="kcDL">Areas</span><div class="chips" role="group" aria-labelledby="kcDL" id="kcDom">' + DOM.map((d) => '<button type="button" data-d="' + esc(d[0]) + '" aria-pressed="true">' + esc(d[1]) + '</button>').join('') + '</div>' +
           '<div class="fgrid" style="margin-top:10px"><div class="field"><label for="kcN">How many</label><select id="kcN"><option value="5">5 questions</option><option value="10" selected>10 questions</option><option value="999">All in these areas</option></select></div>' +
           '<div class="field"><label for="kcMode">Which first</label><select id="kcMode"><option value="due">Due for review, then new</option><option value="mis">Wrong but sure, first</option><option value="new">New questions only</option></select></div></div>' +
-          '<div class="row"><button type="button" class="primary" id="kcGo">Start</button></div></div><div id="kcQ" style="margin-top:14px" aria-live="polite"></div>';
+          '<div class="row"><button type="button" class="primary" id="kcGo">Start</button></div><p class="small muted" style="margin:8px 0 0">A round draws from each chosen area in turn, and the answers come in a new order each time.</p></div><div id="kcQ" style="margin-top:14px" aria-live="polite"></div>';
         $('kcDom').addEventListener('click', (e) => { const b = e.target.closest('[data-d]'); if (b) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); });
         let round = [], at = 0, tally = { 'true.sure': 0, 'true.fair': 0, 'true.guess': 0, 'false.sure': 0, 'false.fair': 0, 'false.guess': 0 };
+        /* 0.33: a round draws from each chosen area in turn, so ten questions are a mixed sample and not the first ten in the file */
+        const spread = (L) => { const by = {}, order = []; L.forEach((q) => { if (!by[q.d]) { by[q.d] = []; order.push(q.d); } by[q.d].push(q); }); const out = []; for (let i = 0; out.length < L.length; i++) order.forEach((d) => { if (by[d][i]) out.push(by[d][i]); }); return out; };
         const pick = () => {
           const doms = Array.from($('kcDom').querySelectorAll('[aria-pressed=true]')).map((b) => b.dataset.d), st = S(), t = D.today(), mode = $('kcMode').value;
           let pool = ITEMS.filter((q) => doms.indexOf(q.d) >= 0);
           const due = (q) => st[q.id] && D.parseD(st[q.id].due) <= t;
           if (mode === 'new') pool = pool.filter((q) => !st[q.id]);
           else if (mode === 'mis') pool.sort((p, q) => ((st[q.id] && !st[q.id].c && st[q.id].f === 'sure') ? 1 : 0) - ((st[p.id] && !st[p.id].c && st[p.id].f === 'sure') ? 1 : 0));
-          else pool = pool.filter(due).concat(pool.filter((q) => !st[q.id])).concat(pool.filter((q) => st[q.id] && !due(q)));
+          else pool = spread(pool.filter(due)).concat(spread(pool.filter((q) => !st[q.id]))).concat(pool.filter((q) => st[q.id] && !due(q)));
+          if (mode === 'new') pool = spread(pool);
           return pool.slice(0, +$('kcN').value);
         };
         const draft = reviewed('learning.check') ? '' : '<p class="small" style="color:var(--warn);font-weight:600;margin:6px 0 0">Draft explanation: not yet checked by a teacher.</p>';
@@ -133,7 +136,7 @@
             paintMap(); return;
           }
           $('kcQ').innerHTML = '<article class="scen kq"><p class="small muted" style="margin-top:0">Question ' + (at + 1) + ' of ' + round.length + ' · ' + esc((DOM.find((d) => d[0] === q.d) || [0, ''])[1]) + '</p><p style="font-size:17px"><b>' + esc(q.q) + '</b></p>' +
-            '<div class="opts" role="group" aria-label="Options">' + q.o.map((o, i) => '<button type="button" data-k="' + i + '" aria-pressed="false">' + esc(o) + '</button>').join('') + '</div>' +
+            '<div class="opts" role="group" aria-label="Options">' + D.mix(q.o.map((o, i) => [o, i])).map(([o, i]) => '<button type="button" data-k="' + i + '" aria-pressed="false">' + esc(o) + '</button>').join('') + '</div>' +
             '<span class="lbl" id="kcCL">How sure are you?</span><div class="conf chips" role="group" aria-labelledby="kcCL">' + CONF.map((c) => '<button type="button" data-c="' + c[0] + '" aria-pressed="false">' + c[1] + '</button>').join('') + '</div>' +
             '<div class="row"><button type="button" class="primary small" id="kcChk">Check</button></div><div id="kcFb"></div></article>';
         };

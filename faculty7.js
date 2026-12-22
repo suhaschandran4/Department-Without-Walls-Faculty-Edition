@@ -29,7 +29,7 @@
 
     /* a set: two to five exercises behind one link, shown in order on the PG Edition's front door */
     var SET = [], setEl = document.createElement('div'); setEl.id = 'sendSet'; setEl.setAttribute('aria-live', 'polite'); $('sendBox').appendChild(setEl);
-    var hasId = function () { return /\b(\d{6,}|uhid|ip no|op no|mrd|aadhaar)\b/i.test($('sendNote').value); };
+    var hasId = function () { return /\b(\d{6,}|uhid|mrn|ip no|op no|cr no|mrd|aadhaar)\b/i.test($('sendNote').value); };
     var setUrl = function () { return PGB + 'start.html?set=' + SET.map(function (p) { return window.DWW_EXID(p); }).join(','); };
     var setMsg = function () {
       var note = $('sendNote').value.trim().replace(/\s+/g, ' '), mins = SET.reduce(function (n, p) { return n + (FLAT[p][3] || 0); }, 0);
@@ -59,7 +59,7 @@
         SET.push(a[0]); drawSet(); return;
       }
       if (b.id === 'sendMsg') {
-        if (/\b(\d{6,}|uhid|ip no|op no|mrd|aadhaar)\b/i.test($('sendNote').value)) { D.toast('Your line looks as if it holds an ID number. Remove it first.'); return; }
+        if (/\b(\d{6,}|uhid|mrn|ip no|op no|cr no|mrd|aadhaar)\b/i.test($('sendNote').value)) { D.toast('Your line looks as if it holds an ID number. Remove it first.'); return; }
         D.copy(message(a));
       }
       if (b.id === 'sendShare' && navigator.share) navigator.share({ text: message(a) }).catch(function () {});

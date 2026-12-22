@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.24">
+<link rel="stylesheet" href="styles.css?v=0.25">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -40,6 +40,9 @@ ul.plain li:first-child{border-top:0}
 .lead2{font-size:17px;color:var(--muted);max-width:70ch}
 @media(max-width:700px){.dq{grid-template-columns:minmax(0,1fr)}}
 </style>
+<script>/* A script that did not arrive (0.33): say which, and switch off the buttons that would do nothing. Written here so that it works even when the shared scripts are the ones missing. */
+(function(){var M=[];addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='SCRIPT'||!t.src||t.parentNode!==document.body)return;M.push(t.src.split('/').pop().split('?')[0]);},true);
+addEventListener('load',function(){if(!M.length)return;var m=document.querySelector('main')||document.body,p=document.createElement('p');p.id='missNote';p.setAttribute('role','alert');p.style.cssText='margin:12px;padding:12px 14px;border:2px solid #b3261e;border-radius:8px;background:#fff;color:#111;font:600 16px/1.45 system-ui,sans-serif';p.textContent='Part of this page did not load ('+M.join(', ')+'), so its buttons are switched off: they would do nothing, or give a wrong result. Connect to the internet and open the page again.';m.insertBefore(p,m.firstChild);[].forEach.call(m.querySelectorAll('button,input[type=button],input[type=submit],select'),function(b){b.disabled=true;b.title='Switched off: part of this page did not load';});});})();</script>
 <!-- Fetch a page of this toolkit as a finger or pointer comes to rest on its link, so it opens at once. Prefetch only: the page does not run until it is opened. A browser that does not know the rule ignores it. -->
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":{"pathname":"*.html"}},{"not":{"selector_matches":"[target=_blank], [data-film], [download], [data-noprefetch]"}}]},"eagerness":"moderate"}]}</script>
 <script>/* The fade between pages: when a second tap interrupts it, the browser rejects a promise that nothing is waiting for. This marks it as handled, so that no error is logged. */try{['pageswap','pagereveal'].forEach(function(n){addEventListener(n,function(e){var t=e.viewTransition;if(t)['ready','finished','updateCallbackDone'].forEach(function(k){try{if(t[k])t[k].catch(function(){})}catch(x){}})})})}catch(e){}</script>
@@ -112,7 +115,7 @@ ul.plain li:first-child{border-top:0}
 <div data-stamp="therapy.skills" data-what="Teaching therapeutic micro-skills"></div>
 </section>
 
-<section id="transcript" hidden data-h="9673033c18">
+<section id="transcript" hidden data-h="8856c7cf1b">
 <h2>Reading a session together</h2>
 <p class="fict">Fictional. Written for teaching; not a real patient or resident.</p>
 <p class="lead2">An extract from a fictional third session of supportive therapy with a woman in her thirties whose father died six months ago. Read it, then the questions.</p>
@@ -126,6 +129,14 @@ ul.plain li:first-child{border-top:0}
 <p><b>Patient:</b> I think he never got on with Appa. I was the one who looked after him.</p>
 <p><b>Resident:</b> That must have been hard. Let us talk about the sleep plan.</p></div>
 <div class="grid2" style="align-items:start;margin-top:14px"><div class="panel"><h3 style="margin-top:0">Questions for supervision</h3><ol class="steps"><li>Where did the patient offer something important, and what happened next?</li><li>What might "I should be over it by now" mean to her?</li><li>What did the resident feel when she mentioned her brother?</li><li>What would staying with the feeling have looked like?</li><li>How does the sleep advice fit the formulation, and its timing?</li></ol></div><div class="panel"><h3 style="margin-top:0">What supervisors often notice</h3><ul><li>Two openings were passed by: "I should be over it" and "I was the one who looked after him".</li><li>The move to sleep advice came as the conversation turned painful. Ask whether that was the patient's need or the resident's.</li><li>The resident's question "What do you think?" was good. Notice it, and say so.</li><li>None of this is wrong in itself. The point is to notice choices.</li></ul></div></div>
+<!-- x33:replay --><h3 style="margin-top:26px" id="replay">Replay without the supervisor's voice</h3>
+<p class="muted" style="max-width:76ch">When a supervisor sits in, some of what the resident appears to do was given to them a moment before. This fictional interview can be read with the supervisor's lines hidden. Decide, for each thing the resident says, whether it was their own or followed a prompt. Then show the supervisor's lines and compare. Do it with another teacher: you will not always agree.</p>
+<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher. Proposed in an outside review of this toolkit in December 2026.</p>
+<div class="row noprint"><button type="button" id="rpToggle">Show the supervisor's lines</button><button type="button" class="primary" id="rpCheck">Compare with the written view</button></div>
+<div class="panel script" id="rpBox" style="margin-top:10px"></div>
+<div id="rpOut" aria-live="polite"></div>
+<p class="small muted" style="max-width:76ch">For a discussion between teachers, on an invented transcript. It marks nobody, and nothing you choose is kept. Help that a resident needs is never withheld in a real consultation to see what happens without it. If this exercise only teaches residents to stop asking, it has failed: asking for help at the right moment is one of the things to credit.</p>
+<!-- /x33:replay -->
 <div data-stamp="therapy.transcript" data-what="Reading a session together"></div>
 </section>
 
@@ -172,20 +183,20 @@ ul.plain li:first-child{border-top:0}
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.24. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.25. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.24"></script>
-<script src="core.js?v=0.24"></script>
-<script src="shell.js?v=0.24"></script>
-<script src="fdata1.js?v=0.24"></script>
-<script src="fdata6.js?v=0.24"></script>
-<script src="faculty.js?v=0.24"></script>
-<script src="faculty2.js?v=0.24"></script>
-<script src="faculty3.js?v=0.24"></script>
-<script src="faculty4.js?v=0.24"></script>
-<script src="faculty5.js?v=0.24"></script>
+<script src="config.js?v=0.25"></script>
+<script src="core.js?v=0.25"></script>
+<script src="shell.js?v=0.25"></script>
+<script src="fdata1.js?v=0.25"></script>
+<script src="fdata6.js?v=0.25"></script>
+<script src="faculty.js?v=0.25"></script>
+<script src="faculty2.js?v=0.25"></script>
+<script src="faculty3.js?v=0.25"></script>
+<script src="faculty4.js?v=0.25"></script>
+<script src="faculty5.js?v=0.25"></script>
 </body>
 </html>

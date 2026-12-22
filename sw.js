@@ -1,6 +1,6 @@
 /* Offline use for the Faculty Edition: fresh from the network when online, from the saved copy when not.
    Its saved copy is named dwwf-v...; it never touches the PG version's copy (dww-v...) or any other site's. */
-var V = '0.24';   /* keep in step with version in config.js and the ?v= on every page */
+var V = '0.25';   /* keep in step with version in config.js and the ?v= on every page */
 var CACHE = 'dwwf-v' + V;
 var PAGES = ['./', 'index.html', 'tools.html', 'teaching.html', 'supervision.html', 'therapy.html', 'assessment.html', 'exams.html', 'mentoring.html', 'development.html', 'research.html', 'fellows.html', 'department.html', 'safe.html', 'commons.html', 'exchange.html', 'academy.html', 'learning.html', 'lab.html', 'edresearch.html', 'about.html', 'review.html'];
 var CODE = ['sechash.js', 'styles.css', 'config.js', 'core.js', 'shell.js', 'curriculum.js', 'clinical.js', 'learn.js', 'faculty.js', 'faculty2.js', 'faculty3.js', 'faculty4.js', 'faculty5.js', 'faculty6.js', 'faculty7.js', 'fhome.js', 'exercises.js', 'ipsawards.js', 'qr.js', 'abscount.js', 'health.js', 'fdata1.js', 'fdata2.js', 'fdata3.js', 'fdata4.js', 'fdata5.js', 'fdata6.js', 'review.js', 'reviewmap.js', 'fulltext.js', 'library.js'];
@@ -29,7 +29,7 @@ self.addEventListener('fetch', function (e) {
     return res;
   }).catch(function () {
     return caches.open(CACHE).then(function (c) {
-      return c.match(r).then(function (m) { return m || c.match(r, { ignoreSearch: true }); }).then(function (m) { return m || c.match('index.html'); });
+      return c.match(r).then(function (m) { return m || c.match(r, { ignoreSearch: true }); }).then(function (m) { return m || (r.mode === 'navigate' ? c.match('index.html') : new Response('', { status: 504, statusText: 'Not kept for offline use' })); });   /* 0.33: the home page stands in for a page that was not kept, never for a script, a style sheet or data */
     });
   }));
 });

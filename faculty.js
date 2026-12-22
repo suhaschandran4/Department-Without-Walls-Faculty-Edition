@@ -221,6 +221,12 @@
           ['45 to 55', 'Viva round. One question each, answered aloud in under a minute. Use the questions below.'],
           ['55 to 60', 'Feedback to the presenter: two strengths and one change. Then each resident writes one line: what will I do differently on the ward?']
         ] });
+        (function () {   /* 0.33: a ten-minute insert that draws on a seminar which a course of 24 months does not reach */
+          var I = (X.inserts || {})[id]; if (!I || (D.CFG && D.CFG.withhold)) return; var z = kitOf(I[0]); if (!z) return;
+          B.push({ h: 2, t: 'A ten-minute insert' });
+          B.push({ p: 'Draws on a later seminar, "' + z.t + '", which a course of 24 months does not reach. Give it eight to ten minutes of the recap.' });
+          B.push({ p: I[1] }); B.push({ p: 'Listen for: ' + I[2] }); B.push({ p: X.insertNote });
+        })();
         B.push({ h: 2, t: 'Check that it worked' });
         B.push({ p: 'Pick three residents at random. Each does one of these in a minute, without notes:' }); x.o.forEach((o) => B.push({ li: o }));
         B.push({ h: 2, t: 'Set for next week' });

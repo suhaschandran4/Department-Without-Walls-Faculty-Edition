@@ -16,7 +16,7 @@
         num('nights', 'Night duties', 31) + num('wk', 'Weekend or holiday duties', 15) + num('off', 'Weekly days off given', 6) + num('hrs', 'Busiest week, in hours (optional)', 168) +
         '<button type="button" class="small" data-dutydel="1" aria-label="Remove resident ' + n + '">Remove</button></div>';
     };
-    var add = function (v) { box.insertAdjacentHTML('beforeend', rowHTML(v)); };
+    var add = function (v) { box.insertAdjacentHTML('beforeend', rowHTML(v)); }, exOn = false, exEdited = false;
     /* 0.23: every row is read as typed. A blank stays a blank, a number that cannot be right stops the check, and a row that is left out is named. */
     var LAB = { nights: 'night duties', wk: 'weekend or holiday duties', off: 'weekly days off', hrs: 'hours in the busiest week' };
     var readAll = function () {
@@ -28,12 +28,13 @@
     $('dutyAdd').addEventListener('click', function () { add(); });
     box.addEventListener('click', function (e) { var b = e.target.closest('[data-dutydel]'); if (b && box.children.length > 1) box.removeChild(b.closest('.dutyrow')); });
     $('dutyEx').addEventListener('click', function () {
-      box.innerHTML = '';
+      box.innerHTML = ''; exEdited = false;
       [['AK', 'First year', 9, 3, 2, 82], ['RS', 'First year', 5, 2, 4, 66], ['MJ', 'Second year', 5, 2, 4, 64], ['PT', 'Second year', 4, 1, 4, null], ['VN', 'Third year', 2, 1, 4, 52], ['SD', 'Third year', 2, 0, 4, null]].forEach(function (x) { add({ who: x[0], yr: x[1], nights: x[2], wk: x[3], off: x[4], hrs: x[5] === null ? undefined : x[5] }); });
       check(true);
     });
     var check = function (keep) {
-      var out = $('dutyOut'), wRaw = $('dutyWeeks').value.trim(), weeks = +wRaw, A = readAll(), errs = [], left = [];
+      if (keep) exOn = true; else keep = exOn;   /* 0.33: the mark stays with the invented numbers until the table is cleared, whichever button is pressed */
+      var out = $('dutyOut'), wRaw = $('dutyWeeks').value.trim(), weeks = +wRaw, A = readAll(), errs = [], left = [], seenWho = {};
       var days = weeks * 7, LIM = { nights: days, wk: days, off: days, hrs: 168 };
       if (!(wRaw !== '' && weeks >= 1 && weeks <= 6 && Math.floor(weeks) === weeks)) errs.push('Weeks covered must be a whole number from 1 to 6.');
       else A.forEach(function (o) {
@@ -44,8 +45,11 @@
           if (!isFinite(v) || v < 0 || Math.floor(v) !== v || v > LIM[k]) errs.push(name + ': ' + LAB[k] + ' is "' + o.raw[k] + '". It must be a whole number from 0 to ' + LIM[k] + (k === 'hrs' ? '.' : ' for ' + weeks + (weeks === 1 ? ' week.' : ' weeks.')));
         });
         if (!o.who) left.push(name + ' has no initials or code.'); else if (o.nights === null) left.push(name + ' has no number of night duties.');
+        /* 0.33: counts that cannot all be true of the same days, and two rows that carry one code */
+        if (o.nights !== null && o.off !== null && isFinite(o.nights) && isFinite(o.off) && o.nights + o.off > days) errs.push(name + ': ' + o.nights + ' night duties and ' + o.off + ' days off cannot both fit in ' + days + ' days. A day off here is a day with no duty at all.');
+        if (o.who) { var code = o.who.toUpperCase(); if (seenWho[code]) errs.push('Rows ' + seenWho[code] + ' and ' + o.row + ' have the same code (' + o.who + '). Each resident needs a code of their own, or one person is counted twice.'); else seenWho[code] = o.row; }
       });
-      var keepEx = keep ? '<p class="fict">Fictional example: six invented residents</p>' : '';
+      var keepEx = keep ? '<p class="fict">Fictional example: ' + (exEdited ? 'invented residents, with numbers changed by hand' : 'six invented residents') + '</p>' : '';
       if (errs.length) { out.innerHTML = keepEx + '<p class="note warn"><b>Correct these first. Nothing has been worked out.</b></p><ul>' + errs.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>'; return; }
       var R = A.filter(function (o) { return o.who && o.nights !== null; });
       var leftHTML = left.length ? '<p class="note warn"><b>Left out of every number below:</b> ' + esc(left.join(' ')) + '</p>' : '';
@@ -68,7 +72,7 @@
       });
       var tot = R.reduce(function (a, r) { return a + r.nights; }, 0), first = R.filter(function (r) { return r.yr === YEARS[0]; }), ft = first.reduce(function (a, r) { return a + r.nights; }, 0);
       if (first.length && first.length < R.length && tot && ft / tot > first.length / R.length * 1.5) flags.push('First-year residents are ' + Math.round(100 * first.length / R.length) + '% of those listed and do ' + Math.round(100 * ft / tot) + '% of the nights.');
-      var text = (keep ? 'FICTIONAL EXAMPLE: six invented residents\n' : '') + 'Duty roster check, ' + weeks + ' weeks, ' + R.length + ' residents\n' + (left.length ? 'Left out: ' + left.join(' ') + '\n' : '') + lines.join('\n') + '\n' + (flags.length ? 'To look at:\n- ' + flags.join('\n- ') : 'Nothing stands out in these numbers.');
+      var text = (keep ? 'FICTIONAL EXAMPLE: ' + (exEdited ? 'invented residents, with numbers changed by hand' : 'six invented residents') + '\n' : '') + 'Duty roster check, ' + weeks + ' weeks, ' + R.length + ' residents\n' + (left.length ? 'Left out: ' + left.join(' ') + '\n' : '') + lines.join('\n') + '\n' + (flags.length ? 'To look at:\n- ' + flags.join('\n- ') : 'Nothing stands out in these numbers.');
       out.innerHTML = keepEx + leftHTML + '<h3 style="margin:14px 0 6px">What the numbers show</h3><ul>' + lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' +
         (flags.length ? '<h3 style="margin:14px 0 6px">To look at</h3><ul>' + flags.map(function (f) { return '<li class="flag">' + esc(f) + '</li>'; }).join('') + '</ul>' : '<p>Nothing stands out in these numbers.</p>') +
         '<p class="small muted">The numbers cannot see leave, examinations, swaps that residents asked for, or how heavy each night was. A flag is a reason to talk, not a finding: ask before you conclude, look at the roster together with the residents, and note what you agreed. This check certifies nothing.</p>' +
@@ -76,7 +80,11 @@
       $('dutyCopy').addEventListener('click', function () { D.copy(text); });
     };
     $('dutyGo').addEventListener('click', function () { check(false); });
-    $('dutyClear').addEventListener('click', function () { box.innerHTML = ''; for (var i = 0; i < 4; i++) add(); $('dutyOut').innerHTML = ''; });
+    $('dutyClear').addEventListener('click', function () { box.innerHTML = ''; for (var i = 0; i < 4; i++) add(); $('dutyOut').innerHTML = ''; exOn = false; exEdited = false; });
+    /* 0.33: a result belongs to the numbers that made it. The first change to any number withdraws it, with its Copy button. */
+    var withdraw = function () { if (exOn) exEdited = true; var o = $('dutyOut'); if (o.querySelector('h3, ul')) o.innerHTML = (exOn ? '<p class="fict">Fictional example: invented residents, with numbers changed by hand</p>' : '') + '<p class="note" role="status">The numbers have changed since the last check, so its result has been taken away. Press Check the roster again.</p>'; };
+    box.addEventListener('input', withdraw); box.addEventListener('change', withdraw); $('dutyWeeks').addEventListener('input', withdraw);
+    box.addEventListener('click', function (e) { if (e.target.closest('[data-dutydel]')) withdraw(); }); $('dutyAdd').addEventListener('click', withdraw);
   }
 
   /* ====================== chairing a session: the clock ====================== */

@@ -695,3 +695,22 @@
     seminars: S, journals: J, cases: C, skills: K, syllabus: SYLLABUS
   };
 })();
+/* ---- INSERTS33 begin: added in PG 0.33 and Faculty 0.25. Nine ten-minute exercises for seminars that a course of 24 months reaches,
+   each drawing on a seminar that it does not reach. host: [the later seminar, what to do in the room, what to listen for].
+   Invented situations only. Not yet checked by a teacher. ---- */
+(function () {
+  var X = window.DWW_DATA; if (!X) return;
+  X.inserts = {
+    s1: ['s79', 'Take one question from today\'s interview, such as how the trouble began. One resident asks it of another directly. Then the same question goes through a third resident, who interprets it into another language the group shares. Ask the room which part of the meaning may have changed on the way, and how they would check that with the person.', 'a way of checking that blames neither the interpreter nor the family.'],
+    s17: ['s77', 'An invented family asks to be told everything their adult relative has said on the ward. One resident names the interests that pull against each other, who must be asked before anything is shared, and what is still not known. Nobody offers an answer until all three have been said.', 'the person\'s own wishes named first, and uncertainty said aloud.'],
+    s21: ['s80', 'Read out two invented descriptions of something done again and again: checking the gas before leaving the house, and pulling at hair while studying. Each resident writes one question that would tell apart the urge the person feels, the relief or reward they expect, and the consequence they fear. Compare the questions, not the diagnoses.', 'questions about what the person experiences before the act, rather than counts of how often.'],
+    s22: ['s83', 'Set two invented first disclosures side by side: a child of nine tells a ward nurse that someone at home hurts her, and a woman of thirty says that her husband hits her. Rehearse only the first thing the resident says in each. Then name who in your hospital must be told. The teacher states the steps that the law requires: this exercise does not state them.', 'being believed and being safe put first, no promise of secrecy that cannot be kept, and no pressing for detail.'],
+    s23: ['s78', 'Take the person discussed in today\'s seminar. Ask three things in turn: what the person calls what happens to them, how their family or community explains it, and what would make help acceptable. Then each resident rewrites one sentence of the formulation so that it carries the answers.', 'the person\'s own words kept in the sentence.'],
+    s24: ['s81', 'Put two invented people side by side: one whose symptoms the team cannot yet explain, and one who has stopped coming to appointments since a bereavement. Write a neutral note of two lines for each. Strike out every word that guesses at a motive.', 'a note of what was seen and said, with no word that passes judgement on why.'],
+    s25: ['s82', 'An invented man on a medical ward has not spoken or moved since morning. Ask three things: what has actually been observed, what is not yet known, and which single finding would make you call a senior at once. No diagnosis is named until all three are answered. The case conference on catatonia takes this further.', 'observations before labels, and a named reason to call a senior.'],
+    s50: ['s84', 'Sketch on the board one proposed pathway from an endocrine or immune change to a mental symptom. Then name one confounder, and one claim that the evidence does not justify for a particular person.', 'the gap between what was found in a group and what can be said of one patient.'],
+    s61: ['s88', 'In a role play, the person gives one irritating reply, such as "You doctors only write, you never listen." Stop there. The resident notices what they felt, saying it aloud only if they wish, and then says their next line again with no blame in it. Nothing is written down.', 'a next line that stays with the person\'s complaint.']
+  };
+  X.insertNote = 'Written for teaching, and not yet checked by a teacher. A ten-minute insert does not complete the later seminar, and the syllabus map does not count it: credit only what was discussed.';
+})();
+/* ---- INSERTS33 end ---- */
