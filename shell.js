@@ -253,17 +253,26 @@
     viva: ['viva', 'oral'], oral: ['viva', 'oral'], thesis: ['thesis', 'dissertation'], dpm: ['dpm', 'diploma', 'two-year'], diploma: ['diploma', 'dpm', 'two-year'], documentation: ['note', 'documentation', 'discharge', 'record'], discharge: ['discharge'], entrustment: ['entrust', 'activities'], entrustable: ['entrust', 'activities'], exposure: ['exposure', 'activities'], competency: ['competenc', 'passport', 'activities'], bias: ['thinking error', 'reasoning', 'bias'], reasoning: ['reasoning'], spin: ['claim', 'spin'], claim: ['claim'], abstract: ['abstract', 'claim'], recover: ['lost', 'recover'], reflection: ['reflect'], free: ['free'], 
     burnout: ['burnout', 'wellbeing', 'heavy week', 'needs support', 'some support'], tired: ['heavy week', 'wellbeing', 'rest'], leave: ['leave'], logbook: ['logbook', 'log '], roster: ['roster', 'rota'], rota: ['roster', 'rota']
   };
+  /* 0.34: more of what is typed on the ward and in a teachers' room. A word already listed above is left as it was. */
+  (function (m) { Object.keys(m).forEach(function (k) { if (!SYN[k]) SYN[k] = m[k]; }); })({
+    dt: ['delirium tremens', 'alcohol withdrawal'], td: ['tardive'], cl: ['liaison'], trs: ['not responding', 'clozapine'], trd: ['not responding'], bpd: ['personality disorder'], odd: ['oppositional', 'conduct'], sr: ['senior resident'],
+    jr1: ['first month', 'first 30 days', 'before your first', 'first 100 days', 'induction'], jr: ['resident'], pgy1: ['first month', 'first 30 days', 'before your first', 'induction'], fresher: ['first 30 days', 'before your first', 'induction'],
+    cex: ['observed', 'mini-cex'], scolded: ['feedback i was', 'feedback', 'criticism', 'humiliat'], shouted: ['feedback i was', 'criticism', 'humiliat'], criticised: ['feedback i was', 'criticism'], corrected: ['feedback i was', 'changed my plan'],
+    stuck: ['troubleshoot', 'stuck', 'ten problems', 'stalls'], slow: ['slow', 'tracker', 'behind', 'catch-up'], behind: ['catch-up', 'behind', 'focused week'], debrief: ['debrief', 'after the clinic'], consolidate: ['after the clinic', 'debrief'],
+    rounds: ['round'], chairing: ['chair'], weak: ['stalls', 'opportunity audit', 'needs support'], finder: ['what do you need']
+  });
   function alts(t) { var s = SYN[t]; return s ? (s.indexOf(t) < 0 && t.length > 4 ? s.concat([t]) : s) : [t]; }
   D.searchAlts = alts;
   /* Small words dropped from a search typed as a sentence, so that "I do not know how to start my thesis" finds the thesis tools. */
   var STOP = {}; "i i'm im a an the to my me do don't dont does not no how what when where why is am are was can can't cant cannot could need want have has had with for of in on at and or it this that these know should would we our be been get got about some any just very really please help".split(' ').forEach(function (w) { STOP[w] = 1; });
-  function runSearch(q) {
+  'tomorrow tonight today now soon got'.split(' ').forEach(function (w) { STOP[w] = 1; });
+  function runSearch(q, near) {
     var words = q.toLowerCase().replace(/[?!.,;:"]/g, ' ').split(/\s+/).filter(Boolean), kept = words.filter(function (w) { return !STOP[w]; });
     var toks = (kept.length ? kept : words).map(alts); if (!toks.length || !INDEX) return [];
-    var out = [];
+    var out = [], need = near && toks.length > 1 ? toks.length - 1 : toks.length;   /* 0.34: asked for the nearest, one word of a sentence may be missing */
     INDEX.forEach(function (e) {
       var title = e[0].toLowerCase(), all = ' ' + title + ' ' + (e[3] || '').toLowerCase();
-      if (!toks.every(function (al) { return al.some(function (t) { return all.indexOf(t) >= 0; }); })) return;
+      if (toks.filter(function (al) { return al.some(function (t) { return all.indexOf(t) >= 0; }); }).length < need) return;
       var sc = toks.reduce(function (a, al) { var best = 0; al.forEach(function (t) { var i = title.indexOf(t.trim()); best = Math.max(best, i === 0 ? 4 : i > 0 ? 2 : 0); }); return a + best; }, 0) + (e[2] === 'Tool' ? 1 : 0);
       out.push([sc, e]);
     });
@@ -271,11 +280,12 @@
     return out.slice(0, 14).map(function (x) { return x[1]; });
   }
   D.runSearch = function (q) { if (!INDEX) buildIndex(window.DWW_DATA); return runSearch(q); };
+  D.runSearchNear = function (q) { if (!INDEX) buildIndex(window.DWW_DATA); return runSearch(q, true).slice(0, 6); };
   /* A misspelt word. When a search finds nothing, each word that matches nothing by itself is swapped for the nearest word the toolkit knows, and the search says which word it used. Written for this toolkit; no outside library.
      The rules are strict on purpose, so that a correctly spelt word is left alone: five letters or more; the same first letter; one slip (two in a word of eleven letters or more); the whole word, not the start of one; and never a word on the list below.
      The list holds real words that sit that close to a search word: words from the toolkit's own text, and words from the commonest English words. The second group was picked out with the help of SCOWL (Spell Checker Oriented Word Lists), sizes 10 and 20. Its notice, which stays with this list:
      Copyright 2000-2016 by Kevin Atkinson. Permission to use, copy, modify, distribute and sell these word lists, the associated scripts, the output created from the scripts, and its documentation for any purpose is hereby granted without fee, provided that the above copyright notice appears in all copies and that both that copyright notice and this permission notice appear in supporting documentation. Kevin Atkinson makes no representations about the suitability of this array for any purpose. It is provided "as is" without express or implied warranty. */
-  var REAL_WORDS = 'abuser accents addition additions adopt adopted aiims along amuse apple arena assets attribution audio aware baked bashed basis beard beside biased binding bitter black bland blink bloody bones booth bores boring brien brush built butter cabled cakes caller calmed carrier carter caste castes casts cater cease ceases celebrating celebration cells chain chaining chance chances chapter charged charges chari charm chars chase chases cheat cheek choir chuck chucked chucking chucks clarification clash clashes clause clauses clean clocks clues coarse coast coding coincidence committed competed compilation compression concert conservation consolation contend contest convictions coping costa county covert crass crises crisps crops curry curse dalys dares daring death decade decades decode decodes designating devise distract doing drags drama drifts drops drums dubey dusty eighth eighty eraser eternal exclamation exits experts exploration exploratory factory fairy farther fatness faulty feeds feels fender filmv fines finger firms fiver flame flapped flood flour folded follows formication forum fraud froom fully funded garbling generic genre giant giles glowing goody gopal grace grady grands grave grind groping guess handy hanging hangover heading heart heating helper herring holes homer ideal ideals imagine impatient inane indeed indent injections integration intend intersection intersections intervening inverted invested isaac jains joined joint joints lager laser latter layer leading leaned leaning learnt least libel liking lining listed litter livest locking locks loner loses loved lover loves loving loyal lunch madrs magic maker master masters mayor meant median mediation meditation merry messed messing metal mined misled modal modes moher monkey morality morning mouth movie mutter mutters neher nodes noone norman noses noting novice paces packed paint palace papen papez parks parsed parsons party paste pasted patent patil peace pearson plainer plane planes plant planting plants plate plates plays plots plugs police porter porters posing powder preventing pride prime prince printer prite prize processor processors professions projection prone prosecution prospective quite rabid racing ranting raped raping rater raving realm reddy relaxed relies remove render rending repent replay resort resorted resorting resorts reworded rewording rises rolls roots routing routs ruining ruler rulers safer sales scare scared scares scaring scope scorers scream seats sects seeing seeks seeming seems semen sensor serves settling sexes shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shell shirt shoot shopping shops shore shout shown sides simple simulation simulations sings sites sitting sixes skull slave slices smart smell snaps sneaks snores spare spelt spend spent spill stack stair stake stakes stale stare stared stares staring stark starring stars startling starving stating stays steam steep stepping stick stock stole stored stores storm streak struck swamp swamps sweep sweet swore tacking tacks taken taker taking tanks tapes tasting teased testes thank thanking theme thick thinks thorough threat threw tiger tiring toddy track trade trail trailing trails transaction tread treaty triad tribal trick tried turned tying unable undid users valves verses voter waist waiting white whole withheld woken woods worded wording world worlds worms worthy wright writer';
+  var REAL_WORDS = 'abuser accents addition additions adopt adopted aiims along amuse apple arena assets attribution audio aware baked bashed basis beard beside biased binding bitter black bland blink bloody blush bones booth bores boring brien brush built butter cabled cakes caller calmed carrier carter caste castes casts cater cease ceases celebrating celebration cells chain chaining chance chances chapter charged charges chari charm charmed chars chase chases chatted cheat cheek choir chuck chucked chucking chucks clarification clash clashes clause clauses clean clocks clues coarse coast coding coincidence committed competed compilation compression concert conservation consolation contend contest convictions coping costa county covert crass crises crisps crops curry curse dalys dares daring death decade decades decode decodes delicious designating devise distract drags drama drifts drops drums dubey dusty eighth eighty eraser eternal exclamation exits experts exploration exploratory factory fairy farther fatness faulty feeds feels fender filmv fines finger firms fiver flame flapped flood flour folded follows formication forum fraud froom fully funded garbling generic genre giant giles glowing goody gopal grace grady grands grave grind groping guess handy hanging hangover heading heart heating helper herring holes homer ideal ideals imagine impatient inane indeed indent injections integration intend intersection intersections intervening inverted invested isaac jains joined joint joints lager laser latter layer leading leaned leaning learnt least libel liking lining listed litter livest locking locks loner loses loved lover loves loving loyal lunch madrs magic maker master masters mayor meant median mediation meditation merry messed messing metal mined misled mockx modal modes moher monkey morality morning mouth movie mutter mutters neher nodes noone norman noses noting novice paces packed paint palace papen papez parks parsed parsons party paste pasted patent patil peace pearson plainer plane planes plant planting plants plate plates plays plots plugs police porter porters posing powder prevented preventing pride prime prince printer prite prize processor processors professions projection prone prosecution prospective quite rabid racing ranting raped raping rater raving realm reddy relaxed relief remove render rending repent replay replied resort resorted resorting resorts reworded rewording rises rolls roots routing routs ruining ruler rulers safer sales scare scared scares scaring scope scream seats sects seeing seeks seeming seems semen sensor serves settling sexes shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shell shirt shoot shopping shops shore shout shown sides simple simulation simulations sings sites sitting sixes skull slave slices smart smell snaps sneaks spare spelt spend spent spill spout stack stair stake stakes stale stare stared stares staring stark starring stars startling starving stating stays steam steep stepping stick stock stole stored storm streak struck swamp swamps sweep sweet swore tacking tacks taken taker taking tanks tapes tasting teased telles testes thank thanking theme thick thinks thorough threat threw tiger tiring track trade trail trailing trails transaction tread treaty triad tribal trick tried turned tying unable undid users valves verses voter waist waiting whale white whole withheld woken woods worded wording world worlds worms worthy wright writer';
   var VOCAB = null, VOCAB_OF = null, HAY = null, REAL = null;
   function vocab() {
     if (VOCAB && VOCAB_OF === INDEX) return VOCAB;
@@ -322,6 +332,10 @@
     return changed ? out.join(' ') : '';
   }
   D.spell = function (q, raw) { if (!INDEX) buildIndex(window.DWW_DATA); return respell(q, raw); };
+  D.runSearchNear = function (q) { if (!INDEX) buildIndex(window.DWW_DATA); return runSearch(q, true).slice(0, 6); };
+  D.runSearchNear = function (q) { if (!INDEX) buildIndex(window.DWW_DATA); return runSearch(q, true).slice(0, 6); };
+  D.runSearchNear = function (q) { if (!INDEX) buildIndex(window.DWW_DATA); return runSearch(q, true).slice(0, 6); };
+  D.runSearchNear = function (q) { if (!INDEX) buildIndex(window.DWW_DATA); return runSearch(q, true).slice(0, 6); };
   D.searchReady = function () { return loadData().then(function (X) { buildIndex(X); return true; }); };   /* 0.31 */
   function openSearch() {
     D.modal('Search the toolkit', '<input id="sq" type="search" placeholder="What are you trying to do?" autocomplete="off" aria-label="Search"><ul class="sres" id="sres" aria-live="polite"><li class="muted">A task, a topic or a tool. For example: appraisal, roster, mentor, catatonia.</li></ul>');
@@ -3624,8 +3638,266 @@
         var told = D.store.get('offlineTold', '');
         if (told === D.CFG.version) return;
         D.store.set('offlineTold', D.CFG.version);
-        if (D.toast) D.toast('The offline copy is not complete: ' + m.length + (m.length === 1 ? ' file' : ' files') + ' could not be kept (' + m.slice(0, 2).join(', ') + (m.length > 2 ? ', and more' : '') + '). The pages still work online.');
+        /* 0.34: fonts and pictures are not needed to read a page. When only they are missing, the message says that the pages are all there. */
+        var names = m.slice(0, 2).join(', ') + (m.length > 2 ? ', and more' : ''), extras = m.every(function (f) { return /^fonts\/|\.(png|jpg|mp4|woff2)$/.test(f); });
+        if (D.toast) D.toast(extras ? 'The offline copy has every page. ' + m.length + (m.length === 1 ? ' font or picture file' : ' font or picture files') + ' could not be kept (' + names + '), so a page opened offline may use this device\'s own typeface. Your work is not affected.'
+          : 'The offline copy is not complete: ' + m.length + (m.length === 1 ? ' file' : ' files') + ' could not be kept (' + names + '). The pages still work online.');
       });
     }, 4000);
   });
 })();
+/* ---- TAIL34 begin: added in PG 0.34 and Faculty 0.26. A finder that starts from the situation, a list of what is in the open section,
+   words for the search, and one line that says whether a teacher has checked what follows. The same text in both editions.
+   Nothing here is sent anywhere, and the finder is a fixed table: no AI and no outside service. ---- */
+(function () {
+  'use strict';
+  var D = window.DWW; if (!D) return;
+  var esc = D.esc, FA = /faculty/i.test((document.querySelector('.top .edition') || {}).textContent || '');
+  var here = location.pathname.split('/').pop() || 'index.html';
+
+  /* ---------- 1. Review status, said where the material starts ---------- */
+  D.rvLine = function (id, what) {
+    try {
+      var c = D.credit(id); if (c && c.r) return '';
+      return '<p class="rvline small" data-rv="' + esc(id) + '"><b>Not yet checked by a teacher.</b> ' + esc(what || 'What follows is a draft. Check anything you will act on with your consultant.') + '</p>';
+    } catch (e) { return ''; }
+  };
+
+  /* ---------- 2. The finder ----------
+     t: [address, name, what you leave with, minutes, kind]; kinds: e an example, p practice, m something to prepare, x an explanation.
+     s: [key, the situation in the user's words, the tools that fit, first to last, 1 if it is a matter for a person rather than a tool]. */
+  var T = FA ? {
+    build: ['teaching.html#build', 'Plan a session in five minutes', 'A timed plan for the topic and format you have', 5, 'm'],
+    time: ['teaching.html#time', 'How much time do you have?', 'A ready activity for the minutes you have', 2, 'e'],
+    kits: ['teaching.html#teach', 'Session kits', 'Objectives, questions and a case for the topic', 10, 'm'],
+    opd: ['teaching.html#opd', 'Teaching in a crowded OPD', 'A plan for before, during and after the clinic', 5, 'x'],
+    after: ['teaching.html#afterclinic', 'After the clinic: a three-minute debrief', 'One question the resident will ask differently, and one teaching point of your own', 3, 'p'],
+    filter: ['teaching.html#filter', 'What did my instruction filter out?', 'A better way to ask for a case summary', 2, 'p'],
+    observe: ['assessment.html#observe', 'Observe', 'A record of what you saw, with one thing to change', 10, 'm'],
+    fb: ['assessment.html#feedback', 'Feedback', 'A sentence of feedback checked for what it names and asks', 5, 'p'],
+    ending: ['assessment.html#ending', 'Before you knew the ending', 'A test of whether the outcome is doing your marking', 8, 'p'],
+    audit: ['development.html#oppaudit', 'The teaching opportunity audit', 'What to arrange before any plan about the resident', 3, 'm'],
+    stalls: ['development.html#stalls', 'When progress stalls', 'A way to explore the difficulty together', 15, 'x'],
+    plan: ['development.html#plan', 'Educational plans', 'A written plan with dates and support', 20, 'm'],
+    distress: ['safe.html#distress', 'A resident in distress', 'The first conversation, and who else to involve', 5, 'x'],
+    calls: ['supervision.html#calls', 'Night calls', 'What to ask on the call, and when to come in', 3, 'x'],
+    first: ['research.html#first', 'Your first thesis student', 'The first three meetings, planned', 15, 'x'],
+    trouble: ['research.html#trouble', 'Ten thesis problems', 'A next step for the problem in front of you', 5, 'x'],
+    meeting: ['research.html#meeting', 'Thesis meetings', 'A meeting note with decisions and dates', 10, 'm'],
+    blueprint: ['exams.html#blueprint', 'Blueprint', 'A paper whose marks follow the syllabus', 20, 'm'],
+    questions: ['exams.html#questions', 'Better questions', 'A question rewritten to test reasoning', 10, 'p'],
+    mock: ['exams.html#mock', 'Mock examinations', 'A mock that runs to time', 20, 'm'],
+    endpost: ['supervision.html#endposting', 'The end-of-posting conversation', 'Six answers of your own before you meet the resident', 10, 'm'],
+    handover: ['supervision.html#handover', 'Handover between postings', 'What the next supervisor needs to arrange', 10, 'm'],
+    review: ['assessment.html#review', 'Quarterly review', 'A summary that says how much was observed', 20, 'm'],
+    predict: ['lab.html#predict', 'Predict the misunderstanding', 'A revised explanation for next time', 4, 'p'],
+    watch: ['teaching.html#watch', 'Watch yourself teach', 'Three things you did not know you do', 20, 'p'],
+    lab: ['lab.html', 'Practice Lab', 'A rehearsal with a virtual resident', 10, 'p'],
+    senior: ['academy.html#senior', 'Senior residents', 'A first week of teaching, planned', 10, 'x'],
+    first100: ['academy.html#first100', 'First 100 days', 'What to do in the first months as a teacher', 10, 'x'],
+    ward: ['teaching.html#ward', 'Teaching on the ward and in the OPD', 'One question that fits the resident\'s year', 5, 'e'],
+    home: ['index.html', 'The front page', 'Every task, by kind of work', 2, 'x'],
+    tools: ['tools.html', 'Forms and tools', 'Every form in one list', 2, 'x'],
+    programme: ['department.html#programme', 'The year\'s programme', 'A teaching calendar for the year', 30, 'm'],
+    resources: ['department.html#resources', 'Few resources', 'A programme that one or two teachers can run', 10, 'x']
+  } : {
+    seen: ['seen.html#today', 'Seen today', 'Five minutes of questions on the topic, and a line for your log', 5, 'p'],
+    after: ['seen.html#afterclinic', 'After the clinic', 'One question you will ask differently next time', 1, 'p'],
+    batch: ['seen.html#firstbatch', 'The first batch', 'A one-line update rewritten after one more question', 2, 'e'],
+    form: ['cases.html#formulation', 'Formulation', 'A formulation to discuss with your supervisor', 20, 'm'],
+    phen: ['cases.html#phenomenology', 'Phenomenology lab', 'Which of two look-alike phenomena it was', 10, 'x'],
+    notes: ['practice.html#notes', 'Clinical notes', 'A note the next reader can act on', 10, 'm'],
+    present: ['cases.html#present', 'Prepare a presentation', 'A presentation in the order an examiner expects', 20, 'm'],
+    oneline: ['practice.html#oneline', 'The one-line summary', 'One or two sentences to open with', 10, 'p'],
+    abc: ['cases.html#abc', 'The ABC check', 'Three answers to say before you present', 1, 'p'],
+    timer: ['cases.html#timer', 'Long-case timer', 'A long case done against the clock', 45, 'p'],
+    two: ['seen.html#debrief', 'Two-question debrief', 'Your question matched to a kit and kept on your list', 2, 'm'],
+    kind: ['seen.html#leftover', 'What kind of question is it?', 'Where to take a question that was left over', 2, 'x'],
+    viva: ['cases.html#viva', 'Viva practice', 'Five questions answered aloud', 10, 'p'],
+    fb: ['seen.html#feedback', 'Feedback I was given', 'One thing to do, and a date to look again', 2, 'm'],
+    changed: ['seen.html#changedplan', 'The consultant changed my plan', 'What you overlooked, and what to check next time', 2, 'e'],
+    sup: ['common.html#super', 'Good supervision', 'Words for asking a consultant a question', 10, 'x'],
+    obs: ['common.html#observe', 'Be observed', 'A request to be watched, ready to send', 5, 'm'],
+    kit: ['academics.html', 'This week\'s seminar kit', 'Objectives, reading and questions for the session', 30, 'm'],
+    prep: ['academics.html#prepare', 'Prepare a seminar or journal club', 'A plan for the talk, slide by slide', 30, 'm'],
+    stats: ['academics.html#stats', 'The statistics in a paper', 'What the numbers in this week\'s paper mean', 20, 'x'],
+    stuck: ['thesis.html#stuck', 'Thesis troubleshooting', 'A next step for the problem in front of you', 5, 'x'],
+    recruit: ['thesis.html#recruitment', 'Recruitment tracker', 'Whether recruitment is on course, with its assumptions', 5, 'm'],
+    clinic: ['thesis.html#clinic', 'Thesis Clinic form', 'Your question written so that a guide can answer it', 10, 'm'],
+    feas: ['thesis.html#feasibility', 'Feasibility check', 'Whether the study can be done in the time you have', 15, 'm'],
+    catchup: ['planner.html#catchup', 'A catch-up plan', 'A plan from today that fits the hours you have', 10, 'm'],
+    week: ['seen.html#restart', 'A focused week', 'Seven days with one task each', 5, 'm'],
+    gaps: ['planner.html#gaps', 'Not available where I train', 'What to ask for, and what to read meanwhile', 10, 'x'],
+    atlas: ['atlas.html', 'Past paper atlas', 'What has been asked, by topic', 15, 'x'],
+    writing: ['atlas.html#writing', 'Answer-writing practice', 'One timed answer marked against a checklist', 30, 'p'],
+    mockx: ['cases.html#mock', 'Mock examination', 'A mock long case with a marking sheet', 45, 'p'],
+    judge: ['labs.html#judgment', 'Clinical judgement: cases in parts', 'A decision made before the next part is shown', 15, 'p'],
+    reason: ['cases.html#reasoning', 'Reasoning cases', 'One common thinking error, met in a case', 20, 'p'],
+    sameday: ['cases.html#sameday', 'The same case on a different day', 'What changes your reading when the facts do not', 5, 'p'],
+    hard: ['seen.html#hard', 'When the training is the hard part', 'First steps, and who can help', 5, 'x'],
+    rules: ['seen.html#rules', 'Leave and hours', 'What the regulations say, to take to your department', 5, 'x'],
+    first: ['seen.html#first', 'Before your first', 'What to have ready before a first duty, clinic or presentation', 5, 'x'],
+    first30: ['common.html#first30', 'First 30 days', 'A month of small first steps', 5, 'x'],
+    home: ['index.html', 'The front page', 'Three things for a first visit', 2, 'x'],
+    calls: ['practice.html#calls', 'Before you call a senior', 'What to have ready, and how to say it', 2, 'm'],
+    endpost: ['postings.html#endposting', 'At the end of a posting', 'A one-page educational handover that is yours', 10, 'm'],
+    family: ['seen.html#familymsg', 'The family group message', 'A reply you have said aloud once', 2, 'p']
+  };
+  var S = FA ? [
+    ['teach', 'I am teaching in the next hour', ['build', 'time', 'kits']],
+    ['opd', 'The OPD is too crowded to teach', ['after', 'opd', 'filter']],
+    ['saw', 'I have just watched a resident work', ['observe', 'fb', 'ending']],
+    ['strug', 'A resident is struggling', ['audit', 'stalls', 'plan']],
+    ['dist', 'A resident seems distressed', ['distress'], 1],
+    ['night', 'A resident is calling me at night', ['calls']],
+    ['thesis', 'I am guiding a thesis', ['trouble', 'meeting', 'first']],
+    ['exam', 'I have to set or mark an examination', ['blueprint', 'questions', 'mock']],
+    ['post', 'A posting is ending', ['endpost', 'handover', 'review']],
+    ['better', 'I want to teach better', ['predict', 'watch', 'lab']],
+    ['sr', 'I have just become a senior resident', ['senior', 'ward', 'first100']],
+    ['dept', 'My department has few teachers', ['resources', 'programme', 'time']],
+    ['begin', 'I am not sure where to begin', ['home', 'time', 'tools']]
+  ] : [
+    ['seen', 'I have just seen a patient', ['seen', 'after', 'batch', 'phen', 'form', 'notes']],
+    ['present', 'I have to present a case', ['present', 'oneline', 'abc', 'timer', 'form']],
+    ['asked', 'I was asked a question I could not answer', ['two', 'kind', 'viva']],
+    ['corrected', 'My consultant corrected something I did', ['fb', 'changed', 'sup', 'obs']],
+    ['session', 'I have to prepare for an academic session', ['kit', 'prep', 'stats']],
+    ['thesis', 'I am struggling with my thesis', ['stuck', 'recruit', 'clinic', 'feas']],
+    ['behind', 'I am falling behind', ['catchup', 'week', 'gaps']],
+    ['exam', 'I have an examination coming', ['atlas', 'viva', 'writing', 'mockx']],
+    ['free', 'I have some free time and want to learn', ['seen', 'judge', 'reason', 'sameday']],
+    ['post', 'My posting is ending', ['endpost', 'gaps', 'obs']],
+    ['hard', 'I am finding residency difficult', ['hard', 'rules', 'family'], 1],
+    ['begin', 'I am not sure where to begin', ['home', 'first', 'first30']]
+  ];
+  var DAY = FA ? [
+    ['Before work', [['Choose one thing to teach today', 'teaching.html#time'], ['Plan who sees what in the OPD', 'teaching.html#opd'], ['Prepare a session', 'teaching.html#build'], ['Look at the week\'s academic programme', 'department.html#programme']]],
+    ['During work', [['Show a skill, and say why', 'teaching.html#ward'], ['Watch one encounter', 'assessment.html#observe'], ['Teach in two minutes', 'teaching.html#time'], ['Answer a resident\'s call', 'supervision.html#calls']]],
+    ['After work', [['Three minutes after the clinic', 'teaching.html#afterclinic'], ['Give one piece of feedback', 'assessment.html#feedback'], ['Note a teaching session that was lost', 'department.html#lost'], ['One thing I learnt as a teacher', 'learning.html#transfer']]]
+  ] : [
+    ['Before work', [['Questions that are due back today', 'seen.html#today'], ['Before a first duty, clinic or presentation', 'seen.html#first'], ['What this posting should give me', 'postings.html'], ['A question I left open', 'seen.html#debrief']]],
+    ['During work', [['Prepare a presentation', 'cases.html#present'], ['Write a clinical note', 'practice.html#notes'], ['Write a referral or a letter', 'practice.html#paperwork'], ['Call a senior', 'practice.html#calls']]],
+    ['After work', [['After the clinic: 20 seconds', 'seen.html#afterclinic'], ['Learn from one patient', 'seen.html#today'], ['Write down feedback I was given', 'seen.html#feedback'], ['Come back to an earlier question', 'seen.html#debrief']]]
+  ];
+  var FIRST = FA ? [
+    ['8:00 am', 'A new resident joins your unit today.', 'What to say in the first ten minutes', 'department.html#induction'],
+    ['9:30 am', 'The OPD is full, and two residents are waiting to present.', 'Who sees what, and one thing to listen for', 'teaching.html#opd'],
+    ['11:00 am', 'You watch a resident explain a diagnosis to a family.', 'One observation and one thing to change', 'assessment.html#observe'],
+    ['1:00 pm', 'The clinic ends late.', 'Three minutes before everyone leaves', 'teaching.html#afterclinic'],
+    ['3:00 pm', 'Your thesis student has recruited four people in two months.', 'A next step for a slow study', 'research.html#trouble'],
+    ['4:30 pm', 'A colleague says one resident is "weak".', 'What the department offered, before any label', 'development.html#oppaudit'],
+    ['9:00 pm', 'The duty resident calls about an agitated patient.', 'What to ask, and when to come in', 'supervision.html#calls']
+  ] : [
+    ['8:00 am', 'You are asked to present a patient on rounds.', 'A presentation in the expected order', 'cases.html#present'],
+    ['10:00 am', 'A patient describes something you find hard to name.', 'Two look-alike phenomena, side by side', 'cases.html#phenomenology'],
+    ['12:30 pm', 'You need to write a follow-up note.', 'A note the next reader can act on', 'practice.html#notes'],
+    ['2:00 pm', 'Your consultant corrects how you asked a question.', 'One thing to do, and a date to look again', 'seen.html#feedback'],
+    ['4:00 pm', 'You are given a seminar topic.', 'Its objectives, reading and questions', 'academics.html'],
+    ['5:00 pm', 'You meet your thesis guide.', 'Whether an idea can be done in the time', 'thesis.html#feasibility'],
+    ['5:30 pm', 'The clinic is over.', 'One question you will ask differently next time', 'seen.html#afterclinic'],
+    ['8:00 pm', 'Tonight is your first night duty.', 'What to have ready before you go', 'seen.html#first']
+  ];
+  var TIMES = [[2, '2 minutes'], [10, '10 minutes'], [30, '30 minutes'], [60, 'An hour']], KINDS = [['e', 'Show me an example'], ['p', 'Help me practise'], ['m', 'Help me prepare something'], ['x', 'Explain it']];
+  D.finderData = { tools: T, situations: S, day: DAY, first: FIRST };
+  function mins(n) { return n <= 1 ? 'about a minute' : n + ' minutes'; }
+  function card(k, main) {
+    var t = T[k]; if (!t) return '';
+    return '<a class="fcard' + (main ? ' main' : '') + '" href="' + esc(t[0]) + '"><b>' + esc(t[1]) + '</b><span>You leave with: ' + esc(t[2].charAt(0).toLowerCase() + t[2].slice(1)) + '.</span><small>' + esc(mins(t[3])) + '</small></a>';
+  }
+  /* The order of a situation's tools is the editors' order. A time or a kind of help moves the ones that fit to the front; nothing is hidden for a person-first matter. */
+  function pick(s, time, kind) {
+    var ks = s[2].slice();
+    if (s[3]) return { ks: ks.slice(0, 3), note: '' };
+    var fit = function (k) { var t = T[k]; return (!time || t[3] <= time) && (!kind || t[4] === kind); };
+    var a = ks.filter(fit), b = ks.filter(function (k) { return !fit(k); });
+    var note = (time || kind) && !a.length ? 'Nothing for this situation fits both choices. These are the nearest.' : '';
+    return { ks: a.concat(b).slice(0, 3), note: note };
+  }
+  function openFinder(view) {
+    var st = { view: view || 'sit', s: '', time: 0, kind: '' };
+    D.modal('What do you need help with?', '<div class="fdr"><div class="row fviews" role="group" aria-label="Ways to look"><button type="button" class="small" data-fv="sit">By situation</button><button type="button" class="small" data-fv="day">By time of day</button><button type="button" class="small" data-fv="first">' + (FA ? 'A first day as a supervisor' : 'A first day') + '</button></div><div id="fdrOut" aria-live="polite"></div></div>');
+    var out = document.getElementById('fdrOut'), box = out.parentNode;
+    function draw() {
+      [].forEach.call(box.querySelectorAll('[data-fv]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.fv === st.view)); });
+      if (st.view === 'day') { out.innerHTML = '<div class="fday">' + DAY.map(function (c) { return '<div><h3>' + esc(c[0]) + '</h3><ul>' + c[1].map(function (l) { return '<li><a href="' + esc(l[1]) + '">' + esc(l[0]) + '</a></li>'; }).join('') + '</ul></div>'; }).join('') + '</div>'; return; }
+      if (st.view === 'first') { out.innerHTML = '<p class="small muted" style="margin:8px 0">' + (FA ? 'A fictional first day as a supervisor. ' : 'A fictional first day. ') + 'Each moment opens the tool that fits it. Nothing is entered or kept.</p><ol class="ffirst">' + FIRST.map(function (f) { return '<li><b>' + esc(f[0]) + '.</b> ' + esc(f[1]) + ' <a href="' + esc(f[3]) + '">' + esc(f[2]) + '</a></li>'; }).join('') + '</ol>'; return; }
+      var h = '<div class="chips fsit" role="group" aria-label="Situations">' + S.map(function (s) { return '<button type="button" data-fs="' + s[0] + '" aria-pressed="' + (st.s === s[0]) + '">' + esc(s[1]) + '</button>'; }).join('') + '</div>';
+      var s = null; S.forEach(function (x) { if (x[0] === st.s) s = x; });
+      if (s) {
+        if (!s[3]) h += '<p class="small" style="margin:10px 0 4px">How much time do you have? <span class="muted">(optional)</span></p><div class="chips" role="group" aria-label="Time">' + TIMES.map(function (t) { return '<button type="button" data-ft="' + t[0] + '" aria-pressed="' + (st.time === t[0]) + '">' + esc(t[1]) + '</button>'; }).join('') + '</div>' +
+          '<p class="small" style="margin:10px 0 4px">What would help most? <span class="muted">(optional)</span></p><div class="chips" role="group" aria-label="Kind of help">' + KINDS.map(function (k) { return '<button type="button" data-fk="' + k[0] + '" aria-pressed="' + (st.kind === k[0]) + '">' + esc(k[1]) + '</button>'; }).join('') + '</div>';
+        var p = pick(s, st.time, st.kind);
+        h += '<div class="fres" id="fdrRes">' + (s[3] ? '<p class="small" style="margin:10px 0 6px">A person helps more than a page here. The first link says who, and what to do first.</p>' : '') + (p.note ? '<p class="small muted" style="margin:10px 0 6px">' + esc(p.note) + '</p>' : '') +
+          '<p class="small muted" style="margin:10px 0 4px">Start here</p>' + card(p.ks[0], 1) + (p.ks.length > 1 ? '<p class="small muted" style="margin:10px 0 4px">Or</p>' + p.ks.slice(1).map(function (k) { return card(k, 0); }).join('') : '') + '</div>';
+      } else h += '<p class="small muted" style="margin:10px 0 0">Choose the line nearest to where you are. Or use Search for a topic or a form.</p>';
+      out.innerHTML = h;
+    }
+    box.addEventListener('click', function (e) {
+      var t = e.target.closest('button, a'); if (!t) return;
+      if (t.dataset.fv) { st.view = t.dataset.fv; draw(); return; }
+      if (t.dataset.fs) { st.s = t.dataset.fs; st.time = 0; st.kind = ''; draw(); var r = document.getElementById('fdrRes'); if (r && r.scrollIntoView) r.scrollIntoView({ block: 'nearest' }); return; }
+      if (t.dataset.ft) { st.time = st.time === +t.dataset.ft ? 0 : +t.dataset.ft; draw(); return; }
+      if (t.dataset.fk) { st.kind = st.kind === t.dataset.fk ? '' : t.dataset.fk; draw(); return; }
+      if (t.tagName === 'A') { D.closeModal(); var h = t.getAttribute('href'); if (h.split('#')[0] === here && h.indexOf('#') < 0) { e.preventDefault(); window.scrollTo(0, 0); } }
+    });
+    draw();
+  }
+  D.openFinder = openFinder;
+  /* The search box: a way to the finder under it, and the nearest matches when nothing has all the words. Done from here, after the box has
+     drawn its own answer, so that the search box's own lines stay as the earlier build steps expect them. */
+  function row() { var r = document.getElementById('sres'); if (r && !document.getElementById('sFinder')) r.insertAdjacentHTML('afterend', '<p class="small finderrow" id="sFinder">Not sure what to search for? <button type="button" class="link" data-finder="sit">Start from your situation</button></p>'); }
+  function nearest(e) {
+    var q = e.target; if (!q || q.id !== 'sq') return; row();
+    var r = document.getElementById('sres'), v = q.value.trim(); if (!r || !v || !D.runSearchNear) return;
+    if (r.querySelector('.snear')) return;
+    var first = r.firstElementChild, none = /Nothing found/.test(r.textContent) && !r.querySelector('a'), textOnly = !!first && /\bsft\b/.test(first.className) && /^Mentioned in the text/.test(first.textContent);
+    if (!none && !textOnly) return;   /* a tool or a topic was found by name: nothing to add */
+    var hits = D.runSearchNear(v); if (!hits.length) return;
+    var h = '<li class="muted sfix snear">No tool or topic has all of those words. These are the nearest.</li>' + hits.map(function (x) { return '<li><a href="' + x[1] + '"><span>' + esc(x[0]) + '</span><small>' + esc(x[2]) + '</small></a></li>'; }).join('');
+    if (none) r.innerHTML = h; else r.insertAdjacentHTML('afterbegin', h);
+  }
+  document.addEventListener('input', nearest);
+  document.addEventListener('focusin', function (e) { if (e.target && e.target.id === 'sq') row(); });
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-finder]'); if (!b) return; e.preventDefault(); if (D.closeModal && document.querySelector('.modal.open')) D.closeModal(); openFinder(b.getAttribute('data-finder') || 'sit'); });
+  /* the new places, for the search */
+  D.EXTRA_INDEX = (D.EXTRA_INDEX || []).concat(Object.keys(T).filter(function (k) { return /#(afterclinic|firstbatch|filter|ending|oppaudit|endposting|predict|changedplan|leftover|abc|sameday|familymsg)$/.test(T[k][0]); }).map(function (k) { return [T[k][1], T[k][0], 'Tool', T[k][2] + (/afterclinic/.test(T[k][0]) ? ' opd debrief end of clinic consolidate what did i learn next clinic' : '') + (/endposting/.test(T[k][0]) ? ' educational handover end of posting rotation' : '')]; }))
+    .concat(FA ? [['The same resident on a different day', 'assessment.html#sameresident', 'Tool', 'calibrate assessor bias instrument'], ['What did the interpreter leave out?', 'teaching.html#interpreter', 'Tool', 'language interpreter mock long case'], ['The patient who was never presented', 'teaching.html#neverpresented', 'Tool', 'case conference selection'], ['The teacher\'s own blind spot', 'development.html#blindspot', 'Tool', 'struggling resident department']]
+      : [['Where did this conclusion come from?', 'cases.html#origin', 'Tool', 'poor insight copied notes record conclusion'], ['What did the interpreter leave out?', 'cases.html#interpreter', 'Tool', 'language interpreter mock long case'], ['Ten weeks of PSYCHIATRY', 'seen.html#psychiatry', 'Tool', 'mnemonic attributes patience silence'], ['Switch chairs at handover', 'seen.html#switchchairs', 'Tool', 'junior senior handover'], ['The supervision I did not receive', 'postings.html#notreceived', 'Tool', 'ask for observation request posting'], ['What would change in our clinic?', 'common.html#ourclinic', 'Tool', 'service improvement audit']]);
+
+  /* ---------- 3. What is in the open section ----------
+     A section can run to several screens, and an exercise far down it is not found. Where the open section has three or more headed parts,
+     a short list of them is written at its top. The list is made from the page as it stands, so it cannot go out of date. */
+  function slug(s) { return 'j-' + s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40); }
+  function jump() {
+    var nav = document.getElementById('tabs'); if (!nav) return;
+    [].forEach.call(document.querySelectorAll('main section[id]'), function (sec) {
+      if (sec.hidden) return;
+      var hs = [].filter.call(sec.querySelectorAll('h2, h3'), function (h) {
+        var p = h.parentNode; if (p !== sec && !(p.parentNode === sec && /\b(ad|endpost)\b/.test(p.className || ''))) return false;
+        if (h.tagName === 'H2' && h === sec.firstElementChild) return false;   /* the section's own title */
+        return !h.hidden && (h.textContent || '').trim().length > 2;
+      });
+      var old = sec.querySelector(':scope > nav.jump34'), key = hs.map(function (h) { return h.textContent; }).join('|');
+      if (hs.length < 3) { if (old) old.remove(); return; }
+      if (old && old.getAttribute('data-k') === String(key.length) + ':' + hs.length) return;
+      if (old) old.remove();
+      var n = document.createElement('nav'); n.className = 'jump34 noprint'; n.setAttribute('aria-label', 'In this section'); n.setAttribute('data-k', String(key.length) + ':' + hs.length);
+      n.innerHTML = '<b>In this section</b> ' + hs.map(function (h) {
+        if (!h.id) { var id = slug(h.textContent), i = 2; while (document.getElementById(id)) id = slug(h.textContent) + '-' + (i++); h.id = id; }
+        var c = h.cloneNode(true); [].forEach.call(c.querySelectorAll('.clock, button, small'), function (x) { x.remove(); });
+        return '<a href="#' + esc(h.id) + '" data-jump="1">' + esc(c.textContent.trim()) + '</a>';
+      }).join('');
+      var first = sec.firstElementChild; if (first && /^H2$/.test(first.tagName)) first.insertAdjacentElement('afterend', n); else sec.insertBefore(n, sec.firstChild);
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-jump]'); if (!a) return;
+    var el = document.getElementById(a.getAttribute('href').slice(1)); if (!el) return;
+    e.preventDefault(); el.scrollIntoView({ block: 'start' }); var hd = /^H[1-4]$/.test(el.tagName) ? el : el.querySelector('h2, h3'); if (hd) { if (!hd.hasAttribute('tabindex')) hd.setAttribute('tabindex', '-1'); try { hd.focus({ preventScroll: true }); } catch (x) {} }
+  });
+  function soon() { setTimeout(jump, 60); setTimeout(jump, 700); }
+  if (document.getElementById('tabs')) { window.addEventListener('hashchange', soon); if (document.readyState === 'complete') soon(); else window.addEventListener('load', soon); }
+  D.jumpList = jump;
+})();
+/* ---- TAIL34 end ---- */

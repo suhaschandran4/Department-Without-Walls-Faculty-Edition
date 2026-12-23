@@ -70,8 +70,12 @@
       const groups = AROWS.map(([g, rows], gi) => { const v = rows.map((_, ri) => r.sc[gi + '_' + ri]).filter(Boolean); return [g, v]; });
       const all = Object.values(r.sc);
       const lows = []; AROWS.forEach(([, rows], gi) => rows.forEach((row, ri) => { const v = r.sc[gi + '_' + ri]; if (v && v <= 3) lows.push(row); }));
-      $('aSum').innerHTML = '<h3 style="margin-top:0">Summary</h3>' + (all.length ? '<dl class="kv">' + groups.map(([g, v]) => '<dt>' + D.esc(g) + '</dt><dd>' + (v.length ? 'Average ' + (v.reduce((a, b) => a + b, 0) / v.length).toFixed(1) + ', ' + band(Math.round(v.reduce((a, b) => a + b, 0) / v.length)).toLowerCase() + ' (' + v.length + ' of ' + AROWS.find((x) => x[0] === g)[1].length + ' rows scored)' : 'Not scored') + '</dd>').join('') + '</dl>' +
-        (lows.length ? '<p><b>Below satisfactory:</b> ' + D.esc(lows.join('; ')) + '. Agree an action for each, with a date.</p>' : '<p class="muted">No row below satisfactory.</p>') : '<p class="muted">Score the rows and the summary appears here. The averages are a guide for the conversation, not a grade.</p>');
+      /* 0.34: the summary says first how much was observed. An area is described as a whole only when every one of its rows has a score; an average is given as a number,
+         with its lowest and highest row, and is not turned into a word, because the form's bands are for whole scores. */
+      const nRows = AROWS.reduce((a, g) => a + g[1].length, 0), few = all.length < nRows;
+      const dates = (r.from && r.to && r.from > r.to) ? '<p class="note warn"><b>The period ends before it starts.</b> ' + D.esc(D.fmt(D.parseD(r.from))) + ' to ' + D.esc(D.fmt(D.parseD(r.to))) + '. Correct the dates: until then this appraisal is not saved and no file is made.</p>' : '';
+      $('aSum').innerHTML = '<h3 style="margin-top:0">Summary</h3>' + dates + (all.length ? '<p><b>' + (few ? 'Limited coverage: ' : 'Coverage: ') + all.length + ' of ' + nRows + ' rows observed.</b>' + (few ? ' What follows describes those rows only. The rest have not been observed: that is a gap in assessment, not a finding about the resident.' : '') + '</p><dl class="kv">' + groups.map(([g, v]) => { const n = AROWS.find((x) => x[0] === g)[1].length; return '<dt>' + D.esc(g) + '</dt><dd>' + (!v.length ? 'Not observed' : (v.length < n ? v.length + ' of ' + n + ' rows observed (' + (v.length === 1 ? 'score ' : 'scores ') + v.join(', ') + '). Too few to describe this area as a whole: arrange another observation.' : 'Average ' + (v.reduce((a, b) => a + b, 0) / v.length).toFixed(1) + ' of 9 across all ' + n + ' rows (lowest ' + Math.min.apply(null, v) + ', highest ' + Math.max.apply(null, v) + ')')) + '</dd>'; }).join('') + '</dl>' +
+        (lows.length ? '<p><b>Below satisfactory:</b> ' + D.esc(lows.join('; ')) + '. Agree an action for each, with a date.</p>' : '<p class="muted">' + (few ? 'None of the ' + all.length + (all.length === 1 ? ' row' : ' rows') + ' observed is below satisfactory.' : 'No row below satisfactory.') + '</p>') : '<p class="muted">Score the rows and the summary appears here. The averages are a guide for the conversation, not a grade.</p>');
     }
     ($('aRows').closest('section') || document).addEventListener('change', (e) => { if (e.target.dataset.ar !== undefined) aSum(); });
     function aList() {
@@ -83,12 +87,17 @@
     });
     $('aSave').addEventListener('click', () => {
       const r = aRead(); if (!r.res) { D.toast('Add the resident\'s name or roll number'); $('aRes').focus(); return; }
+      if (aBadDates(r)) return;
       acur = r.id; AP = AP.filter((x) => x.id !== r.id).concat([r]); D.store.set('appraisals', AP); aList(); D.toast('Saved on this device');
     });
     $('aNew').addEventListener('click', () => aFill(null));
+    function aBadDates(r) { if (!(r.from && r.to && r.from > r.to)) return false; D.toast('The period ends before it starts. Correct the dates first.'); aSum(); $('aFrom').focus(); return true; }
+    ['aFrom', 'aTo'].forEach((id) => $(id).addEventListener('change', aSum));
     function aBlocks(r) {
       const b = [{ h: 1, t: 'Postgraduate appraisal, MD Psychiatry' + (r.who === 's' ? ' (self-appraisal)' : '') }, ...kvs([['Resident', r.res || ''], ['Year of residency', r.year], ['Period', (r.from ? D.fmt(D.parseD(r.from)) : '') + ' to ' + (r.to ? D.fmt(D.parseD(r.to)) : '')], ['Assessor', r.by || '']]),
         { p: 'Scores 1 to 9: 1 to 3 less than satisfactory, 4 to 6 satisfactory, 7 to 9 more than satisfactory.' }];
+      const seenN = Object.keys(r.sc).length, allN = AROWS.reduce((a, g) => a + g[1].length, 0);
+      b.push({ p: 'Coverage: ' + seenN + ' of ' + allN + ' rows observed.' + (seenN < allN ? ' A row marked not seen has not been observed in this period. It is a gap in assessment, not a finding about the resident.' : '') });
       AROWS.forEach(([g, rows], gi) => { b.push({ h: 2, t: g }); rows.forEach((row, ri) => { const k = gi + '_' + ri, v = r.sc[k]; b.push({ li: row + ': ' + (v ? v + ' (' + band(v).toLowerCase() + ')' : 'not seen') + (r.cm[k] ? '. ' + r.cm[k] : '') }); }); });
       if (r.more) b.push({ h: 2, t: 'Additional comments' }, { p: r.more });
       b.push({ h: 2, t: 'Disposition' }, ...kvs([['Discussed with the resident', r.disc || 'Not yet'], ['If not, why', r.why || '']]));
@@ -96,8 +105,8 @@
       b.push({ p: 'Signature of resident: ____________________    Signature of assessor: ____________________    Date: ____________' });
       return b;
     }
-    $('aWord').addEventListener('click', () => { const r = aRead(); D.saveFile('Appraisal ' + (r.res || 'resident').replace(/[^\w\s]/g, '').replace(/_+/g, ' ').trim() + '.docx', D.docx(aBlocks(r))); });
-    $('aCopy').addEventListener('click', () => D.copy(blocksText(aBlocks(aRead()))));
+    $('aWord').addEventListener('click', () => { const r = aRead(); if (aBadDates(r)) return; D.saveFile('Appraisal ' + (r.res || 'resident').replace(/[^\w\s]/g, '').replace(/_+/g, ' ').trim() + '.docx', D.docx(aBlocks(r))); });
+    $('aCopy').addEventListener('click', () => { const r = aRead(); if (aBadDates(r)) return; D.copy(blocksText(aBlocks(r))); });
 
     aFill(null); aList();
   }

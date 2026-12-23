@@ -450,12 +450,22 @@ window.DWW = (function () {
     var links = [].slice.call(nav.querySelectorAll('a[href^="#"]'));
     var names = links.map(function (a) { return a.getAttribute('href').slice(1); });
     function show() {
-      var h = (location.hash || '').slice(1).split(':')[0]; if (names.indexOf(h) < 0) h = names[0];
+      var raw = (location.hash || '').slice(1), h = raw.split(':')[0], el = null, sec;
+      /* 0.34: an address may name something inside a section (an exercise, a form). The section that holds it is opened, and the page moves to it.
+         Where the thing is drawn by a script after the page has loaded, the address is tried once more a moment later. */
+      if (names.indexOf(h) < 0) {
+        try { el = raw && /^[A-Za-z][\w-]*$/.test(raw) ? document.getElementById(raw) : null; } catch (e) { el = null; }
+        sec = el && el.closest ? el.closest('section[id]') : null;
+        if (sec && names.indexOf(sec.id) >= 0) h = sec.id; else { if (raw && !el && !show.again) { show.again = 1; setTimeout(show, 450); } el = null; h = names.indexOf(show.last) >= 0 && raw && !show.first ? show.last : names[0]; }
+      }
+      show.first = 0; show.last = h;
       names.forEach(function (n) { var s = document.getElementById(n); if (s) s.hidden = n !== h; });
       links.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href') === '#' + h ? 'true' : 'false'); });
       if (onShow) onShow(h);
+      if (el) setTimeout(function () { try { el.scrollIntoView({ block: 'start' }); var hd = /^H[1-4]$/.test(el.tagName) ? el : el.querySelector('h2, h3'); if (hd) { if (!hd.hasAttribute('tabindex')) hd.setAttribute('tabindex', '-1'); hd.focus({ preventScroll: true }); } } catch (e) {} }, 30);
     }
-    window.addEventListener('hashchange', show); show();
+    show.first = 1;
+    window.addEventListener('hashchange', function () { show.again = 0; show(); }); show();
     return show;
   }
 

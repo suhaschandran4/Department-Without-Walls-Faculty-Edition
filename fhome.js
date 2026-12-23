@@ -44,5 +44,6 @@
     lists.forEach(function (ul) { var any = [].some.call(ul.children, function (li) { return !li.hidden; }), h = ul.previousElementSibling; if (h && h.classList.contains('taskh')) h.hidden = !any; ul.hidden = !any; });
     sug.hidden = !!words.length;
     msg.textContent = !words.length ? '' : (hits ? hits + (hits === 1 ? ' task matches.' : ' tasks match.') : 'Nothing here matches. Try Search, which looks through every section and form.');
+    if (words.length && !hits && D.searchReady) { var asked = q.value; D.searchReady().then(function () { if (q.value !== asked) return; var r = D.runSearch(asked); if (!r.length && D.runSearchNear) r = D.runSearchNear(asked); if (!r.length) return; msg.innerHTML = 'No task on this page matches. In the rest of the toolkit: ' + r.slice(0, 5).map(function (e) { return '<a href="' + D.esc(e[1]) + '" style="color:inherit">' + D.esc(e[0]) + '</a>'; }).join(' · '); }); }
   });
 })();

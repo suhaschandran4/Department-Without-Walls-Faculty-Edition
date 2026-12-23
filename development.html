@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.25">
+<link rel="stylesheet" href="styles.css?v=0.26">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -68,12 +68,28 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 
 <nav class="tabs" id="tabs" aria-label="Resident Development sections"><a href="#stalls">When progress stalls</a><a href="#plan">Educational plans</a><a href="#stretch">Ready for more</a><a href="#confidence">Confidence and ability</a><a href="#discordant">Mixed results</a></nav>
 
-<section id="stalls" data-h="74e1573b53">
+<section id="stalls" data-h="02daf02c56">
 <h2>When progress stalls</h2>
 <p class="lead2">Choose what you are seeing. The tool lists what to explore in the resident's learning, in the teaching, and in the department, because difficulties rarely sit in one place.</p>
 <div id="edBox"></div>
 <div class="grid2" style="align-items:start;margin-top:16px"><div class="panel"><h3 style="margin-top:0">Principles</h3><ul><li>Describe the situation, not the person. "Presentations run over time", not "a weak resident".</li><li>Look at the environment too: workload, unclear expectations, missing teaching, too little feedback.</li><li>Never equate a missing opportunity with a missing ability.</li><li>Do not try to diagnose a resident with a psychiatric or neurodevelopmental condition. If health may be involved, help them reach care outside the reporting line.</li><li>Agree a plan with the resident, with a date to look again. See <a href="#plan">Educational plans</a>.</li></ul></div><div class="panel"><h3 style="margin-top:0">When to involve the institution</h3><ul><li>A patient's safety is at risk.</li><li>Possible misconduct, harassment or discrimination.</li><li>A difficulty has not improved with a fair period of specific support, and formal remediation is being considered.</li></ul><p style="margin-bottom:0">In one residency remediation programme, most residents referred had more than one area of difficulty, most often knowledge, clinical reasoning and professionalism. Look broadly before deciding what the problem is.</p></div></div>
 <p class="small muted" style="margin-top:12px">Practise the conversations in the <a href="lab.html#residents">Practice Lab</a>. If a resident seems distressed, see <a href="safe.html#distress">A resident in distress</a>.</p><p class="small muted">Sources: Guerrasio J, Garrity MJ, Aagaard EM. Acad Med. 2014;89(2):352-8.</p>
+<!-- x34:oppaudit -->
+<h3 style="margin-top:26px" id="oppaudit">Before you call it a difficulty: the teaching opportunity audit <span class="clock">3 min</span></h3>
+<p class="muted" style="max-width:76ch">A resident who cannot do something may never have been shown it, watched doing it, or given a second try. Answer for one skill and one resident, from what you know happened. Nothing here is kept, and there is no score for the resident or for the teacher.</p>
+<div id="oaBox"></div>
+<h3 style="margin-top:22px" id="blindspot">The teacher's own blind spot</h3>
+<p class="muted" style="max-width:76ch">For each difficulty you name in a resident, one question about the department's part in it.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>What we say about the resident</th><th>What to ask about ourselves</th></tr></thead><tbody>
+<tr><td data-l="What we say about the resident">Presentations are too long.</td><td data-l="What to ask about ourselves">Have we shown, more than once, what a concise presentation sounds like?</td></tr>
+<tr><td data-l="What we say about the resident">Cannot formulate.</td><td data-l="What to ask about ourselves">Have different teachers asked for different things without explaining why?</td></tr>
+<tr><td data-l="What we say about the resident">Rarely asks questions.</td><td data-l="What to ask about ourselves">What happened the last time someone here said they were unsure?</td></tr>
+<tr><td data-l="What we say about the resident">Thesis progress is slow.</td><td data-l="What to ask about ourselves">How long has the resident been waiting for feedback from the guide?</td></tr>
+<tr><td data-l="What we say about the resident">Struggles with psychotherapy.</td><td data-l="What to ask about ourselves">Have they watched a complete session, and had supervision from someone qualified?</td></tr>
+<tr><td data-l="What we say about the resident">Seems disengaged from academics.</td><td data-l="What to ask about ourselves">Is there real time to prepare after clinical work?</td></tr>
+</tbody></table></div>
+<p class="small muted" style="max-width:76ch">Missing opportunity is not missing ability. Proposed in an outside review of this toolkit in December 2026.</p>
+<!-- /x34:oppaudit -->
 <div data-stamp="development.stalls" data-what="When progress stalls"></div>
 </section>
 
@@ -115,20 +131,21 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.25. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.26. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.25"></script>
-<script src="core.js?v=0.25"></script>
-<script src="shell.js?v=0.25"></script>
-<script src="fdata1.js?v=0.25"></script>
-<script src="fdata4.js?v=0.25"></script>
-<script src="faculty.js?v=0.25"></script>
-<script src="faculty2.js?v=0.25"></script>
-<script src="faculty3.js?v=0.25"></script>
-<script src="faculty4.js?v=0.25"></script>
-<script src="faculty5.js?v=0.25"></script>
+<script src="config.js?v=0.26"></script>
+<script src="core.js?v=0.26"></script>
+<script src="shell.js?v=0.26"></script>
+<script src="fdata1.js?v=0.26"></script>
+<script src="fdata4.js?v=0.26"></script>
+<script src="faculty.js?v=0.26"></script>
+<script src="faculty2.js?v=0.26"></script>
+<script src="faculty3.js?v=0.26"></script>
+<script src="faculty4.js?v=0.26"></script>
+<script src="faculty5.js?v=0.26"></script>
+<script src="debrief.js?v=0.26"></script>
 </body>
 </html>

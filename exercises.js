@@ -10,6 +10,13 @@
       ['cases.html#reasoning', 'Reasoning cases', 'A case in stages, built around a common thinking error.', 20],
       ['cases.html#phenomenology', 'Phenomenology lab', 'Pairs of look-alike phenomena, and what separates them.', 15],
       ['cases.html#formulation', 'Formulation', 'Build a formulation for a patient you will present.', 20]]],
+    ['After the clinic', [
+      ['seen.html#afterclinic', 'After the clinic', 'One moment from today: the question to ask differently next time, in 20 seconds, 90 seconds or three minutes with a teacher.', 3],
+      ['seen.html#firstbatch', 'The first batch', 'A fictional follow-up visit: one question to choose before presenting, and a one-line update to rewrite.', 5],
+      ['cases.html#ending', 'Before you knew the ending', 'Judge a note before the next interview shows how the story ends. The teacher has the same exchange.', 10],
+      ['cases.html#origin', 'Where did this conclusion come from?', 'Four entries from a fictional record in which one phrase is copied forward.', 5],
+      ['cases.html#sameday', 'The same case on a different day', 'One short case on five different days: what changes the reading when the facts do not?', 5],
+      ['cases.html#interpreter', 'What did the interpreter leave out?', 'A mock long case drill with two accounts of the same sentence.', 5]]],
     ['Interviewing', [
       ['cases.html#play', 'Play the patient', 'In threes: one interviews, one plays a scripted patient, one observes.', 30],
       ['labs.html#sensitive', 'Sensitive interviewing', 'Opening lines for sex, violence at home, childhood, money and confidentiality, to practise aloud.', 15],

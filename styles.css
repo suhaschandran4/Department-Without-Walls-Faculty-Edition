@@ -1167,3 +1167,62 @@ body.hasdev{padding-bottom:130px}
 .rolesheet td,.rolesheet th{border:1px solid #666;padding:4pt 6pt;vertical-align:top;text-align:left;font-size:11pt}
 @media print{html.printhost body>*:not(#printHost){display:none!important}html.printhost #printHost{display:block!important}html.printhost body{padding:0!important;margin:0!important;min-height:0!important}}
 /* end of the four teaching exercises of 0.33 */
+/* 0.34: after the clinic, the staged exercises, the finder and the list of what is in a section */
+.ad .adfirst{max-width:80ch;margin:10px 0 12px}
+.adq{max-width:76ch;margin:6px 0 12px;padding:8px 12px;border-left:4px solid var(--gold);background:var(--panel);border-radius:0 8px 8px 0}
+.sayline,.rx .said,.exch .said{font-family:Georgia,'Times New Roman',serif;font-size:1.08em;line-height:1.45;margin:.45em 0;max-width:68ch}
+.rx p.said,.exch p.said{border-left:4px solid var(--gold);padding-left:12px}
+.rx{max-width:84ch}
+.rx .who,.exch .who{font-size:13.5px;font-weight:700;color:var(--muted);margin:14px 0 2px}
+.rx .ask,.exch .ask{font-weight:600;margin:.4em 0}
+details.rxd{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:10px 0;max-width:84ch}
+details.rxd>summary{cursor:pointer;padding:11px 14px;font-weight:650;list-style-position:inside}
+details.rxd[open]>summary{border-bottom:1px solid var(--line)}
+details.rxd>*:not(summary){margin-left:14px;margin-right:14px}
+details.rxd>ul,details.rxd>ol{padding-left:22px}
+details.rxd>*:last-child{margin-bottom:12px}
+details.rxd details:not(.rxd)>summary,.exch details>summary{cursor:pointer;font-weight:600;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.exch{border-top:1px solid var(--line);padding:6px 0 2px}
+.chair{margin:10px 0 0}
+.chair a{font-weight:600}
+.kinds{padding-left:20px;max-width:76ch}
+.kinds li{margin-bottom:8px}
+.adkeep{margin:14px 0 6px;max-width:84ch}
+.adf{max-width:84ch}
+.adans button{min-height:40px;text-align:left}
+ul.adl{max-width:84ch}
+fieldset.optrow{border:0;border-bottom:1px solid var(--line);margin:0;padding:8px 0;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;max-width:84ch}
+fieldset.optrow legend{float:left;width:100%;padding:0;margin:0 0 4px;font-weight:600}
+fieldset.optrow label{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-weight:400}
+fieldset.optrow input[type=radio]{width:22px;height:22px;margin:0}
+table.psy td:first-child{font-size:1.1em}
+.endpost{border-top:1px solid var(--line);margin-top:30px}
+ol.eight{columns:2;column-gap:36px;max-width:96ch}
+ol.eight li{break-inside:avoid}
+ol.abc{list-style:upper-alpha}
+.rvline{border-left:4px solid var(--warn);padding:6px 12px;margin:8px 0 12px;background:var(--panel);border-radius:0 8px 8px 0;max-width:80ch}
+.limits{border-left:4px solid var(--warn)}
+h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:none}
+nav.jump34{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:8px 0 16px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:14.5px;max-width:100%}
+nav.jump34 b{font-weight:700}
+nav.jump34 a{padding:3px 0}
+.fdr .fviews{margin:0 0 10px}
+.fdr .fviews button[aria-pressed=true],.fdr .chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.fdr .fsit{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.fdr .fsit button{text-align:left;white-space:normal;min-height:44px}
+.fcard{display:block;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 8px;text-decoration:none;color:inherit;background:var(--panel)}
+.fcard.main{border:2px solid var(--gold)}
+.fcard b{display:block;text-decoration:underline;text-underline-offset:3px}
+.fcard span{display:block;font-size:14.5px;margin-top:2px}
+.fcard small{display:block;color:var(--muted);margin-top:2px}
+.fday{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fday h3{margin:6px 0 6px;font-size:16px}
+.fday ul{list-style:none;margin:0;padding:0}
+.fday li{margin:0 0 8px}
+ol.ffirst{padding-left:20px}
+ol.ffirst li{margin-bottom:10px}
+.finderrow{margin:10px 0 0}
+@media (max-width:760px){ol.eight{columns:1}.fday{grid-template-columns:minmax(0,1fr)}}
+@media print{details.rxd{border:0}h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:none}
+nav.jump34{display:none!important}}
+/* end of the 0.34 additions */

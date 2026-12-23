@@ -290,33 +290,66 @@
     /* ======================= department: who carries the teaching? ======================= */
     if ($('wlBox')) {
       const ACTS = T.workActs || [];
+      /* 0.34: a blank is not zero, and a number that cannot be hours is not added up. Until every teacher has an entry for an activity, no share of it is worked out;
+         two teachers cannot have one code; taking a teacher out of the list asks first when they have hours. */
       let S = D.store.get('workload', null) || { people: ['AB', 'CD', 'EF'], h: {} };
+      const val = (p, i) => { const v = (S.h[p] || {})[i]; return (v === undefined || v === null || String(v).trim() === '') ? null : Number(v); };   // null: not recorded
+      const okV = (v) => v !== null && isFinite(v) && v >= 0 && v <= 60;
       const paint = () => {
-        $('wlBox').innerHTML = '<div class="fform"><div class="field" style="max-width:520px"><label for="wlPeople">Teachers, by initials, separated by commas</label><input id="wlPeople" autocomplete="off" value="' + esc(S.people.join(', ')) + '"></div>' +
-          '<p class="small muted">Hours in a usual week. Include preparation and the time feedback really takes.</p><div class="scroll"><table class="stack"><thead><tr><th>Activity</th>' + S.people.map((p) => '<th>' + esc(p) + '</th>').join('') + '</tr></thead><tbody>' +
-          ACTS.map((a, i) => '<tr><td data-l="Activity">' + esc(a) + '</td>' + S.people.map((p) => '<td data-l="' + esc(p) + '"><input type="number" min="0" max="60" step="0.5" style="max-width:6em" data-a="' + i + '" data-p="' + esc(p) + '" aria-label="' + esc(a + ', ' + p) + '" value="' + esc(((S.h[p] || {})[i]) || '') + '"></td>').join('') + '</tr>').join('') +
-          '<tr><td data-l="Activity"><b>Total</b></td>' + S.people.map((p) => '<td data-l="' + esc(p) + '" class="num" data-tot="' + esc(p) + '"></td>').join('') + '</tr></tbody></table></div><div id="wlSay" aria-live="polite"></div>' +
+        $('wlBox').innerHTML = '<div class="fform"><div class="field" style="max-width:520px"><label for="wlPeople">Teachers, by initials, separated by commas</label><input id="wlPeople" autocomplete="off" value="' + esc(S.people.join(', ')) + '"></div><p id="wlMsg" class="small" role="alert" style="margin:0 0 8px"></p>' +
+          '<p class="small muted">Hours in a usual week, from 0 to 60, halves and quarters allowed. Include preparation and the time feedback really takes. Leave a box empty where you do not know; enter 0 where the teacher does none.</p><div class="scroll"><table class="stack"><thead><tr><th>Activity</th>' + S.people.map((p) => '<th>' + esc(p) + '</th>').join('') + '</tr></thead><tbody>' +
+          ACTS.map((a, i) => '<tr><td data-l="Activity">' + esc(a) + '</td>' + S.people.map((p) => '<td data-l="' + esc(p) + '"><input type="number" min="0" max="60" step="0.25" style="max-width:6em" data-a="' + i + '" data-p="' + esc(p) + '" aria-label="' + esc(a + ', ' + p) + '" value="' + esc((S.h[p] || {})[i] === undefined ? '' : (S.h[p] || {})[i]) + '"></td>').join('') + '</tr>').join('') +
+          '<tr><td data-l="Activity"><b>Total of what is entered</b></td>' + S.people.map((p) => '<td data-l="' + esc(p) + '" class="num" data-tot="' + esc(p) + '"></td>').join('') + '</tr></tbody></table></div><div id="wlSay" aria-live="polite"></div>' +
           '<div class="row"><button type="button" id="wlWord">Download Word file</button><button type="button" id="wlClear">Clear</button></div></div>';
         sums();
       };
+      const state = () => {
+        const bad = []; S.people.forEach((p) => ACTS.forEach((a, i) => { const v = val(p, i); if (v !== null && !okV(v)) bad.push([p, i, (S.h[p] || {})[i]]); }));
+        const known = S.people.map((p) => ACTS.filter((_, i) => okV(val(p, i))).length);
+        const tot = S.people.map((p) => ACTS.reduce((s, _, i) => s + (okV(val(p, i)) ? val(p, i) : 0), 0));
+        return { bad: bad, known: known, tot: tot, full: known.every((k) => k === ACTS.length), some: known.filter((k) => k > 0).length };
+      };
       const sums = () => {
-        const tot = S.people.map((p) => ACTS.reduce((s, _, i) => s + (+((S.h[p] || {})[i]) || 0), 0));
-        S.people.forEach((p, k) => { const c = $('wlBox').querySelector('[data-tot="' + CSS.escape(p) + '"]'); if (c) c.textContent = tot[k]; });
-        const sorted = tot.slice().sort((a, b) => a - b), med = sorted.length ? sorted[Math.floor((sorted.length - 1) / 2)] : 0, all = tot.reduce((a, b) => a + b, 0);
-        const say = [];
-        S.people.forEach((p, k) => { if (med > 0 && tot[k] > med * 1.5) say.push(p + ' carries ' + tot[k] + ' hours, well above the middle of the department (' + med + ').'); });
-        ACTS.forEach((a, i) => { const col = S.people.map((p) => +((S.h[p] || {})[i]) || 0), sum = col.reduce((x, y) => x + y, 0); const mx = Math.max.apply(null, col); if (sum >= 2 && S.people.length > 2 && mx / sum > 0.6) say.push(a + ': ' + S.people[col.indexOf(mx)] + ' does ' + Math.round(mx / sum * 100) + '% of it.'); });
-        $('wlSay').innerHTML = all ? '<p>' + all + ' hours a week across ' + S.people.length + ' teachers.</p>' + (say.length ? '<ul>' + say.map((x) => '<li class="flag">' + esc(x) + '</li>').join('') + '</ul>' : '<p class="muted">No one stands far above the others on these numbers.</p>') +
-          '<p class="small muted">Hours are not the same as weight: a thesis in trouble or a resident in difficulty costs more than the hours show. Use this to share work fairly and to ask for protected time, never to rank colleagues.</p>' : '';
+        const st = state(), n = S.people.length;
+        [].forEach.call($('wlBox').querySelectorAll('input[data-a]'), (el) => { const v = val(el.dataset.p, el.dataset.a); if (v !== null && !okV(v)) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); });
+        S.people.forEach((p, k) => { const c = $('wlBox').querySelector('[data-tot="' + CSS.escape(p) + '"]'); if (c) c.textContent = st.known[k] ? (Math.round(st.tot[k] * 100) / 100) + (st.known[k] < ACTS.length ? ' (' + st.known[k] + ' of ' + ACTS.length + ' rows)' : '') : 'Not recorded'; });
+        if (st.bad.length) { $('wlSay').innerHTML = '<p class="note warn"><b>Nothing is added up yet.</b> ' + esc(st.bad.map((b) => b[0] + ', ' + ACTS[b[1]] + ': ' + b[2]).join('; ')) + (st.bad.length === 1 ? ' is' : ' are') + ' not hours in a week. Enter a number from 0 to 60, or leave the box empty if you do not know.</p>'; return; }
+        if (!st.some) { $('wlSay').innerHTML = ''; return; }
+        const all = Math.round(st.tot.reduce((a, b) => a + b, 0) * 100) / 100, say = [], over = [];
+        S.people.forEach((p, k) => { if (st.tot[k] > 60) over.push(p + ' has ' + st.tot[k] + ' hours of teaching in a week: check whether one piece of work has been entered under two activities.'); });
+        let head = '<p>' + all + ' hours a week entered, for ' + st.some + ' of ' + n + (n === 1 ? ' teacher' : ' teachers') + '.</p>';
+        if (st.full) {
+          const sorted = st.tot.slice().sort((a, b) => a - b), med = sorted.length ? sorted[Math.floor((sorted.length - 1) / 2)] : 0;
+          S.people.forEach((p, k) => { if (med > 0 && st.tot[k] > med * 1.5) say.push(p + ' carries ' + st.tot[k] + ' hours, well above the middle of the department (' + med + ').'); });
+        }
+        ACTS.forEach((a, i) => { const col = S.people.map((p) => val(p, i)); if (col.some((v) => !okV(v))) return; const sum = col.reduce((x, y) => x + y, 0), mx = Math.max.apply(null, col); if (sum >= 2 && n > 2 && mx / sum > 0.6) say.push(a + ': ' + S.people[col.indexOf(mx)] + ' does ' + Math.round(mx / sum * 100) + '% of it.'); });
+        $('wlSay').innerHTML = head + (over.length ? '<ul>' + over.map((x) => '<li class="flag">' + esc(x) + '</li>').join('') + '</ul>' : '') +
+          (st.full ? '' : '<p class="note"><b>Some hours are not recorded.</b> A share is worked out only for an activity where every teacher has a number, and no teacher is compared with the department until the table is complete. An empty box means not known; it is never read as none.</p>') +
+          (say.length ? '<ul>' + say.map((x) => '<li class="flag">' + esc(x) + '</li>').join('') + '</ul>' : (st.full ? '<p class="muted">No one stands far above the others on these numbers.</p>' : '')) +
+          '<p class="small muted">Hours are not the same as weight: a thesis in trouble or a resident in difficulty costs more than the hours show. Use this to share work fairly and to ask for protected time, never to rank colleagues.</p>';
       };
       $('wlBox').addEventListener('input', (e) => {
         if (e.target.id === 'wlPeople') return;
         const i = e.target.dataset.a, p = e.target.dataset.p; if (i === undefined) return;
-        S.h[p] = S.h[p] || {}; S.h[p][i] = e.target.value; D.store.set('workload', S); sums();
+        S.h[p] = S.h[p] || {}; if (e.target.value === '' && !e.target.validity.badInput) delete S.h[p][i]; else S.h[p][i] = e.target.value === '' ? 'not a number' : e.target.value; D.store.set('workload', S); sums();
       });
-      $('wlBox').addEventListener('change', (e) => { if (e.target.id !== 'wlPeople') return; S.people = e.target.value.split(',').map((x) => x.trim().toUpperCase()).filter(Boolean).slice(0, 12); D.store.set('workload', S); paint(); });
+      $('wlBox').addEventListener('change', async (e) => {
+        if (e.target.id !== 'wlPeople') return;
+        const list = e.target.value.split(',').map((x) => x.replace(/\s+/g, '').toUpperCase()).filter(Boolean).slice(0, 12), msg = (m) => { $('wlMsg').textContent = m; };
+        const dup = list.filter((c, i) => list.indexOf(c) !== i);
+        if (dup.length) { e.target.value = S.people.join(', '); msg('Two teachers cannot share a code (' + Array.from(new Set(dup)).join(', ') + '). Give each a code of their own, such as ' + dup[0] + '1 and ' + dup[0] + '2. The table was not changed.'); return; }
+        if (!list.length) { e.target.value = S.people.join(', '); msg('Enter at least one code. The table was not changed.'); return; }
+        const gone = S.people.filter((p) => list.indexOf(p) < 0 && Object.keys(S.h[p] || {}).length);
+        if (gone.length && !(await D.confirmBox('Take ' + gone.join(', ') + ' out of the table?', 'The hours entered for ' + gone.join(', ') + ' will be removed from this device.', 'Take out'))) { $('wlPeople').value = S.people.join(', '); return; }
+        gone.forEach((p) => { delete S.h[p]; }); S.people = list; D.store.set('workload', S); paint();
+      });
       $('wlBox').addEventListener('click', async (e) => {
-        if (e.target.id === 'wlWord') { const b = [{ h: 1, t: 'Teaching load in the department' }, { p: 'Hours in a usual week, by teacher. Prepared ' + D.fmt(D.today()) + '.' }]; S.people.forEach((p) => { b.push({ h: 2, t: p }); ACTS.forEach((a, i) => { const v = (S.h[p] || {})[i]; if (+v) b.push({ li: a + ': ' + v + ' hours' }); }); }); word('Teaching load', b); }
+        if (e.target.id === 'wlWord') {
+          const st = state(); if (st.bad.length) { D.toast('Correct the entries marked in the table first'); return; }
+          const b = [{ h: 1, t: 'Teaching load in the department' }, { p: 'Hours in a usual week, by teacher. Prepared ' + D.fmt(D.today()) + '. Where an activity says not recorded, the hours are not known: it does not mean none.' }];
+          S.people.forEach((p, k) => { b.push({ h: 2, t: p + (st.known[k] ? ': ' + st.tot[k] + ' hours entered' + (st.known[k] < ACTS.length ? ' (' + st.known[k] + ' of ' + ACTS.length + ' activities recorded)' : '') : ': not recorded') }); ACTS.forEach((a, i) => { const v = val(p, i); b.push({ li: a + ': ' + (v === null ? 'not recorded' : v + ' hours') }); }); });
+          word('Teaching load', b);
+        }
         if (e.target.id === 'wlClear' && await D.confirmBox('Clear the table?', 'All the hours will be removed from this device.', 'Clear')) { S = { people: S.people, h: {} }; D.store.set('workload', S); paint(); }
       });
       paint();

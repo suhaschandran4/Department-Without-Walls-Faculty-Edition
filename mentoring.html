@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.25">
+<link rel="stylesheet" href="styles.css?v=0.26">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -163,10 +163,22 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="mentoring.match" data-what="Matching mentors and residents"></div>
 </section>
 
-<section id="scenarios" hidden data-h="6701805dc8">
+<section id="scenarios" hidden data-h="3d86db4417">
 <h2>Conversations to practise</h2>
 <p class="lead2">Nine things residents say to mentors. Choose a response and see why it helps or not. Each includes principles, what to avoid and where to direct the resident for more help.</p>
 <div data-scen="mentor"></div>
+<!-- x34:dutyswap -->
+<h3 style="margin-top:26px" id="dutyswap">A trainee asks to exchange a duty for a family reason <span class="clock">2 min</span></h3>
+<p class="muted" style="max-width:76ch">The reverse of the family message that residents rehearse. Practise aloud, with fictional details only.</p>
+<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher. Adapted from chapter 13, "The importance of one's family" by Dr S.M. Manohari (pages 48 to 49), in Perspectives in Psychiatry Training (2019). Dr Manohari did not write this fictional exchange.</p>
+<div class="rx">
+<p class="said">"Could I exchange Thursday's duty? I need to take my father to an appointment."</p>
+<p style="max-width:76ch">Reply in two or three sentences. Ask what cover is needed, without asking for a diagnosis or for proof of the family's circumstances. Say what your unit's process is and who decides. Allow the trainee not to explain further.</p>
+<details class="rxd"><summary>A possible reply</summary><p class="ask">"Thank you for telling me early. I don't need the details. Who could cover Thursday, and have you asked them? Put the exchange in writing to me and the duty roster holder today, and I will confirm by tomorrow."</p>
+<p style="max-width:76ch">What would make the same request harder for a resident to bring to you the second time? Fairness to the others on the roster and continuity of care are yours to protect; the reason for the request is not yours to examine.</p></details>
+<p class="small chair"><a target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/seen.html#familymsg">The other chair: the message a resident receives from home</a></p>
+</div>
+<!-- /x34:dutyswap -->
 <div data-stamp="mentoring.scenarios" data-what="Conversations to practise"></div>
 </section>
 
@@ -213,7 +225,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="mentoring.groups" data-what="Peer and group mentoring"></div>
 </section>
 
-<section id="coach" hidden data-h="c099d07676">
+<section id="coach" hidden data-h="40e7a2bd37">
 <h2>Coaching in four meetings</h2>
 <p class="lead2">Four structured meetings between a resident and a trained teacher from outside the resident's own unit. It is not mentoring, and it has a randomised trial behind it.</p>
 <p style="max-width:78ch">Mentoring gives advice from experience. Supervision oversees clinical work. Coaching does neither: the coach asks questions that help a resident set a goal and reach it, gives no marks, and gives no advice on cases.</p>
@@ -243,21 +255,21 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.25. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.26. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.25"></script>
-<script src="core.js?v=0.25"></script>
-<script src="shell.js?v=0.25"></script>
-<script src="fdata1.js?v=0.25"></script>
-<script src="fdata2.js?v=0.25"></script>
-<script src="fdata6.js?v=0.25"></script>
-<script src="faculty.js?v=0.25"></script>
-<script src="faculty2.js?v=0.25"></script>
-<script src="faculty3.js?v=0.25"></script>
-<script src="faculty4.js?v=0.25"></script>
-<script src="faculty5.js?v=0.25"></script>
+<script src="config.js?v=0.26"></script>
+<script src="core.js?v=0.26"></script>
+<script src="shell.js?v=0.26"></script>
+<script src="fdata1.js?v=0.26"></script>
+<script src="fdata2.js?v=0.26"></script>
+<script src="fdata6.js?v=0.26"></script>
+<script src="faculty.js?v=0.26"></script>
+<script src="faculty2.js?v=0.26"></script>
+<script src="faculty3.js?v=0.26"></script>
+<script src="faculty4.js?v=0.26"></script>
+<script src="faculty5.js?v=0.26"></script>
 </body>
 </html>

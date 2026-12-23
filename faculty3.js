@@ -249,14 +249,17 @@
       const s = t.trim(), out = [], lw = s.toLowerCase(), n = words(s).length;
       if (!s) return [[false, 'Type one piece of feedback first.']];
       if (IDS.test(s)) return [[false, 'That looks like a hospital or ID number. Remove it.']];
-      const person = /\byou(?:'re| are)\s+(?:so\s+|very\s+|a\s+|an\s+|too\s+)?(lazy|careless|poor|weak|bad|hopeless|useless|slow|arrogant|rude|incompetent|immature|not serious|not interested|disorganised|disorganized|unprofessional|sloppy|casual|irresponsible|not confident|not good)\b/;
+      /* 0.34: a put-down is named first and nothing is praised beside it; what the rules find is reported as found, never as good. The judgement stays with the teacher. */
+      const down = lw.match(/\b(hopeless|useless|stupid|idiot|idiotic|dumb|pathetic|worthless|lazy|incompetent|a waste|good for nothing|shameful|disgrace|keep quiet|shut up|stay silent|don'?t (speak|talk|open your mouth)|not fit|unfit to|should not be a doctor|what kind of doctor)\b/g);
+      if (down) return [[false, 'It puts the resident down ("' + Array.from(new Set(down)).join('", "') + '"). Rewrite it before anything else: say what you saw, and what to do next.'], [null, 'Nothing else is checked while those words are in it.']];
+      const person = /\byou(?:'re| are| were| have been| seem| seemed)\s+(?:so\s+|very\s+|a\s+|an\s+|too\s+|just\s+|really\s+)?(lazy|careless|poor|weak|bad|hopeless|useless|slow|arrogant|rude|incompetent|immature|not serious|not interested|disorganised|disorganized|unprofessional|sloppy|casual|irresponsible|not confident|not good)\b/;
       if (person.test(lw) || /\byour (attitude|personality|nature) is\b/.test(lw)) out.push([false, 'It describes the person, not what they did. Name the behaviour you saw instead.']);
       if (/\b(always|never|every time)\b/.test(lw)) out.push([false, 'Words like "always" and "never" invite argument. Describe one occasion you saw.']);
       if (/\b(other residents|your batch|batchmates?|unlike (him|her|them)|compared to (him|her|others))\b/.test(lw)) out.push([false, 'It compares the resident with others. Compare what they did with the standard you expect.']);
-      const seen = /\b(you (asked|did|didn'?t|missed|described|presented|started|stopped|said|wrote|examined|checked|explained|interrupted|summari[sz]ed|forgot|listed|used)|when you|i (noticed|saw|heard|watched)|in (the|your) (history|mse|mental status|presentation|interview|notes|formulation|differential|plan|summary))\b/;
-      out.push(seen.test(lw) ? [true, 'It points to something you saw or heard.'] : [false, 'It does not say what you saw. Start with "When you ..." or "In your history, ...".']);
+      const seen = /\b(you (asked|did|didn'?t|missed|described|presented|started|stopped|said|wrote|examined|checked|explained|interrupted|summari[sz]ed|forgot|listed|used|took|gave|made|went|began|chose|told|left|spoke|kept|drew|found|held|led|put|read|ran|sat|saw|stood|thought|[a-z]{3,}ed)|when you|i (noticed|saw|heard|watched)|in (the|your) (history|mse|mental status|presentation|interview|notes|formulation|differential|plan|summary))\b/;
+      out.push(seen.test(lw) ? [true, 'A phrase that points to something seen or heard ("' + lw.match(seen)[0] + '"). Check that it is what the resident did, not what you concluded.'] : [false, 'No phrase that says what you saw. Start with "When you ..." or "In your history, ...".']);
       const next = /\b(next (time|week|case|presentation)|try|before (the|our|you)|by (monday|tuesday|wednesday|thursday|friday|saturday|sunday|next|tomorrow)|practi[sc]e|bring|prepare|aim to|let'?s|let us|agree|for your next)\b/;
-      out.push(next.test(lw) ? [true, 'It gives a next step.'] : [false, 'There is no next step. Add one thing to do, and when.']);
+      out.push(next.test(lw) ? [true, 'A phrase that looks like a next step ("' + lw.match(next)[0] + '"). Check that the resident could do it this week.'] : [false, 'No next step was found. Add one thing to do, and when.']);
       if (/\b(read more|work harder|be more (confident|careful|serious)|improve (yourself|your knowledge)|study more|put more effort)\b/.test(lw)) out.push([false, 'Advice such as "read more" is too general to act on. Say what to read or practise, and why.']);
       if (/\b(good job|well done|nice work|good work|excellent|very good)\b/.test(lw) && n < 12) out.push([null, 'Praise helps more when it says what was good, so the resident can do it again.']);
       if (sentences(s).length > 4 || (lw.match(/\balso\b/g) || []).length > 2) out.push([null, 'Several points at once are hard to act on. Choose the one or two that matter most.']);
@@ -315,7 +318,9 @@
 
     /* wire up checkers where a page has them */
     const wire = (btn, run) => { const b = $(btn); if (b) b.addEventListener('click', run); };
-    wire('fqRun', () => { $('fqOut').innerHTML = report(D.checkFeedback($('fqText').value)) + '<p class="small muted">A frame that usually works: ' + esc(D.feedbackFrame) + '</p>'; });
+    const reportFb = (items) => '<ul class="plainlist" style="padding-left:0;list-style:none;margin:8px 0">' + items.map(([ok, t]) => '<li style="padding:6px 0;border-top:1px solid var(--line)"><b class="' + (ok === false ? 'verdict poor' : 'verdict mixed') + '">' + (ok === true ? 'Found: ' : ok === false ? 'Look again: ' : 'Note: ') + '</b>' + esc(t) + '</li>').join('') + '</ul>';
+    wire('fqRun', () => { $('fqOut').innerHTML = reportFb(D.checkFeedback($('fqText').value)) + '<div class="note" style="margin-top:8px"><p style="margin:0 0 6px"><b>Only you can check these.</b> A list of phrases cannot tell whether feedback is fair or kind.</p><ul style="margin:0"><li>Does it describe something the resident can change?</li><li>Could they act on it this week?</li><li>Would you be comfortable hearing it said to you?</li><li>Will they get a real chance to try again, and will you look?</li></ul></div><p class="small muted">A frame that usually works: ' + esc(D.feedbackFrame) + '</p>'; });
+    if ($('fqText')) $('fqText').addEventListener('input', () => { if ($('fqOut').innerHTML) $('fqOut').innerHTML = '<p class="small muted" role="status">The text has changed, so the last result has been taken away. Check again when you are ready.</p>'; });
     wire('qqRun', () => { $('qqOut').innerHTML = report(D.checkQuestion($('qqText').value, $('qqKind').value)); });
     wire('rhRun', () => { $('rhOut').innerHTML = report(D.checkExplanation($('rhText').value, $('rhAud').value)); });
     D.reportHTML = report;
