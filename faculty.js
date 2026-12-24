@@ -75,7 +75,7 @@
       const nRows = AROWS.reduce((a, g) => a + g[1].length, 0), few = all.length < nRows;
       const dates = (r.from && r.to && r.from > r.to) ? '<p class="note warn"><b>The period ends before it starts.</b> ' + D.esc(D.fmt(D.parseD(r.from))) + ' to ' + D.esc(D.fmt(D.parseD(r.to))) + '. Correct the dates: until then this appraisal is not saved and no file is made.</p>' : '';
       $('aSum').innerHTML = '<h3 style="margin-top:0">Summary</h3>' + dates + (all.length ? '<p><b>' + (few ? 'Limited coverage: ' : 'Coverage: ') + all.length + ' of ' + nRows + ' rows observed.</b>' + (few ? ' What follows describes those rows only. The rest have not been observed: that is a gap in assessment, not a finding about the resident.' : '') + '</p><dl class="kv">' + groups.map(([g, v]) => { const n = AROWS.find((x) => x[0] === g)[1].length; return '<dt>' + D.esc(g) + '</dt><dd>' + (!v.length ? 'Not observed' : (v.length < n ? v.length + ' of ' + n + ' rows observed (' + (v.length === 1 ? 'score ' : 'scores ') + v.join(', ') + '). Too few to describe this area as a whole: arrange another observation.' : 'Average ' + (v.reduce((a, b) => a + b, 0) / v.length).toFixed(1) + ' of 9 across all ' + n + ' rows (lowest ' + Math.min.apply(null, v) + ', highest ' + Math.max.apply(null, v) + ')')) + '</dd>'; }).join('') + '</dl>' +
-        (lows.length ? '<p><b>Below satisfactory:</b> ' + D.esc(lows.join('; ')) + '. Agree an action for each, with a date.</p>' : '<p class="muted">' + (few ? 'None of the ' + all.length + (all.length === 1 ? ' row' : ' rows') + ' observed is below satisfactory.' : 'No row below satisfactory.') + '</p>') : '<p class="muted">Score the rows and the summary appears here. The averages are a guide for the conversation, not a grade.</p>');
+        (lows.length ? '<p><b>Below satisfactory:</b> ' + D.esc(lows.join('; ')) + '. Agree an action for each, with a date.</p>' : '<p class="muted">' + (few ? all.length + ' of ' + nRows + ' rows recorded. No overall judgement.' : 'No row below satisfactory.') + '</p>') : '<p class="muted">Score the rows and the summary appears here. The averages are a guide for the conversation, not a grade.</p>');
     }
     ($('aRows').closest('section') || document).addEventListener('change', (e) => { if (e.target.dataset.ar !== undefined) aSum(); });
     function aList() {
@@ -216,20 +216,30 @@
     function guide(id) {
       const x = kitOf(id); if (!x) return null; const t = id[0]; const B = [];
       const cards = cardsFor(id);
+      const sens = t === 's' && /abuse|neglect|suicid|self-harm|trauma|bereave/i.test(x.t);   /* 0.35 */
       B.push({ h: 1, t: KIND[t][1] + ': ' + x.t });
       if (t === 's') {
         B.push({ p: 'Month ' + x.m + ' of the calendar. ' + X.papers[x.p] + '.' });
         B.push({ h: 2, t: 'By the end, each resident can' }); x.o.forEach((o) => B.push({ li: o }));
         B.push({ h: 2, t: 'In the week before' });
-        ['Name the presenter, chair, timekeeper and scribe, and send them the kit.', 'Ask the presenter to read: ' + x.r + '.', 'Ask one resident to bring a patient seen this month who fits the topic, with no identifiers. That patient opens the hour.', 'See the slides two days before. No more than twenty, and at least one with Indian data, law or guidelines.'].forEach((l) => B.push({ li: l }));
+        ['Name the presenter, chair, timekeeper and scribe, and send them the kit.', 'Ask the presenter to read: ' + x.r + '.', (sens ? 'Write or choose a fictional scenario to open the hour. For this subject do not ask a resident to bring a patient, and never ask anyone about their own life.' : 'Ask one resident to bring a patient seen this month who fits the topic, with no identifiers. That patient opens the hour.'), 'See the slides two days before. No more than twenty, and at least one with Indian data, law or guidelines.'].forEach((l) => B.push({ li: l }));
         B.push({ h: 2, t: 'The hour' });
         B.push({ run: [
-          ['0 to 5', 'The opening patient, in one minute. Before any slide, ask the room: "' + x.q[0] + '" Take two answers. Do not correct them yet.'],
+          ['0 to 5', (sens ? 'The fictional scenario, in one minute. Give everyone a minute to think on paper. Then ask the room: "' + x.q[0] + '" Take answers from volunteers; anyone may pass.' : 'The opening patient, in one minute. Before any slide, ask the room: "' + x.q[0] + '" Take two answers. Hold back your own view for now.') + ' One exception: an answer that would be unsafe if acted on is corrected at once, with the reason.'],
           ['5 to 30', 'The presentation. Stop the presenter twice, once after each of the first two objectives. Each time, ask someone other than the presenter: "' + x.v[0] + '"' + (x.v[1] ? ' and later "' + x.v[1] + '"' : '') + '.'],
-          ['30 to 45', 'Discussion. ' + x.q.slice(1).map((q) => '"' + q + '"').join(' Then: ') + ' Ask the quietest resident first, and ask "what would change your mind?" before you give your own view. Return to the opening question: has anyone changed their answer?'],
+          ['30 to 45', 'Discussion. ' + x.q.slice(1).map((q) => '"' + q + '"').join(' Then: ') + (sens ? ' Take volunteers and let anyone pass: on this subject no one is called on by name. Say which questions are matters of judgement, where views may differ, and which have a first step that is not optional.' : ' Ask the quietest resident first, and ask "what would change your mind?" before you give your own view.') + ' Return to the opening question: has anyone changed their answer?'],
           ['45 to 55', 'Viva round. One question each, answered aloud in under a minute. Use the questions below.'],
           ['55 to 60', 'Feedback to the presenter: two strengths and one change. Then each resident writes one line: what will I do differently on the ward?']
         ] });
+        if (sens) {   /* 0.35: the same first step in both editions, and no one put on the spot */
+          const nowK = /abuse|neglect/i.test(x.t) ? 'abuse' : (/suicid|self-harm/i.test(x.t) ? 'suic' : ''), nowT = nowK && CL && CL.NOW ? CL.NOW[nowK] : '';
+          B.push({ h: 2, t: 'Because this subject can be close to home' });
+          ['Say at the start that anyone may step out without giving a reason, and that no one will be asked about their own life or family.',
+            'Teach the first step as a minimum, not as an opinion.' + (nowT ? ' The resident pages say this, and the hour should say the same: "' + nowT + '"' : ' Agree its wording with a teacher before the hour, and say it in the same words to every batch.'),
+            'Keep interpretation and urgent action apart. What a finding means can be discussed. What is done today to keep someone safe is not put to a vote.',
+            'Questions the group cannot settle go to a named teacher in writing, and are answered within the week.',
+            'Afterwards, tell residents whom they can speak to in private.'].forEach((l) => B.push({ li: l }));
+        }
         (function () {   /* 0.33: a ten-minute insert that draws on a seminar which a course of 24 months does not reach */
           var I = (X.inserts || {})[id]; if (!I || (D.CFG && D.CFG.withhold)) return; var z = kitOf(I[0]); if (!z) return;
           B.push({ h: 2, t: 'A ten-minute insert' });
@@ -281,11 +291,18 @@
         ] });
         B.push({ h: 2, t: 'Check that it worked' }); B.push({ p: 'Watch one resident do it with a real patient within the fortnight, and give feedback with the observed encounter card.' });
       }
+      const norm = (q) => String(q).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+      const own = t === 's' ? x.v.concat(x.q).map(norm) : [];
+      const mine = t === 's' ? cards.filter((v) => own.indexOf(norm(v[1])) >= 0) : cards, extra = cards.filter((v) => mine.indexOf(v) < 0);
+      const open = t === 's' ? x.v.filter((q) => !cards.some((v) => norm(v[1]) === norm(q))) : [];
+      const checked = !!((D.CFG && D.CFG.credits && D.CFG.credits.cards) || {}).r;
+      const grave = /abuse|neglect|suicid|self-harm|withdrawal|delirium|emergenc|catatoni|malignant|lithium|clozapine|violence|aggress|restraint|capacity|consent|\blaw\b|\bact\b|forensic/i.test(x.t || '');
       B.push({ h: 2, t: 'Questions with key points' });
-      if (cards.length && !((D.CFG && D.CFG.credits && D.CFG.credits.cards) || {}).r) B.push({ p: 'Draft key points: not yet checked by a teacher. Check them against a standard textbook before the session.' });
-      if (cards.length) B.push({ key: cards.map((v) => [v[1], v[2]]) });
-      if (t === 's') B.push({ p: (cards.length ? 'More questions from the kit, for which you supply the key points: ' : 'This kit has no key points yet. Questions from the kit, for which you supply the answers: ') + x.v.join(' ') });
-      else if (!cards.length) B.push({ p: 'This kit has no key points yet. If you write them, send them through the Contribute tab and your name goes on the kit.' });
+      if (cards.length) B.push({ p: 'Review state of these key points: ' + (checked ? 'checked by a teacher' : 'not yet checked by a teacher') + '. They are clinical content' + (grave ? ' on a subject that bears on safety or the law' : '') + ', and are judged apart from the plan of the hour, which is the same template for every seminar and has its own stamp at the foot of this page.' + (checked ? '' : ' Check them against a standard textbook before the session.') });
+      if (mine.length) B.push({ key: mine.map((v) => [v[1], v[2]]) });
+      if (t === 's' && open.length) B.push({ p: (cards.length ? 'More questions from the kit, for which you supply the key points: ' : 'This kit has no key points yet. Questions from the kit, for which you supply the answers: ') + open.join(' ') + (sens ? ' For this subject, agree the minimum answer with a teacher before the hour. Do not run the viva round on them from memory.' : '') });
+      else if (t !== 's' && !cards.length) B.push({ p: 'This kit has no key points yet. If you write them, send them through the Contribute tab and your name goes on the kit.' });
+      if (extra.length) { B.push({ h: 2, t: 'Further practice: related questions' }); B.push({ p: 'From neighbouring topics. Use them if there is time.' }); B.push({ key: extra.map((v) => [v[1], v[2]]) }); }
       B.push({ h: 2, t: 'If no teacher is free' });
       B.push({ p: 'A senior resident chairs with this page. The scribe sends a teacher the two questions the group could not settle, and they are answered in writing, or kept for the Open Clinic if IToP starts one (proposed: not running).' });
       return B;
@@ -302,7 +319,7 @@
         else if (b.key) h += b.key.map(([q, a]) => '<details class="vq"><summary>' + D.esc(q) + '</summary>' + D.kp(a) + '</details>').join('');
       });
       close();
-      return '<div class="panel kit" id="tgSheet">' + h + '<div class="row noprint" style="margin-top:16px"><button type="button" class="small primary" id="tgCopy">Copy</button><button type="button" class="small" id="tgWord">Download Word file</button><button type="button" class="small" id="tgPrint">Print</button><a class="btn small pg" target="_blank" rel="noopener" href="' + PG + 'academics.html#' + id + '">Open the kit</a><a class="btn small" href="exchange.html#contribute">Add your key points</a></div>' + D.stamp(id, 'Facilitator guide: ' + ((kitOf(id) || {}).t || id)) + '</div>';
+      return '<div class="panel kit" id="tgSheet">' + h + '<div class="row noprint" style="margin-top:16px"><button type="button" class="small primary" id="tgCopy">Copy</button><button type="button" class="small" id="tgWord">Download Word file</button><button type="button" class="small" id="tgPrint">Print</button><a class="btn small pg" target="_blank" rel="noopener" href="' + PG + 'academics.html#' + id + '">Open the kit</a><a class="btn small" href="exchange.html#contribute">Add your key points</a></div>' + D.stamp(id, 'Facilitator guide, the plan of the hour: ' + ((kitOf(id) || {}).t || id)) + '</div>';
     }
     const guideDocx = (B) => { const o = []; B.forEach((b) => { if (b.run) b.run.forEach(([a, w]) => o.push({ kv: [a + ' min', w] })); else if (b.key) b.key.forEach(([q, a]) => { o.push({ p: q }); o.push({ li: a }); }); else o.push(b); }); o.push({ p: 'Facilitator guide from Department Without Walls (Department of Psychiatry, St. John\'s Medical College, and IToP). Your department\'s practice comes first.' }); return o; };
     const guideText = (B) => { const L = []; B.forEach((b) => { if (b.h) L.push('', b.h === 1 ? b.t.toUpperCase() : b.t.toUpperCase()); else if (b.li !== undefined) L.push('- ' + b.li); else if (b.p !== undefined) L.push(b.p); else if (b.run) b.run.forEach(([a, w]) => L.push(a + ' min: ' + w)); else if (b.key) b.key.forEach(([q, a]) => L.push('Q. ' + q, '   ' + a)); }); return L.join('\n').trim(); };
@@ -320,8 +337,9 @@
     tgRouteRef = tgRoute;
     if (X) {
       tgKits();
-      $('tgKind').addEventListener('change', () => { tgKits(); tgShow($('tgKit').value); });
-      $('tgKit').addEventListener('change', () => tgShow($('tgKit').value));
+      const tgAddr = () => { try { history.replaceState(null, '', '#teach:' + $('tgKit').value); } catch (er) {} };   /* 0.35: a reload, a saved place or a copied link opens the guide that was on the screen */
+      $('tgKind').addEventListener('change', () => { tgKits(); tgShow($('tgKit').value); tgAddr(); });
+      $('tgKit').addEventListener('change', () => { tgShow($('tgKit').value); tgAddr(); });
       $('tgOut').addEventListener('click', (e) => {
         const B = guide(tgId); if (!B) return; const name = 'Facilitator guide ' + (kitOf(tgId).t || '').replace(/[^\w\s]/g, ' ').replace(/[_\s]+/g, ' ').trim().slice(0, 60);
         if (e.target.id === 'tgCopy') D.copy(guideText(B));

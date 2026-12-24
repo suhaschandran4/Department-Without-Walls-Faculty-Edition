@@ -31,7 +31,12 @@
         '<div class="row"><button type="button" id="sbWord">Download Word file</button><button type="button" id="sbCopy">Copy</button></div></div>';
       const make = () => {
         const g = (k) => ($('sb' + k).value || '').trim();
-        const t = +g('Time'), fmt = g('Fmt'), stage = g('Stage'), n = +g('N') || 1, topic = g('Topic') || 'the topic', fac = g('Fac');
+        const t = +g('Time'), fmt = g('Fmt'), stage = g('Stage'), nRaw = g('N'), n = Number(nRaw), topic = g('Topic') || 'the topic', fac = g('Fac');
+        /* 0.35: no plan is made for nobody, and none without an objective: the plan is built round what the residents will be able to do */
+        let say = $('sbSay'); if (!say) { say = document.createElement('p'); say.id = 'sbSay'; say.className = 'small'; say.setAttribute('role', 'status'); say.style.margin = '8px 0 0'; $('sbMake').parentElement.insertAdjacentElement('afterend', say); }
+        say.textContent = '';
+        if (nRaw === '' || !Number.isInteger(n) || n < 1 || n > 60) { say.textContent = 'Enter the number of residents, from 1 to 60. No plan was made.'; $('sbN').focus(); return; }
+        if (!lines(g('Obj')).length) { say.textContent = 'Add at least one thing the residents should be able to do by the end, starting with a verb. For example: "Distinguish a delusion from an overvalued idea in a short history." No plan was made.'; $('sbObj').focus(); return; }
         D.store.set('sb', { topic: g('Topic'), stage, time: String(t), n: String(n), fmt, fac, obj: g('Obj') });
         const objs = lines(g('Obj'));
         const plan = (T.session && T.session(t, fmt, { topic, stage, n, fac, objs })) || [];
@@ -149,17 +154,34 @@
       const paint = () => {
         const c = calc(); D.store.set('pc', { w: $('pcW').value, q: $('pcQ').value });
         if (!c.q.length) { $('pcOut').innerHTML = '<p class="muted">Add the questions to see the coverage.</p>'; return; }
-        const flag = (r) => (r.p > 0 && r.got === 0 ? '<span class="flagbad">Missing</span>' : r.gp > r.p * 1.5 && r.gp - r.p >= 5 ? '<span class="flag">Over-represented</span>' : r.gp < r.p * 0.5 && r.p - r.gp >= 5 ? '<span class="flag">Under-represented</span>' : 'Close to plan');
-        $('pcOut').innerHTML = '<div class="scroll"><table class="stack"><thead><tr><th>Area</th><th class="num">Planned</th><th class="num">In the paper</th><th>Check</th></tr></thead><tbody>' +
-          c.rows.map((r) => '<tr><td data-l="Area">' + esc(r.a) + '</td><td data-l="Planned" class="num">' + r.p + '%</td><td data-l="In the paper" class="num">' + r.gp + '% (' + r.got + ' marks)</td><td data-l="Check">' + flag(r) + '</td></tr>').join('') + '</tbody></table></div>' +
-          '<p class="small">' + c.tot + ' marks in all. ' + (c.wsum === 100 ? '' : '<b>The planned shares add up to ' + c.wsum + '%, not 100%.</b> ') + (c.unk.length ? '<b class="badtext">' + c.unkM + ' marks unclassified.</b> ' + c.unk.map((x) => 'Question ' + esc(x.n) + ' ("' + esc(x.lv) + '")').join(', ') + (c.unk.length === 1 ? ' names a level' : ' name levels') + ' not on the list. The balance by level is held back until every question has one of the levels.' : 'By level: ' + c.lv.map(([l, m]) => esc(l) + ' ' + (c.tot ? Math.round(m / c.tot * 100) : 0) + '%').join(', ') + '.' +
+        /* 0.35: the check is the gap, in percentage points, between the paper's share and the planned share, shown with its sign; within TOL points is close.
+           While marks sit in an area that is not on the plan, the plan does not add up to 100%, or an area is on the plan twice, no area is judged: the figures are shown and the verdicts are held back. */
+        const v = verdicts(c);
+        $('pcOut').innerHTML = '<div class="scroll"><table class="stack"><thead><tr><th>Area</th><th class="num">Planned</th><th class="num">In the paper</th><th class="num">Gap, in points</th><th>Check</th></tr></thead><tbody>' +
+          c.rows.map((r) => '<tr><td data-l="Area">' + esc(r.a) + '</td><td data-l="Planned" class="num">' + r.p + '%</td><td data-l="In the paper" class="num">' + r.gp + '% (' + r.got + ' marks)</td><td data-l="Gap, in points" class="num">' + v.sign(v.gap(r)) + '</td><td data-l="Check">' + v.flag(r) + '</td></tr>').join('') +
+          (c.stray.length ? '<tr><td data-l="Area"><b>Not on the plan</b></td><td data-l="Planned" class="num">none</td><td data-l="In the paper" class="num">' + (c.tot ? Math.round(v.strayM / c.tot * 1000) / 10 : 0) + '% (' + v.strayM + ' marks)</td><td data-l="Gap, in points" class="num"></td><td data-l="Check"><span class="flagbad">Unassigned</span></td></tr>' : '') + '</tbody></table></div>' +
+          (v.held ? '<p class="note warn" id="pcHeld" style="margin:8px 0"><b>No area is judged yet:</b> ' + esc(v.held) + '. The figures are shown so that you can see what to correct. A paper is not called balanced while this stands.</p>' : '') +
+          '<p class="small">' + c.tot + ' marks in all. ' + (Math.abs(c.wsum - 100) < 0.01 ? '' : '<b>The planned shares add up to ' + c.wsum + '%, not 100%.</b> ') + (v.dup.length ? '<b>On the plan twice: ' + esc(v.dup.join(', ')) + '.</b> ' : '') + (c.unk.length ? '<b class="badtext">' + c.unkM + ' marks unclassified.</b> ' + c.unk.map((x) => 'Question ' + esc(x.n) + ' ("' + esc(x.lv) + '")').join(', ') + (c.unk.length === 1 ? ' names a level' : ' name levels') + ' not on the list. The balance by level is held back until every question has one of the levels.' : 'By level: ' + c.lv.map(([l, m]) => esc(l) + ' ' + (c.tot ? Math.round(m / c.tot * 100) : 0) + '%').join(', ') + '.' +
           (c.lv[0][1] / (c.tot || 1) > 0.5 ? ' <span class="flag">More than half the marks test recall.</span>' : '')) + '</p>' + (c.badm.length ? '<p class="small"><b class="badtext">These lines have marks that are not a number</b>, and are left out until corrected: ' + c.badm.map((x) => esc(x.n)).join(', ') + '.</p>' : '') +
-          (c.stray.length ? '<p class="small flagbad">These questions name an area that is not on the plan: ' + c.stray.map((x) => esc(x.n)).join(', ') + '.</p>' : '') +
+          (c.stray.length ? '<p class="small flagbad">These questions name an area that is not on the plan: ' + c.stray.map((x) => esc(x.n)).join(', ') + '. Correct the name, or add the area to the plan with its share.</p>' : '') +
+          '<p class="small" id="pcTol">The gap is the paper\'s share of the marks minus the planned share. An area is "close to plan" when the gap is within ' + v.TOL + ' percentage points, in either direction; your university may ask for less.</p>' +
           '<p class="small muted">A check of balance, not of quality. Read each question with the quality checker below, and keep real papers in your university\'s secure system, not here.</p>';
+      };
+      const verdicts = (c) => {
+        const TOL = 5, names = c.w.map((x) => x[0].trim().toLowerCase()), dup = c.w.map((x) => x[0]).filter((a, i) => names.indexOf(a.trim().toLowerCase()) !== i);
+        const strayM = c.stray.reduce((s, x) => s + x.m, 0);
+        const held = c.stray.length ? strayM + ' marks sit in an area that is not on the plan' : (Math.abs(c.wsum - 100) >= 0.01 ? 'the planned shares add up to ' + c.wsum + '%, not 100%' : (dup.length ? 'an area is on the plan twice' : ''));
+        const gap = (r) => Math.round((r.gp - r.p) * 10) / 10, sign = (g) => (g > 0 ? '+' : (g < 0 ? '\u2212' : '')) + Math.abs(g);
+        const word = (r) => { const g = gap(r); return held ? 'Not judged' : (r.p > 0 && r.got === 0 ? 'Missing' : (g > TOL ? 'Over-represented' : (g < -TOL ? 'Under-represented' : 'Close to plan'))); };
+        const flag = (r) => { const w = word(r); return w === 'Missing' ? '<span class="flagbad">Missing</span>' : (w === 'Over-represented' || w === 'Under-represented' ? '<span class="flag">' + w + '</span>' : w); };
+        return { TOL, dup, strayM, held, gap, sign, word, flag };
       };
       $('pcBox').addEventListener('input', paint);
       $('pcEx').addEventListener('click', () => { $('pcQ').value = (T.paperExample || []).join('\n'); paint(); });
-      $('pcWord').addEventListener('click', () => { const c = calc(); word('Paper coverage check', [{ h: 1, t: 'Paper coverage check' }, { p: c.tot + ' marks in all.' }].concat(c.rows.map((r) => ({ li: r.a + ': planned ' + r.p + '%, in the paper ' + r.gp + '% (' + r.got + ' marks)' })), [{ h: 2, t: 'By level' }], c.lv.map(([l, m]) => ({ li: l + ': ' + m + ' marks' })))); });
+      $('pcWord').addEventListener('click', () => { const c = calc(), v = verdicts(c);   /* 0.35: the file carries the gaps, the verdicts and every warning that was on the screen */
+        word('Paper coverage check', [{ h: 1, t: 'Paper coverage check' }, { p: c.tot + ' marks in all.' }].concat(v.held ? [{ p: 'No area is judged: ' + v.held + '.' }] : [], c.rows.map((r) => ({ li: r.a + ': planned ' + r.p + '%, in the paper ' + r.gp + '% (' + r.got + ' marks), gap ' + v.sign(v.gap(r)) + ' points. ' + v.word(r) })),
+          c.stray.length ? [{ li: 'Not on the plan: ' + v.strayM + ' marks (questions ' + c.stray.map((x) => x.n).join(', ') + ')' }] : [], c.unk.length ? [{ p: c.unkM + ' marks have a level that is not on the list (questions ' + c.unk.map((x) => x.n).join(', ') + '), so no balance by level is given.' }] : [{ h: 2, t: 'By level' }].concat(c.lv.map(([l, m]) => ({ li: l + ': ' + m + ' marks' }))),
+          c.badm.length ? [{ p: 'Left out, because the marks are not a number: questions ' + c.badm.map((x) => x.n).join(', ') + '.' }] : [], [{ p: 'Close to plan means a gap within ' + v.TOL + ' percentage points.' }])); });
       paint();
     }
 
@@ -312,8 +334,8 @@
       const sums = () => {
         const st = state(), n = S.people.length;
         [].forEach.call($('wlBox').querySelectorAll('input[data-a]'), (el) => { const v = val(el.dataset.p, el.dataset.a); if (v !== null && !okV(v)) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); });
-        S.people.forEach((p, k) => { const c = $('wlBox').querySelector('[data-tot="' + CSS.escape(p) + '"]'); if (c) c.textContent = st.known[k] ? (Math.round(st.tot[k] * 100) / 100) + (st.known[k] < ACTS.length ? ' (' + st.known[k] + ' of ' + ACTS.length + ' rows)' : '') : 'Not recorded'; });
-        if (st.bad.length) { $('wlSay').innerHTML = '<p class="note warn"><b>Nothing is added up yet.</b> ' + esc(st.bad.map((b) => b[0] + ', ' + ACTS[b[1]] + ': ' + b[2]).join('; ')) + (st.bad.length === 1 ? ' is' : ' are') + ' not hours in a week. Enter a number from 0 to 60, or leave the box empty if you do not know.</p>'; return; }
+        S.people.forEach((p, k) => { const c = $('wlBox').querySelector('[data-tot="' + CSS.escape(p) + '"]'); if (c) c.textContent = st.known[k] ? (Math.round(st.tot[k] * 100) / 100) + (st.known[k] < ACTS.length ? ' (' + st.known[k] + ' of ' + ACTS.length + ' rows)' : '') + (st.bad.some((b) => b[0] === p) ? ', leaving out the box marked' : '') : (st.bad.some((b) => b[0] === p) ? 'Not added: see the box marked' : 'Not recorded'); });   /* 0.35: a total that leaves a box out says so */
+        if (st.bad.length) { $('wlSay').innerHTML = '<p class="note warn"><b>The totals in the table are part-totals for now.</b> ' + esc(st.bad.map((b) => b[0] + ', ' + ACTS[b[1]] + ': ' + b[2]).join('; ')) + (st.bad.length === 1 ? ' is' : ' are') + ' not hours in a week, so ' + (st.bad.length === 1 ? 'it is' : 'they are') + ' left out of the total beside ' + (st.bad.length === 1 ? 'it' : 'them') + ', which says so. No department total, share or comparison is worked out until this is corrected. Enter a number from 0 to 60, or leave the box empty if you do not know.</p>'; return; }
         if (!st.some) { $('wlSay').innerHTML = ''; return; }
         const all = Math.round(st.tot.reduce((a, b) => a + b, 0) * 100) / 100, say = [], over = [];
         S.people.forEach((p, k) => { if (st.tot[k] > 60) over.push(p + ' has ' + st.tot[k] + ' hours of teaching in a week: check whether one piece of work has been entered under two activities.'); });

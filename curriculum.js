@@ -98,9 +98,9 @@
     ["What are the signs of lithium toxicity?", "What serum lithium levels do you aim for, and when is blood drawn?"],
     "Discuss lithium: pharmacology, indications, adverse effects and monitoring.");
   s(6, "II", [49], "Alcohol use disorders: withdrawal, delirium tremens and Wernicke's encephalopathy",
-    ["Assess alcohol use, dependence and withdrawal severity with the CIWA-Ar, and say when it cannot be relied on (delirium)", "Manage uncomplicated and complicated withdrawal", "Recognise and treat Wernicke's encephalopathy early"],
+    ["Assess alcohol use and dependence clinically, monitor how severe withdrawal is with the CIWA-Ar, and say when that scale cannot be relied on (delirium, or a person who cannot answer)", "Manage uncomplicated and complicated withdrawal", "Recognise and treat Wernicke's encephalopathy early"],
     "IPS CPGs on alcohol use disorders; Lowinson and Ruiz's Substance Abuse; NICE CG115; Maudsley Prescribing Guidelines",
-    ["Why is thiamine given before glucose?", "How do you choose a benzodiazepine regimen for a patient with liver disease?", "Which relapse prevention medicines are available and affordable here?"],
+    ["What must not wait in hypoglycaemia, and why does thiamine matter here?", "How do you choose a benzodiazepine regimen for a patient with liver disease?", "Which relapse prevention medicines are available and affordable here?"],
     ["What is the classical triad of Wernicke's encephalopathy?", "What is the CIWA-Ar?"],
     "Discuss the management of alcohol withdrawal syndrome.");
   s(6, "III", [24], "The Mental Healthcare Act, 2017: what every resident needs on day one",

@@ -37,7 +37,7 @@ window.DWW_CLIN = {
     ['Child psychiatry', 'What are the core features of autism?', 'Persistent difficulties in social communication and interaction, and restricted, repetitive patterns of behaviour, interests or activities, including sensory differences, starting in early development. Specify intellectual and language levels.'],
     ['Child psychiatry', 'What is the first-line treatment of ADHD in a school-age child?', 'Psychoeducation, parent training and school support, with stimulant medication such as methylphenidate when impairment is moderate or severe. Atomoxetine is a non-stimulant option.'],
     ['Child psychiatry', 'How does the enuresis alarm work?', 'A moisture sensor sets off an alarm when wetting begins, conditioning the child to wake or to hold urine. It works well when the family is motivated and needs several weeks.'],
-    ['Addiction', 'What is the CIWA-Ar?', 'The Clinical Institute Withdrawal Assessment for Alcohol, revised: ten items with a maximum score of 67, used to guide symptom-triggered benzodiazepine treatment in a person who can answer its questions. Most of its items rest on what the person reports, so it is not the scale for someone who is delirious or cannot communicate: that person needs a senior and the medical team at once, and a scale built on observed signs if your unit uses one.'],
+    ['Addiction', 'What is the CIWA-Ar?', 'The Clinical Institute Withdrawal Assessment for Alcohol, revised: ten items with a maximum score of 67, used to guide symptom-triggered benzodiazepine treatment in a person who can answer its questions. It measures how severe withdrawal is; it does not make the diagnosis, because other conditions raise its score too. Most of its items rest on what the person reports, so it is not the scale for someone who is delirious or cannot communicate: that person needs a senior and the medical team at once, and a scale built on observed signs if your unit uses one.'],
     ['Addiction', 'What is the classical triad of Wernicke\'s encephalopathy?', 'Confusion, ataxia and ophthalmoplegia or nystagmus. The full triad is often absent, so give parenteral thiamine on suspicion.'],
     ['Addiction', 'How does buprenorphine work?', 'A partial agonist at the mu-opioid receptor with high affinity. It has a ceiling on respiratory depression, and it can precipitate withdrawal if started too soon after a full agonist.'],
     ['Addiction', 'What are the signs of opioid withdrawal?', 'Lacrimation, rhinorrhoea, yawning, sweating, dilated pupils, gooseflesh, abdominal cramps, diarrhoea, muscle aches, anxiety and craving. It can be rated with the COWS.'],
@@ -62,7 +62,8 @@ window.DWW_CLIN = {
     ['Consultation-liaison', 'What are the features of the Confusion Assessment Method?', 'Acute onset with a fluctuating course, and inattention, together with either disorganised thinking or an altered level of consciousness.'],
     ['Community psychiatry', 'What are the main components of the District Mental Health Programme?', 'Early detection and treatment in the community, training of general health staff, public awareness, and monitoring through simple records. Later additions include school and college programmes, workplace stress management and suicide prevention.'],
     ['Community psychiatry', 'What is Tele MANAS?', 'The national tele-mental health programme, launched in October 2022. A free helpline on 14416, open at all hours, with state cells of trained counsellors and mental health specialists as the first tier, and specialists in District Mental Health Programme units and medical colleges as the second.'],
-    ['Child psychiatry', 'How do oppositional defiant disorder and conduct disorder differ?', 'Oppositional defiant disorder: angry or irritable mood with argumentative, defiant behaviour, mostly towards adults, without serious violation of others\' rights. Conduct disorder: repeated violation of others\' basic rights or major rules, such as aggression, destruction, deceit or theft.']
+    ['Child psychiatry', 'How do oppositional defiant disorder and conduct disorder differ?', 'Oppositional defiant disorder: angry or irritable mood with argumentative, defiant behaviour, mostly towards adults, without serious violation of others\' rights. Conduct disorder: repeated violation of others\' basic rights or major rules, such as aggression, destruction, deceit or theft.'],
+    ['Addiction', 'What must not wait in hypoglycaemia, and why does thiamine matter here?', 'Low blood glucose is corrected at once: it does not wait for anything. Thiamine matters because a person who drinks heavily and eats poorly may have little in store, and Wernicke\'s encephalopathy is easy to miss. The old rule that thiamine must always come first is not what current guidance says: the ASAM guideline on alcohol withdrawal (2020) accepts thiamine and glucose in either order or together. Doses and routes come from your unit\'s protocol and your consultant.']
   ],
   RC: [
     { id: 'r1', t: 'The man who stopped speaking', bias: 'Premature closure',
@@ -217,6 +218,37 @@ window.DWW_CLIN = {
   /* answer cards (v) and look-alike pairs (p) that belong to a kit directly, by index */
   KIT: { s1: { v: [14, 15, 16] }, s2: { v: [9, 10, 11, 12], p: [8] }, s3: { v: [5, 6, 7, 8, 13], p: [9] }, s4: { v: [1], p: [1, 2] }, s5: { v: [0, 2, 3, 4], p: [4, 5, 6, 7, 3] }, s17: { v: [28, 29, 30] }, s36: { v: [45] }, s71: { v: [44, 46] }, s72: { v: [43] }, s73: { v: [31] }, s75: { v: [32] }, s59: { v: [53] }, s62: { v: [51] }, s66: { v: [52, 54] }, s67: { v: [59, 60] } },
   GROUPS: [['psy', 'Psychosis'], ['mood', 'Mood and suicide'], ['anx', 'Anxiety, stress, body and personality'], ['sub', 'Substance use'], ['org', 'Liaison, old age and neurology'], ['cap', 'Children and adolescents'], ['law', 'Emergency, law and services']],
+  /* 0.34: topics that can be an emergency or carry a legal duty. The line is shown before any learning step. Each says whom to tell today; none of them is a protocol. */
+  NOW: {
+    abuse: 'Tell your consultant today and follow your hospital\'s child protection or safeguarding process. Where a sexual offence against a child is known or feared, section 19 of the POCSO Act requires a report to the Special Juvenile Police Unit or the local police, and telling someone inside the hospital is not that report: your hospital\'s process says who makes it. For an adult, ask your consultant which law and which service apply.',
+    suic: 'If the risk is live, the person is not left alone. Tell your senior now and follow your unit\'s observation process.',
+    adoldep: 'If the risk is live, the young person is not left alone. Tell your senior now, and follow your unit\'s observation process.',
+    pd: 'If there is a risk of self-harm today, tell your senior now and follow your unit\'s observation process.',
+    nms: 'This can be an emergency. Call your senior and the medical team now; do not finish reading first.',
+    alcw: 'Withdrawal with confusion, a seizure or unstable vital signs is an emergency. Call your senior and the medical team now.',
+    delirium: 'A new confusional state has a cause that must be looked for today. Tell your senior and the treating team now.',
+    catat: 'A person who is not eating or drinking, or who has fever or rigidity, needs a senior to see them today.',
+    lithium: 'Suspected toxicity is an emergency. Call your senior now.',
+    capacity: 'Admission, restraint or treatment without consent is decided with your consultant, today, under the Act and your hospital\'s process.'
+  },
+  /* 0.34: other words that lead to a topic, for the debrief\'s places to look */
+  /* 0.34: what is written on a ward list. Each leads to the topic or topics it most often means here. */
+  ABBR: { ocd: ['ocd'], nms: ['nms'], asd: ['asd'], dt: ['alcw'], dts: ['alcw'], aws: ['alcw'], ads: ['alcd'], eps: ['eps'], td: ['eps'], bpad: ['mania', 'bipdep'], bd: ['mania', 'bipdep'], mdd: ['dep'], trd: ['trd'], trs: ['trs'], fep: ['fep'],
+    scz: ['schiz', 'fep', 'trs'], dsh: ['suic', 'pd', 'adoldep'], gad: ['gad'], sld: ['sld'], idd: ['idd'], id: ['idd'], ect: ['ect'], adhd: ['adhd'], ptsd: ['ptsd'], bpd: ['pd'], eupd: ['pd'], odd: ['conduct'], cd: ['conduct'],
+    cl: ['clref'], clp: ['clref'], bpsd: ['dementia'], ods: ['opioid'], fnd: ['dissoc'], pnes: ['dissoc', 'epilepsy'], an: ['eating'], gd: ['gender'], pod: ['perinatal'], ppd: ['perinatal'], mhca: ['capacity'], pocso: ['abuse'], csa: ['abuse'] },
+  SYN: {
+    eps: ['akathisia', 'dystonia', 'tardive', 'dyskinesia', 'extrapyramidal', 'parkinsonism', 'tremor', 'restless', 'movement'],
+    abuse: ['abuse', 'abused', 'neglect', 'disclose', 'discloses', 'disclosure', 'safeguarding', 'pocso', 'assault', 'violence'],
+    nms: ['neuroleptic', 'malignant', 'serotonin', 'rigidity', 'hyperthermia'],
+    alcw: ['withdrawal', 'tremens', 'ciwa', 'wernicke', 'thiamine'],
+    suic: ['suicide', 'suicidal', 'overdose', 'self-harm', 'selfharm'],
+    adhd: ['adhd', 'hyperactive', 'hyperactivity', 'inattention', 'inattentive', 'methylphenidate'],
+    delirium: ['delirium', 'confusion', 'confused', 'disoriented'],
+    catat: ['catatonia', 'catatonic', 'mutism', 'stupor'],
+    lithium: ['lithium'],
+    gender: ['gender', 'transgender'],
+    capacity: ['capacity', 'consent', 'restraint', 'nominated']
+  },
   ENC: [
     /* id, title, group, kits, case guide, posting, viva cards (index), phenomenology pairs (index), reasoning case */
     ['fep', 'First-episode psychosis', 'psy', ['s9', 's10', 's11'], 'c1', 'gen', [0, 3, 48, 15], [1, 4, 5], ''],

@@ -35,6 +35,12 @@
   ];
   var setOf = function (k) { for (var i = 0; i < SETS.length; i++) if (SETS[i][0] === k) return SETS[i]; return SETS[0]; };
   D.debriefSets = SETS;
+  /* 0.35: the carried line names the next occasion of its own kind, and a thesis meeting carries a decision, what is still uncertain and the next check */
+  var NEXT = { opd: 'the next clinic', ward: 'the next round', night: 'the next night on duty', cl: 'the next referral', emer: 'the next emergency assessment', psy: 'the next session', cap: 'the next clinic', add: 'the next clinic', comm: 'the next clinic',
+    conf: 'the next case conference', jc: 'the next journal club', thesis: 'the next thesis meeting', sem: 'the next seminar', mock: 'the next mock examination', post: 'the next posting' };
+  var nextOf = function (k) { return NEXT[k] || 'the next clinic'; };
+  var isRes = function (k) { return k === 'thesis'; };
+  D.debriefNext = nextOf;
 
   /* What can be said at the next clinic about a line carried from the last one. The fifth is the one that lets a wrong lesson be unlearnt. */
   var ANS = [
@@ -51,20 +57,30 @@
     var sel = $('adSet'), shown = {}, editing = '';
     sel.innerHTML = SETS.map(function (s) { return '<option value="' + s[0] + '">' + esc(s[1]) + '</option>'; }).join('');
     var setQ = function () { var s = setOf(sel.value); $('adQ').innerHTML = '<b>' + (FA ? 'A question for ' : 'The question for ') + esc(s[2]) + '.</b> ' + esc(s[3]); };
-    sel.addEventListener('change', setQ); setQ();
+    sel.addEventListener('change', function () { setQ(); dress(); }); setQ();
     var save = function () { D.store.set('carry', L); };
-    var line = function (x) { return FA ? esc(x.ask) : 'The next time I hear <b>' + esc(x.hear || '...') + '</b>, I will ask <b>' + esc(x.ask || '...') + '</b>'; };
-    var was = function (x) { return (x.was || []).map(function (w) { return '<p class="small muted" style="margin:2px 0"><s>' + (FA ? esc(w.ask) : 'The next time I hear ' + esc(w.hear) + ', I will ask ' + esc(w.ask)) + '</s> (changed on ' + esc(fmt(w.d)) + ')</p>'; }).join(''); };
+    var line = function (x) { return FA ? esc(x.ask) : (isRes(x.set) ? 'Decided: <b>' + esc(x.hear || '...') + '</b>. Still uncertain, and the next check: <b>' + esc(x.ask || '...') + '</b>' : 'The next time I hear <b>' + esc(x.hear || '...') + '</b>, I will ask <b>' + esc(x.ask || '...') + '</b>'); };
+    var was = function (x) { return (x.was || []).map(function (w) { return '<p class="small muted" style="margin:2px 0"><s>' + (FA ? esc(w.ask) : (isRes(x.set) ? 'Decided: ' + esc(w.hear) + '. Still uncertain, and the next check: ' + esc(w.ask) : 'The next time I hear ' + esc(w.hear) + ', I will ask ' + esc(w.ask))) + '</s> (changed on ' + esc(fmt(w.d)) + ')</p>'; }).join(''); };
 
     function form() {
       var k = keeps();
-      $('adCarry').innerHTML = '<form class="five adkeep" id="adForm" novalidate><h3 style="margin-top:0">' + (FA ? 'One teaching point for the next clinic' : 'One line to carry to the next clinic') + ' <span class="clock">optional</span></h3>' +
-        (FA ? '<div class="field"><label for="adAsk">At the next clinic I will<span class="hint">About your teaching, not about a resident or a patient.</span></label><input id="adAsk" type="text" maxlength="200" autocomplete="off" placeholder="For example: separate symptoms, functioning and what the person wants"></div>'
-          : '<div class="fields"><div class="field"><label for="adHear">The next time I hear<span class="hint">A kind of sentence, not a patient.</span></label><input id="adHear" type="text" maxlength="160" autocomplete="off" placeholder="For example: I am sleeping better"></div>' +
-            '<div class="field"><label for="adAsk">I will ask</label><input id="adAsk" type="text" maxlength="200" autocomplete="off" placeholder="For example: what can you do again that matters to you?"></div></div>') +
+      $('adCarry').innerHTML = '<form class="five adkeep" id="adForm" novalidate><h3 style="margin-top:0"><span id="adHead">' + (FA ? 'One teaching point for the next clinic' : 'One line to carry to the next clinic') + '</span> <span class="clock">optional</span></h3>' +
+        (FA ? '<div class="field"><label for="adAsk"><span id="adL2">At the next clinic I will</span><span class="hint">About your teaching, not about a resident or a patient.</span></label><input id="adAsk" type="text" maxlength="200" autocomplete="off" placeholder="For example: separate symptoms, functioning and what the person wants"></div>'
+          : '<div class="fields"><div class="field"><label for="adHear"><span id="adL1">The next time I hear</span><span class="hint" id="adH1">A kind of sentence, not a patient.</span></label><input id="adHear" type="text" maxlength="160" autocomplete="off" placeholder="For example: I am sleeping better"></div>' +
+            '<div class="field"><label for="adAsk"><span id="adL2">I will ask</span></label><input id="adAsk" type="text" maxlength="200" autocomplete="off" placeholder="For example: what can you do again that matters to you?"></div></div>') +
         '<p class="small muted" id="adMsg" role="status" style="margin:0 0 8px">' + (k ? 'Kept on this device only. At your next visit this page asks what happened.' : GONE) + '</p>' +
         '<div class="row"><button class="primary" type="submit">' + (k ? 'Keep this line' : 'Hold it for this visit') + '</button><button type="button" id="adCopy">Copy it</button></div></form><div id="adList"></div>';
-      list();
+      list(); dress();
+    }
+    function dress() {   /* 0.35: the form's own words follow the setting chosen above it; what has been typed is left alone */
+      var k = sel.value, r = isRes(k), n = nextOf(k), q = function (id) { return document.getElementById(id); };
+      if (q('adHead')) q('adHead').textContent = FA ? 'One teaching point for ' + n : (r ? 'Decision, remaining uncertainty, next check' : 'One line to carry to ' + n);
+      if (FA) { if (q('adL2')) q('adL2').textContent = 'At ' + n + ' I will'; if ($('adAsk')) $('adAsk').placeholder = r ? 'For example: ask what evidence each decision rests on, before we set a date' : 'For example: separate symptoms, functioning and what the person wants'; return; }
+      if (q('adL1')) q('adL1').textContent = r ? 'What was decided' : 'The next time I hear';
+      if (q('adH1')) q('adH1').textContent = r ? 'About the study, never about a participant.' : (/^(conf|jc|sem|mock|post)$/.test(k) ? 'A kind of statement or question, not a person.' : 'A kind of sentence, not a patient.');
+      if (q('adL2')) q('adL2').textContent = r ? 'Still uncertain, and what I will check next' : 'I will ask';
+      if ($('adHear')) $('adHear').placeholder = r ? 'For example: recruit from two wards, not one' : (k === 'jc' ? 'For example: the difference was significant' : 'For example: I am sleeping better');
+      if ($('adAsk')) $('adAsk').placeholder = r ? 'For example: whether two wards give enough people. Count last month\'s admissions by Friday' : (k === 'jc' ? 'For example: how large was it, and for whom?' : 'For example: what can you do again that matters to you?');
     }
     function list() {
       var open = L.filter(function (x) { return x.st === 'open'; }), done = L.filter(function (x) { return x.st !== 'open'; });
@@ -79,23 +95,23 @@
       if (!due.length) { $('adFollow').innerHTML = ''; return; }
       $('adFollow').innerHTML = due.map(function (x) {
         var head = '<p style="margin:0 0 6px"><b>From ' + esc(fmt(x.d)) + ', ' + esc(setOf(x.set)[1]) + '.</b> ';
-        if (!shown[x.id]) return '<div class="due adf" data-adf="' + x.id + '">' + head + 'Before you look: say aloud the ' + (FA ? 'teaching point' : 'question') + ' you meant to try.</p><button type="button" class="small" data-adshow="' + x.id + '">Now show it</button></div>';
+        if (!shown[x.id]) return '<div class="due adf" data-adf="' + x.id + '">' + head + 'Before you look: say aloud the ' + (FA ? 'teaching point you meant to try' : (isRes(x.set) ? 'decision, and the check you meant to make' : 'question you meant to try')) + '.</p><button type="button" class="small" data-adshow="' + x.id + '">Now show it</button></div>';
         if (editing === x.id) return '<div class="due adf" data-adf="' + x.id + '">' + head + 'Correct the line. The earlier wording stays beside it.</p>' +
-          (FA ? '' : '<div class="field"><label for="adE1">The next time I hear</label><input id="adE1" type="text" maxlength="160" value="' + esc(x.hear) + '"></div>') +
-          '<div class="field"><label for="adE2">' + (FA ? 'At the next clinic I will' : 'I will ask') + '</label><input id="adE2" type="text" maxlength="200" value="' + esc(x.ask) + '"></div>' +
+          (FA ? '' : '<div class="field"><label for="adE1">' + (isRes(x.set) ? 'What was decided' : 'The next time I hear') + '</label><input id="adE1" type="text" maxlength="160" value="' + esc(x.hear) + '"></div>') +
+          '<div class="field"><label for="adE2">' + (FA ? 'At ' + nextOf(x.set) + ' I will' : (isRes(x.set) ? 'Still uncertain, and what I will check next' : 'I will ask')) + '</label><input id="adE2" type="text" maxlength="200" value="' + esc(x.ask) + '"></div>' +
           '<div class="row"><button type="button" class="primary small" data-adfix="' + x.id + '">Keep the new wording</button><button type="button" class="small" data-adcancel="1">Leave it as it was</button></div></div>';
         return '<div class="due adf" data-adf="' + x.id + '">' + head + '</p><p style="margin:0 0 8px">' + line(x) + '</p>' + was(x) +
-          (x.note ? '<p class="note" style="margin:8px 0">' + esc(x.note) + '</p>' : '<p class="small" style="margin:6px 0">At the next suitable encounter, which of these describes what happened?</p>') +
+          (x.note ? '<p class="note" style="margin:8px 0">' + esc(x.note) + '</p>' : '<p class="small" style="margin:6px 0">' + (/^(opd|ward|night|cl|emer|psy|cap|add|comm)$/.test(x.set) ? 'At the next suitable encounter' : 'At ' + nextOf(x.set) + ', or the next piece of work of that kind') + ', which of these describes what happened?</p>') +
           '<div class="row adans">' + ANS.map(function (a) { return '<button type="button" class="small" data-adans="' + a[0] + '" data-id="' + x.id + '">' + esc(a[1]) + '</button>'; }).join('') + '</div></div>';
       }).join('');
     }
     var find = function (id) { for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return null; };
-    var text = function (x) { return FA ? 'At the next clinic I will ' + x.ask : 'The next time I hear ' + x.hear + ', I will ask ' + x.ask; };
+    var text = function (x) { return FA ? 'At ' + nextOf(x.set) + ' I will ' + x.ask : (isRes(x.set) ? 'Decided: ' + x.hear + '. Still uncertain, and the next check: ' + x.ask : 'The next time I hear ' + x.hear + ', I will ask ' + x.ask); };
 
     $('adCarry').addEventListener('submit', function (e) {
       e.preventDefault();
       var hear = FA ? '' : $('adHear').value.trim(), ask = $('adAsk').value.trim(), msg = $('adMsg');
-      if (!ask || (!FA && !hear)) { msg.textContent = FA ? 'Write the one thing you will do.' : 'Fill both halves of the sentence, or say it aloud and leave this empty.'; return; }
+      if (!ask || (!FA && !hear)) { msg.textContent = FA ? 'Write the one thing you will do.' : (isRes(sel.value) ? 'Fill both boxes, or say them aloud and leave this empty.' : 'Fill both halves of the sentence, or say it aloud and leave this empty.'); return; }
       if (stopId('kept')) return;
       L.push({ id: uid(), d: today(), set: sel.value, hear: hear, ask: ask, st: 'open' }); save();
       if (!FA) $('adHear').value = ''; $('adAsk').value = '';
@@ -104,7 +120,7 @@
     });
     $('adCarry').addEventListener('click', function (e) {
       var t = e.target, x;
-      if (t.id === 'adCopy') { var h = FA ? '' : $('adHear').value.trim(), a = $('adAsk').value.trim(); if (!a) { $('adMsg').textContent = 'There is nothing to copy yet.'; return; } if (stopId('copied')) return; D.copy(text({ hear: h, ask: a })); return; }
+      if (t.id === 'adCopy') { var h = FA ? '' : $('adHear').value.trim(), a = $('adAsk').value.trim(); if (!a) { $('adMsg').textContent = 'There is nothing to copy yet.'; return; } if (stopId('copied')) return; D.copy(text({ hear: h, ask: a, set: sel.value })); return; }
       if (t.dataset.addel) { x = find(t.dataset.addel); if (!x) return; L = L.filter(function (y) { return y !== x; }); save(); list(); follow(); D.toast('Removed'); return; }
       if (t.dataset.adgo) { shown[t.dataset.adgo] = 1; follow(); var f = $('adFollow'); if (f.scrollIntoView) f.scrollIntoView({ block: 'center' }); return; }
     });

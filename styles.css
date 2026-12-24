@@ -1226,3 +1226,32 @@ ol.ffirst li{margin-bottom:10px}
 @media print{details.rxd{border:0}h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus{outline:none}
 nav.jump34{display:none!important}}
 /* end of the 0.34 additions */
+/* ---- CSS35 begin: PG 0.35 and Faculty 0.27 ---- */
+@media screen { .solo35 { display: none !important; } }
+.tc35 p, .tc35 li, .sim35 p, .sim35 li { overflow-wrap: anywhere; }
+.solobar35 { margin: 8px 0 14px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--soft); border-radius: 0 8px 8px 0; }
+.jump34 .solosw35 { margin-left: 8px; white-space: nowrap; }
+.jump34 .solosw35[aria-pressed="true"] { font-weight: 700; }
+.sres li.sglossrow button.link, #libGloss button.link { margin-right: 10px; }
+#libGloss { margin: -4px 0 10px; }
+.two35 table select { max-width: 100%; }
+.two35 td input[type=text] { width: 100%; min-width: 9em; }
+.two35 .early35 { font-size: 12.5px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.tc35 .tcseat { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 0 0 10px; background: var(--panel); }
+.tc35 .tcseat h4 { margin: 0 0 6px; }
+.tc35 .tcpass { border: 2px dashed var(--line); border-radius: 12px; padding: 22px 16px; text-align: center; margin: 12px 0; }
+.tc35 .tcsteps { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 12px; padding: 0; list-style: none; }
+.tc35 .tcsteps li { font-size: 12.5px; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+.tc35 .tcsteps li[aria-current="step"] { color: var(--ink); border-color: var(--accent); font-weight: 700; }
+.sim35 .simclock { font-variant-numeric: tabular-nums; font-weight: 700; }
+.sim35 .simcall { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 10px 12px; margin: 0 0 10px; }
+.sim35 .simlog li { margin: 0 0 4px; }
+.simopts { display: grid; gap: 8px; margin: 10px 0; }
+.simopts button { text-align: left; justify-content: flex-start; white-space: normal; height: auto; line-height: 1.4; padding-top: 9px; padding-bottom: 9px; }
+.simopts button:disabled { opacity: .55; }
+.simopts button .muted { font-weight: 400; margin-left: 6px; }
+.sim35 .simbars div { display: grid; grid-template-columns: 11em 1fr 2.5em; gap: 8px; align-items: center; margin: 0 0 4px; font-size: 13.5px; }
+.sim35 .simbars i { display: block; height: 8px; border-radius: 4px; background: var(--accent); }
+.sim35 .simbars span.track { display: block; height: 8px; border-radius: 4px; background: var(--soft); overflow: hidden; }
+@media print { .solo35 { display: revert !important; } .tc35 .tcpass { display: none; } }
+/* ---- CSS35 end ---- */

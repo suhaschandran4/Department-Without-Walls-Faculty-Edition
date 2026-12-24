@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.26">
+<link rel="stylesheet" href="styles.css?v=0.27">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -76,7 +76,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="assessment.methods" data-what="Thirteen ways to assess in the workplace"></div>
 </section>
 
-<section id="observe" hidden data-h="dca0cb50cd">
+<section id="observe" hidden data-h="c824959d46">
 <h2>Observe and give feedback</h2>
 <p class="lead2">A short observation followed by feedback the same day. Use the two-minute card in a busy OPD, and a full form when there is time.</p>
 <p class="howrow noprint"><a class="howlink" href="howform.mp4" data-film="form"><span><b>Watch how to fill the two-minute card</b><small>20 seconds, silent, 0.5 MB, loaded only when you tap</small></span></a></p>
@@ -192,7 +192,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="assessment.calibrate" data-what="Calibrate your ratings"></div>
 </section>
 
-<section id="feedback" hidden data-h="f1caf90203">
+<section id="feedback" hidden data-h="2182f745ab">
 <h2>Feedback that helps</h2>
 <p class="lead2">Feedback works when it describes what the resident did, says what to do next, and comes soon enough to use. It fails when it judges the person.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Instead of</th><th>Try</th></tr></thead><tbody><tr><td data-l="Instead of">You need to read more.</td><td data-l="Try">Your answer named the diagnosis but did not explain the differential. Compare the possibilities and bring them next week.</td></tr><tr><td data-l="Instead of">Your history taking is poor.</td><td data-l="Try">You collected the symptoms but not when each began. Put the timeline together before the next presentation.</td></tr><tr><td data-l="Instead of">You are not confident enough.</td><td data-l="Try">Say your provisional formulation first, then explain what you are unsure about.</td></tr><tr><td data-l="Instead of">You are careless.</td><td data-l="Try">Two follow-up tasks you agreed were not done. Let us look at what got in the way and agree a way to track them.</td></tr></tbody></table></div>
@@ -205,10 +205,16 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="muted" style="max-width:75ch">One short session in which supervisors practised giving feedback in a simulated setting improved the feedback they gave for six months <span class="evrefs">(<a class="evr" href="about.html?ref=50#evidence" aria-label="Reference 50 on the About page">50</a>)</span>. This is a version for three colleagues and a tea break.</p>
 <ol class="steps"><li>One plays the teacher, one the resident, one watches. Three minutes each, then change places.</li><li>The resident has just done one of these: presented a first long case and left out the substance history; written a discharge summary with no plan for follow-up; calmed an angry relative well, and promised something the ward cannot do.</li><li>The teacher gives feedback in two minutes.</li><li>The watcher looks for four things: the teacher said what was seen, not what the person is like; named one thing to keep; named one thing to change, with an example; and agreed a next step and a date.</li><li>The resident says what it was like to receive it.</li></ol>
 <p class="small muted">The three scenes are fictional. Nothing is recorded.</p>
+<!-- x34:secondattempt -->
+<h3 style="margin-top:26px" id="secondattempt">A second attempt <span class="clock">1 min</span></h3>
+<p class="muted" style="max-width:76ch">Feedback that matters is followed by another try: the same skill, different material, not marked, within a week. Choose what you saw, adjust the two lines, and copy the card for the resident.</p>
+<p class="small fict">The suggested lines are examples. Not yet checked by a teacher.</p>
+<div id="saBox"></div>
+<!-- /x34:secondattempt -->
 <div data-stamp="assessment.feedback" data-what="Feedback that helps"></div>
 </section>
 
-<section id="review" hidden data-h="2114e21bcd">
+<section id="review" hidden data-h="8adcefb858">
 <h2>The quarterly review</h2>
 <p class="lead2">Bring the quarter's evidence together for a meeting with the resident: strengths, where evidence is enough, where it is missing, priorities and the resident's own view. Two forms: the rows of the NMC appraisal form, and a review that does not average anything.</p>
 <p class="gapnote">Missing evidence is a gap in assessment, not a sign of incompetence. Often the resident has not had the opportunity, or nobody has watched.</p>
@@ -260,7 +266,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="assessment.review" data-what="The quarterly review"></div>
 </section>
 
-<section id="loop" hidden data-h="25d63173d7">
+<section id="loop" hidden data-h="5e2a7b75fa">
 <h2>From what you notice to what the resident practises</h2>
 <p class="lead2">Choose what you are seeing. You get what to observe, what to consider, how to teach it, what the resident can practise in the PG version, and how to look again. Nothing passes between the two sites: you give the resident the link.</p>
 <div id="lpBox"></div>
@@ -281,22 +287,23 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.26. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.27. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.26"></script>
-<script src="core.js?v=0.26"></script>
-<script src="shell.js?v=0.26"></script>
-<script src="fdata1.js?v=0.26"></script>
-<script src="fdata2.js?v=0.26"></script>
-<script src="fdata4.js?v=0.26"></script>
-<script src="fdata6.js?v=0.26"></script>
-<script src="faculty.js?v=0.26"></script>
-<script src="faculty2.js?v=0.26"></script>
-<script src="faculty3.js?v=0.26"></script>
-<script src="faculty4.js?v=0.26"></script>
-<script src="faculty5.js?v=0.26"></script>
+<script src="config.js?v=0.27"></script>
+<script src="core.js?v=0.27"></script>
+<script src="shell.js?v=0.27"></script>
+<script src="fdata1.js?v=0.27"></script>
+<script src="fdata2.js?v=0.27"></script>
+<script src="fdata4.js?v=0.27"></script>
+<script src="fdata6.js?v=0.27"></script>
+<script src="faculty.js?v=0.27"></script>
+<script src="faculty2.js?v=0.27"></script>
+<script src="faculty3.js?v=0.27"></script>
+<script src="faculty4.js?v=0.27"></script>
+<script src="faculty5.js?v=0.27"></script>
+<script src="sims35.js?v=0.27"></script>
 </body>
 </html>

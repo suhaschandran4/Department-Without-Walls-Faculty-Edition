@@ -261,12 +261,177 @@
     stuck: ['troubleshoot', 'stuck', 'ten problems', 'stalls'], slow: ['slow', 'tracker', 'behind', 'catch-up'], behind: ['catch-up', 'behind', 'focused week'], debrief: ['debrief', 'after the clinic'], consolidate: ['after the clinic', 'debrief'],
     rounds: ['round'], chairing: ['chair'], weak: ['stalls', 'opportunity audit', 'needs support'], finder: ['what do you need']
   });
+  /* 0.35: one glossary for what is written on a ward list. The search box, the seminar library's filter and the line that spells a term out all read this table,
+     so an abbreviation means the same thing wherever it is typed. Each entry: the term in full, then the words to look for. More than one entry means the
+     abbreviation has more than one meaning, and the reader is asked which. The same text in both editions. */
+  var GLOSS = {
+    dt: [['delirium tremens', ['delirium tremens', 'alcohol withdrawal']]], dts: [['delirium tremens', ['delirium tremens', 'alcohol withdrawal']]], aws: [['alcohol withdrawal syndrome', ['alcohol withdrawal']]],
+    ads: [['alcohol dependence syndrome', ['alcohol dependence', 'alcohol use']]], ods: [['opioid dependence syndrome', ['opioid']]], ciwa: [['the CIWA-Ar withdrawal scale', ['ciwa']]],
+    fnd: [['functional neurological disorder', ['functional neurological', 'dissociative', 'conversion']]], pnes: [['psychogenic non-epileptic seizures', ['non-epileptic', 'dissociative', 'functional neurological']]],
+    td: [['tardive dyskinesia', ['tardive']]], nms: [['neuroleptic malignant syndrome', ['neuroleptic malignant']]], eps: [['extrapyramidal side effects', ['extrapyramidal', 'dystonia', 'akathisia']]],
+    adhd: [['attention-deficit/hyperactivity disorder', ['adhd', 'attention-deficit', 'attention deficit']]], asd: [['autism spectrum disorder', ['autis']]], idd: [['intellectual developmental disorder', ['intellectual disab', 'intellectual develop']]],
+    sld: [['specific learning disorder', ['learning disorder', 'learning disab']]], odd: [['oppositional defiant disorder', ['oppositional']]], cd: [['conduct disorder', ['conduct disorder']]],
+    ocd: [['obsessive-compulsive disorder', ['obsessive']]], gad: [['generalised anxiety disorder', ['generalised anxiety']]], ptsd: [['post-traumatic stress disorder', ['post-traumatic', 'posttraumatic', 'ptsd']]],
+    mdd: [['major depressive disorder', ['depress']]], bpad: [['bipolar affective disorder', ['bipolar', 'mania']]], scz: [['schizophrenia', ['schizophren']]], fep: [['first-episode psychosis', ['first-episode', 'first episode']]],
+    trs: [['treatment-resistant schizophrenia', ['not responding', 'clozapine', 'treatment-resistant']]], trd: [['treatment-resistant depression', ['not responding', 'treatment-resistant']]],
+    bpd: [['borderline personality disorder', ['borderline', 'personality disorder']], ['bipolar disorder', ['bipolar']]],
+    pd: [['personality disorder', ['personality disorder']], ['panic disorder', ['panic']], ['Parkinson\'s disease', ['parkinson']]],
+    ppd: [['postpartum depression', ['postpartum', 'postnatal', 'perinatal']], ['paranoid personality disorder', ['paranoid personality', 'personality disorder']]],
+    eupd: [['emotionally unstable personality disorder', ['personality disorder', 'emotionally unstable']]], dsh: [['deliberate self-harm', ['self-harm', 'self harm', 'suicid']]],
+    ect: [['electroconvulsive therapy', ['electroconvulsive', ' ect']]], mse: [['mental status examination', ['mental status', 'mental state']]], cbt: [['cognitive behavioural therapy', ['cognitive behav', 'cbt']]],
+    dbt: [['dialectical behaviour therapy', ['dialectical']]], lai: [['long-acting injectable', ['long-acting', 'depot']]], ssri: [['selective serotonin reuptake inhibitor', ['ssri', 'antidepress']]],
+    mhca: [['Mental Healthcare Act, 2017', ['mental healthcare act', 'mhca']]], pocso: [['Protection of Children from Sexual Offences Act', ['pocso', 'abuse']]], csa: [['child sexual abuse', ['sexual abuse', 'abuse', 'pocso']]],
+    ndps: [['Narcotic Drugs and Psychotropic Substances Act', ['ndps', 'narcotic']]], rpwd: [['Rights of Persons with Disabilities Act', ['rpwd', 'persons with disabilit']]],
+    clp: [['consultation-liaison psychiatry', ['liaison']]], bpsd: [['behavioural and psychological symptoms of dementia', ['behavioural and psychological', 'dementia']]]
+  };
+  D.GLOSS = GLOSS;
+  Object.keys(GLOSS).forEach(function (k) { var all = []; GLOSS[k].forEach(function (g) { g[1].forEach(function (t) { if (all.indexOf(t) < 0) all.push(t); }); }); SYN[k] = all; });
+  /* a few more ways of saying a hard thing */
+  (function (m) { Object.keys(m).forEach(function (k) { if (!SYN[k]) SYN[k] = m[k]; }); })({
+    humiliated: ['humiliat', 'hard part'], insulted: ['humiliat', 'hard part'], yelled: ['humiliat', 'feedback i was', 'criticism'], threatened: ['threat', 'serious'], assaulted: ['threat', 'violence', 'serious'],
+    died: ['serious event', 'serious incident', 'dies', 'died', 'death'], death: ['serious event', 'serious incident', 'dies', 'death', 'bereave'], complaint: ['complaint', 'serious event', 'serious incident'], bullied: ['bull', 'hard part', 'harass']
+  });
   function alts(t) { var s = SYN[t]; return s ? (s.indexOf(t) < 0 && t.length > 4 ? s.concat([t]) : s) : [t]; }
   D.searchAlts = alts;
   /* Small words dropped from a search typed as a sentence, so that "I do not know how to start my thesis" finds the thesis tools. */
   var STOP = {}; "i i'm im a an the to my me do don't dont does not no how what when where why is am are was can can't cant cannot could need want have has had with for of in on at and or it this that these know should would we our be been get got about some any just very really please help".split(' ').forEach(function (w) { STOP[w] = 1; });
   'tomorrow tonight today now soon got'.split(' ').forEach(function (w) { STOP[w] = 1; });
+  /* 0.35: a few reviewed matches for a hard moment come before the ordinary results. A person who types "my patient died" or "got scolded" is not looking
+     for the nearest title: the first lines say where the support is, and for criticism they offer three different doors. A fixed table; nothing is guessed. */
+  var PINS_PG = [
+    [/\b(patient|client)s?\b.{0,40}\b(died|dead|dies|death|passed away|expired|killed (him|her|them)sel(f|ves)|committed suicide|completed suicide|died by suicide)\b|\b(lost|losing|death of|suicide of) (a|my|our|the|one of my) patients?\b/i, [
+      ['When a patient of yours dies: the first hours, and what to leave to your seniors', 'common.html#after', 'Start here', ''],
+      ['Support for you, in your department or outside it', 'seen.html#hard:patient dies', 'Support', ''],
+      ['If you are asked to present the case for review', 'common.html#review', 'Later', '']]],
+    [/\b(threaten(ed|ing)?|threats?|assaulted|punched|slapped|grabbed|stalk(ed|ing)?)\b|\b(attacked|hit|hurt|injured) (me|by|at)\b|\bwas (hit|attacked|assaulted)\b|\bnot safe\b|\bunsafe\b/i, [
+      ['You are injured or threatened: safety first, then who writes the report', 'common.html#after', 'Start here', ''],
+      ['Violence or threats at work: first steps, and who can help', 'seen.html#hard:violence', 'Support', '']]],
+    [/\b(scold(ed|ing)?|shout(ed|ing)?|yell(ed|ing)?|humiliat\w*|insult\w*|belittl\w*|told off|scream(ed|ing)?|mock(ed|ing)?|ridicul\w*|taunt\w*)\b/i, [
+      ['If it was feedback, however badly put: turn it into one next step', 'seen.html#feedback', 'Feedback', ''],
+      ['If it was humiliation or bullying: first steps, and who can take it up', 'seen.html#hard:humiliation', 'Not feedback', ''],
+      ['If your own department does not feel safe to talk to: help outside it', 'seen.html#hard:does not feel safe', 'Outside', '']]],
+    /* 0.35: phrases people type when they are looking for help, each led to the page written for it. A fixed list, added to as reviewers report phrases that miss. */
+    [/cop(y|ied|ying)[- ]?(forward|paste|pasted)|copied (the |my |old )?notes?|carried forward/i, [
+      ['Where did this conclusion come from? A note copied forward', 'cases.html#origin', 'Start here', ''],
+      ['Three Chairs, case 4: three entries that rest on one', 'labs.html#threechairs:4', 'Practise', '']]],
+    [/miss(ed|ing)? (the |my |a )?(academics?|seminars?|classes|class|teaching|journal clubs?)|behind (on|in|with) (my )?(academics|reading|seminars)/i, [
+      ['A focused week: five small steps on one thing', 'seen.html#restart', 'Start here', ''],
+      ['The library: every session and its kit, whenever you can read it', 'academics.html#library', 'Catch up', ''],
+      ['Too much work, too little rest: first steps', 'seen.html#hard:too much work', 'If duties are why', '']]],
+    [/diagnostic momentum|anchoring|premature closure|jump(ed|ing)? to (a )?conclusions?/i, [
+      ['Eleven ways reasoning goes wrong, and the question for each', 'cases.html#rsheet', 'Start here', ''],
+      ['Where did this conclusion come from?', 'cases.html#origin', 'Practise', ''],
+      ['Three Chairs: what reaches the discussion?', 'labs.html#threechairs', 'With a team', '']]],
+    [/(nobody|no one|no-one) teach|no teaching|not (being )?taught|no supervision|unsupervised|guide (is )?(never|not|n.t) (available|there|replying|answering|responding|meeting)/i, [
+      ['Little or no supervision, or a guide you rarely see: first steps', 'seen.html#hard:supervision', 'Start here', ''],
+      ['What good supervision looks like, and how to ask for it', 'common.html#super', 'Ask', ''],
+      ['The guide has cancelled: what to do with the time', 'thesis.html#guidecancelled', 'Thesis', '']]],
+    [/too many (duties|nights|calls)|too much work|overwork|no (day |days )?off|exhausted|(cannot|can.?t|not) sleep|burn(t|ed)? ?out/i, [
+      ['Too much work, too little rest: what the regulation says, and first steps', 'seen.html#hard:too much work', 'Start here', ''],
+      ['Leave and hours: what the regulation says', 'seen.html#rules', 'The rules', '']]],
+    [/made a mistake|my mistake|i (made|did) (a |an )?(mistake|error)|wrong (dose|drug|medicine|patient)|medication error|missed (a |the )?(diagnosis|result)/i, [
+      ['You make a serious error: the patient first, and your senior at once', 'common.html#after', 'Start here', ''],
+      ['Things nobody tells you: after a mistake', 'seen.html#unwritten', 'Afterwards', ''],
+      ['Mistake notebook: for errors in answers and reasoning', 'atlas.html#mistakes', 'For study', '']]],
+    [/complain(t|ed|ing)? (about|against) me|legal notice|being sued|court notice/i, [
+      ['A complaint or a legal notice names you: what to do, and what not to', 'common.html#after', 'Start here', ''],
+      ['Support for you, in your department or outside it', 'seen.html#hard', 'Support', '']]],
+    [/(want|wish|thinking|going|plan) to (quit|leave|resign|give up|drop out)|wrong (specialty|branch|choice)|feel(ing)? (useless|stupid|worthless|like a fraud|incompetent|lost)|impost[eo]r|not good enough|how little i know/i, [
+      ['When the training is the hard part: first steps, and who can help', 'seen.html#hard', 'Start here', ''],
+      ['The question I was afraid to ask', 'seen.html#afraidtoask', 'Gaps', ''],
+      ['A learning goal: one gap, one step', 'common.html#goal', 'One step', '']]],
+    [/break(ing)? bad news|difficult conversation|tell(ing)? (the|a) family/i, [
+      ['Before your first family meeting, with a rehearsal', 'seen.html#first:family', 'Start here', ''],
+      ['The journey of a recommendation: what the patient hears', 'labs.html#talk', 'Practise', ''],
+      ['Therapy micro-skills', 'labs.html#skills', 'Skills', '']]],
+    [/say no to (a |my |the )?(senior|consultant)|disagree with (a |my |the )?(senior|consultant)|consultant (is |was |got )?(angry|upset|annoyed)/i, [
+      ['The consultant changed my plan', 'seen.html#changedplan', 'Start here', ''],
+      ['Two consultants who disagree, and you work for both', 'seen.html#hard:two consultants', 'If there are two', ''],
+      ['Things nobody tells you: asking a consultant a good question', 'seen.html#unwritten', 'Words to use', '']]],
+    [/what (should|do|to) (i )?read|where (do i|to) start reading|how (do i|to) study|cannot remember what i read/i, [
+      ['How to study: reading that stays', 'academics.html#reading', 'Start here', ''],
+      ['My first 30 days', 'common.html#first30', 'If you have just joined', ''],
+      ['The calendar: what your batch is on this month', 'academics.html#calendar', 'This month', '']]],
+    [/fail(ed|ing)? (the |my |in )?(exam|exams|examination|theory|practicals?|viva)|exam result/i, [
+      ['An examination result that is not what you needed', 'seen.html#hard:examination result', 'Start here', ''],
+      ['A focused week: five small steps on one thing', 'seen.html#restart', 'Then', '']]]
+  ];
+  var PINS_FA = [
+    [/\b(patient|client)s?\b.{0,40}\b(died|dead|dies|death|passed away|expired|killed (him|her|them)sel(f|ves)|committed suicide|completed suicide|died by suicide)\b|\b(lost|losing|death of|suicide of) (a|my|our|the|one of (my|our)) patients?\b/i, [
+      ['After a serious incident: the first day, the first week and afterwards', 'safe.html#after', 'Start here', ''],
+      ['A resident in distress: what to do first', 'safe.html#distress', 'Support', ''],
+      ['A case review meeting, kept apart from support', 'safe.html#review', 'Later', '']]],
+    [/\b(threaten(ed|ing)?|threats?|assaulted|punched|slapped|grabbed|stalk(ed|ing)?)\b|\b(attacked|hit|hurt|injured) (by|at)\b|\bwas (hit|attacked|assaulted)\b|\bnot safe\b|\bunsafe\b/i, [
+      ['A resident is injured or threatened: care first, then the report a senior writes', 'safe.html#after', 'Start here', ''],
+      ['A resident in distress: what to do first', 'safe.html#distress', 'Support', '']]],
+    [/\b(scold(ed|ing)?|shout(ed|ing)?|yell(ed|ing)?|humiliat\w*|insult\w*|belittl\w*|told off|scream(ed|ing)?|mock(ed|ing)?|ridicul\w*|taunt\w*)\b/i, [
+      ['Can residents learn without fear with me? A private check', 'safe.html#selfcheck', 'For you', ''],
+      ['Repairing a working relationship after a hard exchange', 'safe.html#repair', 'Repair', ''],
+      ['A resident in distress: what to do first', 'safe.html#distress', 'Support', '']]],
+    /* 0.35: phrases teachers type, each led to the page written for it */
+    [/cop(y|ied|ying)[- ]?(forward|paste|pasted)|copied (the |old )?notes?|carried forward/i, [
+      ['Three Chairs, case 4: three entries that rest on one', 'lab.html#threechairs:4', 'Start here', ''],
+      ['For residents: where did this conclusion come from? (PG Edition)', 'https://suhaschandran4.github.io/Department-without-walls/cases.html#origin', 'PG Edition', '']]],
+    [/residents? (is |are |who is |who are )?(always |often |usually |keeps? (coming|being) )?(late|absent)|residents? (is |are )?not (coming|attending|turning up)/i, [
+      ['The teaching opportunity audit: look at what the resident was given, first', 'development.html#oppaudit', 'Start here', ''],
+      ['A resident whose progress stalls', 'development.html#stalls', 'Then', ''],
+      ['A resident in distress: what to do first', 'safe.html#distress', 'If you are worried', '']]],
+    [/residents? (is |are )?(not|never|n.t) (reading|studying|preparing|interested)|(weak|poor|slow|failing|struggling) residents?|residents? (is |are )?(failing|struggling|weak)/i, [
+      ['A resident whose progress stalls: opportunity before ability', 'development.html#stalls', 'Start here', ''],
+      ['The teaching opportunity audit', 'development.html#oppaudit', 'Check', ''],
+      ['The teacher\'s own blind spot', 'development.html#blindspot', 'For you', '']]],
+    [/residents? (is |are |was )?(crying|upset|in tears|not coping|overwhelmed)|residents? wants? to (quit|leave|resign)/i, [
+      ['A resident in distress: what to do first', 'safe.html#distress', 'Start here', ''],
+      ['Can residents learn without fear with me?', 'safe.html#selfcheck', 'For you', ''],
+      ['Who gets which opportunities?', 'safe.html#equity', 'Check', '']]],
+    [/residents? (made|makes|did) (a |an )?(mistake|error)|medication error|near miss/i, [
+      ['Learning from a clinical error', 'safe.html#errors', 'Start here', ''],
+      ['After a serious incident', 'safe.html#after', 'If it was serious', ''],
+      ['A case review meeting', 'safe.html#review', 'Later', '']]],
+    [/no time to teach|too busy to teach|(crowded|busy|overflowing) opd/i, [
+      ['How much time do you have? Teaching in the minutes there are', 'teaching.html#time', 'Start here', ''],
+      ['Teaching in a crowded OPD', 'teaching.html#opd', 'In the OPD', ''],
+      ['Teaching on the ward and in the OPD', 'teaching.html#ward', 'On the ward', '']]],
+    [/seminars? (is |are )?(boring|dull|dead|flat)|(nobody|no one) (asks|speaks|talks|answers)|residents? (do(es)? not|don.?t|never) (speak|talk|ask|answer)|silent (residents?|room|seminars?)|journal club (is )?not working/i, [
+      ['Methods that make the room work', 'teaching.html#methods', 'Start here', ''],
+      ['Show of phones: every resident answers', 'teaching.html#phones', 'Try', ''],
+      ['Watch yourself teach', 'teaching.html#watch', 'For you', '']]],
+    [/residents? (are )?(fighting|quarrel\w*|not getting along)|conflict between/i, [
+      ['Repairing a working relationship', 'safe.html#repair', 'Start here', ''],
+      ['The hidden curriculum', 'safe.html#hidden', 'Why it happens', '']]],
+    [/thesis (is |are )?(delayed|late|stuck|behind)|not started (the |his |her |their )?thesis/i, [
+      ['Thesis meetings: what to ask at each stage', 'research.html#meeting', 'Start here', ''],
+      ['Thesis supervision checklist, stage by stage', 'research.html#stages', 'Check', '']]],
+    [/first time (as )?(a )?guide|new guide|new (faculty|teacher|assistant professor)|just joined as/i, [
+      ['Your first 100 days as a teacher', 'academy.html#first100', 'Start here', ''],
+      ['Pathways: what to learn first as a teacher', 'academy.html#pathways', 'Then', ''],
+      ['Research Guides\' Desk', 'research.html', 'For a first thesis', '']]],
+    [/plagiari\w*|ai[- ]?(written|generated)|chatgpt|used ai\b|copied (the |his |her |their )?(thesis|assignment|seminar)/i, [
+      ['AI in the department: what to agree, and what to ask a resident', 'department.html#ai', 'Start here', ''],
+      ['Thesis meetings: what to ask at each stage', 'research.html#meeting', 'For a thesis', '']]],
+    [/complaint (against|about) (a |the |my )?resident|resident (is |was )?named in/i, [
+      ['A complaint or a legal notice names a resident', 'safe.html#after', 'Start here', ''],
+      ['A resident in distress: what to do first', 'safe.html#distress', 'Support', '']]],
+    [/burn ?out|exhausted|(faculty|teachers?) (is |are )?(tired|overworked)|too much work/i, [
+      ['Who carries what: the workload table', 'department.html#workload', 'Start here', ''],
+      ['Duty roster check', 'department.html#duty', 'Residents\' hours', ''],
+      ['A resident in distress: what to do first', 'safe.html#distress', 'If you are worried', '']]],
+    [/question paper|set(ting)? (a |the )?paper|paper setting/i, [
+      ['Blueprint a paper, and check what it covers', 'exams.html#blueprint', 'Start here', ''],
+      ['Writing questions', 'exams.html#questions', 'Then', '']]]
+  ];
+  function pinsFor(q) {
+    var fa = /faculty/i.test((document.querySelector('.top .edition') || {}).textContent || ''), P = fa ? PINS_FA : PINS_PG, out = [];
+    P.forEach(function (p) { if (p[0].test(q)) p[1].forEach(function (e) { if (!out.some(function (x) { return x[1] === e[1]; })) out.push(e); }); });
+    return out;
+  }
+  D.searchPins = pinsFor;
   function runSearch(q, near) {
+    var p = pinsFor(q), r = runSearch0(q, near); if (!p.length) return r;
+    var base = function (h) { return String(h).split(':')[0]; };
+    return p.concat(r.filter(function (e) { return !p.some(function (x) { return base(x[1]) === base(e[1]); }); })).slice(0, 14);
+  }
+  function runSearch0(q, near) {
     var words = q.toLowerCase().replace(/[?!.,;:"]/g, ' ').split(/\s+/).filter(Boolean), kept = words.filter(function (w) { return !STOP[w]; });
     var toks = (kept.length ? kept : words).map(alts); if (!toks.length || !INDEX) return [];
     var out = [], need = near && toks.length > 1 ? toks.length - 1 : toks.length;   /* 0.34: asked for the nearest, one word of a sentence may be missing */
@@ -285,7 +450,7 @@
      The rules are strict on purpose, so that a correctly spelt word is left alone: five letters or more; the same first letter; one slip (two in a word of eleven letters or more); the whole word, not the start of one; and never a word on the list below.
      The list holds real words that sit that close to a search word: words from the toolkit's own text, and words from the commonest English words. The second group was picked out with the help of SCOWL (Spell Checker Oriented Word Lists), sizes 10 and 20. Its notice, which stays with this list:
      Copyright 2000-2016 by Kevin Atkinson. Permission to use, copy, modify, distribute and sell these word lists, the associated scripts, the output created from the scripts, and its documentation for any purpose is hereby granted without fee, provided that the above copyright notice appears in all copies and that both that copyright notice and this permission notice appear in supporting documentation. Kevin Atkinson makes no representations about the suitability of this array for any purpose. It is provided "as is" without express or implied warranty. */
-  var REAL_WORDS = 'abuser accents addition additions adopt adopted aiims along amuse apple arena assets attribution audio aware baked bashed basis beard beside biased binding bitter black bland blink bloody blush bones booth bores boring brien brush built butter cabled cakes caller calmed carrier carter caste castes casts cater cease ceases celebrating celebration cells chain chaining chance chances chapter charged charges chari charm charmed chars chase chases chatted cheat cheek choir chuck chucked chucking chucks clarification clash clashes clause clauses clean clocks clues coarse coast coding coincidence committed competed compilation compression concert conservation consolation contend contest convictions coping costa county covert crass crises crisps crops curry curse dalys dares daring death decade decades decode decodes delicious designating devise distract drags drama drifts drops drums dubey dusty eighth eighty eraser eternal exclamation exits experts exploration exploratory factory fairy farther fatness faulty feeds feels fender filmv fines finger firms fiver flame flapped flood flour folded follows formication forum fraud froom fully funded garbling generic genre giant giles glowing goody gopal grace grady grands grave grind groping guess handy hanging hangover heading heart heating helper herring holes homer ideal ideals imagine impatient inane indeed indent injections integration intend intersection intersections intervening inverted invested isaac jains joined joint joints lager laser latter layer leading leaned leaning learnt least libel liking lining listed litter livest locking locks loner loses loved lover loves loving loyal lunch madrs magic maker master masters mayor meant median mediation meditation merry messed messing metal mined misled mockx modal modes moher monkey morality morning mouth movie mutter mutters neher nodes noone norman noses noting novice paces packed paint palace papen papez parks parsed parsons party paste pasted patent patil peace pearson plainer plane planes plant planting plants plate plates plays plots plugs police porter porters posing powder prevented preventing pride prime prince printer prite prize processor processors professions projection prone prosecution prospective quite rabid racing ranting raped raping rater raving realm reddy relaxed relief remove render rending repent replay replied resort resorted resorting resorts reworded rewording rises rolls roots routing routs ruining ruler rulers safer sales scare scared scares scaring scope scream seats sects seeing seeks seeming seems semen sensor serves settling sexes shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shell shirt shoot shopping shops shore shout shown sides simple simulation simulations sings sites sitting sixes skull slave slices smart smell snaps sneaks spare spelt spend spent spill spout stack stair stake stakes stale stare stared stares staring stark starring stars startling starving stating stays steam steep stepping stick stock stole stored storm streak struck swamp swamps sweep sweet swore tacking tacks taken taker taking tanks tapes tasting teased telles testes thank thanking theme thick thinks thorough threat threw tiger tiring track trade trail trailing trails transaction tread treaty triad tribal trick tried turned tying unable undid users valves verses voter waist waiting whale white whole withheld woken woods worded wording world worlds worms worthy wright writer';
+  var REAL_WORDS = 'abuser accents addition additions adopt adopted aiims along amuse apple arena assets attribution audio aware baked bashed basis beard beside biased binding bitter black bland blink bloody blush bones booth bores boring brien brush built butter cabled cakes caller calmed carrier carter caste castes casts cater cease ceases celebrating celebration cells chain chaining chains chance chances chapter charged charges chari charm charmed chars chase chases chatted cheat cheek choir chuck chucked chucking chucks clarification clash clashes clause clauses clean clocks clues coarse coast coding coincidence committed competed compilation compliant compression concert conservation consolation contend contest convictions copes coping costa county covert crass crises crisps crops curry curse dalys dares daring decade decades decode decodes delicious designating devise dined distract dived drags drama dried drifts drops drums dubey dusty eighth eighty eraser eternal exclamation exits experts exploration exploratory factory fairy farther fatness faulty feeds feels fender filmv fines finger firms fiver flame flapped flood flour folded follows formication forum fraud froom fully funded garbling generic genre giant giles glowing goody gopal grace grady grands grave grind groping guess handy hanging hangover heading heart heating helper herring holes homer ideal ideals imagine impatient inane indeed indent injections integration intend intersection intersections intervening inverted invested isaac jains joined joint joints lager laser latter layer leading leaned leaning learnt least libel liking lining listed litter livest locking locks loner loses loved lover loves loving loyal lunch madrs magic maker master masters mayor meant median mediation meditation merry messed messing metal mined misled mockx modal modes moher monkey morality morning mouth movie mutter mutters neher nodes noone norman noses noting novice paces packed paint palace papen papez parks parsed parsons party paste pasted patent patil peace pearson plainer plane planes plant planting plants plate plates plays plots plugs police porter porters posing powder prevented preventing pride prime prince printer prite prize processor processors professions projection prone prosecution prospective quite rabid racing ranting raped raping rater raving realm reddy relaxed relief remove render rending repent replay replied resort resorted resorting resorts reworded rewording rises rolls roots routing routs ruining ruler rulers safer sales scare scared scares scaring scope scream seats sects seeing seeks seeming seems semen sensor serves settling sexes shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shell shirt shoot shopping shops shore shout shown sides simple sings sites sitting sixes skull slave slices smart smell snaps sneaks spare spelt spend spent spill spout stack stair stake stakes stale stare stared stares staring stark starring stars startling starving stating stays steam steep stepping stick stock stole stored storm streak struck stuffing swamp swamps sweep sweet swore tacking tacks taken taker taking tanks tapes tasting teased telles testes thank thanking theme thick thinks thorough threat threw tiger tiring track trail trailing trails transaction tread treaty triad tribal trick tried turned tying unable undid users valves verses voter waist waiting whale white whole withheld woken woods worded world worlds worms worthy wright writer';
   var VOCAB = null, VOCAB_OF = null, HAY = null, REAL = null;
   function vocab() {
     if (VOCAB && VOCAB_OF === INDEX) return VOCAB;
@@ -332,10 +497,6 @@
     return changed ? out.join(' ') : '';
   }
   D.spell = function (q, raw) { if (!INDEX) buildIndex(window.DWW_DATA); return respell(q, raw); };
-  D.runSearchNear = function (q) { if (!INDEX) buildIndex(window.DWW_DATA); return runSearch(q, true).slice(0, 6); };
-  D.runSearchNear = function (q) { if (!INDEX) buildIndex(window.DWW_DATA); return runSearch(q, true).slice(0, 6); };
-  D.runSearchNear = function (q) { if (!INDEX) buildIndex(window.DWW_DATA); return runSearch(q, true).slice(0, 6); };
-  D.runSearchNear = function (q) { if (!INDEX) buildIndex(window.DWW_DATA); return runSearch(q, true).slice(0, 6); };
   D.searchReady = function () { return loadData().then(function (X) { buildIndex(X); return true; }); };   /* 0.31 */
   function openSearch() {
     D.modal('Search the toolkit', '<input id="sq" type="search" placeholder="What are you trying to do?" autocomplete="off" aria-label="Search"><ul class="sres" id="sres" aria-live="polite"><li class="muted">A task, a topic or a tool. For example: appraisal, roster, mentor, catatonia.</li></ul>');
@@ -3640,8 +3801,8 @@
         D.store.set('offlineTold', D.CFG.version);
         /* 0.34: fonts and pictures are not needed to read a page. When only they are missing, the message says that the pages are all there. */
         var names = m.slice(0, 2).join(', ') + (m.length > 2 ? ', and more' : ''), extras = m.every(function (f) { return /^fonts\/|\.(png|jpg|mp4|woff2)$/.test(f); });
-        if (D.toast) D.toast(extras ? 'The offline copy has every page. ' + m.length + (m.length === 1 ? ' font or picture file' : ' font or picture files') + ' could not be kept (' + names + '), so a page opened offline may use this device\'s own typeface. Your work is not affected.'
-          : 'The offline copy is not complete: ' + m.length + (m.length === 1 ? ' file' : ' files') + ' could not be kept (' + names + '). The pages still work online.');
+        if (D.toast) D.toast(extras ? 'The offline copy has every page. ' + m.length + (m.length === 1 ? ' font or picture file' : ' font or picture files') + ' could not be kept (' + names + '), so a page opened offline may use this device\'s own typeface. Your work is not affected. About this toolkit, under offline use, lists them and can try again.'
+          : 'The offline copy is not complete: ' + m.length + (m.length === 1 ? ' file' : ' files') + ' could not be kept (' + names + '). The pages still work online. About this toolkit, under offline use, lists them and can try again.');
       });
     }, 4000);
   });
@@ -3811,7 +3972,11 @@
     if (s[3]) return { ks: ks.slice(0, 3), note: '' };
     var fit = function (k) { var t = T[k]; return (!time || t[3] <= time) && (!kind || t[4] === kind); };
     var a = ks.filter(fit), b = ks.filter(function (k) { return !fit(k); });
-    var note = (time || kind) && !a.length ? 'Nothing for this situation fits both choices. These are the nearest.' : '';
+    /* 0.35: the line says which choice could not be met, and with a time chosen the nearest are the shortest */
+    var tm = function (k) { return T[k][3]; }, tword = time >= 60 ? 'an hour' : time + ' minutes';
+    var what = time && kind ? 'both choices' : (time ? '' : 'that kind of help');
+    var note = (time || kind) && !a.length ? (time && !kind ? 'Nothing for this situation takes ' + tword + ' or less. These are the nearest, shortest first.' : 'Nothing for this situation fits ' + what + '. These are the nearest' + (time ? ', shortest first' : '') + '.') : '';
+    if (!a.length && time) b.sort(function (x, y) { return ((!kind || T[x][4] === kind) ? 0 : 1) - ((!kind || T[y][4] === kind) ? 0 : 1) || tm(x) - tm(y); });
     return { ks: a.concat(b).slice(0, 3), note: note };
   }
   function openFinder(view) {
@@ -3835,10 +4000,12 @@
     }
     box.addEventListener('click', function (e) {
       var t = e.target.closest('button, a'); if (!t) return;
+      /* 0.35: the list is drawn again after each choice, so the keyboard is put back on the button that was pressed */
+      var back = function (sel) { var b = box.querySelector(sel); if (b) { try { b.focus({ preventScroll: true }); } catch (x) { b.focus(); } } };
       if (t.dataset.fv) { st.view = t.dataset.fv; draw(); return; }
-      if (t.dataset.fs) { st.s = t.dataset.fs; st.time = 0; st.kind = ''; draw(); var r = document.getElementById('fdrRes'); if (r && r.scrollIntoView) r.scrollIntoView({ block: 'nearest' }); return; }
-      if (t.dataset.ft) { st.time = st.time === +t.dataset.ft ? 0 : +t.dataset.ft; draw(); return; }
-      if (t.dataset.fk) { st.kind = st.kind === t.dataset.fk ? '' : t.dataset.fk; draw(); return; }
+      if (t.dataset.fs) { st.s = t.dataset.fs; st.time = 0; st.kind = ''; draw(); var r = document.getElementById('fdrRes'); if (r && r.scrollIntoView) r.scrollIntoView({ block: 'nearest' }); back('[data-fs="' + st.s + '"]'); return; }
+      if (t.dataset.ft) { var ftv = t.dataset.ft; st.time = st.time === +ftv ? 0 : +ftv; draw(); back('[data-ft="' + ftv + '"]'); return; }
+      if (t.dataset.fk) { var fkv = t.dataset.fk; st.kind = st.kind === fkv ? '' : fkv; draw(); back('[data-fk="' + fkv + '"]'); return; }
       if (t.tagName === 'A') { D.closeModal(); var h = t.getAttribute('href'); if (h.split('#')[0] === here && h.indexOf('#') < 0) { e.preventDefault(); window.scrollTo(0, 0); } }
     });
     draw();
@@ -3901,3 +4068,161 @@
   D.jumpList = jump;
 })();
 /* ---- TAIL34 end ---- */
+
+/* ---- TAIL35 begin: added in PG 0.35 and Faculty 0.27, after the release audit of 23 December 2026. A line that spells out an abbreviation in the search box,
+   the state of the offline copy with a way to try missed files again, and a way to read one part of a long section at a time. The same text in both editions.
+   Nothing here is sent anywhere. ---- */
+(function () {
+  'use strict';
+  var D = window.DWW; if (!D) return;
+  var esc = D.esc, FA = /faculty/i.test((document.querySelector('.top .edition') || {}).textContent || '');
+
+  /* ---------- 1. An abbreviation in the search box is spelt out, and one with two meanings asks which ---------- */
+  D.glossLine = function (q, cls) {
+    var G = D.GLOSS || {}, w = String(q || '').trim().toLowerCase(); if (!w || /\s/.test(w) || !G[w]) return '';
+    var g = G[w], up = w.toUpperCase();
+    if (g.length === 1) return '<span class="' + (cls || 'sgloss') + '"><b>' + esc(up) + '</b>: ' + esc(g[0][0]) + '.</span>';
+    return '<span class="' + (cls || 'sgloss') + '"><b>' + esc(up) + '</b> has more than one meaning here. Which do you mean? ' + g.map(function (x) { return '<button type="button" class="link" data-gloss="' + esc(x[0]) + '">' + esc(x[0]) + '</button>'; }).join(' ') + '</span>';
+  };
+  function sgloss(e) {
+    var q = e.target; if (!q || q.id !== 'sq') return;
+    var r = document.getElementById('sres'); if (!r) return;
+    var old = r.querySelector('.sglossrow'); if (old) old.remove();
+    var h = D.glossLine(q.value); if (!h) return;
+    r.insertAdjacentHTML('afterbegin', '<li class="muted sfix sglossrow">' + h + '</li>');
+  }
+  document.addEventListener('input', sgloss);
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-gloss]'); if (!b) return;
+    var box = b.closest('.modal, section, main') || document, q = box.querySelector('#sq') || box.querySelector('input[type=search]'); if (!q) return;
+    e.preventDefault(); q.value = b.getAttribute('data-gloss'); q.dispatchEvent(new Event('input', { bubbles: true })); try { q.focus(); } catch (x) {}
+  });
+
+  /* ---------- 2. The offline copy: pages and tools are told apart from fonts and pictures, and a missed file can be tried again ---------- */
+  var EXTRA = /^fonts\/|\.(png|jpg|jpeg|svg|mp4|woff2)$/i, CNAME = function () { return (FA ? 'dwwf-v' : 'dww-v') + (D.CFG ? D.CFG.version : ''); };
+  D.offlineState = function () {
+    if (!window.caches || !D.offlineMissing || location.protocol !== 'https:') return Promise.resolve({ known: false });
+    return D.offlineMissing().then(function (m) { if (!m) return { known: false }; return { known: true, core: m.filter(function (f) { return !EXTRA.test(f); }), extra: m.filter(function (f) { return EXTRA.test(f); }) }; });
+  };
+  D.offlineRetry = function () {
+    return D.offlineMissing().then(function (m) {
+      if (!m || !m.length) return [];
+      return caches.open(CNAME()).then(function (c) {
+        var still = [];
+        return Promise.all(m.map(function (f) { var u = /\.(js|css)$/.test(f) ? f + '?v=' + D.CFG.version : f; return c.add(new Request(u, { cache: 'reload' })).catch(function () { still.push(f); }); }))
+          .then(function () { return c.put('offline-missing.json', new Response(JSON.stringify(still), { headers: { 'Content-Type': 'application/json' } })); }).then(function () { return still; });
+      });
+    }).catch(function () { return null; });
+  };
+  function names(a) { return a.slice(0, 6).map(function (f) { return f.replace(/^fonts\//, ''); }).join(', ') + (a.length > 6 ? ', and ' + (a.length - 6) + ' more' : ''); }
+  function offDraw(box, said) {
+    D.offlineState().then(function (s) {
+      var h;
+      if (!s.known) h = '<p style="margin:0"><b>Offline copy.</b> This browser has not made one yet, or cannot. It is made the first time a page is opened from the website over a secure connection, and takes a few seconds.</p>';
+      else {
+        var n = s.core.length + s.extra.length;
+        h = '<p style="margin:0 0 6px"><b>Offline copy on this device.</b></p><ul style="margin:0 0 6px">' +
+          '<li id="offCore">Pages and tools: ' + (s.core.length ? '<b>' + s.core.length + ' not kept</b> (' + esc(names(s.core)) + '). Those pages need a connection until they are.' : 'all kept. Every page opens without a connection.') + '</li>' +
+          '<li id="offExtra">Fonts and pictures: ' + (s.extra.length ? s.extra.length + ' not kept (' + esc(names(s.extra)) + '). The pages still open; the lettering may be this device\'s own, and a logo may be missing.' : 'all kept.') + '</li></ul>' +
+          (n ? '<div class="row"><button type="button" class="small" id="offTry">Try those ' + n + (n === 1 ? ' file' : ' files') + ' again</button></div>' : '') +
+          '<p class="small muted" id="offSaid" role="status" style="margin:6px 0 0">' + esc(said || (n ? 'A file is missed when the connection drops while the copy is made, or when it is not on the website.' : '')) + '</p>';
+      }
+      box.innerHTML = h;
+    });
+  }
+  function offBox() {
+    if (!/about\.html$/.test(location.pathname) && !document.getElementById('offState')) return;
+    var box = document.getElementById('offState');
+    if (!box) {
+      var h3 = [].filter.call(document.querySelectorAll('h3'), function (h) { return /offline\?/i.test(h.textContent); })[0] || document.getElementById('phone'); if (!h3) return;
+      var p = h3.nextElementSibling; box = document.createElement('div'); box.id = 'offState'; box.className = 'note'; box.style.margin = '10px 0 14px';
+      (p && p.tagName === 'P' ? p : h3).insertAdjacentElement('afterend', box);
+    }
+    offDraw(box, '');
+    box.addEventListener('click', function (e) {
+      if (!e.target || e.target.id !== 'offTry') return;
+      e.target.disabled = true; var said = document.getElementById('offSaid'); if (said) said.textContent = 'Trying again...';
+      D.offlineRetry().then(function (still) {
+        offDraw(box, still === null ? 'That could not be done in this browser.' : (still.length ? still.length + (still.length === 1 ? ' file is' : ' files are') + ' still not kept. Check the connection, or ask whoever uploaded the website whether the file is there.' : 'Done. Every file is now kept.'));
+      });
+    });
+  }
+  if (document.readyState === 'complete') setTimeout(offBox, 300); else window.addEventListener('load', function () { setTimeout(offBox, 300); });
+
+  /* ---------- 3. One part of a long section at a time ----------
+     A section with several headed parts can run to many screens. The list at its top (0.34) gains a switch: with it on, choosing a part shows that part alone,
+     with a line that says so and a way back to the whole section. Print always gives the whole section. The parts are worked out from the page as it stands. */
+  var soloOn = false; try { soloOn = !!D.store.get('solo35', false); } catch (e) {}
+  function groups(sec) {
+    var G = [], cur = null, nav = sec.querySelector(':scope > nav.jump34'); if (!nav) return G;
+    var ids = [].map.call(nav.querySelectorAll('a[data-jump]'), function (a) { return a.getAttribute('href').slice(1); });
+    [].forEach.call(sec.children, function (el) {
+      if (el === nav || /\bsolobar35\b/.test(el.className || '')) return;
+      var mine = ids.filter(function (id) { var h = document.getElementById(id); return h && (h === el || el.contains(h)); });
+      if (mine.length) { cur = { ids: mine, els: [el] }; G.push(cur); } else if (cur) cur.els.push(el);
+    });
+    return G;
+  }
+  function soloShow(sec, id) {
+    var G = groups(sec), bar = sec.querySelector(':scope > .solobar35'), nav = sec.querySelector(':scope > nav.jump34');
+    [].forEach.call(sec.querySelectorAll(':scope > .solo35'), function (el) { el.classList.remove('solo35'); });
+    var g = null; G.forEach(function (x) { if (x.ids.indexOf(id) >= 0) g = x; });
+    if (!soloOn || !g || G.length < 2) { if (bar) bar.remove(); sec.removeAttribute('data-solo'); return false; }
+    G.forEach(function (x) { if (x !== g) x.els.forEach(function (el) { el.classList.add('solo35'); }); });
+    var h = document.getElementById(id), c = h.cloneNode(true); [].forEach.call(c.querySelectorAll('.clock, button, small'), function (x) { x.remove(); });
+    if (!bar) { bar = document.createElement('p'); bar.className = 'solobar35 noprint small'; bar.setAttribute('role', 'status'); nav.insertAdjacentElement('afterend', bar); }
+    var i = G.indexOf(g);
+    bar.innerHTML = 'Showing one part: <b>' + esc(c.textContent.trim()) + '</b> (' + (i + 1) + ' of ' + G.length + '). ' + (i + 1 < G.length ? '<button type="button" class="link" data-solo-next="' + esc(G[i + 1].ids[0]) + '">Next part</button> ' : '') + '<button type="button" class="link" data-solo-all="1">Show the whole section</button>';
+    sec.setAttribute('data-solo', id); return true;
+  }
+  function soloDress() {
+    [].forEach.call(document.querySelectorAll('main section[id] > nav.jump34'), function (nav) {
+      if (nav.querySelector('[data-solo-toggle]')) return;
+      nav.insertAdjacentHTML('beforeend', ' <button type="button" class="link solosw35" data-solo-toggle="1" aria-pressed="' + soloOn + '">One part at a time</button>');
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-solo-toggle], [data-solo-all], [data-solo-next], nav.jump34 a[data-jump]'); if (!t) return;
+    var sec = t.closest('section[id]'); if (!sec) return;
+    if (t.hasAttribute('data-solo-toggle')) {
+      soloOn = !soloOn; try { D.store.set('solo35', soloOn); } catch (x) {}
+      [].forEach.call(document.querySelectorAll('[data-solo-toggle]'), function (b) { b.setAttribute('aria-pressed', String(soloOn)); });
+      if (!soloOn) soloShow(sec, ''); else if (D.toast) D.toast('Choose a part from the list. It opens alone, and the list stays.');
+      return;
+    }
+    if (t.hasAttribute('data-solo-all')) { soloOn = false; try { D.store.set('solo35', false); } catch (x) {} soloShow(sec, ''); [].forEach.call(document.querySelectorAll('[data-solo-toggle]'), function (b) { b.setAttribute('aria-pressed', 'false'); }); var nv = sec.querySelector(':scope > nav.jump34 a'); if (nv) nv.focus(); return; }
+    var id = t.hasAttribute('data-solo-next') ? t.getAttribute('data-solo-next') : t.getAttribute('href').slice(1);
+    if (!soloOn) return;
+    if (soloShow(sec, id)) {
+      var h = document.getElementById(id); if (!h) return;
+      setTimeout(function () { sec.scrollIntoView({ block: 'start' }); var hd = /^H[1-4]$/.test(h.tagName) ? h : h.querySelector('h2, h3'); if (hd) { if (!hd.hasAttribute('tabindex')) hd.setAttribute('tabindex', '-1'); try { hd.focus({ preventScroll: true }); } catch (x) {} } }, 0);
+    }
+  }, true);
+  function soloSoon() { setTimeout(soloDress, 140); setTimeout(soloDress, 900); }
+  if (document.getElementById('tabs')) { window.addEventListener('hashchange', function () {
+    var tgt = null; try { tgt = document.getElementById(decodeURIComponent(location.hash.slice(1)).split(':')[0]); } catch (x) {}
+    [].forEach.call(document.querySelectorAll('main section[data-solo]'), function (s) { var hid = tgt && tgt.closest && tgt.closest('.solo35'); soloShow(s, soloOn && !hid ? s.getAttribute('data-solo') : ''); });   /* a link to a part that is put away brings the whole section back */
+    soloSoon(); }); if (document.readyState === 'complete') soloSoon(); else window.addEventListener('load', soloSoon); }
+  D.soloDress = soloDress;
+
+  /* ---------- 5. A backup's check for identifiers leaves out the reading fingerprints ----------
+     The note of which sections have been read (readh) holds ten-character fingerprints that the toolkit writes itself; nothing typed goes into it.
+     About one fingerprint in a hundred is made of digits alone and was taken for a hospital number, so a backup asked the reader to take out a number that was never there. */
+  if (D.idScan && !D.idScan.x35) { var scan35 = D.idScan; D.idScan = function () { return scan35().filter(function (k) { return k !== 'readh'; }); }; D.idScan.x35 = 1; }
+
+  /* ---------- 4. The new places, for the search ---------- */
+  D.EXTRA_INDEX = (D.EXTRA_INDEX || []).concat(FA ? [
+    ['Three Chairs: what reaches the discussion?', 'lab.html#threechairs', 'Tool', 'team reasoning unshared information hidden profile rounds case conference cards print group exercise'],
+    ['The patient who comes back after you leave: a handover drill', 'supervision.html#comesback', 'Tool', 'handover transfer continuity pending result two sentences drill cards'],
+    ['What the junior heard', 'academy.html#juniorheard', 'Tool', 'feedback wording be crisp observable request senior resident teaching misunderstood'],
+    ['A second attempt after feedback', 'assessment.html#secondattempt', 'Tool', 'feedback follow up try again next attempt reteach unmarked'],
+    ['The department under pressure: a simulation for a head of department', 'department.html#deptpressure', 'Tool', 'leadership simulation hod workload leave resignation trade-off deferred staffing']
+  ] : [
+    ['Three Chairs: what reaches the discussion?', 'labs.html#threechairs', 'Tool', 'team reasoning unshared information rounds cards print group exercise batchmates'],
+    ['The patient who comes back after you leave: a handover drill', 'cases.html#comesback', 'Tool', 'handover transfer continuity pending result two sentences drill cards'],
+    ['The guide has cancelled: what to do with the time', 'thesis.html#guidecancelled', 'Tool', 'guide cancelled meeting thesis stuck time minutes protocol amendment ethics safe to do'],
+    ['The question I was afraid to ask', 'seen.html#afraidtoask', 'Tool', 'afraid embarrassed do not understand cannot identify delusion formulation forget questions remember read gaps how little i know'],
+    ['A night on duty: six calls and a handover', 'labs.html#nightduty', 'Tool', 'night duty on call simulation triage prioritise escalate senior interim instructions lithium delirium agitated handover']
+  ]);
+})();
+/* ---- TAIL35 end ---- */
