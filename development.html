@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.27">
+<link rel="stylesheet" href="styles.css?v=0.28">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -68,7 +68,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 
 <nav class="tabs" id="tabs" aria-label="Resident Development sections"><a href="#stalls">When progress stalls</a><a href="#plan">Educational plans</a><a href="#stretch">Ready for more</a><a href="#confidence">Confidence and ability</a><a href="#discordant">Mixed results</a></nav>
 
-<section id="stalls" data-h="02daf02c56">
+<section id="stalls" data-h="0660aa10b9">
 <h2>When progress stalls</h2>
 <p class="lead2">Choose what you are seeing. The tool lists what to explore in the resident's learning, in the teaching, and in the department, because difficulties rarely sit in one place.</p>
 <div id="edBox"></div>
@@ -90,6 +90,18 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </tbody></table></div>
 <p class="small muted" style="max-width:76ch">Missing opportunity is not missing ability. Proposed in an outside review of this toolkit in December 2026.</p>
 <!-- /x34:oppaudit -->
+<!-- x34:remediate -->
+<h3 style="margin-top:26px" id="remediate">Before you remediate the resident <span class="clock">4 min</span></h3>
+<p class="muted" style="max-width:76ch">"Poor knowledge" is a conclusion. The difficulty may lie in ordering information under pressure, in the language of the round, or in recovering after an interruption. This exercise tests the teacher's reasoning. It cannot diagnose a resident's difficulty.</p>
+<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<div class="x36" data-held36>
+<div class="card36 b36"><p class="tag36">1. On a crowded round: 30 seconds</p><p class="said">"Poor knowledge. Cannot present a case."</p><p>That is a colleague's comment. The resident pauses twice, starts with a list of medicines and runs out of time before describing function. What exactly did you observe? Write the first sentence of your feedback on scrap paper.</p></div>
+<div class="card36"><p class="tag36">2. A second sample: 60 seconds</p><p>Give the same resident an uninterrupted half-minute. They say:</p><p class="said">"She is back at college, but leaves before lunch and hasn't sat the practical exam. I don't know why she leaves early."</p><p>What did this sample establish? What would still need another observation?</p></div>
+<div class="card36"><p class="tag36">3. Make one change: 90 seconds</p><p>Choose one probe before you prescribe more reading. Ask for the same point in a familiar language, allow three keywords before speaking, or try an unfamiliar example without interruption. Change one condition at a time. Ask the learner which change they think helped.</p></div>
+<div class="g36"><div class="card36"><p class="tag36">If the key distinction emerges</p><p>Practise ordering the information under gradually more realistic conditions. Check the same skill in a fresh case. The second attempt alone cannot tell you why it improved.</p></div><div class="card36"><p class="tag36">If the distinction is still missing</p><p>Demonstrate one example, ask for the reasoning, then try another. Check prior opportunity, clarity of instructions and access before drawing a broad conclusion.</p></div></div>
+<details class="rxd"><summary>One way to say it</summary><div><p class="said">"The part about leaving before lunch changed my understanding. Next time, lead with one gain and one remaining difficulty. Shall we try it after the next suitable case?"</p><p class="small">Keep immediate safety decisions and formal performance processes separate from this.</p></div></details><details class="rxd"><summary>What you see, and one thing to try first</summary><div><div class="wrap36"><table class="t36"><thead><tr><th scope="col">What you see</th><th scope="col">What the teacher could try</th></tr></thead><tbody><tr><td>Cannot present a case</td><td>Allow three organising keywords, and repeat.</td></tr><tr><td>Performs poorly in a viva</td><td>Repeat without time pressure.</td></tr><tr><td>Seems not to understand phenomenology</td><td>Ask for the explanation in a familiar language.</td></tr><tr><td>Cannot formulate</td><td>Ask the resident to link three clinical facts.</td></tr><tr><td>Seems overconfident</td><td>Ask what evidence would change the conclusion.</td></tr><tr><td>Repeats the same error</td><td>Check whether earlier feedback held a correction that could be acted on.</td></tr><tr><td>Seems uninterested</td><td>Ask in private about opportunity, workload and the conditions for learning.</td></tr></tbody></table></div><p class="small muted">These are things to try, not tests. One response cannot establish the cause of a resident's difficulty.</p></div></details>
+</div>
+<!-- /x34:remediate -->
 <div data-stamp="development.stalls" data-what="When progress stalls"></div>
 </section>
 
@@ -102,7 +114,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="development.plan" data-what="Educational plans"></div>
 </section>
 
-<section id="stretch" hidden data-h="9ab99b2a6f">
+<section id="stretch" hidden data-h="87d317de07">
 <h2>Stretching a resident who is ready for more</h2>
 <p class="lead2">A resident who is well ahead can become bored by training built around the minimum. Extra routine clinical work is not a reward. Offer depth instead.</p>
 <div class="chips" style="margin-bottom:12px"><span class="badge">Advanced phenomenology</span><span class="badge">History and philosophy of psychiatry</span><span class="badge">Neuroscience</span><span class="badge">Complex diagnostic reasoning</span><span class="badge">Advanced psychotherapy formulation</span><span class="badge">Independent critical appraisal</span><span class="badge">Educational research</span><span class="badge">Teaching younger residents</span><span class="badge">Designing an academic innovation</span><span class="badge">A leadership project</span><span class="badge">Mentorship in a subspecialty</span><span class="badge">Scholarly writing</span></div>
@@ -131,21 +143,22 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.27. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.28. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.27"></script>
-<script src="core.js?v=0.27"></script>
-<script src="shell.js?v=0.27"></script>
-<script src="fdata1.js?v=0.27"></script>
-<script src="fdata4.js?v=0.27"></script>
-<script src="faculty.js?v=0.27"></script>
-<script src="faculty2.js?v=0.27"></script>
-<script src="faculty3.js?v=0.27"></script>
-<script src="faculty4.js?v=0.27"></script>
-<script src="faculty5.js?v=0.27"></script>
-<script src="debrief.js?v=0.27"></script>
+<script src="config.js?v=0.28"></script>
+<script src="core.js?v=0.28"></script>
+<script src="shell.js?v=0.28"></script>
+<script src="fdata1.js?v=0.28"></script>
+<script src="fdata4.js?v=0.28"></script>
+<script src="faculty.js?v=0.28"></script>
+<script src="faculty2.js?v=0.28"></script>
+<script src="faculty3.js?v=0.28"></script>
+<script src="faculty4.js?v=0.28"></script>
+<script src="faculty5.js?v=0.28"></script>
+<script src="debrief.js?v=0.28"></script>
+<script src="sims36.js?v=0.28"></script>
 </body>
 </html>

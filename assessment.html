@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.27">
+<link rel="stylesheet" href="styles.css?v=0.28">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -76,12 +76,12 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="assessment.methods" data-what="Thirteen ways to assess in the workplace"></div>
 </section>
 
-<section id="observe" hidden data-h="c824959d46">
+<section id="observe" hidden data-h="d94b10f8ca">
 <h2>Observe and give feedback</h2>
 <p class="lead2">A short observation followed by feedback the same day. Use the two-minute card in a busy OPD, and a full form when there is time.</p>
 <p class="howrow noprint"><a class="howlink" href="howform.mp4" data-film="form"><span><b>Watch how to fill the two-minute card</b><small>20 seconds, silent, 0.5 MB, loaded only when you tap</small></span></a></p>
 <div class="grid2" style="align-items:start">
-<div class="panel planb"><h3 style="margin-top:0">The two-minute card</h3>
+<div class="panel planb" data-keep36><h3 style="margin-top:0">The two-minute card</h3>
 <p class="small muted" style="margin-top:0">For the corridor after a round or a clinic. Send it to the resident, who can keep it in Seen today, under Feedback, in the PG version. No patient or resident identifiers. Nothing typed here is saved.</p>
 <div class="field"><label for="omSkill">What you watched<span class="hint">For example: the risk part of a history; explaining a diagnosis</span></label><input id="omSkill"></div>
 <div class="field"><label for="omSrc">How you saw it</label><select id="omSrc"><option value="">Choose</option><option>Direct observation</option><option>Case discussion</option><option>Simulation</option></select></div>
@@ -89,7 +89,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="field"><label for="omChange">One thing to change</label><input id="omChange"></div>
 <div class="field"><label for="omNext">The next step you agreed</label><input id="omNext"></div>
 <div class="field"><label for="omPrac">Where to practise it</label><input id="omPrac"></div>
-<div class="field"><label for="omAgain">Will you look again?</label><select id="omAgain"><option value="">No need</option><option>In a week</option><option selected>In two weeks</option><option>In a month</option></select></div>
+<div class="field"><label for="omAgain">Will you look again?<span class="hint">Only what you choose here goes into the note</span></label><select id="omAgain"><option value="" selected>No arrangement yet</option><option>At the next opportunity</option><option>In a week</option><option>In two weeks</option><option>In a month</option></select></div>
 <div class="row"><button type="button" class="primary" id="omCopy">Copy to send</button><button type="button" id="omClear">Clear</button></div>
 <p class="small muted" id="omMsg" role="status" style="margin:8px 0 0">No patient details. Nothing typed here is saved.</p></div>
 <div class="stack"><div class="panel"><h3 style="margin-top:0">A four-step conversation</h3>
@@ -287,23 +287,24 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.27. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.28. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.27"></script>
-<script src="core.js?v=0.27"></script>
-<script src="shell.js?v=0.27"></script>
-<script src="fdata1.js?v=0.27"></script>
-<script src="fdata2.js?v=0.27"></script>
-<script src="fdata4.js?v=0.27"></script>
-<script src="fdata6.js?v=0.27"></script>
-<script src="faculty.js?v=0.27"></script>
-<script src="faculty2.js?v=0.27"></script>
-<script src="faculty3.js?v=0.27"></script>
-<script src="faculty4.js?v=0.27"></script>
-<script src="faculty5.js?v=0.27"></script>
-<script src="sims35.js?v=0.27"></script>
+<script src="config.js?v=0.28"></script>
+<script src="core.js?v=0.28"></script>
+<script src="shell.js?v=0.28"></script>
+<script src="fdata1.js?v=0.28"></script>
+<script src="fdata2.js?v=0.28"></script>
+<script src="fdata4.js?v=0.28"></script>
+<script src="fdata6.js?v=0.28"></script>
+<script src="faculty.js?v=0.28"></script>
+<script src="faculty2.js?v=0.28"></script>
+<script src="faculty3.js?v=0.28"></script>
+<script src="faculty4.js?v=0.28"></script>
+<script src="faculty5.js?v=0.28"></script>
+<script src="sims35.js?v=0.28"></script>
+<script src="sims36.js?v=0.28"></script>
 </body>
 </html>

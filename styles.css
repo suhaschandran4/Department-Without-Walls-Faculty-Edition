@@ -1255,3 +1255,42 @@ nav.jump34{display:none!important}}
 .sim35 .simbars span.track { display: block; height: 8px; border-radius: 4px; background: var(--soft); overflow: hidden; }
 @media print { .solo35 { display: revert !important; } .tc35 .tcpass { display: none; } }
 /* ---- CSS35 end ---- */
+/* ---- CSS36 begin: PG 0.36 and Faculty 0.28 ---- */
+.x36 p, .x36 li, .x36 td, .x36 blockquote { overflow-wrap: anywhere; }
+.x36 .g36 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+.x36 .g36 > * { min-width: 0; }
+@media (max-width: 640px) { .x36 .g36 { grid-template-columns: 1fr; } }
+.x36 .card36 { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: var(--panel); margin: 0 0 10px; }
+.x36 .card36 > :first-child { margin-top: 0; } .x36 .card36 > :last-child { margin-bottom: 0; }
+.x36 .card36.b36 { border-left: 4px solid var(--accent); }
+.x36 .tag36 { font-size: 12.5px; font-weight: 700; color: var(--muted); margin: 0 0 4px; }
+.x36 .q36 { font-weight: 650; margin: 10px 0 2px; }
+.x36 .said { font-family: Georgia, 'Times New Roman', serif; font-size: 1.08em; line-height: 1.45; margin: .3em 0 .6em; max-width: 68ch; }
+.x36 .given36 { background: var(--soft); border-radius: 8px; padding: 8px 10px; color: var(--muted); }
+.x36 .part36 { border-top: 1px solid var(--line); padding: 8px 0; margin: 0; }
+.x36 .part36 span { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.x36 .steps36 { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 12px; padding: 0; list-style: none; }
+.x36 .steps36 li { font-size: 12.5px; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+.x36 .steps36 li[aria-current="step"] { color: var(--ink); border-color: var(--accent); font-weight: 700; }
+.x36 label.opt36 { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 0 0 8px; cursor: pointer; background: var(--panel); }
+.x36 label.opt36 input { margin-top: 3px; flex: none; }
+.x36 table.t36 { border-collapse: collapse; width: 100%; margin: 8px 0; }
+.x36 table.t36 th, .x36 table.t36 td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; font-size: 14px; }
+.x36 table.t36 input[type=number] { width: 5em; max-width: 100%; }
+.x36 table.t36 select { max-width: 100%; }
+.x36 .wrap36 { overflow-x: auto; max-width: 100%; }
+.simopts button[aria-pressed="true"] { border-color: var(--accent); font-weight: 650; }
+#enStart { margin: 8px 0 0; }
+/* Classroom view never shows a form or anything typed; leaving it shows a plain screen first */
+.cls-priv { display: none !important; }
+html.classroom main [data-form], html.classroom main .fform, html.classroom main [data-private], html.classroom main [data-keep36], html.classroom main textarea,
+html.classroom main input:not([type=number]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]) { display: none !important; }
+.clscover { position: fixed; inset: 0; z-index: 300; background: var(--bg); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 24px; text-align: center; }
+/* the search button never sits on a row of its own: when the top row is too full, the links take the second row, as they do on a narrower screen */
+html.nav2 .top .wrap { gap: 0; } html.nav2 .top .wrap .nav { margin-left: 0; width: 100%; padding-bottom: 4px; order: 3; } html.nav2 .top .wrap .srch { margin-left: auto; }
+#callnow { border-left: 4px solid var(--warn); margin-top: 14px; }
+#callnow .callwords { font-family: Georgia, 'Times New Roman', serif; font-size: 1.12em; line-height: 1.45; margin: .3em 0 .7em; max-width: 68ch; }
+/* on a touch screen the controls used most are at least 44 px tall */
+@media (pointer: coarse) { main button:not(.link), main a.btn, #tabs a, main details.rxd > summary { min-height: 44px; } }
+@media print { .x36 .noprint { display: none !important; } }
+/* ---- CSS36 end ---- */
