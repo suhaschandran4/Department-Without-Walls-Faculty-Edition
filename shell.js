@@ -450,7 +450,7 @@
      The rules are strict on purpose, so that a correctly spelt word is left alone: five letters or more; the same first letter; one slip (two in a word of eleven letters or more); the whole word, not the start of one; and never a word on the list below.
      The list holds real words that sit that close to a search word: words from the toolkit's own text, and words from the commonest English words. The second group was picked out with the help of SCOWL (Spell Checker Oriented Word Lists), sizes 10 and 20. Its notice, which stays with this list:
      Copyright 2000-2016 by Kevin Atkinson. Permission to use, copy, modify, distribute and sell these word lists, the associated scripts, the output created from the scripts, and its documentation for any purpose is hereby granted without fee, provided that the above copyright notice appears in all copies and that both that copyright notice and this permission notice appear in supporting documentation. Kevin Atkinson makes no representations about the suitability of this array for any purpose. It is provided "as is" without express or implied warranty. */
-  var REAL_WORDS = 'abuser accents addition additions adopt adopted aiims along amuse apple arena assets attribution audio aware baked bashed basis beard beside biased binding bitter black bland blink bloody blush bones booth bores boring brien brush built butter cabled cakes caller calmed carrier carter caste castes casts cater cease ceases celebrating celebration cells chain chaining chains chance chances chapter charged charges chari charm charmed chars chase chases chatted cheat cheek choir chuck chucked chucking chucks clarification clash clashes clause clauses clean clocks clone closer closet clues coarse coast coding coincidence committed competed compilation compliant compression concert conservation consolation contend contest convictions copes coping costa county covert crass crises crisps crops curry curse dalys dares daring decade decades decode decodes delicious designating devise dined distract dived drags drama dried drifts drops drums dubey dusty eighth eighty eraser eternal exclamation exits experts exploration exploratory factory fairy farther fatness faulty feeds feels fender fform filmv fines finger firms fiver flame flapped flood flour folded follows formication forum fraud froom fully funded garbling generic genre giant giles glowing goody gopal grace grady grands grave grind groping guess handy hanging hangover heading heart heating helper herring holes homer ideal ideals imagine impatient inane indeed indent injections integration intend intersection intersections intervening inverted invested isaac jains joined joint joints lager laser latter layer leaned leaning learnt least lending libel liking lining listed litter livest loading locking locks loner loses loved lover loves loving loyal lunch madrs magic maino maker master masters mayor meant median meditation merry messed messing metal mined misled mockx modal modes moher monkey morality morning mouth movie mutter mutters neher nodes noone norman noses noting novice paces packed paint palace papen papez parks parsed parsons party paste pasted patent patil peace pearson plainer plane planes plant planted planting plants plate plates plays plots plugs police porter porters posing powder prevented preventing pride prime prince printer prite prize processor processors professions projection promoting prone prosecution prospective quite rabid racing ranting raped raping rater raving readh realm reddy relaxed relief remove render rending repent replay replied resort resorted resorting resorts reworded rewording rises rolls roots routing routs ruining ruler rulers safer sales scare scared scares scaring scope scream seats sects seeing seeks seeming seems semen sensor serves settling sexes shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shell shirt shoot shopping shops shore shout shown sides simple sings sites sitting sixes skips skull slave slices smart smell snaps sneaks spare spelt spend spent spill spout stack stair stake stakes stale stare stared stares staring stark starring stars startling starving stating stays steam steep stepping stick stock stole stored storm streak struck stuffing swamp swamps sweep sweet swore tacking tacks taken taker tanks tapes tasting teased telles testes thank thanking theme thick thinks thorough threat threw tiger tiring track trail trailing trails transaction traut tread treaty triad tribal trick tried turned tying unable undid users valves verses voter waist waiting whale white whole withheld woken woods worded world worlds worms worthy wright writer';
+  var REAL_WORDS = 'abuser accents addition additions adopt adopted aiims along amuse apple arena assets attribution audio aware baked bashed basis beard beside biased binding bitter black bland blink bloody blush bones booth bores boring bought brien brush built butter cabled cakes caller calmed carrier carter caste castes casts cater cease ceases celebrating celebration cells chain chaining chains chance chances chapter charged charges chari charm charmed chars chase chases chatted cheat cheek choir chuck chucked chucking chucks clarification clash clashes clause clauses clean clocks clone closer closet clues coarse coast coding coincidence committed competed compilation compliant compression concert conservation consolation contend contest convictions copes coping costa county covert crass crises crisps crops curry curse dalys dares daring decade decades decode decodes delicious designating devise dined distract dived drags drama dried drifts drops drums dubey dusty eighth eighty eraser eternal exclamation exits experts exploration exploratory factory fairy farther fatness faulty feeds feels fender fform filmv fines finger firms fiver flame flapped flood flour folded follows formication forum fraud froom fully funded garbling generic genre giant giles glowing goody gopal grace grady grands grave grind groping guess handy hanging hangover heading heart heating helper herring holes homer ideal ideals imagine impatient inane indeed indent injections integration intend intersection intersections intervening inverted invested isaac jains joined joint joints lager laser latter layer leaned leaning leans learnt least lending lesions lessens libel liking lining listed litter livest loading locking locks loner loses loved lover loves loving loyal lunch madrs magic maino maker master masters mayor meant median meditation merry messed messing metal mined misled moaning mockx modal modes moher monkey morality mouth movie mutter mutters neher nodes noone norman noses noting novice paces packed paint palace papen papez parks parsed parsons party paste pasted patent patil peace pearson plainer plane planes plant planted planting plants plate plates plays plots plugs police porter porters posing powder prevented preventing pride prime prince printer prite prize processor processors professions projection promoting prone prosecution prospective quite rabid racing ranting raped raping rater raving readh realm reddy relaxed relief remove render rending repent replay replied resort resorted resorting resorts reworded rewording rises rolls roots routing routs ruining ruler rulers safer sales scare scared scares scaring scope scream seats sects seeing seeks seeming seems semen sensor serves settling sexes shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shell shirt shoot shopping shops shore shout shown sides simple sings sites sitting sixes skips skull slave slices smart smell snaps sneaks snris spare spelt spend spent spill spout stack stair stake stakes stale stare stared stares staring stark starring stars startling starving stating stays steam steep stepping stick stock stole stored storm streak struck stuffing swamp swamps sweep sweet swore tacking tacks taken taker tanks tapes tasting teased telles testes thank thanking theme thick thinks thorough threat threw tiger tiring track trail trailing trails transaction traut tread treaty triad tribal trick tried turned tying unable undid users valves verses voter waist waiting whale white whole withheld woken woods worded world worlds worms worthy wright writer';
   var VOCAB = null, VOCAB_OF = null, HAY = null, REAL = null;
   function vocab() {
     if (VOCAB && VOCAB_OF === INDEX) return VOCAB;
@@ -4373,3 +4373,82 @@
   try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(topRow); } catch (e) {}
 })();
 /* ---- TAIL36 end ---- */
+
+/* ---- TAIL37 begin: PG 0.37 and Faculty 0.29. Two fixes made from outside the code they concern, so that no earlier patch is touched. ---- */
+(function () {
+  'use strict';
+  var D = window.DWW; if (!D || D.t37) return; D.t37 = 1;
+  /* ====== 0. each new exercise has its own line in the search ====== */
+  var FA = /faculty/i.test((document.querySelector('.top .edition') || {}).textContent || '');
+  D.EXTRA_INDEX = (D.EXTRA_INDEX || []).concat(FA ? [
+    ['Four voices in five minutes: four residents, four tasks on a round', 'teaching.html#fourvoices', 'Exercise', 'rounds bedside four residents roles quiet resident ward round teaching tasks'],
+    ['Morning report in six minutes', 'teaching.html#morningreport', 'Sheet', 'morning report six minutes referral receiving service handover print fold'],
+    ['Will the plan work here? Five exercises, with the receiving side', 'teaching.html#planwork', 'Exercise', 'plan feasible referral district family school translation thesis recruitment sign off posting'],
+    ['What our residents brought back from their postings', 'department.html#broughtback', 'Tool', 'district posting rotation observership lessons department learns residents brought back'],
+    ['Two examiners, one answer: a viva that has to stop', 'exams.html#oneanswer', 'Exercise', 'examiner calibration viva safety interruption unsafe answer anchors stop']
+  ] : [
+    ['Rehearse a call: ten situations from on call', 'practice.html#rehearsecall', 'Exercise', 'on call first action agitation overdose confusion catatonia fever rigidity transfer emergency rehearse night duty'],
+    ['What else could this be? Medical causes behind a psychiatric picture', 'labs.html#whatelse', 'Exercise', 'medical mimic organic delirium catatonia neuroleptic malignant serotonin encephalitis wilson steroid red flags differential'],
+    ['The medicine that left the list', 'labs.html#leftlist', 'Exercise', 'switch switching antidepressant fluoxetine venlafaxine MAOI washout interaction linezolid serotonin earlier medicine'],
+    ['A viva that changes direction', 'cases.html#vivaturn', 'Exercise', 'viva oral exam treatment resistant schizophrenia interruption safety examiner turns'],
+    ['The person corrects the formulation', 'cases.html#personcorrects', 'Exercise', 'formulation hypothesis prediction corrected patient four Ps mechanism change your mind'],
+    ['Will the plan work here? Five exercises', 'labs.html#planwork', 'Exercise', 'plan feasible referral district family translation thesis recruitment sign off receiving'],
+    ['What this posting could teach your own department', 'postings.html#homeward', 'Form', 'district posting lessons department assumption take back rotation observership']
+  ]);
+
+  var main = document.querySelector('main'); if (!main) return;
+
+  /* ====== 1. what a page says about keeping your work follows what this device is actually set to ======
+     The line under each section's heading said "What you type in it is kept on this device" in every state, while the bar at the foot of the page said that
+     nothing is kept until you answer. Both are now written from D.device(): your own device, a shared one, or not yet answered (which also covers a browser
+     that refuses to keep anything). Any other sentence on the page that says work is kept or stays on this device gets the same short qualifier after it. */
+  var SAYS = /\b(kept|saved|stays?|remembered) (only )?(on|in) this (device|phone|computer|browser)\b/i, EXPLAINS = /own device|shared|server|sent\b|back ?up|until you|this tab/i;
+  var TL = [/What you type in (it|them) is kept on this device\./, /Some sheets are kept on this device and some are not: each one says\./];
+  function now() { try { return D.device ? D.device() : 'own'; } catch (e) { return 'own'; } }
+  function lineFor(m) { return m === 'shared' ? 'This is set as a shared device: what you type lasts only until you close this tab.' : 'Until you say this is your own device, what you type lasts only until you close this tab.'; }
+  function tailFor(m) { return m === 'shared' ? ' On this shared device, only until this tab closes.' : ' Until you say this is your own device, only until this tab closes.'; }
+  function keep() {
+    var m = now();
+    [].forEach.call(main.querySelectorAll('p.toolline'), function (p) {
+      var orig = p.getAttribute('data-t37') || p.textContent, t = orig;
+      if (m !== 'own') TL.forEach(function (re) { t = t.replace(re, lineFor(m)); });
+      if (t !== orig && !p.hasAttribute('data-t37')) p.setAttribute('data-t37', orig);
+      if (p.textContent !== t) p.textContent = t;
+    });
+    var old = main.querySelectorAll('.keep37');
+    if (m === 'own') { [].forEach.call(old, function (s) { s.remove(); }); return; }
+    [].forEach.call(old, function (s) { if (s.getAttribute('data-m') !== m) s.remove(); });
+    var w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, null), n, hits = [];
+    while ((n = w.nextNode())) {
+      var el = n.parentNode; if (!el || !SAYS.test(n.nodeValue)) continue;
+      if (el.closest('.toolline, .keep37, script, style, textarea, option, button, .devbar, #data, [data-nokeep37]')) continue;
+      var whole = el.textContent || ''; if (EXPLAINS.test(whole.replace(/\s+/g, ' '))) continue;
+      if (el.querySelector(':scope > .keep37')) continue;
+      hits.push(el);
+    }
+    hits.forEach(function (el) { if (el.querySelector(':scope > .keep37')) return; var s = document.createElement('span'); s.className = 'keep37'; s.setAttribute('data-m', m); s.textContent = tailFor(m); el.appendChild(s); });
+  }
+
+  /* ====== 2. an invitation to a meeting that is not running says so where the invitation is made ======
+     The Open Clinic is a proposal. Its own section says "Proposed: not running", but links to it from the posting guides and elsewhere did not. */
+  function proposed() {
+    [].forEach.call(document.querySelectorAll('main a[href$="#openclinic"]'), function (a) {
+      if (a.hasAttribute('data-t37') || a.closest('#openclinic')) return;
+      a.setAttribute('data-t37', '1');
+      var near = a.closest('section, .panel, .card, li, td, p'), t = near ? (near.textContent || '') : '';
+      if (/not (yet )?running|proposals?\b|proposed/i.test(t)) return;
+      var s = document.createElement('span'); s.className = 'tag37'; s.textContent = ' (proposed: not running yet)'; a.parentNode.insertBefore(s, a.nextSibling);
+    });
+  }
+
+  var timer = 0, busy = false;
+  function pass() { if (busy) return; busy = true; try { keep(); proposed(); } catch (e) {} busy = false; }
+  function soon() { clearTimeout(timer); timer = setTimeout(pass, 160); }
+  pass(); window.addEventListener('load', soon); window.addEventListener('hashchange', soon); window.addEventListener('pageshow', soon);
+  if (D.onDevice) D.onDevice(soon);
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-dev]')) soon(); });
+  try { new MutationObserver(function () { if (!busy) soon(); }).observe(main, { childList: true, subtree: true }); } catch (e) {}
+  try { window.addEventListener('storage', soon); } catch (e) {}
+  D.keepNow37 = pass;
+})();
+/* ---- TAIL37 end ---- */

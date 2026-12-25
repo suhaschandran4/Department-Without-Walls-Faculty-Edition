@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.28">
+<link rel="stylesheet" href="styles.css?v=0.29">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -69,10 +69,19 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="grid2" style="align-items:start">
 <div>
 <h2 id="status">Status</h2>
-<p><b>Version 0.28.</b> Review by teachers is under way and is not finished. Each section says who drafted it and whether it has been reviewed, and has a button to report an error; none is shown as reviewed until a reviewer is recorded for that part. Parts that state clinical facts, rules or law, or that speak to a resident in difficulty, are marked as first in the review queue.</p>
+<p><b>Version 0.29.</b> Review by teachers is under way and is not finished. Each section says who drafted it and whether it has been reviewed, and has a button to report an error; none is shown as reviewed until a reviewer is recorded for that part. Parts that state clinical facts, rules or law, or that speak to a resident in difficulty, are marked as first in the review queue.</p>
 <p>Department Without Walls: Faculty Edition is an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). It grew out of the Faculty room in the PG version and is kept separate so that residents and teachers each have a version written for them.</p>
 <p>One possible future, offered as an idea rather than a plan: a resident edition, a faculty edition and, later, tools for institutions, sharing reviewed content so that the same facts are never kept in two versions.</p>
-<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.28</summary><div><ul>
+<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.29</summary><div><ul>
+<li>From an outside review of 25 December 2026, sent as a note, a working page, a pilot guide, a sheet of five exercises and a developer pack. Every file was read whole.</li>
+<li>What a page says about keeping your work now follows what this device is set to. The fault was reproduced on version 0.28: the line under a section's heading said "What you type in it is kept on this device" before you had answered the question about whose device this is, and on a shared device, while the bar at the foot of the page said that nothing is kept. Both now say the same thing, in all three states, after a refresh and after the answer changes. Any other sentence that says work is kept on this device has the qualifier after it until you say the device is yours. Nothing was being sent anywhere: the fault was in the words.</li>
+<li>New in the Teaching Studio, under teaching on the ward: Four voices in five minutes. Four residents get four different tasks on the same patient, so that the quickest speaker does not answer every question. Five ready exercises, each with a fact that changes, a sentence of feedback and one thing to look for, and a closing sentence for a teacher who is new to this.</li>
+<li>New in the Teaching Studio: Morning report in six minutes (an invented referral, the receiving service's reply, and the note rewritten; it prints as one page to fold), and Will the plan work here? (five exercises for a pair or a room, in which the person who has to act on a resident's plan gets the next word, with your prompt, what to listen for and a new case for a later meeting).</li>
+<li>New in the Department Builder, under small improvements: What our residents brought back. One assumption this department makes, one constraint or strength met at a posting, one thing to revise and how to try it with the next batch. It is about services and never about a person, and it is not for ranking departments. Residents have the matching five lines on their posting page.</li>
+<li>New in the Examiner's Room, under calibration: Two examiners, one answer. An invented viva reaches a turn where the patient is in danger and the candidate gives a fluent, unsafe answer. Each examiner marks it alone, then compares with the anchors. Five rules for a viva that has to stop: among them, that help given is recorded and a good answer afterwards does not rub out the omission.</li>
+<li>Everything new is invented and written for teaching, and is marked "Not yet checked by a teacher". With withhold on in config.js none of it is shown.</li>
+<li>Not built from this review: an examiner run by AI (the toolkit has no AI inside it), profiles for the United States and England (the toolkit is for India), any calculator for switching medicines, and the QR cards.</li>
+</ul></div></details><details style="margin-top:10px"><summary>What changed in version 0.28</summary><div><ul>
 <li>From two outside reviews of the live site on 24 December 2026: a design review with seven findings and a usability review with nine. Each fault below was first reproduced on version 0.27, then fixed, and its test is kept.</li>
 <li>Classroom view, marked critical by the reviewer: a section shown large for a room could show a form with a presenter's initials and ratings. Classroom view now hides every form, every typed field and the panel that holds it, and a line says so. Leaving Classroom view does not uncover them: a plain screen asks you to stop sharing first. Nothing is deleted. The fix hides what the page can recognise as a form or a typed field; look at the projected screen yourself before you rely on it.</li>
 <li>Search: the words you type are no longer put into the address of the page that opens. They wait in this tab for a minute, are read once to mark the passage, and are then removed. An old link that still carries the words works, and the words are taken out of the address. Pressing Back from a result returns to the search with its results.</li>
@@ -381,7 +390,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p>What I get from it is what academic work usually brings: the chance to present it, and to write about it.</p>
 <p class="small muted">Suhas Chandran</p>
 <h2 id="cite" style="margin-top:30px">How to cite this edition</h2>
-<p>Chandran S. Department Without Walls: Faculty Edition [Internet]. Version 0.28. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/</p>
+<p>Chandran S. Department Without Walls: Faculty Edition [Internet]. Version 0.29. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/</p>
 <p class="small muted">Cite the version you used: the toolkit changes with each release.</p>
 <h2 id="presenting" style="margin-top:30px">Presenting it on a screen</h2>
 <p>Showing the toolkit to a group, on a projector or a video call? <a href="index.html?present=1">Show my clicks and pointer to the audience</a>: each click draws a ring and a soft spot follows the mouse, on every page, until you press Stop. Nothing is recorded.</p>
@@ -417,14 +426,14 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.28. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.29. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.28"></script>
-<script src="core.js?v=0.28"></script>
-<script src="shell.js?v=0.28"></script>
+<script src="config.js?v=0.29"></script>
+<script src="core.js?v=0.29"></script>
+<script src="shell.js?v=0.29"></script>
 <script>
 {
   const D = window.DWW;

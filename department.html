@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.28">
+<link rel="stylesheet" href="styles.css?v=0.29">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -289,7 +289,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="department.consensus" data-what="When teachers disagree"></div>
 </section>
 
-<section id="improve" hidden data-h="31cba7af85">
+<section id="improve" hidden data-h="6101a9a98c">
 <h2>Small improvements</h2>
 <p class="lead2">Choose one educational problem, measure it, try a small change, and see what happens. Then keep it, change it or stop it.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Problems worth starting with</h3><ul><li>Too little feedback after observed work</li><li>Residents silent at journal club</li><li>Academic sessions cancelled for service</li><li>Thesis meetings that drift</li><li>No structured mentoring</li><li>Assessments that differ between teachers</li><li>No peer observation of teaching</li><li>Phenomenology taught as a list of terms</li></ul></div><div class="panel"><h3 style="margin-top:0">The steps</h3><ol class="steps"><li>Name the problem.</li><li>Measure where you are now.</li><li>Design one small change.</li><li>Try it, and check it happened.</li><li>Measure again.</li><li>Look for unintended effects.</li><li>Keep, change or stop.</li></ol></div></div>
@@ -315,7 +315,14 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </div>
 <div class="row noprint" style="margin-top:10px"><button type="button" class="small" data-print data-of="gradLetter">Print</button><button type="button" class="small" data-copy data-of="gradLetter">Copy</button><button type="button" class="small" data-word="One year on letter to graduates" data-of="gradLetter">Download Word file</button></div>
 <p class="small muted">Read the replies together at one department meeting, and record what you will change in <a href="#memory">Memory</a>.</p>
-<h3 style="margin-top:26px" id="didnt">Once a year: what did not work</h3><p class="muted" style="max-width:76ch">An hour in which the department looks at its own failures, so that they teach rather than repeat. It works only if the most senior person goes first.</p><h4 style="margin:12px 0 4px">What to bring</h4><ul><li>A teaching session nobody came to, or nobody used</li><li>A research project that could not recruit</li><li>A clinical programme with low attendance</li><li>An assessment that took more work than it gave back</li><li>A change that turned out to disadvantage some residents</li></ul><h4 style="margin:12px 0 4px">The hour</h4><ul><li>0 to 5 minutes: the head of department opens with one of their own</li><li>5 to 40: four or five short accounts, five minutes each, with two minutes for questions</li><li>40 to 55: small groups each choose one account and redesign it</li><li>55 to 60: what we will try differently, and who will report back next year</li></ul><h4 style="margin:12px 0 4px">For each account</h4><ul><li>What we tried, and why</li><li>What we assumed</li><li>What happened</li><li>What we did not expect, including any harm</li><li>What we learnt</li><li>What we would do differently</li></ul><h4 style="margin:12px 0 4px">Ground rules</h4><ul><li>People choose what they present; nobody presents someone else's failure.</li><li>The aim is learning, not finding fault.</li><li>Record what was learnt in the department's memory.</li></ul><div data-stamp="department.improve" data-what="Small improvements"></div>
+<h3 style="margin-top:26px" id="didnt">Once a year: what did not work</h3><p class="muted" style="max-width:76ch">An hour in which the department looks at its own failures, so that they teach rather than repeat. It works only if the most senior person goes first.</p><h4 style="margin:12px 0 4px">What to bring</h4><ul><li>A teaching session nobody came to, or nobody used</li><li>A research project that could not recruit</li><li>A clinical programme with low attendance</li><li>An assessment that took more work than it gave back</li><li>A change that turned out to disadvantage some residents</li></ul><h4 style="margin:12px 0 4px">The hour</h4><ul><li>0 to 5 minutes: the head of department opens with one of their own</li><li>5 to 40: four or five short accounts, five minutes each, with two minutes for questions</li><li>40 to 55: small groups each choose one account and redesign it</li><li>55 to 60: what we will try differently, and who will report back next year</li></ul><h4 style="margin:12px 0 4px">For each account</h4><ul><li>What we tried, and why</li><li>What we assumed</li><li>What happened</li><li>What we did not expect, including any harm</li><li>What we learnt</li><li>What we would do differently</li></ul><h4 style="margin:12px 0 4px">Ground rules</h4><ul><li>People choose what they present; nobody presents someone else's failure.</li><li>The aim is learning, not finding fault.</li><li>Record what was learnt in the department's memory.</li></ul>
+<!-- x34:broughtback -->
+<h3 style="margin-top:26px" id="broughtback">What our residents brought back</h3>
+<p class="muted" style="max-width:76ch">Residents come back from district postings and outside rotations having seen how another service works. Ask each for one assumption this department makes, one constraint or strength they met, one thing to revise, and how to try it with the next batch. Keep the lines here and bring them to a department meeting.</p>
+<p class="small fict">New. Not yet checked by a teacher.</p>
+<div id="bbBox37"></div>
+<!-- /x34:broughtback -->
+<div data-stamp="department.improve" data-what="Small improvements"></div>
 </section>
 
 <section id="upward" hidden data-h="771a1308cb">
@@ -426,28 +433,29 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.28. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.29. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.28"></script>
-<script src="core.js?v=0.28"></script>
-<script src="shell.js?v=0.28"></script>
-<script src="learn.js?v=0.28"></script>
-<script src="curriculum.js?v=0.28"></script>
-<script src="clinical.js?v=0.28"></script>
-<script src="fdata1.js?v=0.28"></script>
-<script src="fdata4.js?v=0.28"></script>
-<script src="fdata5.js?v=0.28"></script>
-<script src="fdata6.js?v=0.28"></script>
-<script src="faculty.js?v=0.28"></script>
-<script src="faculty2.js?v=0.28"></script>
-<script src="faculty3.js?v=0.28"></script>
-<script src="faculty4.js?v=0.28"></script>
-<script src="faculty5.js?v=0.28"></script>
-<script src="faculty6.js?v=0.28"></script>
-<script src="sims35.js?v=0.28"></script>
-<script src="sims36.js?v=0.28"></script>
+<script src="config.js?v=0.29"></script>
+<script src="core.js?v=0.29"></script>
+<script src="shell.js?v=0.29"></script>
+<script src="learn.js?v=0.29"></script>
+<script src="curriculum.js?v=0.29"></script>
+<script src="clinical.js?v=0.29"></script>
+<script src="fdata1.js?v=0.29"></script>
+<script src="fdata4.js?v=0.29"></script>
+<script src="fdata5.js?v=0.29"></script>
+<script src="fdata6.js?v=0.29"></script>
+<script src="faculty.js?v=0.29"></script>
+<script src="faculty2.js?v=0.29"></script>
+<script src="faculty3.js?v=0.29"></script>
+<script src="faculty4.js?v=0.29"></script>
+<script src="faculty5.js?v=0.29"></script>
+<script src="faculty6.js?v=0.29"></script>
+<script src="sims35.js?v=0.29"></script>
+<script src="sims36.js?v=0.29"></script>
+<script src="sims37.js?v=0.29"></script>
 </body>
 </html>
