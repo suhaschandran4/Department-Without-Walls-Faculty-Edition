@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.29">
+<link rel="stylesheet" href="styles.css?v=0.31">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -203,11 +203,17 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="department.resources" data-what="Teaching with few resources"></div>
 </section>
 
-<section id="workload" hidden data-h="bf0dede671">
+<section id="workload" hidden data-h="16e9afc673">
 <h2>Who carries the teaching?</h2>
 <p class="lead2">In many departments two or three teachers carry most of the teaching. Make the distribution visible, then share it more realistically.</p>
 <div id="wlBox"></div>
 <div class="note" style="margin-top:14px"><p>Hours are not the same as value or difficulty: one thesis in trouble can take more than ten seminars. Use this to start a conversation about protected time, seniority and clinical load, not to judge anyone. It stays on this device.</p></div>
+<!-- x34:borrowed -->
+<h3 style="margin-top:26px" id="borrowed">The resident everybody borrows <span class="clock">12 min</span></h3>
+<p class="muted" style="max-width:76ch">A rota can give every resident the same clinics on paper while one of them covers the ward each time. For a chief resident, a supervisor and a programme lead.</p>
+<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<div id="borrowBox38"></div>
+<!-- /x34:borrowed -->
 <div data-stamp="department.workload" data-what="Who carries the teaching?"></div>
 </section>
 
@@ -289,7 +295,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="department.consensus" data-what="When teachers disagree"></div>
 </section>
 
-<section id="improve" hidden data-h="6101a9a98c">
+<section id="improve" hidden data-h="1a33925588">
 <h2>Small improvements</h2>
 <p class="lead2">Choose one educational problem, measure it, try a small change, and see what happens. Then keep it, change it or stop it.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Problems worth starting with</h3><ul><li>Too little feedback after observed work</li><li>Residents silent at journal club</li><li>Academic sessions cancelled for service</li><li>Thesis meetings that drift</li><li>No structured mentoring</li><li>Assessments that differ between teachers</li><li>No peer observation of teaching</li><li>Phenomenology taught as a list of terms</li></ul></div><div class="panel"><h3 style="margin-top:0">The steps</h3><ol class="steps"><li>Name the problem.</li><li>Measure where you are now.</li><li>Design one small change.</li><li>Try it, and check it happened.</li><li>Measure again.</li><li>Look for unintended effects.</li><li>Keep, change or stop.</li></ol></div></div>
@@ -322,6 +328,12 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="small fict">New. Not yet checked by a teacher.</p>
 <div id="bbBox37"></div>
 <!-- /x34:broughtback -->
+<!-- x34:pilot -->
+<h3 style="margin-top:26px" id="pilot">One term, three things: a trial in one unit</h3>
+<p class="muted" style="max-width:76ch">A toolkit of this size is easy to admire and hard to use. This is a way to find out, in one unit and twelve weeks, whether three of its parts change anything, and what to drop to make room for them.</p>
+<p class="small fict">New. Not yet checked by a teacher.</p>
+<div id="pilotBox39"></div>
+<!-- /x34:pilot -->
 <div data-stamp="department.improve" data-what="Small improvements"></div>
 </section>
 
@@ -433,29 +445,30 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.29. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.31. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.29"></script>
-<script src="core.js?v=0.29"></script>
-<script src="shell.js?v=0.29"></script>
-<script src="learn.js?v=0.29"></script>
-<script src="curriculum.js?v=0.29"></script>
-<script src="clinical.js?v=0.29"></script>
-<script src="fdata1.js?v=0.29"></script>
-<script src="fdata4.js?v=0.29"></script>
-<script src="fdata5.js?v=0.29"></script>
-<script src="fdata6.js?v=0.29"></script>
-<script src="faculty.js?v=0.29"></script>
-<script src="faculty2.js?v=0.29"></script>
-<script src="faculty3.js?v=0.29"></script>
-<script src="faculty4.js?v=0.29"></script>
-<script src="faculty5.js?v=0.29"></script>
-<script src="faculty6.js?v=0.29"></script>
-<script src="sims35.js?v=0.29"></script>
-<script src="sims36.js?v=0.29"></script>
-<script src="sims37.js?v=0.29"></script>
+<script src="config.js?v=0.31"></script>
+<script src="core.js?v=0.31"></script>
+<script src="shell.js?v=0.31"></script>
+<script src="learn.js?v=0.31"></script>
+<script src="curriculum.js?v=0.31"></script>
+<script src="clinical.js?v=0.31"></script>
+<script src="fdata1.js?v=0.31"></script>
+<script src="fdata4.js?v=0.31"></script>
+<script src="fdata5.js?v=0.31"></script>
+<script src="fdata6.js?v=0.31"></script>
+<script src="faculty.js?v=0.31"></script>
+<script src="faculty2.js?v=0.31"></script>
+<script src="faculty3.js?v=0.31"></script>
+<script src="faculty4.js?v=0.31"></script>
+<script src="faculty5.js?v=0.31"></script>
+<script src="faculty6.js?v=0.31"></script>
+<script src="sims35.js?v=0.31"></script>
+<script src="sims36.js?v=0.31"></script>
+<script src="sims37.js?v=0.31"></script>
+<script src="more38.js?v=0.31"></script>
 </body>
 </html>

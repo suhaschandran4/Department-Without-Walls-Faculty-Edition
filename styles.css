@@ -1318,3 +1318,31 @@ fieldset.optrow input[type=radio] { width: 24px; height: 24px; }   /* the rule o
 .tag37 { font-size: .92em; color: var(--muted); }
 @media print { .keep37 { display: none !important; } }
 /* ---- CSS37 end ---- */
+/* ---- CSS38 begin: PG 0.38 ---- */
+.x38 .l38 { margin: 6px 0 8px; padding-left: 22px; } .x38 .l38 li { margin: 4px 0; }
+.x38 .opts38 { display: grid; gap: 8px; margin: 8px 0 2px; }
+.x38 .opts38 button { text-align: left; white-space: normal; line-height: 1.4; padding: 10px 12px; min-height: 44px; }
+.x38 .opts38 button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent); }
+.x38 h4:focus { outline: none; }
+.x38 .said38 { margin: 6px 0; padding: 2px 0 2px 12px; border-left: 3px solid var(--line); }
+.x38 button[data-a="mark"] { min-height: 40px; margin: 3px 0; }
+.x38 details.rxd > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.x38 table.stack td, .x38 table.stack th { vertical-align: top; }
+.sheet38 .r38 th { font-size: 8.5pt; font-weight: 700; } .sheet38 .r38 td:first-child { width: 17%; font-size: 9.5pt; } .sheet38 .r38 tbody tr { height: 52pt; }
+.sheet38 h2 { font-size: 15pt; margin: 0 0 8pt; } .sheet38 .s38top { margin: 0 0 8pt; font-size: 11pt; } .sheet38 .s38foot { margin-top: 10pt; font-size: 8.5pt; }
+.sheet38 .t38 { width: 100%; border-collapse: collapse; font-size: 10.5pt; } .sheet38 .t38 th, .sheet38 .t38 td { border: 1px solid #000; padding: 5pt 6pt; text-align: left; vertical-align: top; }
+.sheet38 .t38 thead th { font-weight: 700; } .sheet38 .t38 tbody td:nth-child(3) { width: 18%; } .sheet38 .t38 tbody td:nth-child(4) { width: 30%; } .sheet38 .t38 tbody tr { height: 30pt; }
+.sheet38 .n38 th { width: 36%; font-weight: 600; } .sheet38 .n38 tr { height: 24pt; } .sheet38 .n38 tr.tall38 { height: 60pt; }
+/* ---- CSS38 end ---- */
+/* ---- CSS38P begin: one sheet prints without blank pages after it (PG 0.38, Faculty 0.30) ---- */
+@media print {
+  body.pk main :not(.pk-on):not(.pk-on *):not(:has(.pk-on)) { display: none !important; }
+  body.pk main, body.pk main :has(.pk-on) { margin: 0 !important; padding: 0 !important; border: 0 !important; min-height: 0 !important; box-shadow: none !important; }
+}
+/* ---- CSS38P end ---- */
+/* ---- CSS39 begin: PG 0.39 and Faculty 0.31 ---- */
+.first39 { font-size: clamp(17px, 1.9vw, 21px); font-weight: 600; line-height: 1.4; max-width: 60ch; margin: 2px 0 14px; color: inherit; }
+ul.l39 { margin: 8px 0 10px; padding-left: 22px; max-width: 80ch; } ul.l39 li { margin: 8px 0; }
+p.now39 { margin: 2px 0 10px; }
+#earlier39 > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
+/* ---- CSS39 end ---- */

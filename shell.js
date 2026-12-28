@@ -354,7 +354,12 @@
       ['The calendar: what your batch is on this month', 'academics.html#calendar', 'This month', '']]],
     [/fail(ed|ing)? (the |my |in )?(exam|exams|examination|theory|practicals?|viva)|exam result/i, [
       ['An examination result that is not what you needed', 'seen.html#hard:examination result', 'Start here', ''],
-      ['A focused week: five small steps on one thing', 'seen.html#restart', 'Then', '']]]
+      ['A focused week: five small steps on one thing', 'seen.html#restart', 'Then', '']]],
+    /* pins39 begin */
+    [/\b(1|2|3|4|one|two|three|four) ?(am|a\.m\.?)\b|middle of the night|night duty help|alone at night/i, [
+      ['Calling a senior: the opening words', 'practice.html#callnow', 'For now', ''],
+      ['Your senior is not answering: who to call next', 'practice.html#calls', 'If nobody answers', '']]]
+    /* pins39 end */
   ];
   var PINS_FA = [
     [/\b(patient|client)s?\b.{0,40}\b(died|dead|dies|death|passed away|expired|killed (him|her|them)sel(f|ves)|committed suicide|completed suicide|died by suicide)\b|\b(lost|losing|death of|suicide of) (a|my|our|the|one of (my|our)) patients?\b/i, [
@@ -418,7 +423,19 @@
       ['A resident in distress: what to do first', 'safe.html#distress', 'If you are worried', '']]],
     [/question paper|set(ting)? (a |the )?paper|paper setting/i, [
       ['Blueprint a paper, and check what it covers', 'exams.html#blueprint', 'Start here', ''],
-      ['Writing questions', 'exams.html#questions', 'Then', '']]]
+      ['Writing questions', 'exams.html#questions', 'Then', '']]],
+    /* pins39 begin */
+    [/\b(on|after|from|maternity|medical|sick|long|study) leave\b|return(ing|s)? (from|after) leave|^leave$/i, [
+      ['Returning after leave', 'tools.html#f:returnleave', 'Form', '']]],
+    [/\b(first|new|my) juniors?\b|senior resident/i, [
+      ['Twelve weeks for a senior resident', 'academy.html#senior', 'Start here', ''],
+      ['From resident to teacher', 'academy.html#toteacher', 'Then', '']]],
+    [/time ?table|teaching schedule|year.?s plan|academic calendar/i, [
+      ['A teaching programme for the year, and a roster', 'department.html#programme', 'Start here', '']]],
+    [/\b(1|2|3|4|one|two|three|four) ?(am|a\.m\.?)\b|middle of the night/i, [
+      ['When a resident calls you', 'supervision.html#calls', 'Start here', ''],
+      ['Night-call agreement', 'tools.html#f:callagree', 'Form', '']]]
+    /* pins39 end */
   ];
   function pinsFor(q) {
     var fa = /faculty/i.test((document.querySelector('.top .edition') || {}).textContent || ''), P = fa ? PINS_FA : PINS_PG, out = [];
@@ -450,7 +467,7 @@
      The rules are strict on purpose, so that a correctly spelt word is left alone: five letters or more; the same first letter; one slip (two in a word of eleven letters or more); the whole word, not the start of one; and never a word on the list below.
      The list holds real words that sit that close to a search word: words from the toolkit's own text, and words from the commonest English words. The second group was picked out with the help of SCOWL (Spell Checker Oriented Word Lists), sizes 10 and 20. Its notice, which stays with this list:
      Copyright 2000-2016 by Kevin Atkinson. Permission to use, copy, modify, distribute and sell these word lists, the associated scripts, the output created from the scripts, and its documentation for any purpose is hereby granted without fee, provided that the above copyright notice appears in all copies and that both that copyright notice and this permission notice appear in supporting documentation. Kevin Atkinson makes no representations about the suitability of this array for any purpose. It is provided "as is" without express or implied warranty. */
-  var REAL_WORDS = 'abuser accents addition additions adopt adopted aiims along amuse apple arena assets attribution audio aware baked bashed basis beard beside biased binding bitter black bland blink bloody blush bones booth bores boring bought brien brush built butter cabled cakes caller calmed carrier carter caste castes casts cater cease ceases celebrating celebration cells chain chaining chains chance chances chapter charged charges chari charm charmed chars chase chases chatted cheat cheek choir chuck chucked chucking chucks clarification clash clashes clause clauses clean clocks clone closer closet clues coarse coast coding coincidence committed competed compilation compliant compression concert conservation consolation contend contest convictions copes coping costa county covert crass crises crisps crops curry curse dalys dares daring decade decades decode decodes delicious designating devise dined distract dived drags drama dried drifts drops drums dubey dusty eighth eighty eraser eternal exclamation exits experts exploration exploratory factory fairy farther fatness faulty feeds feels fender fform filmv fines finger firms fiver flame flapped flood flour folded follows formication forum fraud froom fully funded garbling generic genre giant giles glowing goody gopal grace grady grands grave grind groping guess handy hanging hangover heading heart heating helper herring holes homer ideal ideals imagine impatient inane indeed indent injections integration intend intersection intersections intervening inverted invested isaac jains joined joint joints lager laser latter layer leaned leaning leans learnt least lending lesions lessens libel liking lining listed litter livest loading locking locks loner loses loved lover loves loving loyal lunch madrs magic maino maker master masters mayor meant median meditation merry messed messing metal mined misled moaning mockx modal modes moher monkey morality mouth movie mutter mutters neher nodes noone norman noses noting novice paces packed paint palace papen papez parks parsed parsons party paste pasted patent patil peace pearson plainer plane planes plant planted planting plants plate plates plays plots plugs police porter porters posing powder prevented preventing pride prime prince printer prite prize processor processors professions projection promoting prone prosecution prospective quite rabid racing ranting raped raping rater raving readh realm reddy relaxed relief remove render rending repent replay replied resort resorted resorting resorts reworded rewording rises rolls roots routing routs ruining ruler rulers safer sales scare scared scares scaring scope scream seats sects seeing seeks seeming seems semen sensor serves settling sexes shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shell shirt shoot shopping shops shore shout shown sides simple sings sites sitting sixes skips skull slave slices smart smell snaps sneaks snris spare spelt spend spent spill spout stack stair stake stakes stale stare stared stares staring stark starring stars startling starving stating stays steam steep stepping stick stock stole stored storm streak struck stuffing swamp swamps sweep sweet swore tacking tacks taken taker tanks tapes tasting teased telles testes thank thanking theme thick thinks thorough threat threw tiger tiring track trail trailing trails transaction traut tread treaty triad tribal trick tried turned tying unable undid users valves verses voter waist waiting whale white whole withheld woken woods worded world worlds worms worthy wright writer';
+  var REAL_WORDS = 'abuser accents addition additions adopt adopted aiims along amuse apple arena assets attribution audio aware baked bashed basis beard beside biased binding bitter black bland blink bloody blush bones booth bores boring bought brien brush built butter cabled cakes caller calmed carrier carter caste castes casts cater cease ceases celebrating celebration cells chain chaining chains chances chapter charged charges chari charm charmed chars chase chases chatted cheat cheek choir chuck chucked chucking chucks clarification clash clashes clause clauses clean clocks clone closer closet clues coarse coast coding coincidence committed competed compilation compliant compression concert conservation consolation contend contest convictions copes coping correlation costa county covert crass crises crisps crops curry curse dalys dares daring decade decades decode decodes delicious designating devise dined distract dived drags drama dried drifts dropt drums dubey dusty eighth eighty eraser eternal exclamation exits experts exploration exploratory factory fairy farther fatness faulty feeds feels fender fever fform filmv fines finger firms fiver flame flapped flood flour folded follows formication forum fraud froom fully funded garbling generic genre giant giles glowing goody gopal grace grady grands grave grind groping guess handy hanging hangover heading heart heating helper herring holes homer ideal ideals imagine impatient inane indeed indent injections integration intend intersection intersections intervening inverted invested isaac jains joined joint joints kings lager laser latter layer leaned leaning leans learnt least lending lesions lessens libel liking lining listed litter livest loading locking locks loner loses loved lover loves loving loyal lunch madrs magic maino maker master masters mayor meant median meditation merry messed messing metal mined misled moaning mockx modal modes moher monkey morality mouth movie mutter mutters neher nodes noone norman noses noting novice paces packed paint palace papen papez parks parsed parsons party paste pasted patent patil peace pearson plainer plane planes plant planted planting plants plate plates plays plots plugs police porter porters posing powder prevented preventing pride prime prince printer prite prize processor processors professions projection promoting prone prosecution prospective quite rabid racing ranting raped raping rater raving readh realm reddy relaxed relief remove render rending repent replay replied resort resorted resorting resorts restriction reworded rewording rises rolls roots routing routs ruining ruler rulers safer sales scalp scare scared scares scaring scope scream seats sects seeing seeks seeming seems semen sensor serves settling sexes shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shell shirt shoot shopping shops shore shout shown sides simple sings sites sitting sixes skips skull slave slices smart smell snaps sneaks snris spare spares spelt spend spent spill spout stack stair stake stakes stale stare stared stares staring stark starring stars startling starving stating stays steam steep stepping stick stock stole stored storm streak struck stuffing swamp swamps sweep sweet swore tacking tacks taken taker tanks tapes tasting teased telles testes thank thanking theme thick thinks thirsty thorough threat threw tiger tiring track trail trailing trails transaction traut tread treaty triad tribal trick tried turned tying unable undid unfit unite users valves verses voter waist waiting whale white whole withheld woken woods worded world worlds worms worthy wright writer';
   var VOCAB = null, VOCAB_OF = null, HAY = null, REAL = null;
   function vocab() {
     if (VOCAB && VOCAB_OF === INDEX) return VOCAB;
@@ -4452,3 +4469,37 @@
   D.keepNow37 = pass;
 })();
 /* ---- TAIL37 end ---- */
+
+/* ---- TAIL38 begin: PG 0.38 and Faculty 0.30. Each new part has its own line in the search. ---- */
+(function () {
+  'use strict';
+  var D = window.DWW; if (!D || D.t38) return; D.t38 = 1;
+  var FA = /faculty/i.test((document.querySelector('.top .edition') || {}).textContent || '');
+  var WHO = 'independent reasoning hint prompt supervisor supplied the answer whose thinking who said it credit help given transcript senior resident teaching';
+  var REC = 'unlearn unlearning assumption assumptions reconsider attendance engagement logbook competence confident presentation missed appointment recovery fewer questions';
+  var PATH = 'senior resident becoming a teacher first junior first week first month first year assistant professor transition supervise juniors pathway';
+  D.EXTRA_INDEX = (D.EXTRA_INDEX || []).concat(FA ? [
+    ['Who supplied the answer? A minute of teaching, read closely', 'teaching.html#whosupplied', 'Exercise', WHO],
+    ['The resident everybody borrows: equal on the rota, unequal in the clinic', 'department.html#borrowed', 'Exercise', 'ward cover lost clinics equal opportunity equity rota replacement observed borrowed dependable resident workload fairness opportunity sparse who was never observed'],
+    ['The answer key on trial: a sound answer the key does not list', 'exams.html#keyontrial', 'Exercise', 'marking scheme key wrong challenge a question defensible answer re-mark remark appeal examiner model answer'],
+    ['Taking back something you taught', 'learning.html#retraction', 'Exercise', 'retraction retract correct my teaching wrong outdated taught wrongly correction slides handout humility'],
+    ['Nine things worth reconsidering', 'learning.html#reconsider', 'Exercise', REC],
+    ['What I supervise and no longer do: a private sheet', 'learning.html#renewal', 'Sheet', 'skills renewal clinical currency out of practice lost confidence deskilled unfamiliar field supervise outside my practice'],
+    ['Four kinds of not yet: taught, given the chance, watched, asked again', 'development.html#fourkinds', 'Exercise', 'never taught no opportunity not observed nobody watched once only struggling resident remediation opportunity sparse label ability'],
+    ['From resident to teacher: six periods, and what to open in each', 'academy.html#toteacher', 'Text', PATH],
+    ['One term, three things: a trial of the toolkit in one unit', 'department.html#pilot', 'Text', 'pilot trial twelve weeks start small one unit implement implementation how to use this toolkit in a department stop rule what to drop'],
+    ['What the resident has in hand: six parts of the PG Edition', 'supervision.html#residenthas', 'Text', 'resident side what residents see PG edition mirror what the resident has read']
+  ] : [
+    ['Admission day: the papers. A unit\'s checklist', 'practice.html#admitday', 'Sheet', 'admission checklist documentation first day papers capacity assessment nominated representative review board section 89 consent supported admission file'],
+    ['A daily note for a person admitted under the Act', 'practice.html#unitnote', 'Sheet', 'progress note daily note inpatient template section 86 89 90 reason for continuing admission nominated representative aftercare discharge plan review board'],
+    ['A medical emergency behind a psychiatric label: seven moments', 'labs.html#notpsych', 'Exercise', 'medical emergency physical illness heart attack myocardial infarction chest pain vomiting head injury double vision pancreatitis valproate abdominal pain dehydration shock catatonia refusing food potassium headache alcohol subdural delirium neurosyphilis red flag physician'],
+    ['Who supplied the answer? A minute of teaching, read closely', 'cases.html#whosupplied', 'Exercise', WHO],
+    ['The correction that never travelled: one sentence, six pieces of paper', 'practice.html#travelled', 'Exercise', 'correction copied forward copy paste error in the notes referral discharge summary amend record declines therapy patient corrected me documentation travels'],
+    ['Improved, by whose account? Four follow-up visits', 'labs.html#improved', 'Exercise', 'improved improvement recovery function functioning back to work stopped work patient goal what the patient wants family satisfied follow-up outcome burden avoidance'],
+    ['The ordinary visit: six that nobody would present', 'labs.html#ordinary', 'Exercise', 'routine review follow-up stable patient repeat prescription missed appointment relative answers everything is fine restraint ordinary consultation OPD'],
+    ['Nine things worth reconsidering', 'labs.html#reconsider', 'Exercise', REC],
+    ['From resident to teacher: six periods, and what to open in each', 'academics.html#toteacher', 'Text', PATH],
+    ['What your teacher may use with you: six things, each in a sentence', 'common.html#teacheruses', 'Text', 'case-based discussion CbD OSLER long case mark sheet educational plan quarterly review supervision agreement night-call agreement what will my teacher use assessment forms']
+  ]);
+})();
+/* ---- TAIL38 end ---- */
