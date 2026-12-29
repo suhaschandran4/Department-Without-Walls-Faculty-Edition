@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.31">
+<link rel="stylesheet" href="styles.css?v=0.32">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -132,7 +132,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="teaching.ward" data-what="Ward and OPD teaching cards"></div>
 </section>
 
-<section id="opd" hidden data-h="701cc06d5c">
+<section id="opd" hidden data-h="14b2ded6a0">
 <h2>Teaching in a crowded OPD</h2>
 <p class="lead2">When the OPD has a hundred patients or more, teaching is the first thing to go. It does not have to go completely. A few decisions made before the OPD opens keep some of it, without slowing the day.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Before: five minutes</h3><ul><li>Who sees what: new cases, follow-ups, special clinics.</li><li>One learning focus for each resident today, such as asking about sleep and substances in every new case.</li><li>Who presents one case in full today, and to whom: every resident where numbers allow, otherwise whose turn it is.</li><li>How patients at risk reach a senior today.</li></ul></div><div class="panel"><h3 style="margin-top:0">During: a little, often</h3><ul><li>The <a href="#ward">One-Minute Preceptor</a> for most cases: a commitment, the reasons, one general rule.</li><li>One full presentation per resident per OPD where numbers allow, not every case. With many residents, one presenter a day in turn, and a list of whose turn is next.</li><li>Think aloud with a patient you see together.</li><li>Group similar cases: "the three patients with alcohol use today" become one five-minute discussion at the end.</li></ul></div><div class="panel"><h3 style="margin-top:0">After: ten minutes</h3><ul><li>One learning point from each resident.</li><li>What was missed, without blame.</li><li>A topic that came up, scheduled for later teaching.</li><li>Who saw what, on the <a href="tools.html#f:oppmap">opportunity map</a>, so that case mix is fair over a posting.</li></ul></div><div class="panel"><h3 style="margin-top:0">Every week</h3><ul><li>One observed encounter per resident: the <a href="assessment.html#observe">two-minute card</a>.</li><li>Residents rotate through new cases, follow-ups and special clinics.</li><li>One OPD teaching slot that is never cancelled.</li></ul></div></div>
@@ -154,7 +154,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </ol>
 <div class="field" style="max-width:420px;margin-top:12px"><label for="adSet">Not an OPD today? Choose the setting</label><select id="adSet"><option value="opd">OPD</option></select></div>
 <p class="adq" id="adQ"><b>A question for an OPD.</b> Which part of a routine consultation deserves more attention next time?</p>
-<div class="note" style="max-width:80ch"><b>What the teacher takes away.</b> End with one sentence about your own teaching. "I said 'better' several times without saying what I meant. Next clinic I will separate symptoms, functioning and what the person wants." Keep only the teaching point, if it is useful.</div>
+<div class="note" style="max-width:80ch"><b>What the teacher takes away.</b> End with one sentence about your own teaching. <span id="adEx">"I said 'better' several times without saying what I meant. At the next clinic I will separate symptoms, functioning and what the person wants."</span> Keep only the teaching point, if it is useful.</div>
 <div id="adCarry"></div>
 <p style="max-width:76ch"><b>Keep it low stakes.</b> Do not call on each resident in turn, collect personal reflections or mark participation. A safety concern leaves the teaching discussion at once.</p>
 <details class="rxd"><summary>With ten minutes, as a department</summary>
@@ -478,34 +478,34 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.31. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.32. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.31"></script>
-<script src="core.js?v=0.31"></script>
-<script src="shell.js?v=0.31"></script>
-<script src="library.js?v=0.31"></script>
-<script src="learn.js?v=0.31"></script>
-<script src="curriculum.js?v=0.31"></script>
-<script src="clinical.js?v=0.31"></script>
-<script src="fdata1.js?v=0.31"></script>
-<script src="fdata4.js?v=0.31"></script>
-<script src="fdata5.js?v=0.31"></script>
-<script src="fdata6.js?v=0.31"></script>
-<script src="faculty.js?v=0.31"></script>
-<script src="faculty2.js?v=0.31"></script>
-<script src="faculty3.js?v=0.31"></script>
-<script src="faculty4.js?v=0.31"></script>
-<script src="faculty5.js?v=0.31"></script>
-<script src="qr.js?v=0.31"></script>
-<script src="exercises.js?v=0.31"></script>
-<script src="faculty7.js?v=0.31"></script>
-<script src="debrief.js?v=0.31"></script>
-<script src="sims35.js?v=0.31"></script>
-<script src="sims36.js?v=0.31"></script>
-<script src="sims37.js?v=0.31"></script>
-<script src="more38.js?v=0.31"></script>
+<script src="config.js?v=0.32"></script>
+<script src="core.js?v=0.32"></script>
+<script src="shell.js?v=0.32"></script>
+<script src="library.js?v=0.32"></script>
+<script src="learn.js?v=0.32"></script>
+<script src="curriculum.js?v=0.32"></script>
+<script src="clinical.js?v=0.32"></script>
+<script src="fdata1.js?v=0.32"></script>
+<script src="fdata4.js?v=0.32"></script>
+<script src="fdata5.js?v=0.32"></script>
+<script src="fdata6.js?v=0.32"></script>
+<script src="faculty.js?v=0.32"></script>
+<script src="faculty2.js?v=0.32"></script>
+<script src="faculty3.js?v=0.32"></script>
+<script src="faculty4.js?v=0.32"></script>
+<script src="faculty5.js?v=0.32"></script>
+<script src="qr.js?v=0.32"></script>
+<script src="exercises.js?v=0.32"></script>
+<script src="faculty7.js?v=0.32"></script>
+<script src="debrief.js?v=0.32"></script>
+<script src="sims35.js?v=0.32"></script>
+<script src="sims36.js?v=0.32"></script>
+<script src="sims37.js?v=0.32"></script>
+<script src="more38.js?v=0.32"></script>
 </body>
 </html>

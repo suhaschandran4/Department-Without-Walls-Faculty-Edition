@@ -714,3 +714,62 @@
   X.insertNote = 'Written for teaching, and not yet checked by a teacher. A ten-minute insert does not complete the later seminar, and the syllabus map does not count it: credit only what was discussed.';
 })();
 /* ---- INSERTS33 end ---- */
+/* ---- SAFE40 begin: PG 0.40 and Faculty 0.32, 29 December 2026 ----
+   An outside review of the live sites found that every skills session ended with one line, "Watch one resident do it with a real patient within the fortnight",
+   whatever the skill, and that the seminar on abuse and neglect promised that nobody would be called on and then called on everybody.
+   Both editions now read the same two things from here: which subjects are taught with the right to pass throughout, and how each of the eighteen skills is checked.
+   Written by the builder on 29 December 2026. Not yet checked by a teacher. */
+(function () {
+  var X = window.DWW_DATA; if (!X) return;
+  X.sens = function (t) { return /abuse|neglect|suicid|self-harm|trauma|bereave/i.test(String(t || '')); };
+  X.sensLine = 'This subject can be close to home. The case is invented. You may answer, write for yourself, watch, pass or step out, and nobody will ask why. Nobody is asked about their own life.';
+  X.kNote = 'How this skill is checked was written for it on 29 December 2026, and has not yet been checked by a teacher.';
+  X.kDefault = 'Agree with a second teacher how this skill will be checked. Unless you both decide otherwise, use an invented case and not a patient.';
+  X.kplan = {
+    k1: { check: 'At the next ward round or case conference, time one resident presenting a patient who is already under their care, and give feedback with the presenter rubric. Do not arrange a patient for this.' },
+    k2: { demo: 'Show one summary with every identifier removed, and say aloud what each part is for and who reads it.',
+      check: 'Read one discharge summary that the resident writes in the ordinary course of work this fortnight. Ask one question: could the next doctor act on it without telephoning the ward? Give feedback on that one summary.' },
+    k3: { demo: 'Walk through one independent and one supported admission with blank forms and an invented person. Read each section aloud before you explain it.',
+      check: 'Give each resident an invented admission: an adult who asks to come in, an adult who cannot decide, and a minor. Each says which section applies, who applies, who examines and who must be told, and then checks the answer against the Act itself, not from memory.' },
+    k4: { before: 'Write two fictional draft certificates, one of which claims more than its writer could know.', demo: 'Show one fictional certificate that claims too much, and mark what its writer could not have known.', prac: 'Work on fictional drafts, in pairs or threes: ',
+      pgprac: 'Work on fictional drafts, in pairs or threes',
+      check: 'Give each resident a fictional draft certificate. They mark every statement the writer could not certify from their own examination, and say what they would never sign. No certificate about a real person is written for this session.' },
+    k5: { check: 'Repeat the role-play a fortnight later with a different invented family: an adult who can decide, an adult who cannot, and a minor. Read the resident\'s note of the role-play for capacity, risk and the advice given.' },
+    k6: { check: 'When a resident next has to tell a family a diagnosis in the ordinary course of care, sit in if the patient and the family agree, and give feedback afterwards in private. Do not arrange a family for this. If no such moment comes within a month, repeat the role-play with a new invented family.' },
+    k7: { demo: 'Take one invented set of notes and answer two cross-examination questions on it yourself, staying within what the notes show.',
+      check: 'Each resident answers three cross-examination questions on an invented set of notes. Listen for answers that stay within what was written, and for "I do not know" said when it is true.' },
+    k8: { demo: 'Demonstrate one handover of an invented inpatient at a change of shift: the level of observation, what changed today, and who is to be called and when.',
+      prac: 'Work in pairs or threes. Anyone may watch instead of taking a part, and nobody is asked about their own life: ', pgprac: 'Practice in pairs or threes. Anyone may watch instead of taking a part',
+      check: 'A simulated handover a fortnight later, with a different invented inpatient. Listen for the level of observation, what changed today, and who is to be called and when. How residents assess the risk of real patients is reviewed in ordinary supervision. It is not set as a test for this session.' },
+    k9: { before: 'Prepare one invented incident and a mock record, or bring the ward\'s blank restraint record. No patient\'s file is used.', demo: 'Read section 97 of the Mental Healthcare Act aloud together. Nothing is demonstrated on a person.', pgdemo: 'Section 97 of the Mental Healthcare Act, read aloud together. Nothing is demonstrated on a person',
+      prac: 'Work on paper, in pairs or threes. Nobody is held or restrained in this session, in practice or in play: ', pgprac: 'Work on paper, in pairs or threes: an invented incident and a mock record. Nobody is held or restrained, in practice or in play',
+      pg: 'Nothing in this hour is practised on a person. The work is on paper: the section, an invented incident and a mock record.',
+      check: 'Use an invented incident and a mock record. Each resident says when restraint would not be allowed, what was tried first, who authorised it, how the person was watched, what was written and when, who was told, and how it was reviewed afterwards with the person and with the staff. Judge the reasoning and the record. Do not arrange a patient, or wait for one, to complete this.' },
+    k10: { demo: 'Take one invented prescription and check it aloud: the dose, an interaction, the monitoring, and whether a family could follow it.',
+      check: 'Each resident writes a prescription for an invented patient in words a family could follow, and a second resident checks it against your formulary. The audit of real prescriptions follows your hospital\'s rule for audits, and is not a test of any one resident.' },
+    k11: { demo: 'Put one past poster on the screen for ten seconds, take it away, and ask the room what it found.',
+      pg: 'Before you print, try the ten-second and thirty-second tests in A poster and an oral paper, under Conferences in this room.',
+      check: 'The thirty-second test. Show the draft to a colleague who has not seen it. After thirty seconds, cover it and ask what the main finding was. If they cannot say, the poster is not ready.' },
+    k12: { demo: 'Show one structured abstract and cut it by a third in front of the group, saying why each cut is safe.',
+      check: 'Someone outside the project reads each resident\'s 250-word abstract and says back the question, the method and the main result. If they cannot, it is rewritten.' },
+    k13: { check: 'Each resident gives the talk to the department before the conference, with a strict chair, and answers three questions. Feedback on time and slides the same day.' },
+    k14: { demo: 'Show one shared progress note from an invented thesis: what was agreed, who does what, and by when.',
+      prac: 'Work in pairs or threes on invented examples. Nobody is asked to describe a disagreement with their own guide in front of the group: ', pgprac: 'Invented examples, in pairs or threes. Nobody describes their own guide',
+      check: 'After the next real meeting with their guide, each resident can show a progress note of what was agreed, who does what, and by when. What it says stays between the resident and the guide.' },
+    k15: { check: 'A teacher or senior resident watches one short teaching session, with the students told that the resident is being observed, and gives feedback the same day.' },
+    k16: { priv: 1, before: 'Find out, and write down, where confidential help can be reached inside and outside the department, so that you can say it in the first minute.', room: 'Arrange the room so that a person can sit alone.', demo: 'Say where confidential help can be found, inside and outside the department, and that nothing said or written in this hour goes on anyone\'s record.', pgdemo: 'Where confidential help is, inside and outside the department',
+      prac: 'Each person works alone, or with one person they choose. Nothing is collected, shown or read out: ', pgprac: 'On your own, or with one person you choose. Nothing is collected, shown or read out',
+      pg: 'What you write in this hour is yours. Nobody collects it, and nobody asks to see it.',
+      check: 'Nothing is checked, and nobody is asked for evidence of how they are. By the end each resident knows where confidential help is and how to reach it, and may keep the rest to themselves.' },
+    k17: { demo: 'A teacher or senior resident talks through how they would use the first fifteen minutes of a long case.',
+      check: 'A full mock long case within the term, under examination timing, scored with the mock exam rubric, with written feedback within the week. The patient is someone who has agreed to help with teaching and has been told they may stop at any time.' },
+    k18: { check: 'A second viva round a fortnight later, on other topics. Listen for reasoning said aloud, and for "I am not sure, and here is how I would find out" used when it is true.' }
+  };
+  /* four lines of what the residents do, reworded so that the list agrees with the plan beside it: nothing here needs a patient's file, and nothing personal is asked for */
+  var SWAP = { k4: ['Draft a fitness certificate and a disability assessment for one case', 'Draft a fitness certificate and a disability assessment for one invented case'],
+    k8: ['Write a risk formulation for a current inpatient', 'Write a risk formulation for an invented inpatient'],
+    k9: ['Review your restraint documentation', 'Go through the ward\'s blank restraint record, or a mock one, line by line'],
+    k16: ['Map your own early warning signs, and tell one person what they are', 'Map your own early warning signs, for yourself. Telling one person you trust is your choice'] };
+  (X.skills || []).forEach(function (k) { var w = SWAP[k.id]; if (!w) return; k.d = k.d.map(function (t) { return t === w[0] ? w[1] : t; }); });
+})();
+/* ---- SAFE40 end ---- */

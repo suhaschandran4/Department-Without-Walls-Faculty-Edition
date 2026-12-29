@@ -1346,3 +1346,12 @@ ul.l39 { margin: 8px 0 10px; padding-left: 22px; max-width: 80ch; } ul.l39 li { 
 p.now39 { margin: 2px 0 10px; }
 #earlier39 > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
 /* ---- CSS39 end ---- */
+/* ---- CSS40 begin: PG 0.40, Faculty 0.32 ---- */
+.x40 .card36 table { margin: 6px 0; }
+.x40 h4:focus { outline: none; }
+#sbOut[data-stale] { border-style: dashed; }
+.sheet38 th[scope="rowgroup"] { background: none; font-weight: 700; padding-top: 10px; }
+.d40 { margin-top: 8px; }
+.d40 > *:last-child { margin-bottom: 12px; }
+.d40 > summary { margin-bottom: 0; }
+/* ---- CSS40 end ---- */

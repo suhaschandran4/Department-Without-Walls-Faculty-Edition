@@ -29,24 +29,26 @@
         '<div class="row"><button type="button" class="primary" id="sbMake">Make the plan</button></div>' +
         '<div class="field" style="margin-top:12px"><label for="sbOut">Your plan<span class="hint">Edit it freely: it is a starting point</span></label><textarea id="sbOut" style="min-height:260px"></textarea></div>' +
         '<div class="row"><button type="button" id="sbWord">Download Word file</button><button type="button" id="sbCopy">Copy</button></div></div>';
+      const stale40 = (on) => { const o = $('sbOut'); let n = $('sbStale'); if (!n) { n = document.createElement('p'); n.id = 'sbStale'; n.className = 'note warn'; n.style.margin = '8px 0'; n.hidden = true; n.setAttribute('role', 'status'); n.textContent = 'The plan below was made for earlier settings. It is kept so that your edits are not lost. A copy or a Word file says so on its first line until you make the plan again.'; o.parentElement.insertAdjacentElement('beforebegin', n); } const show = !!on && !!(o.value || '').trim(); n.hidden = !show; if (show) o.setAttribute('data-stale', '1'); else o.removeAttribute('data-stale'); };
+      const out40 = () => ($('sbOut').hasAttribute('data-stale') ? 'EARLIER PLAN, made before the settings above were changed. Check it before use.\n\n' : '') + $('sbOut').value;
       const make = () => {
         const g = (k) => ($('sb' + k).value || '').trim();
         const t = +g('Time'), fmt = g('Fmt'), stage = g('Stage'), nRaw = g('N'), n = Number(nRaw), topic = g('Topic') || 'the topic', fac = g('Fac');
         /* 0.35: no plan is made for nobody, and none without an objective: the plan is built round what the residents will be able to do */
         let say = $('sbSay'); if (!say) { say = document.createElement('p'); say.id = 'sbSay'; say.className = 'small'; say.setAttribute('role', 'status'); say.style.margin = '8px 0 0'; $('sbMake').parentElement.insertAdjacentElement('afterend', say); }
         say.textContent = '';
-        if (nRaw === '' || !Number.isInteger(n) || n < 1 || n > 60) { say.textContent = 'Enter the number of residents, from 1 to 60. No plan was made.'; $('sbN').focus(); return; }
-        if (!lines(g('Obj')).length) { say.textContent = 'Add at least one thing the residents should be able to do by the end, starting with a verb. For example: "Distinguish a delusion from an overvalued idea in a short history." No plan was made.'; $('sbObj').focus(); return; }
+        if (nRaw === '' || !Number.isInteger(n) || n < 1 || n > 60) { say.textContent = 'Enter the number of residents, from 1 to 60. No plan was made.'; stale40(true); $('sbN').focus(); return; }
+        if (!lines(g('Obj')).length) { say.textContent = 'Add at least one thing the residents should be able to do by the end, starting with a verb. For example: "Distinguish a delusion from an overvalued idea in a short history." No plan was made.'; stale40(true); $('sbObj').focus(); return; }
         D.store.set('sb', { topic: g('Topic'), stage, time: String(t), n: String(n), fmt, fac, obj: g('Obj') });
         const objs = lines(g('Obj'));
         const plan = (T.session && T.session(t, fmt, { topic, stage, n, fac, objs })) || [];
         const head = ['SESSION PLAN: ' + topic.toUpperCase(), 'Residents: ' + ({ 1: 'first year', 2: 'second year', 3: 'third year', m: 'mixed years' }[stage]) + ', ' + n + '. Time: ' + t + ' minutes.', '', 'By the end, residents should be able to:'].concat(objs.length ? objs.map((o) => '- ' + o) : ['- (write one to three objectives above)'], ['', 'PLAN']);
-        $('sbOut').value = head.concat(plan).join('\n');
+        stale40(false); $('sbOut').value = head.concat(plan).join('\n');
         D.autogrow($('sbBox'));
       };
-      $('sbMake').addEventListener('click', make);
-      $('sbCopy').addEventListener('click', () => { if (idBad($('sbOut').value)) { D.toast('Remove the ID-like number first'); return; } D.copy($('sbOut').value); });
-      $('sbWord').addEventListener('click', () => { if (idBad($('sbOut').value)) { D.toast('Remove the ID-like number first'); return; } word('Session plan ' + ($('sbTopic').value || '').replace(/[^\w\s]/g, ' ').trim().slice(0, 40), lines($('sbOut').value).map((l) => (/^[A-Z ,:]+$/.test(l) && l.length > 3 ? { h: 2, t: l } : /^- /.test(l) ? { li: l.slice(2) } : { p: l }))); });
+      $('sbMake').addEventListener('click', make); ['Topic', 'Stage', 'Time', 'N', 'Fmt', 'Fac', 'Obj'].forEach((k) => { const e = $('sb' + k); if (e) e.addEventListener('input', () => stale40(true)); });
+      $('sbCopy').addEventListener('click', () => { if (idBad($('sbOut').value)) { D.toast('Remove the ID-like number first'); return; } D.copy(out40()); });
+      $('sbWord').addEventListener('click', () => { if (idBad($('sbOut').value)) { D.toast('Remove the ID-like number first'); return; } word('Session plan ' + ($('sbTopic').value || '').replace(/[^\w\s]/g, ' ').trim().slice(0, 40), lines(out40()).map((l) => (/^[A-Z ,:]+$/.test(l) && l.length > 3 ? { h: 2, t: l } : /^- /.test(l) ? { li: l.slice(2) } : { p: l }))); });
     }
 
     /* ======================= teaching: one session, eight uses ======================= */
@@ -164,6 +166,7 @@
           '<p class="small">' + c.tot + ' marks in all. ' + (Math.abs(c.wsum - 100) < 0.01 ? '' : '<b>The planned shares add up to ' + c.wsum + '%, not 100%.</b> ') + (v.dup.length ? '<b>On the plan twice: ' + esc(v.dup.join(', ')) + '.</b> ' : '') + (c.unk.length ? '<b class="badtext">' + c.unkM + ' marks unclassified.</b> ' + c.unk.map((x) => 'Question ' + esc(x.n) + ' ("' + esc(x.lv) + '")').join(', ') + (c.unk.length === 1 ? ' names a level' : ' name levels') + ' not on the list. The balance by level is held back until every question has one of the levels.' : 'By level: ' + c.lv.map(([l, m]) => esc(l) + ' ' + (c.tot ? Math.round(m / c.tot * 100) : 0) + '%').join(', ') + '.' +
           (c.lv[0][1] / (c.tot || 1) > 0.5 ? ' <span class="flag">More than half the marks test recall.</span>' : '')) + '</p>' + (c.badm.length ? '<p class="small"><b class="badtext">These lines have marks that are not a number</b>, and are left out until corrected: ' + c.badm.map((x) => esc(x.n)).join(', ') + '.</p>' : '') +
           (c.stray.length ? '<p class="small flagbad">These questions name an area that is not on the plan: ' + c.stray.map((x) => esc(x.n)).join(', ') + '. Correct the name, or add the area to the plan with its share.</p>' : '') +
+          (function () { var seen = {}, d = []; c.q.forEach(function (x) { var k = String(x.n).trim().toLowerCase(); if (!k) return; if (seen[k] && d.indexOf(x.n) < 0) d.push(x.n); seen[k] = 1; }); return d.length ? '<p class="small" id="pcDup"><b class="badtext">More than one line has the question number ' + d.map(esc).join(', ') + '.</b> If they are parts of one question, number them as parts, such as 1a and 1b. If not, a question may have been entered twice, and the balance above counts it twice.</p>' : ''; })() +
           '<p class="small" id="pcTol">The gap is the paper\'s share of the marks minus the planned share. An area is "close to plan" when the gap is within ' + v.TOL + ' percentage points, in either direction; your university may ask for less.</p>' +
           '<p class="small muted">A check of balance, not of quality. Read each question with the quality checker below, and keep real papers in your university\'s secure system, not here.</p>';
       };

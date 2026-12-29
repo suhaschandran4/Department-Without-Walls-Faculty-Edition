@@ -226,9 +226,9 @@
         B.push({ h: 2, t: 'The hour' });
         B.push({ run: [
           ['0 to 5', (sens ? 'The fictional scenario, in one minute. Give everyone a minute to think on paper. Then ask the room: "' + x.q[0] + '" Take answers from volunteers; anyone may pass.' : 'The opening patient, in one minute. Before any slide, ask the room: "' + x.q[0] + '" Take two answers. Hold back your own view for now.') + ' One exception: an answer that would be unsafe if acted on is corrected at once, with the reason.'],
-          ['5 to 30', 'The presentation. Stop the presenter twice, once after each of the first two objectives. Each time, ask someone other than the presenter: "' + x.v[0] + '"' + (x.v[1] ? ' and later "' + x.v[1] + '"' : '') + '.'],
+          ['5 to 30', 'The presentation. Stop the presenter twice, once after each of the first two objectives. Each time, ' + (sens ? 'put this to the room and take a volunteer' : 'ask someone other than the presenter') + ': "' + x.v[0] + '"' + (x.v[1] ? ' and later "' + x.v[1] + '"' : '') + '.'],
           ['30 to 45', 'Discussion. ' + x.q.slice(1).map((q) => '"' + q + '"').join(' Then: ') + (sens ? ' Take volunteers and let anyone pass: on this subject no one is called on by name. Say which questions are matters of judgement, where views may differ, and which have a first step that is not optional.' : ' Ask the quietest resident first, and ask "what would change your mind?" before you give your own view.') + ' Return to the opening question: has anyone changed their answer?'],
-          ['45 to 55', 'Viva round. One question each, answered aloud in under a minute. Use the questions below.'],
+          ['45 to 55', sens ? 'Written round, in place of the viva round. Each resident writes an answer to one of the questions below in a minute, for themselves. Then take volunteers to read theirs. Anyone may pass, and no one is called on by name.' : 'Viva round. One question each, answered aloud in under a minute. Use the questions below.'],
           ['55 to 60', 'Feedback to the presenter: two strengths and one change. Then each resident writes one line: what will I do differently on the ward?']
         ] });
         if (sens) {   /* 0.35: the same first step in both editions, and no one put on the spot */
@@ -247,9 +247,9 @@
           B.push({ p: I[1] }); B.push({ p: 'Listen for: ' + I[2] }); B.push({ p: X.insertNote });
         })();
         B.push({ h: 2, t: 'Check that it worked' });
-        B.push({ p: 'Pick three residents at random. Each does one of these in a minute, without notes:' }); x.o.forEach((o) => B.push({ li: o }));
+        B.push({ p: sens ? 'Ask for three volunteers, or collect written answers with no names on them. On this subject no one is picked at random. Can the group do each of these, without notes?' : 'Pick three residents at random. Each does one of these in a minute, without notes:' }); x.o.forEach((o) => B.push({ li: o }));
         B.push({ h: 2, t: 'Set for next week' });
-        B.push({ p: 'Each resident writes this answer by hand in 25 minutes, then swaps and marks it with the six-line rubric in the Past Paper Atlas: "' + x.e + '"' });
+        B.push({ p: (sens ? 'Each resident writes this answer by hand in 25 minutes and marks their own with the six-line rubric in the Past Paper Atlas. On this subject, swapping scripts is by choice: "' : 'Each resident writes this answer by hand in 25 minutes, then swaps and marks it with the six-line rubric in the Past Paper Atlas: "') + x.e + '"' });
       } else if (t === 'c') {
         B.push({ p: 'A case conference lives or dies by its discussion. Your job is to keep the presenter short and the room thinking.' });
         B.push({ h: 2, t: 'In the week before' });
@@ -279,17 +279,17 @@
         ] });
         B.push({ h: 2, t: 'Check that it worked' }); B.push({ p: 'A resident who did not present can state the question, the design and the main result with its confidence interval, and name one source of bias.' });
       } else {
-        B.push({ p: 'Month ' + x.m + '. ' + x.w });
+        const KP = (X.kplan || {})[id] || {}; B.push({ p: 'Month ' + x.m + '. ' + x.w });
         B.push({ h: 2, t: 'In the week before' });
-        ['Decide who demonstrates. A senior resident who does this well is often better than a lecture.', x.r ? 'Read: ' + x.r + '.' : 'Bring whatever the practice needs: a scale, a timer, a blank form.', 'Arrange the room for pairs or threes.'].forEach((l) => B.push({ li: l }));
+        [KP.before || 'Decide who demonstrates. A senior resident who does this well is often better than a lecture.', x.r ? 'Read: ' + x.r + '.' : 'Bring whatever the practice needs: a scale, a timer, a blank form.', KP.room || 'Arrange the room for pairs or threes.'].forEach((l) => B.push({ li: l }));
         B.push({ h: 2, t: 'The hour' });
         B.push({ run: [
-          ['0 to 10', 'Demonstrate once, at normal speed, with a running commentary.'],
-          ['10 to 40', 'Practice in pairs or threes: ' + x.d.join('; ') + '. Watch two groups closely; do not try to watch all of them.'],
-          ['40 to 55', 'Debrief. Ask what was harder than it looked, before you say what you saw.'],
-          ['55 to 60', 'Each person names one thing they will do differently this week.']
+          ['0 to 10', KP.demo || 'Demonstrate once, at normal speed, with a running commentary.'],
+          ['10 to 40', (KP.prac || 'Practice in pairs or threes: ') + x.d.join('; ') + '.' + (KP.priv ? '' : ' Watch two groups closely; do not try to watch all of them.')],
+          ['40 to 55', KP.priv ? 'Take questions about where help is and how to reach it. Nobody is asked what they wrote.' : 'Debrief. Ask what was harder than it looked, before you say what you saw.'],
+          ['55 to 60', KP.priv ? 'Each person decides one thing for themselves. Nobody is asked to say it.' : 'Each person names one thing they will do differently this week.']
         ] });
-        B.push({ h: 2, t: 'Check that it worked' }); B.push({ p: 'Watch one resident do it with a real patient within the fortnight, and give feedback with the observed encounter card.' });
+        B.push({ h: 2, t: 'Check that it worked' }); B.push({ p: KP.check || X.kDefault || 'Agree with a second teacher how this skill will be checked. Use an invented case, not a patient.' }); if (KP.check && X.kNote) B.push({ p: X.kNote });
       }
       const norm = (q) => String(q).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
       const own = t === 's' ? x.v.concat(x.q).map(norm) : [];
