@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.32">
+<link rel="stylesheet" href="styles.css?v=0.33">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -68,13 +68,19 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 
 <nav class="tabs" id="tabs" aria-label="The Learning Faculty sections"><a href="#cycle">Keep learning</a><a href="#check">Knowledge check</a><a href="#unlearn">No longer taught</a><a href="#register">Lecture register</a><a href="#bridge">Evidence to teaching</a><a href="#transfer">What changed</a><a href="#asked">What they asked</a><a href="#weeks">52 weeks</a><a href="#challenge">Challenges</a></nav>
 
-<section id="cycle" data-h="7d28aabcaf">
+<section id="cycle" data-h="696ea6bb91">
 <h2>Keep learning</h2>
 <p class="lead2">Keep learning. Keep questioning. Keep improving what you teach. Four tracks, and a cycle that fits around clinical work rather than adding meetings.</p>
 <div class="grid4" style="align-items:start"><div class="panel"><h4 style="margin-top:0">Clinical knowledge</h4><p style="margin-bottom:0">Staying accurate and current across psychiatry, in what you teach.</p></div><div class="panel"><h4 style="margin-top:0">Teaching</h4><p style="margin-bottom:0">Improving teaching, assessment and supervision.</p></div><div class="panel"><h4 style="margin-top:0">Scientific literacy</h4><p style="margin-bottom:0">Methods, appraisal and scholarship.</p></div><div class="panel"><h4 style="margin-top:0">Leadership</h4><p style="margin-bottom:0">Developing residents, colleagues and the department's culture.</p></div></div>
 <h3 style="margin-top:26px">A cycle for decades</h3>
 <div class="scroll"><table class="stack"><thead><tr><th>How often</th><th>What</th><th>Where</th></tr></thead><tbody><tr><td data-l="How often">Each week</td><td data-l="What">Learn one concept, update or challenge</td><td data-l="Where"><a href="#weeks">The 52-week teacher</a>, <a href="#asked">What did they ask me today?</a></td></tr><tr><td data-l="How often">Each month</td><td data-l="What">Change one thing in your teaching or supervision</td><td data-l="Where"><a href="#transfer">Learning transfer record</a></td></tr><tr><td data-l="How often">Each quarter</td><td data-l="What">Check your knowledge privately</td><td data-l="Where"><a href="#check">Knowledge check</a></td></tr><tr><td data-l="How often">Every six months</td><td data-l="What">Review a teaching activity with a trusted colleague</td><td data-l="Where"><a href="academy.html#feedback">Peer observation</a>, <a href="exchange.html#peer">peer review</a></td></tr><tr><td data-l="How often">Each year</td><td data-l="What">Look back at your learning and set priorities</td><td data-l="Where"><a href="#transfer">Your year in learning and teaching</a></td></tr></tbody></table></div>
 <p class="small muted" style="margin-top:10px">Track your development against your own goals, never against other teachers. Nothing here confers CPD credits or meets promotion criteria unless the relevant authorities recognise it.</p>
+<!-- x34:ownpractice -->
+<h3 style="margin-top:26px" id="ownpractice">My own clinical practice</h3>
+<p class="muted" style="max-width:76ch">Ten private questions about your own clinic, a look at what your practice has narrowed to, and a way to ask one colleague to watch.</p>
+<p class="small fict">New. Not yet checked by a teacher.</p>
+<div id="ownBox41"></div>
+<!-- /x34:ownpractice -->
 <div data-stamp="learning.cycle" data-what="Keep learning"></div>
 </section>
 
@@ -170,22 +176,23 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.32. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.33. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.32"></script>
-<script src="core.js?v=0.32"></script>
-<script src="shell.js?v=0.32"></script>
-<script src="fdata1.js?v=0.32"></script>
-<script src="fdata3.js?v=0.32"></script>
-<script src="fdata4.js?v=0.32"></script>
-<script src="faculty.js?v=0.32"></script>
-<script src="faculty2.js?v=0.32"></script>
-<script src="faculty3.js?v=0.32"></script>
-<script src="faculty4.js?v=0.32"></script>
-<script src="faculty5.js?v=0.32"></script>
-<script src="more38.js?v=0.32"></script>
+<script src="config.js?v=0.33"></script>
+<script src="core.js?v=0.33"></script>
+<script src="shell.js?v=0.33"></script>
+<script src="fdata1.js?v=0.33"></script>
+<script src="fdata3.js?v=0.33"></script>
+<script src="fdata4.js?v=0.33"></script>
+<script src="faculty.js?v=0.33"></script>
+<script src="faculty2.js?v=0.33"></script>
+<script src="faculty3.js?v=0.33"></script>
+<script src="faculty4.js?v=0.33"></script>
+<script src="faculty5.js?v=0.33"></script>
+<script src="more38.js?v=0.33"></script>
+<script src="more41.js?v=0.33"></script>
 </body>
 </html>

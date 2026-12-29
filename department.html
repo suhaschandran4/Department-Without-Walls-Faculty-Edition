@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.32">
+<link rel="stylesheet" href="styles.css?v=0.33">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -257,12 +257,28 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="department.lost" data-what="The education lost register"></div>
 </section>
 
-<section id="memory" hidden data-h="d1730c14bf">
+<section id="memory" hidden data-h="6b00df9852">
 <h2>The department's memory</h2>
 <p class="lead2">Every year new residents arrive, timetables are rebuilt and good material leaves with the teachers who made it. A little record-keeping lets a department improve year on year instead of starting again.</p>
 <h3>Where things are kept</h3><div data-form="deptmemory"></div>
 <h3 style="margin-top:26px">The year's learning report</h3><div data-form="annualreport"></div>
 <h3 style="margin-top:26px">When a teacher leaves or goes on long leave</h3><div data-form="continuity"></div>
+<!-- x34:whoelse -->
+<h3 style="margin-top:26px" id="whoelse">Who else can teach this? <span class="clock">3 min</span></h3>
+<p class="muted" style="max-width:76ch">A department can have a curriculum for its residents and no plan for its teachers. List what rests on one person, before that person leaves or falls ill.</p>
+<p class="small fict">New. Not yet checked by a teacher.</p>
+<div data-new41>
+<p>Go through the year's programme and mark each thing that only one teacher can do: a skill, a session, a kind of decision, a link with an outside service.</p>
+<div class="tablewrap"><table class="stack"><thead><tr><th scope="col">What rests on one person</th><th scope="col">Who else could do it today</th><th scope="col">Who will learn it</th><th scope="col">By when</th></tr></thead><tbody>
+<tr><td data-l="What rests on one person"><b>Supervising a psychotherapy case</b></td><td data-l="Who else could do it today">Nobody</td><td data-l="Who will learn it">An assistant professor, supervising two cases jointly</td><td data-l="By when">The end of this term</td></tr>
+<tr><td data-l="What rests on one person"><b>The ECT list, and the teaching on it</b></td><td data-l="Who else could do it today">A senior resident, with help</td><td data-l="Who will learn it">The same senior resident</td><td data-l="By when">Three months</td></tr>
+<tr><td data-l="What rests on one person"><b>The link with the district hospital</b></td><td data-l="Who else could do it today">Nobody</td><td data-l="Who will learn it">The unit's second consultant, who joins two visits</td><td data-l="By when">The next two visits</td></tr>
+</tbody></table></div>
+<p class="small fict">The three lines are invented.</p>
+<p>For each line: pair a successor, teach it together twice, and let the successor lead once while the first teacher is still there to watch. Write roles, not names, and keep the list with the department's papers.</p>
+<p class="small muted">For a meeting: the what-ifs <a href="commons.html#whatif">The senior who could not be reached, and Everyone leaves within five years</a>.</p>
+</div>
+<!-- /x34:whoelse -->
 <div data-stamp="department.memory" data-what="The department's memory"></div>
 </section>
 
@@ -295,7 +311,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="department.consensus" data-what="When teachers disagree"></div>
 </section>
 
-<section id="improve" hidden data-h="cf76441e47">
+<section id="improve" hidden data-h="7cb0711ec8">
 <h2>Small improvements</h2>
 <p class="lead2">Choose one educational problem, measure it, try a small change, and see what happens. Then keep it, change it or stop it.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Problems worth starting with</h3><ul><li>Too little feedback after observed work</li><li>Residents silent at journal club</li><li>Academic sessions cancelled for service</li><li>Thesis meetings that drift</li><li>No structured mentoring</li><li>Assessments that differ between teachers</li><li>No peer observation of teaching</li><li>Phenomenology taught as a list of terms</li></ul></div><div class="panel"><h3 style="margin-top:0">The steps</h3><ol class="steps"><li>Name the problem.</li><li>Measure where you are now.</li><li>Design one small change.</li><li>Try it, and check it happened.</li><li>Measure again.</li><li>Look for unintended effects.</li><li>Keep, change or stop.</li></ol></div></div>
@@ -334,6 +350,12 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="small fict">New. Not yet checked by a teacher.</p>
 <div id="pilotBox39"></div>
 <!-- /x34:pilot -->
+<!-- x34:studio -->
+<h3 style="margin-top:26px" id="studio">Before you add anything: the design studio</h3>
+<p class="muted" style="max-width:76ch">Fourteen ways to look at a concern, four cards and one worked example, for the stage before a department builds or buys a tool.</p>
+<p class="small fict">New. Not yet checked by a teacher.</p>
+<div id="studioBox41"></div>
+<!-- /x34:studio -->
 <div data-stamp="department.improve" data-what="Small improvements"></div>
 </section>
 
@@ -445,30 +467,31 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.32. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.33. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.32"></script>
-<script src="core.js?v=0.32"></script>
-<script src="shell.js?v=0.32"></script>
-<script src="learn.js?v=0.32"></script>
-<script src="curriculum.js?v=0.32"></script>
-<script src="clinical.js?v=0.32"></script>
-<script src="fdata1.js?v=0.32"></script>
-<script src="fdata4.js?v=0.32"></script>
-<script src="fdata5.js?v=0.32"></script>
-<script src="fdata6.js?v=0.32"></script>
-<script src="faculty.js?v=0.32"></script>
-<script src="faculty2.js?v=0.32"></script>
-<script src="faculty3.js?v=0.32"></script>
-<script src="faculty4.js?v=0.32"></script>
-<script src="faculty5.js?v=0.32"></script>
-<script src="faculty6.js?v=0.32"></script>
-<script src="sims35.js?v=0.32"></script>
-<script src="sims36.js?v=0.32"></script>
-<script src="sims37.js?v=0.32"></script>
-<script src="more38.js?v=0.32"></script>
+<script src="config.js?v=0.33"></script>
+<script src="core.js?v=0.33"></script>
+<script src="shell.js?v=0.33"></script>
+<script src="learn.js?v=0.33"></script>
+<script src="curriculum.js?v=0.33"></script>
+<script src="clinical.js?v=0.33"></script>
+<script src="fdata1.js?v=0.33"></script>
+<script src="fdata4.js?v=0.33"></script>
+<script src="fdata5.js?v=0.33"></script>
+<script src="fdata6.js?v=0.33"></script>
+<script src="faculty.js?v=0.33"></script>
+<script src="faculty2.js?v=0.33"></script>
+<script src="faculty3.js?v=0.33"></script>
+<script src="faculty4.js?v=0.33"></script>
+<script src="faculty5.js?v=0.33"></script>
+<script src="faculty6.js?v=0.33"></script>
+<script src="sims35.js?v=0.33"></script>
+<script src="sims36.js?v=0.33"></script>
+<script src="sims37.js?v=0.33"></script>
+<script src="more38.js?v=0.33"></script>
+<script src="more41.js?v=0.33"></script>
 </body>
 </html>

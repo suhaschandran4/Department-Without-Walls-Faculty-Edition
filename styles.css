@@ -1355,3 +1355,12 @@ p.now39 { margin: 2px 0 10px; }
 .d40 > *:last-child { margin-bottom: 12px; }
 .d40 > summary { margin-bottom: 0; }
 /* ---- CSS40 end ---- */
+/* ---- CSS41 begin: PG 0.41, Faculty 0.33 ---- */
+.x41 .d40 .grid2 { gap: 12px; }
+.x41 .d40 .panel { padding: 12px 14px; }
+.x41 .panel .ticks { margin: 0; padding: 0; list-style: none; }
+.x41 .panel h4 { font-size: 1rem; }
+.x41 #stopList41 li button { margin-left: 4px; }
+.x41 h4:focus, .x41 [tabindex="-1"]:focus { outline: none; }
+[data-new41] table { margin: 6px 0; }
+/* ---- CSS41 end ---- */

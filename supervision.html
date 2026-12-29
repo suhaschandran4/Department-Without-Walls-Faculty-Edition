@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.32">
+<link rel="stylesheet" href="styles.css?v=0.33">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -68,7 +68,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 
 <nav class="tabs" id="tabs" aria-label="Supervision Room sections"><a href="#agreement">Agreement</a><a href="#matrix">Supervision by task</a><a href="#log">Day to day</a><a href="#calls">Night calls</a><a href="#chat">WhatsApp group</a><a href="#handover">Handover</a><a href="#district">District posting</a><a href="#passport">The passport</a></nav>
 
-<section id="agreement" data-h="6d5ad41895">
+<section id="agreement" data-h="32e7420eca">
 <h2>Start each posting with an agreement</h2>
 <p class="lead2">Ten minutes at the start of a posting saves weeks of confusion: what the resident wants to learn, what they may do, when to call, how feedback will happen and what goes into the formal record.</p>
 <div data-form="supagree"></div>
@@ -80,6 +80,12 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="small fict">New. Not yet checked by a teacher.</p>
 <ul class="l39"><li><b>What good supervision looks like.</b> What a resident is told to expect from you. <a href="https://suhaschandran4.github.io/Department-without-walls/common.html#super" target="_blank" rel="noopener">The resident's page</a> <span class="small muted">(PG Edition)</span></li><li><b>What your teacher may use with you.</b> The six things above, as the resident reads about them. <a href="https://suhaschandran4.github.io/Department-without-walls/common.html#teacheruses" target="_blank" rel="noopener">The resident's page</a> <span class="small muted">(PG Edition)</span></li><li><b>Be observed.</b> How a resident asks to be watched, and what they are told to do with what you say. <a href="https://suhaschandran4.github.io/Department-without-walls/common.html#observe" target="_blank" rel="noopener">The resident's page</a> <span class="small muted">(PG Edition)</span></li><li><b>A learning goal.</b> The goal a resident may bring to you in writing. <a href="https://suhaschandran4.github.io/Department-without-walls/common.html#goal" target="_blank" rel="noopener">The resident's page</a> <span class="small muted">(PG Edition)</span></li><li><b>Call a senior.</b> The words a resident is taught to open a call with. <a href="https://suhaschandran4.github.io/Department-without-walls/practice.html#calls" target="_blank" rel="noopener">The resident's page</a> <span class="small muted">(PG Edition)</span></li><li><b>The passport.</b> The resident's own record of what they have been trusted to do. <a href="https://suhaschandran4.github.io/Department-without-walls/record.html#passport" target="_blank" rel="noopener">The resident's page</a> <span class="small muted">(PG Edition)</span></li></ul>
 <!-- /x34:residenthas -->
+<!-- x34:twosides -->
+<h3 style="margin-top:26px" id="twosides">Two sides of the same room <span class="clock">2 min a moment</span></h3>
+<p class="muted" style="max-width:76ch">Eleven moments you share with a resident, each seen from both chairs: what you may be living, what they may be living, where it goes wrong, and one sentence each of you could say.</p>
+<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<div id="twoBox41"></div>
+<!-- /x34:twosides -->
 <div data-stamp="supervision.agreement" data-what="Supervision agreement"></div>
 </section>
 
@@ -252,24 +258,25 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.32. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.33. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.32"></script>
-<script src="core.js?v=0.32"></script>
-<script src="shell.js?v=0.32"></script>
-<script src="fdata1.js?v=0.32"></script>
-<script src="fdata2.js?v=0.32"></script>
-<script src="fdata4.js?v=0.32"></script>
-<script src="fdata6.js?v=0.32"></script>
-<script src="faculty.js?v=0.32"></script>
-<script src="faculty2.js?v=0.32"></script>
-<script src="faculty3.js?v=0.32"></script>
-<script src="faculty4.js?v=0.32"></script>
-<script src="faculty5.js?v=0.32"></script>
-<script src="faculty6.js?v=0.32"></script>
-<script src="sims35.js?v=0.32"></script>
+<script src="config.js?v=0.33"></script>
+<script src="core.js?v=0.33"></script>
+<script src="shell.js?v=0.33"></script>
+<script src="fdata1.js?v=0.33"></script>
+<script src="fdata2.js?v=0.33"></script>
+<script src="fdata4.js?v=0.33"></script>
+<script src="fdata6.js?v=0.33"></script>
+<script src="faculty.js?v=0.33"></script>
+<script src="faculty2.js?v=0.33"></script>
+<script src="faculty3.js?v=0.33"></script>
+<script src="faculty4.js?v=0.33"></script>
+<script src="faculty5.js?v=0.33"></script>
+<script src="faculty6.js?v=0.33"></script>
+<script src="sims35.js?v=0.33"></script>
+<script src="more41.js?v=0.33"></script>
 </body>
 </html>
