@@ -1,5 +1,5 @@
 /* Department Without Walls, PG 0.41 and Faculty 0.33, 29 December 2026. One file for both editions; each block draws only where its box is on the page.
-   From a hypothetical exercise and three notes sent by an outside reviewer on 29 December 2026. No resident, graduate or teacher was surveyed: the reviewer's
+   From a hypothetical exercise and three notes that the author brought on 29 December 2026. No resident, graduate or teacher was surveyed: the reviewer's
    paper says so, and every first-person line in these parts is invented.
    Both:    Two sides of the same room; What-ifs for a meeting.
    PG:      The last 100 days; Where would they have stopped me?
@@ -31,13 +31,16 @@
   var ol = function (a) { return '<ol class="l38">' + a.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ol>'; };
   var tbl = function (heads, rows) { return '<div class="tablewrap"><table class="stack"><thead><tr>' + heads.map(function (h) { return '<th scope="col">' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function (r) { return '<tr>' + r.map(function (c, i) { return '<td data-l="' + esc(heads[i]) + '">' + (i ? c : '<b>' + c + '</b>') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>'; };
   var links = function (a) { return a.map(function (l) { return '<a href="' + l[1] + '">' + esc(l[0]) + '</a>'; }).join(' · '); };
-  var SENT = 'Sent by an outside reviewer on 29 December 2026, and reworded.';
+  var SENT = 'From a note the author brought on 29 December 2026, reworded.';   /* 0.42: these notes were not a review by a teacher, and the words no longer suggest one */
 
   /* ================================================================== both: two sides of the same room ================================================================== */
   /* Eleven moments that a resident and a teacher share and seldom describe the same way. Each edition reads its own chair first. Nothing is typed, chosen or kept. */
   (function () {
     var box = boxOf('twoBox41'); if (!box) return;
     var first = FAC ? 'f' : 'r', open = {};
+    /* 0.42: each moment has an address of its own, the page and a number and nothing else, so that a resident and a teacher can open the same one. No words of the reader's go into a link. */
+    var OTHER = FAC ? ((D.CFG && D.CFG.pg) || 'https://suhaschandran4.github.io/Department-without-walls/') + 'common.html#twosides' : 'https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/supervision.html#twosides';
+    function hashed() { var m = /^#twosides:(\d+)$/.exec(location.hash || ''); return m && +m[1] >= 1 ? +m[1] - 1 : -1; }
     var M = [
       { t: "The first supervision meeting",
         r: ["I do not know what is expected of me.", "You are waiting to be told what a good first month looks like. You do not want your first question to sound like a complaint."],
@@ -128,7 +131,8 @@
       return '<details class="d40" data-i="' + i + '"' + (open[i] ? ' open' : '') + '><summary>' + (i + 1) + '. ' + esc(m.t) + '</summary><div class="grid2" style="align-items:start;margin-top:10px">' + side(first, m) + side(b, m) + '</div>' +
         '<p style="margin-top:12px"><b>Where it goes wrong.</b> ' + esc(m.gap) + '</p><p style="margin-bottom:4px"><b>One sentence each.</b></p>' +
         ul([(m.rl ? 'The junior' : 'The resident') + ': "' + esc(m.rs) + '"', (m.fl ? 'The new senior' : 'The teacher') + ': "' + esc(m.ts) + '"']) +
-        (m.safe ? '<p class="note">' + esc(m.safe) + '</p>' : '') + '<p class="small">Open next: ' + links(FAC ? m.fa : m.pg) + '</p></details>';
+        (m.safe ? '<p class="note">' + esc(m.safe) + '</p>' : '') + '<p class="small">Open next: ' + links(FAC ? m.fa : m.pg) + '</p>' +
+        '<p class="small" style="margin-bottom:0">' + btn('link', i, 'Copy a link to this moment', 'link') + ' · <a target="_blank" rel="noopener" href="' + OTHER + ':' + (i + 1) + '">The same moment in the ' + (FAC ? 'PG' : 'Faculty') + ' Edition</a></p></details>';
     }
     function draw(focus) {
       box.innerHTML = card('Both people may be telling the truth', '<p>Eleven moments that a resident and a teacher live through together and seldom describe the same way. ' + (FAC ? 'The teacher\'s chair is shown first here, and the resident\'s first in the PG Edition.' : 'The resident\'s chair is shown first here, and the teacher\'s first in the Faculty Edition.') + '</p>' +
@@ -138,12 +142,25 @@
         card('Three ways to use it', ul(['Alone, before a meeting you are not looking forward to: read the other chair, and choose your one sentence.',
           'As a pair: each reads the other chair aloud, and says one thing they had not seen from their own.',
           'In a meeting of ' + (FAC ? 'teachers' : 'residents') + ': one moment, ten minutes. Ask what would have to be true for both lines to be honest.']) +
-          '<p class="small muted" style="margin-bottom:0">A real dispute between two people in the room does not belong here, and nobody is asked about their own. The paired lines come from a hypothetical exercise sent by an outside reviewer on 29 December 2026; the wording, the middle and the sentences are this toolkit\'s.</p>');
+          '<p class="small muted" style="margin-bottom:0">A real dispute between two people in the room does not belong here, and nobody is asked about their own. The paired lines come from a hypothetical exercise that the author ran with an AI tool on 29 December 2026. No resident and no teacher was asked. The wording, the middle and the sentences are this toolkit\'s.</p>');
       if (focus !== undefined) { var f = box.querySelector('button[data-a="first"][data-n="' + focus + '"]'); if (f) f.focus(); }
     }
-    draw();
+    function arrive(wait) {
+      var i = hashed(); if (i < 0 || !M[i]) return;
+      open[i] = true; draw();
+      setTimeout(function () { var d = box.querySelector('details[data-i="' + i + '"]'), sm = d && d.querySelector('summary'); if (!d) return; d.scrollIntoView(); if (sm) sm.focus({ preventScroll: true }); }, wait);
+    }
+    draw(); arrive(700);
+    window.addEventListener('hashchange', function () { arrive(60); });
     box.addEventListener('toggle', function (e) { var d = e.target; if (d && d.getAttribute && d.getAttribute('data-i') !== null) open[+d.getAttribute('data-i')] = d.open; }, true);
-    wire(box, function (a, n) { if (a === 'first') { first = n ? 'f' : 'r'; draw(n); } });
+    wire(box, function (a, n, el) {
+      if (a === 'first') { first = n ? 'f' : 'r'; draw(n); }
+      if (a === 'link') {
+        var url = location.href.split('#')[0].split('?')[0] + '#twosides:' + (n + 1), pr = D.copy(url);
+        var say = function () { el.textContent = 'Link copied: moment ' + (n + 1); setTimeout(function () { el.textContent = 'Copy a link to this moment'; }, 4000); };
+        if (pr && pr.then) pr.then(say); else say();
+      }
+    });
   })();
 
   /* ================================================================== PG: the last 100 days ================================================================== */
@@ -192,7 +209,7 @@
         }).join('') + '</div>' +
         '<p id="l1Count" class="small" role="status" style="margin:12px 0 4px">' + count(A) + ' of ' + N + ' ticked.</p>' + row(btn('clear', 0, 'Clear my ticks', 'small')) +
         '<p class="small">Open next: ' + links(MORE) + '</p>' +
-        '<p class="small muted">From a proposal by an outside reviewer on 29 December 2026 for a last hundred days of residency. The items are this toolkit\'s, and no department has run the list yet.</p>';
+        '<p class="small muted">From a note the author brought on 29 December 2026, proposing a last hundred days of residency. The items are this toolkit\'s, and no department has run the list yet.</p>';
     }
     draw();
     box.addEventListener('change', function (e) {
@@ -215,13 +232,13 @@
         '<table class="t38"><tbody>' + Q.map(function (q, i) { return '<tr><td style="width:6%">' + (i + 1) + '</td><td>' + esc(q) + '<br>&nbsp;<br>&nbsp;</td></tr>'; }).join('') + '</tbody></table>' +
         '<p class="s38top"><b>One thing I will ask a colleague to watch:</b></p><p class="s38foot">From Department Without Walls, Faculty Edition: The Learning Faculty. Not yet checked by a teacher.</p></div>';
     }
-    box.innerHTML = card('', '<p>The rest of this room is about what you know and how you teach. This part is about your own clinic. As seniority rises, the number of people willing to correct you falls, and efficiency can be mistaken for still improving.</p><p class="small muted" style="margin-bottom:0">Nothing is typed here and nothing is kept. The sheet prints blank.</p>', true) +
+    box.innerHTML = card('', '<p>The rest of this room is about what you know and how you teach. This part is about your own clinic. With seniority there may be fewer people who will correct you, and working quickly can be mistaken for still improving. That is a prompt to look, not a finding about you or about any department.</p><p class="small muted" style="margin-bottom:0">Nothing is typed here and nothing is kept. The sheet prints blank.</p>', true) +
       card('Ten questions, for yourself', ol(Q.map(esc)) + '<p class="small muted">The last question matters most. If the answer is nobody, the card below is one way to change it.</p>' + row(btn('print', 0, 'Print the ten questions', 'small primary')) + '<div id="ownSheet41" hidden></div>') +
       card('Twice a year: what has my practice narrowed to?', ul(['Think over the mix of your own work in the last six months: who you see, what you treat, what you now pass on to others.', 'Name one thing you seldom do any more and may still be asked to do, or to teach.', 'Decide which it is: something to refresh beside a colleague who does it often, or something to refer and to say plainly that you refer.']) +
         '<p class="small muted" style="margin-bottom:0">Your own recollection is enough for this. No record is opened and no list of patients is made.</p>') +
       card('Ask one colleague to watch one clinic', ul(['You choose the one thing to be watched: how you open, how you explain a medicine, how you end.', 'They sit in as any colleague might. Each patient is told who they are, and may say no.', 'They write nothing about any patient.', 'Afterwards you speak first. They describe what they saw on your chosen point only, and you settle on one thing to try.', 'Nothing is rated, reported or filed. Next month, change places.']) +
         '<p class="small">The same rules, set out in full: ' + links([["Peer coaching between colleagues", "commons.html#coach"], ["A knowledge check, with confidence", "#check"], ["No longer taught", "#unlearn"]]) + '</p>') +
-      '<p class="small muted">The ten questions are from a note sent by an outside reviewer on 29 December 2026, reworded. No department has tried the sheet yet.</p>';
+      '<p class="small muted">The ten questions are from a note the author brought on 29 December 2026, reworded. No department has tried the sheet yet.</p>';
     wire(box, function (a) { if (a === 'print') { var s = $('ownSheet41'); s.innerHTML = sheet(); printOnly(s); } });
   })();
 
@@ -244,8 +261,20 @@
       ["On examination he is watchful and answers after long pauses. He says the nurse's telephone is recording him. He denies any wish to die, and says he would defend himself if they came.", 1],
       ["My impression is a psychotic episode. I would like to discuss where he is treated, his food and fluids today, and who stays with him.", 1]
     ];
-    var A = 6, B = 7, pick = -1;   /* the two seniors stop after the seventh and the eighth sentence: index 6 and 7 */
-    var SHORT = "Mr S, 34, a bus conductor, was brought by his wife last evening. He has not slept for five nights, and for three days has believed that his neighbours mean to harm him; last night he sat by the door with a kitchen knife. He has hardly eaten or drunk for two days. No fever, head injury, fit or substance use that his wife knows of. One similar episode six years ago, treated for some months; he stopped the medicine, and we have no records. Today he is watchful, slow to answer, believes he is being recorded, has no wish to die and says he would defend himself. I think this is a psychotic episode. My questions are where he is treated, his food and fluids today, and who stays with him.";
+    var A = 6, B = 7, pick = -1, shown = false;   /* the two seniors stop after the seventh and the eighth sentence: index 6 and 7 */
+    /* 0.42: what a listener has not yet heard, by the sentence that carries it, in the order that matters today. The feedback after a mark is built from this list,
+       so a mark after the fourth sentence is told about the knife and the food and fluids, which it used to miss. */
+    var NEED = [[4, 'that he sat by the door all night with a kitchen knife, frightened'], [5, 'that he has taken very little food or water for two days'], [3, 'why he was brought now: five nights without sleep, and three days of believing his neighbours mean him harm'],
+      [6, 'what his wife was asked about fever, head injury, fits and substances'], [7, 'the earlier episode, and the treatment he stopped']];
+    var CUES = ['Who he is, and why now', 'What is dangerous or urgent today', 'What has been asked about a medical cause or a substance', 'What happened before', 'What you found', 'What you are asking'];
+    var SHORT = "Mr S, 34, a bus conductor, was brought by his wife last evening. He has not slept for five nights, and for three days has believed that his neighbours mean to harm him; last night he sat by the door with a kitchen knife. He has hardly eaten or drunk for two days. His wife reports no fever, head injury, fit or substance use that she knows of. One similar episode six years ago, treated for some months; he stopped the medicine, and we have no records. Today he is watchful, slow to answer, believes he is being recorded, has no wish to die and says he would defend himself. I think this is a psychotic episode. My questions are where he is treated, his food and fluids today, and who stays with him.";
+    function verdict() {
+      var miss = NEED.filter(function (x) { return x[0] > pick; }).map(function (x) { return x[1]; });
+      if (pick < A) return '<p>You stopped earlier than both, after sentence ' + (pick + 1) + '. A listener who stopped you there would not yet have heard:</p>' + ol(miss) +
+        '<p>The first two decide what happens today. A presentation can be short and still be too early.</p>';
+      if (pick > B) return '<p>You let it run further than both, to sentence ' + (pick + 1) + '. Look at the sentences marked as able to wait: each is true, and none changes what happens today.</p>';
+      return '<p>You stopped ' + (pick === A ? 'where the first senior did' : 'where the second senior did') + '. By then a listener has heard who he is, why he came now, the knife, the food and fluids, and what his wife was asked about a medical cause' + (pick === B ? ', and the earlier episode.' : '. The earlier episode comes in the next sentence.') + '</p>';
+    }
     function draw() {
       var done = pick >= 0;
       var list = '<ol class="l38" id="stopList41">' + S.map(function (s, i) {
@@ -256,24 +285,26 @@
           if (i === B) tags += ' <b>[The second senior stopped here]</b>';
           if (s[1] === 2) tags += ' <span class="small muted">[could have waited to be asked]</span>';
         }
-        return '<li style="margin-bottom:8px">' + esc(s[0]) + tags + (done ? '' : ' ' + btn('stop', i, 'Enough here', 'small')) + '</li>';
+        /* 0.42: twelve buttons shared one name. Each now says which sentence it follows, and keeps the words that are on it. */
+        return '<li style="margin-bottom:8px">' + esc(s[0]) + tags + (done ? '' : ' ' + btn('stop', i, 'Enough here', 'small').replace('<button ', '<button aria-label="Enough here, after sentence ' + (i + 1) + ' of ' + S.length + '" ')) + '</li>';
       }).join('') + '</ol>';
       var out = '';
       if (done) {
-        var d = pick < A ? 'You stopped earlier than both. Check what you would not yet know at that point: whether anything medical or a substance is behind it, and whether this has happened before.' : pick > B ? 'You let it run further than both. Look at the sentences marked as able to wait: each is true, and none changes what happens today.' : 'You stopped between the two seniors, or with one of them.';
-        out = '<div id="stopOut41" tabindex="-1">' + card('Where two seniors stopped', '<p>' + esc(d) + '</p>' +
-          '<p><b>The first senior, on a busy round, after sentence ' + (A + 1) + '.</b> "By here I know who he is, why he came now, and the three things that decide today: he is frightened and had a knife, he is not sleeping, and he is not eating or drinking. I also know that nothing medical is obvious. I would stop you and ask for the examination and your question."</p>' +
+        out = '<div id="stopOut41" tabindex="-1">' + card('Where two seniors stopped', verdict() +
+          '<p><b>The first senior, on a busy round, after sentence ' + (A + 1) + '.</b> "By here I know who he is, why he came now, and the three things that decide today: he is frightened and had a knife, he is not sleeping, and he is not eating or drinking. I have also heard what his wife reports: no fever, head injury, fit or substance use that she knows of. That is one person\'s account. He has not been examined in front of me and nothing has been tested, so a medical cause is still open. I would stop you and ask for the examination and your question."</p>' +
           '<p><b>The second senior, on a teaching round, after sentence ' + (B + 1) + '.</b> "I let you reach the earlier episode, because a past episode and a stopped treatment change what I expect. The family history I would have asked for if I needed it. Then I would ask you to go straight to the examination."</p>' +
-          '<p>They stopped a sentence apart, and neither is wrong. What they agree on is the order: who and why now, what is dangerous or urgent today, what could be medical, what happened before, what you found, and what you are asking.</p>', true) +
-          card('The same case in under a minute', '<p>' + esc(SHORT) + '</p><p class="small muted" style="margin-bottom:0">Nothing was removed from the record. The birth history, the schooling and the uncle are still in the notes, ready if someone asks.</p>') +
+          '<p>They stopped a sentence apart, and neither is wrong. What they agree on is the order: who and why now, what is dangerous or urgent today, what has been asked about a medical cause, what happened before, what you found, and what you are asking.</p>', true) +
+          card('Now say it again, in under a minute', '<p>Look away from the sentences. Say the case aloud from these six cues, to a colleague or to yourself, and time it.</p>' + ol(CUES) +
+            (shown ? '<p id="stopShort41" tabindex="-1"><b>One way of saying it.</b> ' + esc(SHORT) + '</p><p class="small muted" style="margin-bottom:0">Yours need not match it. Nothing was removed from the record: the birth history, the schooling and the uncle are still in the notes, ready if someone asks.</p>' : row(btn('short', 0, 'I have tried. Show one way of saying it', 'small primary')))) +
           card('With your own teachers', ul(['Give this presentation, or one of yours with every identifying detail removed, to two seniors separately. Ask each to mark where they had enough.', 'The gap between their marks is the thing to talk about. It tells you what each of them listens for.', 'Then present the next case to the earlier mark, and keep the rest ready.']) + row(btn('again', 0, 'Mark it again', 'small'))) + '</div>';
       }
-      box.innerHTML = card('', '<p>"Your presentation is too long" is hard to act on. This shows one invented presentation, sentence by sentence. Press <b>Enough here</b> on the sentence where you think a listener has enough to decide what happens next. Then see where two seniors stopped, and why.</p><p class="small fict" style="margin-bottom:0">Fictional, and written for teaching. It is about the order and length of a presentation, and suggests no treatment. Nothing is kept.</p>', true) + list + out;
+      box.innerHTML = card('', '<p>"Your presentation is too long" is hard to act on. This shows one invented presentation, sentence by sentence. Press <b>Enough here</b> on the sentence where you think a listener has enough to decide what happens next. Then see where two seniors stopped, and why.</p><p class="small fict" style="margin-bottom:0">Fictional, and written for teaching. It is about the order and length of a presentation, and suggests no treatment. The two seniors are invented too: where your own consultant would stop you is theirs to say. Nothing is kept.</p>', true) + list + out;
     }
     draw();
     wire(box, function (a, n) {
-      if (a === 'stop') { pick = n; draw(); var o = $('stopOut41'); if (o) o.focus(); }
-      if (a === 'again') { pick = -1; draw(); var b = box.querySelector('button[data-a="stop"]'); if (b) b.focus(); }
+      if (a === 'stop') { pick = n; shown = false; draw(); var o = $('stopOut41'); if (o) o.focus(); }
+      if (a === 'short') { shown = true; draw(); var t = $('stopShort41'); if (t) t.focus(); }
+      if (a === 'again') { pick = -1; shown = false; draw(); var b = box.querySelector('button[data-a="stop"]'); if (b) b.focus(); }
     });
   })();
 

@@ -77,7 +77,7 @@
     T.session = function (t, fmt, c) {
       if (fmt !== 'role') return s0(t, fmt, c);
       var n = c.n, g = T.groups36(n, t), obj = c.objs && c.objs.length ? c.objs[0] : 'the objective', one = n <= 1;
-      var sens40 = /abuse|neglect|disclos|assault|\brape|violence|suicid|self-harm|trauma|bereave|pocso|harass/i.test(c.topic || ''), hit = sens40 ? null : LINES.filter(function (l) { return l[0].test(c.topic || ''); })[0], line = sens40 ? [null, 'Write one invented sentence here before the session, and agree it with a second teacher.', 'Take volunteers for the parts. Anyone may watch instead, and nobody plays from their own life. The first step is taught as your hospital\'s process states it, not as an opinion.'] : (hit || LINES[5]);
+      var sens40 = /abuse|neglect|disclos|assault|\brape|violence|suicid|self-harm|trauma|bereave|pocso|harass/i.test(c.topic || ''), hit = sens40 ? null : LINES.filter(function (l) { return l[0].test(c.topic || ''); })[0], line = sens40 ? [null, 'Write one invented sentence here before the session, and agree it with a second teacher.', (one ? 'With one resident there is nobody else to take the part, so ask first. They may answer the line as the doctor, or talk through what a doctor might say without playing it, or take another subject today. Each is a complete session.' : 'Take volunteers for the parts. Anyone may watch instead.') + ' Nobody plays from their own life. The first step is taught as your hospital\'s process states it, not as an opinion.'] : (hit || LINES[5]);
       var lo = obj.charAt(0).toLowerCase() + obj.slice(1).replace(/\.$/, '');
       var who = one ? 'You say the line as the patient or the relative; the resident answers as the doctor.' : 'One resident answers the line as the doctor and one replies as the person.' + (g.threes ? ' In a group of three, a third observes and listens for the one thing below.' : '') + (g.pairs ? ' In a pair, whoever plays the person also listens for it.' : '');
       var turn = one ? 'Run it once, say what you heard, and run it again.' : (g.threes ? 'Change places after each turn so that everyone is the doctor once: three turns in a group of three, two in a pair.' : 'Change places half-way, so that both have been the doctor.');
@@ -95,7 +95,7 @@
           return l;
         });
       }
-      return ['GROUPS: ' + g.text].concat(plan, ['', 'READ ALOUD' + (one ? '' : ' TO EVERY GROUP'), line[1]], line[2] ? [line[2]] : [],
+      return ['GROUPS: ' + g.text].concat(!sens40 ? plan : plan.map(function (l) { return l.replace('Check: a short case or two viva questions, answered aloud.', 'Check: one answer in writing, or questions talked through with whoever offers. On this subject anyone may pass, and the session is still complete.'); }), ['', 'READ ALOUD' + (one ? '' : ' TO EVERY GROUP'), line[1]], line[2] ? [line[2]] : [],
         hit ? [] : sens40 ? ['For this subject the toolkit supplies no ready line.'] : ['No ready line fits this topic, so this is a general opener. Better: before the session, write one sentence a person might say about ' + (c.topic || 'the topic') + ', in their own words, and read that.'],
         ['', 'LISTEN FOR ONE THING', '- Whether the resident can ' + lo + '.', '', 'NOTE'], noteTail, c.fac === 'sp' ? [] : ['- Nothing to print or hand out. The line is fictional and is the whole scenario.']);
     };

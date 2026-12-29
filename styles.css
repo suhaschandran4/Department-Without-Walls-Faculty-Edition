@@ -1364,3 +1364,7 @@ p.now39 { margin: 2px 0 10px; }
 .x41 h4:focus, .x41 [tabindex="-1"]:focus { outline: none; }
 [data-new41] table { margin: 6px 0; }
 /* ---- CSS41 end ---- */
+/* ---- CSS42 begin: PG 0.42, Faculty 0.34 ---- */
+.x41 details.d40[data-i] { scroll-margin-top: 112px; }
+.x41 details.d40 button.link { padding-left: 0; }
+/* ---- CSS42 end ---- */
