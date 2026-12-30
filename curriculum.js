@@ -88,7 +88,7 @@
   s(5, "II", [30], "Bipolar disorder: mania and its management",
     ["Diagnose manic, hypomanic and mixed episodes", "Manage acute mania, including in pregnancy and in older adults", "Plan maintenance treatment and psychoeducation"],
     "IPS CPG for bipolar disorder; Yatham LN, et al. Bipolar Disord 2018;20:97-170 (CANMAT and ISBD); Maudsley Prescribing Guidelines",
-    ["How do you choose between lithium and valproate for a woman who may become pregnant?", "What drives non-adherence in bipolar disorder?", "When do you use ECT in mania?"],
+    ["A woman with bipolar disorder who may become pregnant needs a mood stabiliser. What do you need to know, and whom do you ask, before you say anything?", "What drives non-adherence in bipolar disorder?", "When do you use ECT in mania?"],
     ["What are mixed features?", "What is rapid cycling?"],
     "Discuss the management of acute mania.");
   s(5, "II", [39], "Mood stabilisers: lithium, valproate, carbamazepine and lamotrigine",

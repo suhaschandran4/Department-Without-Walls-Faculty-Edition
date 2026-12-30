@@ -362,6 +362,34 @@
     /* pins39 end */
   ];
   var PINS_FA = [
+    /* pins43 begin */
+    [/\bmother.{0,5}baby\b|\bmbu\b/i, [
+      ['Nothing yet on mother and baby units. The nearest part is this facilitator guide', 'teaching.html#teach:s48', 'Nearest', '']]],
+    [/\bperi.?natal\b|\bpost.?partum\b|\bpost.?natal\b|\bpuerper\w+|\bmother.{0,5}baby\b|\bmbu\b|\bmaternal mental/i, [
+      ['Women\'s mental health: PMDD, perinatal and postpartum disorders', 'teaching.html#teach:s48', 'Facilitator guide', ''],
+      ['Postpartum psychiatric disorder', 'teaching.html#teach:c7', 'Case conference', '']]],
+    [/\bprisons?\b|\bjails?\b|\bcustod(y|ial)\b|\bcorrectional\b|\bundertrials?\b/i, [
+      ['Nothing yet on psychiatry in prisons. The nearest part is this facilitator guide', 'teaching.html#teach:s73', 'Nearest', '']]],
+    [/\bold.?age\b|\bolder (adults?|people|persons?|patients?)\b|\belderly\b|\blate.?life\b|\bpsychogeriatric/i, [
+      ['Geriatric psychiatry: depression, psychosis and prescribing in older adults', 'teaching.html#teach:s52', 'Facilitator guide', '']]],
+    [/\bfeedback\b.{0,70}\b(awkward|tense|avoid\w*|not speaking|went badly|upset|cold)\b|\b(awkward|tense)\b.{0,40}\bafter\b.{0,20}\bfeedback\b/i, [
+      ['Repairing a working relationship', 'safe.html#repair', 'Start here', '']]],
+    [/\b(two|2|between) residents?\b.{0,30}\b(conflict|fight\w*|quarrel\w*|not speaking|dispute|clash\w*)\b|\bresidents?\b.{0,20}\b(in conflict|fighting|quarrell?ing|not speaking)\b/i, [
+      ['Virtual residents: situation 12, two residents in conflict', 'lab.html#residents', 'Practice Lab', '']]],
+    [/\bdisagree\w*\b.{0,40}\b(colleague\w*|co.?examiner|other (teacher|consultant|unit)|unit head)\b|\b(colleague|other consultant)\b.{0,30}\bdisagree/i, [
+      ['When teachers disagree', 'commons.html#disagree', 'Read', '']]],
+    [/\b(no|not enough|little|do(n.?t| not) have|without)\b.{0,10}\btime\b.{0,40}\b(supervis\w+|guid\w+)\b.{0,30}\bthes[ie]s\b|\bthes[ie]s\b.{0,40}\b(no|not enough|little) time\b|\btoo many thesis (students|candidates)\b/i, [
+      ['My thesis students on one page', 'research.html#allstudents', 'Tool', ''],
+      ['Thesis meetings', 'research.html#meeting', 'Read', '']]],
+    [/\b(resident|fellow|junior|student)\b.{0,25}\bknows? more\b|\bmore up.?to.?date than (me|i am|you)\b|\b(resident|fellow)\b.{0,20}\bcorrect(s|ed) me\b/i, [
+      ['Educational dilemmas: 14, the resident who knows more', 'lab.html#dilemmas', 'Practice Lab', ''],
+      ['Fellows, situations to practise: 1, more up to date than you', 'fellows.html#scenarios', 'Practice', '']]],
+    [/\bexamin\w*\b.{0,40}\b(i (trained|taught|supervised|guided)|my own (resident|student|candidate|trainee)|some(one|body) i (know|trained|taught))\b|\bconflict of interest\b.{0,30}\bexam/i, [
+      ['When you are an examiner: a candidate you taught or supervised is declared to the chair', 'exams.html#examiner', 'Examiner\'s Room', '']]],
+    [/\bhand(ing)? over\b.{0,50}\b(control\w*|let(ting)? go|successor|department|charge|unit)\b|\bsuccess(or|ion)\b|\bstep(ping)? down\b/i, [
+      ['Who else can teach this?', 'department.html#whoelse', 'Tool', ''],
+      ['The department\'s memory', 'department.html#memory', 'Read', '']]],
+    /* pins43 end */
     /* pins42 begin */
     [/^\W*a\W+resident\W+needs\W+support\W*$/i, [
       ['A resident needs support', 'safe.html#distress', 'Shortcut', '']]],
@@ -474,7 +502,7 @@
   }
   D.searchPins = pinsFor;
   function runSearch(q, near) {
-    var p = pinsFor(q), r = runSearch0(q, near); if (!p.length) return r;
+    var p = pinsFor(q), r = runSearch0(q, near); if (!r.length && !near) { var q43 = String(q).replace(/\bpsychiatr(y|ic|ist|ists)\b/gi, ' ').replace(/\s+/g, ' ').trim(); if (q43 && q43.length < String(q).trim().length) r = runSearch0(q43, near); } if (!p.length) return r;
     var base = function (h) { return String(h).split(':')[0]; };
     return p.concat(r.filter(function (e) { return !p.some(function (x) { return base(x[1]) === base(e[1]); }); })).slice(0, 14);
   }
@@ -497,7 +525,7 @@
      The rules are strict on purpose, so that a correctly spelt word is left alone: five letters or more; the same first letter; one slip (two in a word of eleven letters or more); the whole word, not the start of one; and never a word on the list below.
      The list holds real words that sit that close to a search word: words from the toolkit's own text, and words from the commonest English words. The second group was picked out with the help of SCOWL (Spell Checker Oriented Word Lists), sizes 10 and 20. Its notice, which stays with this list:
      Copyright 2000-2016 by Kevin Atkinson. Permission to use, copy, modify, distribute and sell these word lists, the associated scripts, the output created from the scripts, and its documentation for any purpose is hereby granted without fee, provided that the above copyright notice appears in all copies and that both that copyright notice and this permission notice appear in supporting documentation. Kevin Atkinson makes no representations about the suitability of this array for any purpose. It is provided "as is" without express or implied warranty. */
-  var REAL_WORDS = 'abuser accents addition additions adopt adopted aiims along amuse apple arena assets attribution audio aware baked bashed basis beard biased binding bitter black bland blink bloody blush bones booth bores boring bought brien brush built butter cabled cakes caller calmed carrier carter caste castes casts casual cater cease ceases celebrating celebration cells chain chaining chains chances chapter charged charges chari charm charmed chars chase chases chatted cheat cheek choir chuck chucked chucking chucks clarification clash clashes clause clauses clean clocks clone closer closet clues coarse coast coding coincidence committed competed compilation compliant compression concert conservation consolation contend contest convictions copes coping correlation costa county covert crass crises crisps crops curry curse dalys dares daring decade decades decode decodes defends delicious designating devise dined distract dived drags drama dried drifts dropt drums dubey dusty eighth eighty eraser eternal evens exclamation exits experts exploration exploratory factory fairy falling farmer farther fatness faulty feeds feels fender fever fform filing filmv fines finger firms fiver flame flapped flood flour folded follows formed formication forum fraud friction fried froom fully funded garbling generic genre giant giles glowing goody gopal grace grady grave grind groping guess handy hanging hangover heading heart heating helper herring holes homer ideal ideals impatient inane indeed indent injections integration intend intersection intersections intervening inverted invested isaac jains joined joint joints kings lager laser latter layer leaned leaning leans lending lesions lessens libel liking lining listed litter livest loading locking locks loner loses loved lover loves loving loyal lunch madrs magic maino maker masses master masters mayor meant median meditation merry messed messes messing metal mined misled moaning mockx modal modes moher monkey morality mouth movie mutter mutters neher nodes noone norman noses noting novice paces packed paint palace papen papez parks parsed parsons party paste pasted patent patil peace pearson plainer plane planes plant planted planting plants plate plates plays plots plugs police porter porters posing powder prevented preventing pride prime prince printer prite prize processor processors professions projection promoting prone prosecution prospective quite rabid racing ranting raped raping rater raving readh realm reddy relaxed relief remove render rending repent replay replied resets resort resorted resorting resorts restriction reworded rewording rises rolls roots routing routs ruining ruler rulers safer sales scalp scare scared scares scaring scope scream seats sects seeing seeks seeming seems semen sensor serves settling sexes shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shell shirt shoot shopping shops shore shout shown simple sings sites sitting sixes skips skull slave slices smart smell snaps sneaks snris spare spares spelt spend spent spill spite spout stack stair stakes stale stalked stare stared stares staring stark starred starring stars startled startling starved starving stating stays steam steep stepping stick stock stole stored storm strand streak struck stuffing suite swamp swamps sweep sweet swore tacking tacks taken taker takers tales tanks tapes tasting taxes teased telles testes thank thanking theme thick thinks thirsty thorough threat threw tiger tiring trail trailing trails transaction traut tread treaty triad tribal trick tried turned tying unable unavoidable undid unfit unite unsaid users vague valve valves verses voter waist wanting wasting whale white whole withheld woken woods worded world worlds worms worse worthy wright writer';
+  var REAL_WORDS = 'abuser accents addition additions adopt adopted aiims along amuse apple arena assets attribution audio aware baked bashed basis beard biased binding bitter black bland blink bloody blush bones booth bores boring bought brien brush built butter cabled cakes caller calmed carrier carter caste castes casts casual cater cease ceases celebrating celebration cells chain chaining chains chances chapter charged charges chari charm charmed chars chase chases chatted cheat cheek choir chuck chucked chucking chucks clarification clash clashes clause clauses clean clocks clone closer closet clues coarse coast coding coincidence committed competed compilation compliant compression concert conservation consolation contend contest convictions copes coping correlation costa county covert crass crises crisps crops curry curse dalys dares daring decade decades decode decodes defends delicious designating devise dined distract dived drags drama dried drifts dropt drums dubey dusty eighth eighty eraser eternal evens exclamation exits experts exploration exploratory factory fairy falling farmer farther fatness faulty feeds feels fender fever fform filing filmv fines finger firms fiver flame flapped flood flour folded follows formed formication forum fraud friction fried froom fully funded garbling generic genre giant giles glowing goody gopal grace grady grave grind groping guess handy hanging hangover heading heart heating helper herring holes homer ideal ideals impatient inane indeed indent injections integration intend intersection intersections intervening inverted invested isaac jains joined joint joints kings lager laser latter layer leaned leaning leans lending lesions lessens libel liking lining listed litter livest loading locking locks loner loses loved lover loves loving loyal lunch madrs magic maino maker masses master masters mayor meant median meditation merry messed messes messing metal mined misled moaning mockx modal modes moher monkey morality mouth movie mutter mutters neher nodes noone norman noses noting novice paces packed paint palace papen papez parks parsed parsons party paste pasted patent patil peace pearson plainer plane planes plant planted planting plants plate plates plays plots plugs police porter porters posing powder prevented preventing pride prime prince printer prite prize processor processors professions projection promoting prone prosecution prospective quite rabid racing ranting raped raping rater raving readh realm reddy relaxed relief remove render rending repent replay replied resets resort resorted resorting resorts restriction reword reworded rewording rises rolls roots routing routs ruining ruler rulers safer sales scalp scare scared scares scaring scope scream seats sects seeing seeks seeming seems semen sensor serves settling sexes shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shell shirt shoot shopping shops shore shout shown simple sings sites sitting sixes skips skull slave slices smart smell snaps sneaks snris spare spares spelt spend spent spill spite spout stack stair stakes stale stalked stare stared stares staring stark starred starring stars startled startling starved starving stating stays steam steep stepping stick stock stole stored storm strand streak struck stuffing suite swamp swamps sweep sweet swore tacking tacks taken taker takers tales tanks tapes tasting taxes teased telles testes thank thanking theme thick thinks thirsty thorough threat threw tiger tiring trail trailing trails transaction traut tread treaty triad tribal trick tried turned tying unable unavoidable undid unfit unite unsaid users vague valve valves verses voter waist wanting wasting whale white whole withheld woken woods worded world worlds worms worse worthy wright writer';
   var VOCAB = null, VOCAB_OF = null, HAY = null, REAL = null;
   function vocab() {
     if (VOCAB && VOCAB_OF === INDEX) return VOCAB;
@@ -4627,3 +4655,15 @@
   }
 })();
 /* ---- TAIL42 end ---- */
+
+/* ---- TAIL43 begin: PG 0.43, Faculty 0.35. Corrections after two reviews of the live sites on 30 December 2026; build/p43.py says which were
+   reproduced. This block: each posting guide can be found by Search (the rows are made from postings.js when the site is built). The search pins are
+   in the block marked pins43, and the text corrections are made by build/p43.py. Nothing here is typed, kept or sent. ---- */
+(function () {
+  'use strict';
+  var D = window.DWW; if (!D) return;
+  D.EXTRA_INDEX = (D.EXTRA_INDEX || []).concat([
+
+  ]);
+})();
+/* ---- TAIL43 end ---- */

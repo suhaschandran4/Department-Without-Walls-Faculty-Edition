@@ -1,8 +1,8 @@
 /* Department Without Walls: Faculty Edition. The one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.34',
-  updated: '2026-12-29',
+  version: '0.35',
+  updated: '2026-12-30',
   /* When you change the version, change V at the top of sw.js and the ?v= on every page to match (see README). */
 
   /* The PG version, which teachers open to see what residents see. Links to its pages start with this. */
@@ -61,7 +61,8 @@ window.DWW_CONFIG = {
     {"t": "Two patterns the grid will not show, Who else can teach this?, My thesis students on one page, and Supervising people who were your batchmates", "where": "Safe Learning: Equity; Department Builder: Memory; Research Guides' Desk: Meetings; Teachers' Academy: Senior residents", "src": "A hypothetical exercise that the author ran with an AI tool: a note, a 14-page paper (What training misses) and its text", "d": "2026-12-29", "how": "Written by the builder from four of the paper's invented situations. No paper was read for them, and none is cited. The example lines are invented. Not yet checked by a teacher."},
     {"t": "What-ifs for a meeting of teachers", "where": "Faculty Commons: A faculty circle", "src": "A note of twenty-four hypotheticals, and a note of ten about patients, brought by the author", "d": "2026-12-29", "how": "Both notes were read whole on 29 December 2026 and reworded. No paper was read for them, and none is cited. A what-if is a hypothesis for discussion, and the page says so."},
     {"t": "Before you add anything: the design studio", "where": "Department Builder: Small improvements", "src": "A note the author brought: From catalogue to design studio", "d": "2026-12-29", "how": "Read whole on 29 December 2026 and reworded: fourteen ways of looking, six routes, four cards and one worked example. No paper was read for it, and none is cited."},
-    {"t": "A teaching case in five acts", "where": "Teaching Studio: One case, three years", "src": "A note the author brought: Psychiatric judgement under revision", "d": "2026-12-29", "how": "Read whole on 29 December 2026 and reworded. Its seven longer cases were left out: each needs a consultant to write its turns and its answers."}
+    {"t": "A teaching case in five acts", "where": "Teaching Studio: One case, three years", "src": "A note the author brought: Psychiatric judgement under revision", "d": "2026-12-29", "how": "Read whole on 29 December 2026 and reworded. Its seven longer cases were left out: each needs a consultant to write its turns and its answers."},
+    {"t": "A flashcard on valproate and pregnancy", "where": "Viva practice, Psychopharmacology", "src": "World Health Organization. Use of valproic acid in women and girls of childbearing potential. Statement of 2 May 2023.", "d": "2026-12-30", "how": "The statement was read on 30 December 2026 through a fetch tool's account of the page, not the page's own text. The card's earlier exception was removed and the card points to the statement and to the consultant. No perinatal psychiatrist or pharmacist has read the card."}
   ],
   credits: {
   }
