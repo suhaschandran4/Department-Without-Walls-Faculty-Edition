@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.36">
+<link rel="stylesheet" href="styles.css?v=0.39">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -182,11 +182,26 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="mentoring.scenarios" data-what="Conversations to practise"></div>
 </section>
 
-<section id="notes" hidden data-h="39717a9c69">
+<section id="notes" hidden data-h="e197090dbe">
 <h2>Mentor's notes</h2>
 <p class="lead2">A short private note after each meeting helps you follow up on what you agreed. Keep it on your own device, and keep it short.</p>
 <div class="rule"><b>What goes in, and what stays out.</b> Write what you agreed: who does what, by when. Leave out health details, family matters and complaints about colleagues; they are the resident's to tell. Never pass these notes to anyone who assesses the resident. If someone's safety is at risk, act first and write afterwards: see <a href="safe.html#distress">A resident in distress</a>.</div>
 <div id="mnBox" style="margin-top:14px"></div>
+<!-- x34:twohats -->
+<h3 style="margin-top:26px" id="twohats">When the mentor later examines <span class="clock">2 min</span></h3>
+<p class="muted" style="max-width:76ch">In a small department the same teacher may mentor a resident in the first year and examine them in the third. The mentoring page says to keep private notes apart. This says how.</p>
+<p class="small fict">New. Not yet checked by a teacher.</p>
+<div data-new45 class="x45">
+<ul>
+<li><b>Say it at the first meeting.</b> "I may examine you one day. What you tell me here will not be used there. If I ever think it has to go further, I will tell you first."</li>
+<li><b>Keep the note to what was agreed.</b> One action, one date. Not the conversation.</li>
+<li><b>Send one entry to one person.</b> The page can put every saved note into one Word file. It now asks before it does, because a file of every note is easy to forward and hard to take back.</li>
+<li><b>Before an examination, step aside if you can.</b> Tell the convener that you have mentored this candidate, and let them decide. If the department is too small for that, a second examiner marks alone first.</li>
+<li><b>Never open your mentoring notes to prepare an examination, a report or a reference.</b></li>
+</ul>
+<p class="small muted">This toolkit cannot promise confidentiality on your behalf, and it holds no rule of your university about examiners. Follow your university's rule where it has one. From an outside review of 31 December 2026, reworded.</p>
+</div>
+<!-- /x34:twohats -->
 <div data-stamp="mentoring.notes" data-what="Mentor's notes"></div>
 </section>
 
@@ -255,21 +270,21 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.36. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
-<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.39. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#licence">Licence: CC BY-NC-SA 4.0</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.36"></script>
-<script src="core.js?v=0.36"></script>
-<script src="shell.js?v=0.36"></script>
-<script src="fdata1.js?v=0.36"></script>
-<script src="fdata2.js?v=0.36"></script>
-<script src="fdata6.js?v=0.36"></script>
-<script src="faculty.js?v=0.36"></script>
-<script src="faculty2.js?v=0.36"></script>
-<script src="faculty3.js?v=0.36"></script>
-<script src="faculty4.js?v=0.36"></script>
-<script src="faculty5.js?v=0.36"></script>
+<script src="config.js?v=0.39"></script>
+<script src="core.js?v=0.39"></script>
+<script src="shell.js?v=0.39"></script>
+<script src="fdata1.js?v=0.39"></script>
+<script src="fdata2.js?v=0.39"></script>
+<script src="fdata6.js?v=0.39"></script>
+<script src="faculty.js?v=0.39"></script>
+<script src="faculty2.js?v=0.39"></script>
+<script src="faculty3.js?v=0.39"></script>
+<script src="faculty4.js?v=0.39"></script>
+<script src="faculty5.js?v=0.39"></script>
 </body>
 </html>

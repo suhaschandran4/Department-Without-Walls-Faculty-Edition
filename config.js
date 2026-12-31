@@ -1,7 +1,7 @@
 /* Department Without Walls: Faculty Edition. The one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.36',
+  version: '0.39',
   updated: '2026-12-31',
   /* When you change the version, change V at the top of sw.js and the ?v= on every page to match (see README). */
 
@@ -62,7 +62,8 @@ window.DWW_CONFIG = {
     {"t": "What-ifs for a meeting of teachers", "where": "Faculty Commons: A faculty circle", "src": "A note of twenty-four hypotheticals, and a note of ten about patients, brought by the author", "d": "2026-12-29", "how": "Both notes were read whole on 29 December 2026 and reworded. No paper was read for them, and none is cited. A what-if is a hypothesis for discussion, and the page says so."},
     {"t": "Before you add anything: the design studio", "where": "Department Builder: Small improvements", "src": "A note the author brought: From catalogue to design studio", "d": "2026-12-29", "how": "Read whole on 29 December 2026 and reworded: fourteen ways of looking, six routes, four cards and one worked example. No paper was read for it, and none is cited."},
     {"t": "A teaching case in five acts", "where": "Teaching Studio: One case, three years", "src": "A note the author brought: Psychiatric judgement under revision", "d": "2026-12-29", "how": "Read whole on 29 December 2026 and reworded. Its seven longer cases were left out: each needs a consultant to write its turns and its answers."},
-    {"t": "A flashcard on valproate and pregnancy", "where": "Viva practice, Psychopharmacology", "src": "World Health Organization. Use of valproic acid in women and girls of childbearing potential. Statement of 2 May 2023.", "d": "2026-12-30", "how": "The statement was read on 30 December 2026 through a fetch tool's account of the page, not the page's own text. The card's earlier exception was removed and the card points to the statement and to the consultant. No perinatal psychiatrist or pharmacist has read the card."}
+    {"t": "A flashcard on valproate and pregnancy", "where": "Viva practice, Psychopharmacology", "src": "World Health Organization. Use of valproic acid in women and girls of childbearing potential. Statement of 2 May 2023.", "d": "2026-12-30", "how": "The statement was read on 30 December 2026 through a fetch tool's account of the page, not the page's own text. The card's earlier exception was removed and the card points to the statement and to the consultant. No perinatal psychiatrist or pharmacist has read the card."},
+    {"t": "A problem-solving programme in New Delhi schools, one year on: the figures in the small task for the seminar on recent advances in child and adolescent psychiatry", "where": "Teaching Studio, Session kits: Four broad seminars, four small tasks", "src": "Malik K, Michelson D, et al. PLoS Med 2021;18(9):e1003778. doi:10.1371/journal.pmed.1003778", "d": "2026-12-31", "how": "Read in full as text through PubMed Central (PMC8478208) on 31 December 2026, without its tables and figures. Figures used: 250 randomised, 176 seen at twelve months, no caregiver data at twelve months, and the two adjusted mean differences with their intervals."}
   ],
   credits: {
   }

@@ -1389,3 +1389,51 @@ input,select,textarea{border-color:var(--edge)}
 /* "Copy a link" at the foot of the page, where the row under the tabs has no room for it */
 .cpy44f{margin-top:6px}.cpy44f button.link{padding-left:0;min-height:24px}#cpyMsg44{margin-left:8px}
 /* ---- CSS44 end ---- */
+/* ---- CSS45 begin: PG 0.45, Faculty 0.37 ---- */
+.h45 { display: none !important; }
+.note.n45 { margin: 10px 0; max-width: 70ch; }
+/* on the dark band a note takes the band's own colours: the pale note there had white words on cream */
+.hero .note.n45, .pagehead .note.n45 { text-align: left; background: #ffffff14; border: 1px solid #ffffff55; border-left: 4px solid #fff; color: #fff; }
+.hero .note.n45 a, .pagehead .note.n45 a { color: #fff; }
+.fs45 { margin: 4px 0 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.fs45 .stamp { margin: 0; }
+.x45 details.rxd details.rxd { margin: 10px 0 4px; background: transparent; }
+.x45 details.rxd > div { padding: 4px 14px 12px; }
+.sheet45 h4 { margin: 0 0 12px; font-size: 1.15em; }
+.sheet45 .l45 { display: flex; gap: 12px; align-items: flex-end; margin: 0 0 16px; }
+.sheet45 .l45 span { flex: 0 0 44%; }
+.sheet45 .l45 i { flex: 1; border-bottom: 1px solid #666; height: 20px; }
+.sheet45 .l45s span { flex: 0 0 auto; }
+.x45 .sheet45 { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; background: var(--panel); max-width: 760px; }
+@media (max-width: 640px) { .sheet45 .l45 { display: block; } .sheet45 .l45 i { display: block; margin-top: 6px; } .sheet45 .l45s i { margin-bottom: 8px; } }
+@media print { .x45 details.rxd { break-inside: avoid; } .n45 { display: none !important; }
+  #printHost .sheet45 { font: 12pt/1.35 Arial, Helvetica, sans-serif; color: #000; padding: 6mm 4mm; }
+  #printHost .sheet45 h4 { font-size: 18pt; margin: 0 0 6mm; }
+  #printHost .sheet45 .l45 { display: flex; margin: 0 0 6.5mm; } #printHost .sheet45 .l45 span { flex: 0 0 44%; } #printHost .sheet45 .l45s span { flex: 0 0 auto; } #printHost .sheet45 .l45 i { display: block; flex: 1; border-bottom: 1px solid #000; height: 7mm; margin: 0; }
+  #printHost .sheet45.tight45 h4 { font-size: 16pt; margin: 0 0 3mm; } #printHost .sheet45.tight45 p { font-size: 10pt; margin: 0 0 5mm; } #printHost .sheet45.tight45 .l45 { margin: 0 0 5mm; }
+  #printHost .s45foot { font-size: 9pt; margin-top: 6mm; border-top: 1px solid #000; padding-top: 3mm; } }
+/* ---- CSS45 end ---- */
+/* ---- CSS46 begin: PG 0.46, Faculty 0.38: the licence on paper, and a credit line that wraps on a phone ---- */
+#cred46 { overflow-wrap: anywhere; }
+@media print { #pfoot::after, #printHost .s45foot::after { content: " Licence: CC BY-NC-SA 4.0."; } }
+/* ---- CSS46 end ---- */
+/* ---- CSS47 begin: PG 0.47, Faculty 0.39, 31 December 2026 (night). Slips, tick boxes and a table to fill in by hand, on screen and on paper. */
+.slip47 { border: 1px dashed var(--line); border-radius: 8px; padding: 12px 14px; margin: 0 0 12px; }
+.slip47 h4 { margin: 0 0 8px; font-size: 1.02em; }
+.tick47 { list-style: none; padding: 0; margin: 0; }
+.tick47 li { position: relative; padding: 2px 0 2px 26px; margin: 0 0 4px; }
+.tick47 li::before { content: ""; position: absolute; left: 0; top: .34em; width: 13px; height: 13px; border: 1.5px solid currentColor; border-radius: 2px; }
+.sheet45 ol, .sheet45 ul { margin-top: 0; }
+.fill47 td { height: 34px; }
+.x45 details.rxd > summary { cursor: pointer; }
+@media print {
+  #printHost .slip47 { border: 1px dashed #000; border-radius: 0; padding: 4mm; margin: 0 0 5mm; break-inside: avoid; }
+  #printHost .sheet45.tight45 .slip47 h4 { font-size: 13pt; margin: 0 0 3mm; }
+  #printHost .sheet45.tight45 li { font-size: 11pt; margin: 0 0 1.5mm; }
+  #printHost .sheet45.tight45 .tick47 li { padding-left: 7mm; margin: 0 0 2.5mm; }
+  #printHost .sheet45.tight45 h4 + ol, #printHost .sheet45.tight45 h4 + ul { margin-bottom: 5mm; }
+  #printHost .fill47 { width: 100%; border-collapse: collapse; }
+  #printHost .fill47 th, #printHost .fill47 td { border: 1px solid #000; padding: 2mm; font-size: 10pt; text-align: left; background: none; color: #000; }
+  #printHost .fill47 td { height: 9mm; }
+}
+/* ---- CSS47 end ---- */

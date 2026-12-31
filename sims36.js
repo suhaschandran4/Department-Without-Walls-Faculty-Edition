@@ -95,7 +95,7 @@
           return l;
         });
       }
-      return ['GROUPS: ' + g.text].concat(!sens40 ? plan : plan.map(function (l) { return l.replace('Check: a short case or two viva questions, answered aloud.', 'Check: one answer in writing, or questions talked through with whoever offers. On this subject anyone may pass, and the session is still complete.'); }), ['', 'READ ALOUD' + (one ? '' : ' TO EVERY GROUP'), line[1]], line[2] ? [line[2]] : [],
+      return ['GROUPS: ' + g.text, one ? 'BEFORE YOU START: ask whether the resident would rather talk it through than play it. Either is a complete session.' : 'BEFORE ANY PART IS GIVEN: say that anyone may watch instead of playing, and that nobody plays from their own life.'].concat(!sens40 ? plan : plan.map(function (l) { return l.replace('Check: a short case or two viva questions, answered aloud.', 'Check: one answer in writing, or questions talked through with whoever offers. On this subject anyone may pass, and the session is still complete.'); }), ['', 'READ ALOUD' + (one ? '' : ' TO EVERY GROUP'), line[1]], line[2] ? [line[2]] : [],
         hit ? [] : sens40 ? ['For this subject the toolkit supplies no ready line.'] : ['No ready line fits this topic, so this is a general opener. Better: before the session, write one sentence a person might say about ' + (c.topic || 'the topic') + ', in their own words, and read that.'],
         ['', 'LISTEN FOR ONE THING', '- Whether the resident can ' + lo + '.', '', 'NOTE'], noteTail, c.fac === 'sp' ? [] : ['- Nothing to print or hand out. The line is fictional and is the whole scenario.']);
     };

@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.36">
+<link rel="stylesheet" href="styles.css?v=0.39">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -68,7 +68,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 
 <nav class="tabs" id="tabs" aria-label="Teaching Studio sections"><a href="#build">Plan a session</a><a href="#time">How much time?</a><a href="#onecase">One case, three years</a><a href="#ward">Ward and OPD</a><a href="#opd">A busy OPD</a><a href="#language">Languages</a><a href="#chair">Chairing and moderating</a><a href="#teach">Session kits</a><a href="#send">Send an exercise</a><a href="#shelf">Open shelf</a><a href="#methods">Beyond the slides</a><a href="#reuse">One session, eight uses</a><a href="#mdt">Teaching with others</a><a href="#rehearse">Rehearse</a><a href="#watch">Watch yourself teach</a><a href="#phones">Show of phones</a></nav>
 
-<section id="build" data-h="1d0e57db4e">
+<section id="build" data-h="4433b4d6c6">
 <h2>Plan a session in five minutes</h2>
 <p class="lead2">Choose a topic, the residents, the time you have and a format. You get a timed plan to change as you like. It is a starting point drawn from common teaching practice, not a reviewed template for every topic.</p>
 <div id="sbBox"></div>
@@ -76,10 +76,33 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="muted" style="max-width:75ch">An objective says what residents will be able to do by the end, so that you can check it. Who, a verb you could observe, what, in what situation, and how well.</p>
 <div id="loBox"></div>
 <div class="grid2" style="align-items:start;margin-top:18px"><div class="panel"><h3 style="margin-top:0">Before any session</h3><ul><li>Decide the one thing residents must take away. Everything else is optional.</li><li>Plan how you will know it worked: a question, a short task, a case to discuss.</li><li>Give residents something to do in the first five minutes, before you explain anything.</li><li>Keep a few minutes at the end to ask what was unclear.</li></ul></div><div class="panel"><h3 style="margin-top:0">Prepared once, used many times</h3><p style="margin-top:0">A session you have planned well can become a bedside card, retrieval questions, an assessment and an advanced challenge. <a href="#reuse">One session, eight uses</a> does that for you.</p><p style="margin-bottom:0">Sessions from the 36-month kit calendar already have facilitator guides: see <a href="#teach">Session kits</a>.</p></div></div>
+<!-- x34:fivejc -->
+<h3 style="margin-top:26px" id="fivejc">A journal club in five minutes, with nothing but a room <span class="clock">5 min</span></h3>
+<p class="muted" style="max-width:76ch">For any number of residents, with no paper, projector or board. It teaches one thing: people who were randomised and people who were still there at the end are different groups.</p>
+<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<div data-new45 class="x45">
+<div class="wrap36"><table class="t36"><thead><tr><th scope="col">Minute</th><th scope="col">What happens</th></tr></thead><tbody>
+<tr><td>0 to 1</td><td>Say it aloud, twice: "An invented trial. Two groups, 100 people randomised to each. At follow-up, 45 of the 90 still there in group A had improved, and 36 of the 60 still there in group B."</td></tr>
+<tr><td>1 to 3</td><td>In pairs: work out the proportion improved among those seen, for each group. Then decide which group did better.</td></tr>
+<tr><td>3 to 4</td><td>Ask one pair for their answer. Then ask: "Of every 100 randomised, how many do we know improved?"</td></tr>
+<tr><td>4 to 5</td><td>Each pair rewrites the headline of the trial in one sentence.</td></tr>
+</tbody></table></div>
+<p><b>What you listen for.</b></p>
+<ul>
+<li>Among those seen, 45 of 90 is 50 per cent and 36 of 60 is 60 per cent. Group B looks better.</li>
+<li>Of every 100 randomised, 45 in group A and 36 in group B are known to have improved. Group A looks better.</li>
+<li>Ten people in A and forty in B were not seen. What happened to them is not known. Counting them all as not improved is an assumption, and so is leaving them out.</li>
+<li>A second question, if there is time: "Describe one pattern among the missing forty that would reverse the result again."</li>
+</ul>
+<p>A headline a pair might reach: "More people stayed in A. Among those who stayed, B did better. With forty of a hundred missing from B, the trial cannot say which is better."</p>
+<p class="small">The session builder now writes a five-minute plan that fits five minutes for every format. This card is for the day you have no paper to hand.</p>
+<p class="small muted">From an outside review of 31 December 2026, reworded.</p>
+</div>
+<!-- /x34:fivejc -->
 <div data-stamp="teaching.build" data-what="Plan a session"></div>
 </section>
 
-<section id="time" hidden data-h="34e24e5c8a">
+<section id="time" hidden data-h="a954f98bef">
 <h2>How much time do you have?</h2>
 <p class="lead2">From two minutes to a full hour: what to do with the time you have, and where the tool for it is.</p>
 <h3 style="margin-top:18px" id="readycard">A ready activity for the time you have</h3>
@@ -104,6 +127,21 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
 <div id="mrBox37"></div>
 <!-- /x34:morningreport -->
+<!-- x34:minutes -->
+<h3 style="margin-top:26px" id="minutes">Teaching in the minutes you have: six cards <span class="clock">1 min a card</span></h3>
+<p class="muted" style="max-width:76ch">For a teacher with a full clinic. These six cost almost no time, and each uses what the resident already has in hand.</p>
+<p class="small fict">New. Not yet checked by a teacher.</p>
+<div data-new45 class="x45">
+<details class="rxd"><summary>One question while the note is being written</summary><div><p>Say: "While you write the note, I will ask one question." Ask: "What did you see that is not yet in the note?" Listen. Add one thing. Stop. It takes two minutes, and it keeps description ahead of diagnosis.</p></div></details>
+<details class="rxd"><summary>Five minutes on the telephone, when you are not in the hospital</summary><div><p>The resident gives the case in four sentences. You ask: "What are you least sure of?" Agree one action, and when you will hear back. Say plainly what you cannot judge from where you are. This does not replace seeing a patient where your unit's rules say a senior must.</p></div></details>
+<details class="rxd"><summary>"I do not know either"</summary><div><p>Say: "I do not know. Here is how I would find out, and here is what I would do in the meantime." Then find out, and tell the resident what you found. A teacher who is seen to look something up has taught something no lecture does.</p></div></details>
+<details class="rxd"><summary>One patient seen properly</summary><div><p>In each clinic, one new patient is the resident's to see in full and to present in full. Make it a decision of the department and write it into the roster, so that it does not depend on one teacher's goodwill. Whether it lengthens the clinic depends on your numbers. Try it for a month and look.</p></div></details>
+<details class="rxd"><summary>An exercise from the toolkit inside a mini-CEX or a case-based discussion</summary><div><p>The exercise is rehearsal. The assessment is your department's own form and your observation of real work. Use the exercise before, to rehearse, or afterwards, as the next thing to practise. It is never the encounter itself. Do not record that a resident "completed" an exercise as evidence of anything.</p></div></details>
+<details class="rxd"><summary>What the PG Edition already says, so that you need not repeat it every Monday</summary><div><ul><li><a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/seen.html#first">Before your first night on call</a></li><li><a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/cases.html#present">Presenting a case: the order</a></li><li><a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/practice.html#notes">Notes the next reader can act on</a></li><li><a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/practice.html#calls">Calls and referrals: whom to call and what to say</a></li><li><a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/seen.html#offplan">When the day does not go to plan: twelve short cards</a></li></ul><p>Read each once yourself. Where your unit does it differently, tell your residents so. The toolkit cannot know your hospital.</p></div></details>
+<p class="small">For teaching skills at greater depth, the Indian Teachers of Psychiatry run courses for teachers: see <a href="academy.html#develop">Courses, research and looking after yourself</a>. These cards are for the minutes inside an ordinary clinic.</p>
+<p class="small muted">From an outside review of 31 December 2026, reworded.</p>
+</div>
+<!-- /x34:minutes -->
 <div data-stamp="teaching.time" data-what="How much time do you have?"></div>
 </section>
 
@@ -279,7 +317,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="teaching.chair" data-what="Chairing and moderating"></div>
 </section>
 
-<section id="teach" hidden data-h="e25fdee551">
+<section id="teach" hidden data-h="4cdbe999cd">
 <h2>Session kits</h2>
 <p class="muted" style="max-width:76ch">Choose a kit and get one page for the person in the chair: what to do in the week before, what to ask and when, how to check that it worked and what to set for next week. A teacher, a senior resident or a Batch Circle chair can use it. Kits whose key points have not yet been checked say so.</p>
 <div class="fields" style="max-width:860px">
@@ -294,6 +332,44 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <li>Collect learners' feedback, and recognise good teaching, for example with a certificate or a mention in the department.</li>
 <li>Fit teaching into the timetable so that it does not sit on top of a full clinical, academic and thesis week.</li>
 </ul><p style="margin:0">Residents have a plan, scripts, forms and a teaching log in <a class="pg" href="https://suhaschandran4.github.io/Department-without-walls/academics.html#teach" target="_blank" rel="noopener">Teaching as a resident</a>. From Dr Suhas Chandran's talk Teaching postgraduates how to teach.</p></div>
+<!-- x34:smalltasks -->
+<h3 style="margin-top:26px" id="smalltasks">Four broad seminars, four small tasks <span class="clock">1 min each</span></h3>
+<p class="muted" style="max-width:76ch">An outside review found the closing checks of four seminars too broad to hear in a minute: "prescribe safely", "write a report". Here is a smaller task for each, on one page, with what to listen for. Three of the pages are invented and one is a real trial.</p>
+<p class="small fict">New. Not yet checked by a teacher.</p>
+<div data-new45 class="x45">
+<details class="rxd"><summary>Perinatal psychiatry: keep the timeline</summary><div><p><b>The page.</b> An invented history. Her husband: "She has been different since the baby came, three weeks ago. Before that she was fine." Her mother: "She stopped sleeping two weeks before the delivery. She was already not herself."</p>
+<p><b>Say, in one minute.</b> What has changed from her usual self, who said so, and one thing you do not yet know.</p>
+<details class="rxd"><summary>A weak answer, and two a senior could accept</summary><div><p><b>Weak.</b> "Onset was after delivery." One account has become the history.</p>
+<ul><li>"There are two accounts of when it began. Her husband dates it from the birth, and her mother from two weeks before. I have not yet heard her own."</li><li>"The change began somewhere between late pregnancy and the first week after the birth. The two people I have asked disagree, so I would ask her, and look at the antenatal notes."</li></ul></div></details>
+<p><b>A week later, changed.</b> She says: "I have not felt right since the sixth month." Say it again. What moved, and what stayed?</p>
+<p><b>What you listen for.</b> Each statement with its source. A date of onset given as a range when the sources disagree. No inference that nobody in the history made.</p>
+<p class="small muted">Invented. Any decision about the safety of a mother and her baby stays with the team responsible for them. Kit: <a href="teaching.html#teach:s48">the seminar</a>.</p></div></details>
+<details class="rxd"><summary>Old-age psychiatry: bring the sources into the room</summary><div><p><b>The page.</b> An invented visit. The discharge summary lists five medicines. The carrier bag his daughter brings holds seven strips, and two of them are not on the summary. She says a neighbour gives him "a sleeping tablet" on some nights.</p>
+<p><b>Say, in one minute.</b> What can be written down as seen, what still needs to be checked, and who could check it.</p>
+<details class="rxd"><summary>A weak answer, and two a senior could accept</summary><div><p><b>Weak.</b> "He is on five medicines." The summary has become the truth.</p>
+<ul><li>"The summary lists five. I have seen seven strips. Two are not on the summary, and I do not know who started them. A tablet at night is reported by his daughter and not confirmed. The pharmacist or the doctors who prescribed could tell me."</li><li>"I cannot yet say what he takes. Three sources disagree: the summary, the bag and his daughter. I would write each down as what it is, and ask him which he swallowed this week."</li></ul></div></details>
+<p><b>A week later, changed.</b> He says he stopped two of them a month ago, and cannot say which. Say it again.</p>
+<p><b>What you listen for.</b> A list for each source, kept apart. "I do not know" said plainly. A person named who could settle it.</p>
+<p class="small muted">Invented, and no medicine is named. What to prescribe or stop is decided in supervised care, not here. Kit: <a href="teaching.html#teach:s52">the seminar</a>.</p></div></details>
+<details class="rxd"><summary>Forensic psychiatry: defend one sentence</summary><div><p><b>The page.</b> One sentence from an invented draft report: "The accused, who has a long history of violence, appeared evasive and is clearly malingering."</p>
+<p><b>Say, in one minute.</b> The same sentence, rewritten so that a reader can see where each part came from and where your knowledge stops.</p>
+<details class="rxd"><summary>A weak answer, and two a senior could accept</summary><div><p><b>Weak.</b> Changing "clearly" to "probably". The opinion is softer and still has nothing under it.</p>
+<ul><li>"The case file records two earlier charges. At interview he answered questions about the day of the incident in a few words and looked away. He answered other questions fully. From one interview I cannot say why."</li><li>"I saw brief answers on one subject and full answers on others. The file, not my interview, is the source for his earlier charges. I have formed no opinion yet on whether his account is genuine."</li></ul></div></details>
+<p><b>A week later, changed.</b> You learn that "a long history of violence" comes only from the complainant's statement. Which words must go?</p>
+<p><b>What you listen for.</b> One unsupported word challenged at a time: "long", "evasive", "clearly", "malingering". Whether the resident can say what they saw without the word.</p>
+<p class="small muted">Invented. It teaches one habit: a file entry, something you observed and an opinion are three different things. It states no law, and any real report is written under supervision. Kit: <a href="teaching.html#teach:s73">the seminar</a>.</p></div></details>
+<details class="rxd"><summary>Recent advances in child and adolescent psychiatry: test one claim</summary><div><p><b>The page.</b> A real trial. In schools in New Delhi, 250 adolescents took part: four or five sessions of problem solving with a lay counsellor and booklets, against booklets alone. A year later, 176 of the 250 (70.4 per cent) were seen. They filled in the measures themselves. No data were collected from caregivers at twelve months. On the adolescents' own list of problems the difference was 0.75 points in favour of the counsellor (95 per cent interval 0.03 to 1.47). On a questionnaire of symptoms it was 1.73 points (interval from 3.47 in favour to 0.02 against). The year's follow-up was added after the trial had begun, and the authors ask for caution because of the numbers lost. <a target="_blank" rel="noopener" href="https://doi.org/10.1371/journal.pmed.1003778">Malik K, Michelson D, and colleagues. PLoS Medicine 2021;18(9):e1003778</a>.</p>
+<p><b>Say, in one minute.</b> Which outcome changed, for whom, according to whom, and for how long?</p>
+<details class="rxd"><summary>A weak answer, and two a senior could accept</summary><div><p><b>Weak.</b> "Problem solving works for adolescent mental health." For whom, by whose account and for how long have all gone.</p>
+<ul><li>"Among the seven in ten who were seen at a year, those who had the counsellor reported slightly fewer of their own problems than those who had the booklets alone. The difference in symptoms has an interval that reaches zero. All of it is the adolescents' own report."</li><li>"A small difference that lasted a year, in what adolescents said about themselves, from a follow-up that was added later and lost three in ten."</li></ul></div></details>
+<p><b>A week later, changed.</b> Suppose the same figures had come from teachers' ratings, and the adolescents' own answers had shown nothing. Does your sentence change? Should it?</p>
+<p><b>What you listen for.</b> All four parts of the question answered. The number lost named. No claim about children who were not in the trial.</p>
+<p class="small muted">One paper, read here as text without its tables and figures. It says nothing about the child in front of you. Kit: <a href="teaching.html#teach:s93">the seminar</a>.</p></div></details>
+<p><b>How to run one.</b> Give a minute to think alone, then a minute in pairs, then ask who would like to say theirs. Anyone may pass. A week later use the changed version, and say less than you did the first time.</p>
+<p class="small">The residents have the same four tasks: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/academics.html#smalltasks">Four broad seminars, four small tasks</a>.</p>
+<p class="small muted">From an outside review of 31 December 2026, reworded.</p>
+</div>
+<!-- /x34:smalltasks -->
 <div data-stamp="teaching.teach" data-what="Session kits"></div>
 </section>
 
@@ -320,7 +396,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="teaching.shelf" data-what="Open shelf"></div>
 </section>
 
-<section id="methods" hidden data-h="4c8cf4e1b0">
+<section id="methods" hidden data-h="f3c9771539">
 <h2>Beyond the slides</h2>
 <p class="lead2">Twelve formats, each with a psychiatry example and when it is worth the effort. In a 2026 survey of psychiatry teachers in India, case-based learning, seminars and journal clubs were the methods most used for postgraduates. These can sit alongside them.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Method</th><th>What it is</th><th>A psychiatry example</th><th>Useful when</th><th>Watch out</th></tr></thead><tbody><tr><td data-l="Method">Problem-based learning</td><td data-l="What it is">A small group works through a case released in stages, setting its own learning questions.</td><td data-l="A psychiatry example">A young man with first-episode psychosis: stage one is the presentation, stage two the family's questions, stage three relapse after stopping medicines.</td><td data-l="Useful when">When you want residents to find and use knowledge, not receive it.</td><td data-l="Watch out">Needs a facilitator who resists lecturing.</td></tr><tr><td data-l="Method">Team-based learning</td><td data-l="What it is">Individual reading, a short test alone, the same test in teams, then an application exercise.</td><td data-l="A psychiatry example">Lithium: residents read beforehand, take a five-question test, then decide in teams how to manage a patient with rising levels.</td><td data-l="Useful when">Larger groups with one teacher.</td><td data-l="Watch out">Questions must test application, or it becomes a quiz.</td></tr><tr><td data-l="Method">Debate</td><td data-l="What it is">Two teams argue opposite sides of a real question, then the room votes.</td><td data-l="A psychiatry example">"Antidepressants should be first-line for mild depression." Teams must use evidence.</td><td data-l="Useful when">Contested topics, and teaching residents to appraise evidence.</td><td data-l="Watch out">Choose questions with genuine disagreement.</td></tr><tr><td data-l="Method">Flipped classroom</td><td data-l="What it is">Residents read or watch beforehand; the session is spent on applying it.</td><td data-l="A psychiatry example">Residents read about capacity beforehand; the session is three fictional capacity assessments.</td><td data-l="Useful when">When time together is short.</td><td data-l="Watch out">Fails if the preparation is not done; keep it short.</td></tr><tr><td data-l="Method">Role-play</td><td data-l="What it is">Residents act out a conversation, with an observer and a debrief.</td><td data-l="A psychiatry example">Breaking a diagnosis to a family; asking about sexual side effects; a family wanting discharge at night.</td><td data-l="Useful when">Communication skills that are hard to practise on patients first.</td><td data-l="Watch out">Brief each role clearly. Debrief the person playing the patient too.</td></tr><tr><td data-l="Method">Simulated patient encounters</td><td data-l="What it is">A trained person plays a patient to a script, often with an examiner.</td><td data-l="A psychiatry example">An OSCE-style station: assessing suicidal thoughts in a man who minimises them.</td><td data-l="Useful when">Standardised practice and formative assessment.</td><td data-l="Watch out">Needs preparation of the role player; low-cost versions use colleagues.</td></tr><tr><td data-l="Method">Reflective case discussion</td><td data-l="What it is">Residents discuss a case focusing on their own reactions and decisions.</td><td data-l="A psychiatry example">A patient who made the resident angry: what happened, what they felt, what they did.</td><td data-l="Useful when">Professional identity and difficult encounters.</td><td data-l="Watch out">Needs confidentiality and a skilled facilitator.</td></tr><tr><td data-l="Method">Balint-style groups</td><td data-l="What it is">A group discusses the doctor-patient relationship in one presented case, led by a trained leader.</td><td data-l="A psychiatry example">A resident presents a patient they dread seeing.</td><td data-l="Useful when">Understanding the relationship, not the diagnosis.</td><td data-l="Watch out">Needs a leader with experience of the method.</td></tr><tr><td data-l="Method">Multidisciplinary meetings</td><td data-l="What it is">Psychiatry, psychology, social work and nursing discuss a case together.</td><td data-l="A psychiatry example">A patient with schizophrenia and repeated admissions: each discipline's view of what keeps him well.</td><td data-l="Useful when">Teaching teamwork and other perspectives.</td><td data-l="Watch out">Each discipline must have time to speak.</td></tr><tr><td data-l="Method">Critical appraisal workshop</td><td data-l="What it is">Residents appraise a paper in small groups with a checklist.</td><td data-l="A psychiatry example">A trial of a new antidepressant: groups appraise selection, outcomes and drop-outs.</td><td data-l="Useful when">Building appraisal skills before journal clubs.</td><td data-l="Watch out">Choose papers with teachable flaws.</td></tr><tr><td data-l="Method">Film, literature and narrative</td><td data-l="What it is">A film, novel or memoir is used to discuss experience and stigma.</td><td data-l="A psychiatry example">A memoir of psychosis, discussed alongside a patient's own account.</td><td data-l="Useful when">Empathy, stigma and the patient's view.</td><td data-l="Watch out">Do not let it replace clinical teaching; check licensing before showing a film.</td></tr><tr><td data-l="Method">Ethics discussions</td><td data-l="What it is">A case with an ethical conflict is discussed using a structured approach.</td><td data-l="A psychiatry example">A competent patient refusing treatment; a family asking you to withhold a diagnosis.</td><td data-l="Useful when">Ethical reasoning and the law.</td><td data-l="Watch out">Bring in the relevant law and guidance, not only opinions.</td></tr></tbody></table></div>
@@ -388,6 +464,38 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div id="wpBox37" data-teacher></div>
 <p class="small muted" style="max-width:76ch">Why the first exercise matters: at one Indian link clinic, joining patients to their District Mental Health Programme was possible for 32.6% of the 343 who were referred (Munikrishnappa and colleagues, 2025). That is one service, not a national figure. How it was read is under <a href="about.html#facts">what was read</a>.</p>
 <!-- /x34:planwork -->
+<!-- x34:workshop -->
+<h3 style="margin-top:26px" id="workshop">A workshop is not a long lecture <span class="clock">10 min to plan</span></h3>
+<p class="muted" style="max-width:76ch">In a workshop the people who came do something they could not do before, and someone watches them do it. Everything else is a talk with a break in it.</p>
+<p class="small fict">New. Not yet checked by a teacher.</p>
+<div data-new45 class="x45">
+<ol>
+<li><b>Write the task before the talk.</b> "By the end, each person will have…" and finish the sentence with something you could watch.</li>
+<li><b>Talk for ten minutes in an hour, at most.</b> The first task begins within five minutes of the start.</li>
+<li><b>Pairs before groups.</b> In a pair, everyone works.</li>
+<li><b>Enough facilitators</b> that each group is seen once during each task.</li>
+<li><b>Invented material only.</b> No patient's story, and no resident's.</li>
+<li><b>The debrief asks, and does not tell:</b> "What did you try? What happened? What would you change?"</li>
+<li><b>One thing on paper</b> that each person carries out of the room.</li>
+</ol>
+<p><b>Three ways it fails.</b> The opening talk runs for forty minutes. Nobody understands the task. The debrief becomes a second lecture.</p>
+<div class="sheet45 tight45" id="workshop47">
+<h4>Workshop run sheet</h4>
+<div class="l45"><span>Title, date and room</span><i></i></div>
+<div class="l45"><span>By the end, each person will have</span><i></i></div>
+<div class="l45"><span>Opening (5 minutes): the question</span><i></i></div>
+<div class="l45"><span>Task one, in pairs: what they do, and for how long</span><i></i></div>
+<div class="l45"><span>What the facilitators look for</span><i></i></div>
+<div class="l45"><span>Debrief: three questions</span><i></i></div>
+<div class="l45"><span>Task two: what changes</span><i></i></div>
+<div class="l45"><span>What each person takes away</span><i></i></div>
+<div class="l45"><span>Timekeeper</span><i></i></div>
+</div>
+<div class="row noprint" style="margin-top:10px"><button type="button" class="primary small" data-print45="workshop47">Print this sheet</button></div>
+<p class="small">More formats, with a psychiatry example for each: <a href="#methods">Beyond the slides</a>.</p>
+<p class="small muted">From notes sent on the evening of 31 December 2026, reworded.</p>
+</div>
+<!-- /x34:workshop -->
 <div data-stamp="teaching.methods" data-what="Beyond the slides"></div>
 </section>
 
@@ -398,11 +506,30 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="teaching.reuse" data-what="One session, eight uses"></div>
 </section>
 
-<section id="mdt" hidden data-h="ead378882f">
+<section id="mdt" hidden data-h="1781a16c1d">
 <h2>Teaching with others</h2>
 <p class="lead2">Some things residents learn best from people who are not psychiatrists: psychologists, social workers, nurses, occupational therapists, physicians, paediatricians, neurologists, and patients and carers themselves.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Topics that work well</h3><ul><li>Recovery, and what helped from the patient's side</li><li>Experiences of psychiatric services, good and bad</li><li>Communication with families</li><li>The burden of treatment: side effects, costs, travel</li><li>Disability, certificates and benefits</li><li>Continuity of care after discharge</li></ul></div><div class="panel"><h3 style="margin-top:0">Patients and carers as teachers</h3><ul><li>They agree freely and know they can withdraw at any time.</li><li>Prepare together: what they will share and what they will not.</li><li>Someone supports them before and after.</li><li>Residents know the ground rules: respect, no probing, nothing written down that could identify them.</li><li>Recognise their time: thanks, a certificate, travel costs.</li></ul></div></div>
 <h3 style="margin-top:24px">Plan a co-taught session</h3><div data-form="mdtsession"></div>
+<!-- x34:nonpsych -->
+<h3 style="margin-top:26px" id="nonpsych">Teaching doctors who are not psychiatrists <span class="clock">5 min</span></h3>
+<p class="muted" style="max-width:76ch">Interns, physicians, paediatricians, medical officers in a district programme. They meet people with a mental illness in their own clinics, often long before a psychiatrist does. A shortened version of the postgraduate course is the wrong thing to teach them.</p>
+<p class="small fict">New. Not yet checked by a teacher.</p>
+<div data-new45 class="x45">
+<p>A paper from the Tele Medicine Centre at NIMHANS sets out the reasoning behind a psychiatry programme for primary care doctors. Five of its ideas can be used by any department:</p>
+<ol>
+<li><b>Teach for the consultation they actually have.</b> The programme was built around a brief general consultation of about five minutes. Ask how long theirs is before you plan anything.</li>
+<li><b>Teach in their clinic, during their work.</b> The authors call this on-consultation training: the trainer joins the doctor's own live consultations by video, in place of a classroom.</li>
+<li><b>See it, try it, do it.</b> Over three consecutive sessions the trainer first demonstrates, the doctor then tries, and then does it alone.</li>
+<li><b>Ask of every topic what it will change on Monday.</b> The paper's phrase is a higher "translational quotient": content chosen for how readily it turns into practice.</li>
+<li><b>Expect to learn from them.</b> The authors describe the learning as running in both directions.</li>
+</ol>
+<p><b>Five questions before you plan a session for them.</b> Who are they, and where do they work? How long is their consultation? Which three presentations do they meet most? What will they do differently afterwards? How will you see them do it?</p>
+<p>The paper also sets out treatment guidance for primary care. This toolkit does not repeat it. Read the paper, and use what your own programme has approved.</p>
+<p class="small muted">Source: Dinakaran D, Manjunatha N, Kumar CN, Math SB, Thirthalli J. The rationale and guiding principles to design a psychiatry curriculum for primary care doctors of India. Natl Med J India. 2022;35(1):32-7. <a href="https://doi.org/10.25259/NMJI_289_20" rel="noopener">doi:10.25259/NMJI_289_20</a></p>
+<p class="small muted">From a paper sent on 31 December 2026, read in full as text.</p>
+</div>
+<!-- /x34:nonpsych -->
 <div data-stamp="teaching.mdt" data-what="Teaching with others"></div>
 </section>
 
@@ -507,34 +634,34 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.36. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
-<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.39. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#licence">Licence: CC BY-NC-SA 4.0</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.36"></script>
-<script src="core.js?v=0.36"></script>
-<script src="shell.js?v=0.36"></script>
-<script src="library.js?v=0.36"></script>
-<script src="learn.js?v=0.36"></script>
-<script src="curriculum.js?v=0.36"></script>
-<script src="clinical.js?v=0.36"></script>
-<script src="fdata1.js?v=0.36"></script>
-<script src="fdata4.js?v=0.36"></script>
-<script src="fdata5.js?v=0.36"></script>
-<script src="fdata6.js?v=0.36"></script>
-<script src="faculty.js?v=0.36"></script>
-<script src="faculty2.js?v=0.36"></script>
-<script src="faculty3.js?v=0.36"></script>
-<script src="faculty4.js?v=0.36"></script>
-<script src="faculty5.js?v=0.36"></script>
-<script src="qr.js?v=0.36"></script>
-<script src="exercises.js?v=0.36"></script>
-<script src="faculty7.js?v=0.36"></script>
-<script src="debrief.js?v=0.36"></script>
-<script src="sims35.js?v=0.36"></script>
-<script src="sims36.js?v=0.36"></script>
-<script src="sims37.js?v=0.36"></script>
-<script src="more38.js?v=0.36"></script>
+<script src="config.js?v=0.39"></script>
+<script src="core.js?v=0.39"></script>
+<script src="shell.js?v=0.39"></script>
+<script src="library.js?v=0.39"></script>
+<script src="learn.js?v=0.39"></script>
+<script src="curriculum.js?v=0.39"></script>
+<script src="clinical.js?v=0.39"></script>
+<script src="fdata1.js?v=0.39"></script>
+<script src="fdata4.js?v=0.39"></script>
+<script src="fdata5.js?v=0.39"></script>
+<script src="fdata6.js?v=0.39"></script>
+<script src="faculty.js?v=0.39"></script>
+<script src="faculty2.js?v=0.39"></script>
+<script src="faculty3.js?v=0.39"></script>
+<script src="faculty4.js?v=0.39"></script>
+<script src="faculty5.js?v=0.39"></script>
+<script src="qr.js?v=0.39"></script>
+<script src="exercises.js?v=0.39"></script>
+<script src="faculty7.js?v=0.39"></script>
+<script src="debrief.js?v=0.39"></script>
+<script src="sims35.js?v=0.39"></script>
+<script src="sims36.js?v=0.39"></script>
+<script src="sims37.js?v=0.39"></script>
+<script src="more38.js?v=0.39"></script>
 </body>
 </html>

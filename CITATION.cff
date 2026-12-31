@@ -1,9 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this toolkit, please cite the version you used."
 title: "Department Without Walls: Faculty Edition"
-version: "0.36"
+version: "0.39"
 date-released: 2026-12-31
 type: software
+license: CC-BY-NC-SA-4.0
 authors:
   - family-names: "Chandran"
     given-names: "Suhas"

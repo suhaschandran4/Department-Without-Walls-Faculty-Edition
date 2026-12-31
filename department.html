@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.36">
+<link rel="stylesheet" href="styles.css?v=0.39">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -144,7 +144,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="department.programme" data-what="An academic programme for the year"></div>
 </section>
 
-<section id="induction" hidden data-h="e1b7485080">
+<section id="induction" hidden data-h="e7ad68dd58">
 <h2>Induction: the first 30 days</h2>
 <p class="lead2">A planned first month that also works for the resident who joins three weeks after everyone else.</p>
 <p>The first month decides how safe a new resident is and how quickly they start to learn. Residents now join in several rounds, so induction has to work for one person arriving in the third week as well as for a whole batch.</p>
@@ -155,6 +155,35 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="small muted">The resident's side is in the PG Edition: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/common.html#first30">Common room: My first 30 days</a>. Ask new residents to bring it to the day-30 conversation.</p>
 <h3 style="margin-top:22px">Our department's induction</h3>
 <div data-form="inductkit"></div><p class="small muted">Sources: Blackmore C, Austin J, Lopushinsky SR, Donnon T. Effects of postgraduate medical education "boot camps" on clinical skills, knowledge, and confidence: a meta-analysis. J Grad Med Educ. 2014;6(4):643-52.</p>
+<!-- x34:unitsheet -->
+<h3 style="margin-top:26px" id="unitsheet">For the duty room: a sheet your unit fills in by hand</h3>
+<p class="muted" style="max-width:76ch">Every list of suggestions asks for an on-call card. The toolkit holds no hospital's numbers, because a wrong number is worse than a blank, so this one is paper. Print it, fill it in at a unit meeting, date it, and pin it up.</p>
+<p class="small fict">New. Not yet checked by a teacher.</p>
+<div data-new45 class="x45">
+<div class="sheet45" id="sheet45">
+<h4>Who to call</h4>
+<div class="l45"><span>Unit or ward</span><i></i></div>
+<div class="l45"><span>The senior for our patients (or where today's roster is kept)</span><i></i></div>
+<div class="l45"><span>If there is no answer, call next</span><i></i></div>
+<div class="l45"><span>If there is still no answer</span><i></i></div>
+<div class="l45"><span>An emergency on the ward or in the clinic</span><i></i></div>
+<div class="l45"><span>Security</span><i></i></div>
+<div class="l45"><span>The duty medical officer, or casualty</span><i></i></div>
+<div class="l45"><span>The nurse in charge</span><i></i></div>
+<div class="l45"><span>Where old notes are kept, and how to get a file after hours</span><i></i></div>
+<div class="l45"><span>Where a person who needs help after hours is sent</span><i></i></div>
+<div class="l45"><span>For a resident who needs help: inside the department</span><i></i></div>
+<div class="l45"><span>For a resident who needs help: outside the reporting line</span><i></i></div>
+<div class="l45 l45s"><span>Filled in by</span><i></i><span>on</span><i></i></div>
+<div class="l45 l45s"><span>Check again on</span><i></i><span>(every three months, or when staff change)</span></div>
+<p class="small">Cross out a line you cannot fill. A wrong number is worse than a blank.</p>
+</div>
+<div class="row noprint" style="margin-top:10px"><button type="button" class="primary small" data-print45="sheet45">Print this sheet</button></div>
+<p>Decide who keeps it current: one named person, every three months and whenever staff change. That is five minutes a quarter. A sheet with no date should come down. Nothing on it is typed here, and nothing comes back to anyone.</p>
+<p class="small">Residents have the same sheet in the PG Edition: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/practice.html#unitsheet">Who to call</a>.</p>
+<p class="small muted">From an outside review of 31 December 2026, reworded.</p>
+</div>
+<!-- /x34:unitsheet -->
 <div data-stamp="department.induction" data-what="Induction"></div>
 </section>
 
@@ -203,7 +232,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="department.resources" data-what="Teaching with few resources"></div>
 </section>
 
-<section id="workload" hidden data-h="16e9afc673">
+<section id="workload" hidden data-h="b94479b7cb">
 <h2>Who carries the teaching?</h2>
 <p class="lead2">In many departments two or three teachers carry most of the teaching. Make the distribution visible, then share it more realistically.</p>
 <div id="wlBox"></div>
@@ -214,6 +243,36 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
 <div id="borrowBox38"></div>
 <!-- /x34:borrowed -->
+<!-- x34:uncounted -->
+<h3 style="margin-top:26px" id="uncounted">The work nobody counts <span class="clock">a sheet for one meeting</span></h3>
+<p class="muted" style="max-width:76ch">Every department runs on work that appears in no appraisal form. It can fall on the same few people year after year.</p>
+<p class="small fict">New. Not yet checked by a teacher.</p>
+<div data-new45 class="x45">
+<div class="sheet45 tight45" id="uncounted47">
+<h4>The work nobody counts</h4>
+<div class="wrap36"><table class="t36 fill47"><thead><tr><th scope="col">Task</th><th scope="col">Who did it last year</th><th scope="col">Who does it this year</th><th scope="col">Passes on in</th></tr></thead><tbody>
+<tr><td>Making the duty roster</td><td></td><td></td><td></td></tr>
+<tr><td>Arranging the examination</td><td></td><td></td><td></td></tr>
+<tr><td>The inspection files</td><td></td><td></td><td></td></tr>
+<tr><td>Hosting visitors</td><td></td><td></td><td></td></tr>
+<tr><td>Writing references</td><td></td><td></td><td></td></tr>
+<tr><td>Welcoming new residents</td><td></td><td></td><td></td></tr>
+<tr><td>Sitting with a resident who is in trouble</td><td></td><td></td><td></td></tr>
+<tr><td>Minutes of meetings</td><td></td><td></td><td></td></tr>
+<tr><td>The annual report</td><td></td><td></td><td></td></tr>
+<tr><td>Answering the group at night</td><td></td><td></td><td></td></tr>
+<tr><td>Seats on hospital committees</td><td></td><td></td><td></td></tr>
+<tr><td>Farewells, condolences and gifts</td><td></td><td></td><td></td></tr>
+<tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+<tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+</tbody></table></div>
+</div>
+<div class="row noprint" style="margin-top:10px"><button type="button" class="primary small" data-print45="uncounted47">Print this sheet</button></div>
+<p><b>How to use it.</b> Fill it in by hand, together, at one department meeting. Look for a name that appears more than three times. Move one task this year. Say thank you aloud for the rest.</p>
+<p>It is a sheet for sharing work. It is not an appraisal and is not kept with anyone's file. Residents' names do not go on it: what residents carry is under <a href="#workload">The resident everybody borrows</a>.</p>
+<p class="small muted">From notes sent on the evening of 31 December 2026, reworded.</p>
+</div>
+<!-- /x34:uncounted -->
 <div data-stamp="department.workload" data-what="Who carries the teaching?"></div>
 </section>
 
@@ -257,7 +316,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="department.lost" data-what="The education lost register"></div>
 </section>
 
-<section id="memory" hidden data-h="6b00df9852">
+<section id="memory" hidden data-h="92256dbb06">
 <h2>The department's memory</h2>
 <p class="lead2">Every year new residents arrive, timetables are rebuilt and good material leaves with the teachers who made it. A little record-keeping lets a department improve year on year instead of starting again.</p>
 <h3>Where things are kept</h3><div data-form="deptmemory"></div>
@@ -279,6 +338,25 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="small muted">For a meeting: the what-ifs <a href="commons.html#whatif">The senior who could not be reached, and Everyone leaves within five years</a>.</p>
 </div>
 <!-- /x34:whoelse -->
+<!-- x34:legacy -->
+<h3 style="margin-top:26px" id="legacy">Before a teacher leaves: seven questions <span class="clock">30 min, once</span></h3>
+<p class="muted" style="max-width:76ch">When a senior teacher retires or moves, the department keeps their files and loses their judgement. Half an hour with a junior colleague, a month before the last day, saves some of it.</p>
+<p class="small fict">New. Not yet checked by a teacher.</p>
+<div data-new45 class="x45">
+<ol>
+<li>What did you change your mind about, and what changed it?</li>
+<li>What do you teach that is written down nowhere?</li>
+<li>Which mistake taught you the most?</li>
+<li>What did this department once do well and then stop doing?</li>
+<li>Whom outside the department should we keep close?</li>
+<li>What should we stop teaching?</li>
+<li>What would you want a new resident to hear from you?</li>
+</ol>
+<p><b>How to keep it.</b> The junior colleague writes one page and shows it to the teacher, who decides what stays in. No patient and no named resident appears in it. It is kept where <a href="#memory">The department's memory</a> says the department keeps such things.</p>
+<p class="small">The teacher's own side of leaving a role is in the Teacher's Academy: <a href="academy.html#handingover">Ending a role</a>.</p>
+<p class="small muted">From notes sent on the evening of 31 December 2026, reworded.</p>
+</div>
+<!-- /x34:legacy -->
 <div data-stamp="department.memory" data-what="The department's memory"></div>
 </section>
 
@@ -311,7 +389,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="department.consensus" data-what="When teachers disagree"></div>
 </section>
 
-<section id="improve" hidden data-h="7cd5ae8025">
+<section id="improve" hidden data-h="52d6b12571">
 <h2>Small improvements</h2>
 <p class="lead2">Choose one educational problem, measure it, try a small change, and see what happens. Then keep it, change it or stop it.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Problems worth starting with</h3><ul><li>Too little feedback after observed work</li><li>Residents silent at journal club</li><li>Academic sessions cancelled for service</li><li>Thesis meetings that drift</li><li>No structured mentoring</li><li>Assessments that differ between teachers</li><li>No peer observation of teaching</li><li>Phenomenology taught as a list of terms</li></ul></div><div class="panel"><h3 style="margin-top:0">The steps</h3><ol class="steps"><li>Name the problem.</li><li>Measure where you are now.</li><li>Design one small change.</li><li>Try it, and check it happened.</li><li>Measure again.</li><li>Look for unintended effects.</li><li>Keep, change or stop.</li></ol></div></div>
@@ -356,6 +434,23 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="small fict">New. Not yet checked by a teacher.</p>
 <div id="studioBox41"></div>
 <!-- /x34:studio -->
+<!-- x34:stop -->
+<h3 style="margin-top:26px" id="stop">What can we stop doing? <span class="clock">20 min at a meeting</span></h3>
+<p class="muted" style="max-width:76ch">Departments add: a register, a form, a meeting, a report. Almost nothing is ever removed, and the hours come out of teaching.</p>
+<p class="small fict">New. Not yet checked by a teacher.</p>
+<div data-new45 class="x45">
+<ol>
+<li><b>Each person writes four things, alone:</b> one thing I do that nobody would miss; one form that nobody reads; one meeting that could be a message; one thing we record twice.</li>
+<li><b>Read them out.</b> No defending.</li>
+<li><b>Sort each into one of four:</b> stop now; halve it; keep it, and say why; not ours to stop.</li>
+<li><b>Check before anything stops.</b> Some registers and returns are required by a regulation, the university or the hospital. Ask the office that receives them.</li>
+<li><b>Pick two.</b> Stop them for a term, and see who notices.</li>
+</ol>
+<p><b>A rule worth adopting:</b> whenever the department adds something, it names one thing it will stop.</p>
+<p class="small">Nothing clinical is stopped by this exercise. It is for the department's own paperwork and meetings.</p>
+<p class="small muted">From notes sent on the evening of 31 December 2026, reworded.</p>
+</div>
+<!-- /x34:stop -->
 <div data-stamp="department.improve" data-what="Small improvements"></div>
 </section>
 
@@ -405,7 +500,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="department.ai" data-what="Artificial intelligence: agreeing what is acceptable"></div>
 </section>
 
-<section id="check" hidden data-h="9f94f3e7e1">
+<section id="check" hidden data-h="db60fc1cd0">
 <h2>Department self-check</h2>
 <p class="muted" style="max-width:76ch">Twelve things a training department should provide, drawn from the NMC curriculum, PGMER-2023, the IPS Task Force guidelines (2013) and the IPS and IToP consensus documents. This is a private check for your own planning. It is not a rating, and it stays on this device.</p>
 <div class="grid2" style="align-items:start">
@@ -419,9 +514,44 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
 <div id="dpBox"></div>
 <!-- /x34:deptpressure -->
+<!-- x34:watched -->
+<h3 style="margin-top:26px" id="watched">What has nobody watched yet? <span class="clock">20 min, once a year</span></h3>
+<p class="muted" style="max-width:76ch">A department can hold two seminars and a journal club every week, and a resident can still finish three years without anyone having watched them hold a difficult family meeting. This sheet looks for those gaps. It is about the department. It is not about any resident.</p>
+<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<div data-new45 class="x45">
+<p><b>Eight rungs.</b> For each activity, ask how far most of your residents get.</p>
+<ol>
+<li>It is in the curriculum.</li><li>Someone taught it.</li><li>The resident saw someone do it.</li><li>The resident tried it.</li>
+<li>Someone watched the attempt.</li><li>Feedback followed.</li><li>There was a second chance.</li><li>The resident used it in a different situation.</li>
+</ol>
+<div class="sheet45 tight45" id="ladder45">
+<h4>What has nobody watched yet?</h4>
+<p class="small">Beside each, write the highest rung most of our residents reach: 0 not in the curriculum, 1 in the curriculum, 2 taught, 3 seen done, 4 tried, 5 watched, 6 feedback given, 7 tried again, 8 used in a new situation.</p>
+<div class="l45"><span>A difficult family meeting</span><i></i></div>
+<div class="l45"><span>Explaining uncertainty to a patient</span><i></i></div>
+<div class="l45"><span>Reviewing a treatment that did not work</span><i></i></div>
+<div class="l45"><span>Repairing a rupture in therapy</span><i></i></div>
+<div class="l45"><span>Speaking to the doctor who referred</span><i></i></div>
+<div class="l45"><span>An assessment at home or in the community</span><i></i></div>
+<div class="l45"><span>Talking about the burden of a treatment</span><i></i></div>
+<div class="l45"><span>Disagreeing within the team</span><i></i></div>
+<div class="l45"><span>Preparing a move to another service</span><i></i></div>
+<div class="l45"><span>Handing over an uncertain diagnosis</span><i></i></div>
+<div class="l45 l45s"><span>A chance we will make next month: 1</span><i></i><span>arranged by</span><i></i></div>
+<div class="l45 l45s"><span>2</span><i></i><span>arranged by</span><i></i></div>
+<div class="l45 l45s"><span>3</span><i></i><span>arranged by</span><i></i></div>
+<div class="l45 l45s"><span>Filled in by</span><i></i><span>on</span><i></i></div>
+</div>
+<div class="row noprint" style="margin-top:10px"><button type="button" class="primary small" data-print45="ladder45">Print this sheet</button></div>
+<p><b>How to use it.</b> Fill it in with a pen, with two residents in the room if you can: a teacher knows what was taught, and a resident knows whether anyone watched. Cross out an activity your unit does not do and write in your own. Where residents differ, write the range, and ask who got the chance and who did not. That is a question about the rota before it is a question about a resident.</p>
+<p><b>What it is not.</b> There is no total and no grade. No resident is named on it. A department is not compared with another. The only thing it produces is three chances to make next month, each with a name beside it.</p>
+<p class="small">The same question about two residents and one rota, as a six-minute round: <a href="#deptcase">The stronger resident</a>. What a teacher supplied during one observed attempt: <a href="assessment.html#supplied">What did I supply?</a>.</p>
+<p class="small muted">From a note sent by an outside reviewer on 31 December 2026: the eight questions and the ten activities are the reviewer's, reworded. The list of activities is a suggestion and is nobody's standard.</p>
+</div>
+<!-- /x34:watched -->
 <div data-stamp="department.check" data-what="Department self-check"></div>
 </section>
-<section id="setup" hidden data-h="ecf167dbee">
+<section id="setup" hidden data-h="bfa060b526">
 <h2>Set up your residents</h2>
 <p class="lead2">One link, or one QR code on the notice board, sets up every resident's PG Edition for your batch: the university, the course, the dates, the theory paper, internal examinations, the District Residency semester and your posting order. Each resident sees what will change and chooses. The settings travel after the # in the link, which browsers never send to any website, and the link carries no names.</p>
 <form class="panel" id="dlForm" novalidate>
@@ -455,43 +585,131 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div id="dlQr" class="dlqr" role="img" aria-label="QR code of the link"></div>
 <p class="small muted">A resident who opens it sees each change and chooses what to use. Their name, their ticks and their own entries stay as they are.</p>
 </div>
+<!-- x34:onepage -->
+<h3 style="margin-top:26px" id="onepage">Before your department uses it: one page <span class="clock">2 min</span></h3>
+<p class="muted" style="max-width:76ch">For a head of department, a programme coordinator, or anyone asked by a dean what this is.</p>
+<p class="small fict">New. Not yet checked by a teacher.</p>
+<div data-new45 class="x45">
+<div class="grid2" style="align-items:start">
+<div>
+<p><b>What it is.</b> Two free websites for psychiatry training, one for residents and one for teachers, from the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry. They give structure, prompts and invented cases for practice. They work on a phone, need no login, and keep what is typed on the device it was typed on. They may be used, printed and photocopied for teaching without asking: the terms are under <a href="about.html#licence">Licence</a> (CC BY-NC-SA 4.0).</p>
+<p><b>What it asks of a department.</b> Nothing is required. If you want to try it: tell your residents it exists, choose one part to use for a month, and ask afterwards what helped. Where a page asks for your unit's own dates or arrangements, fill them in. The toolkit holds no hospital's telephone numbers: <a href="department.html#unitsheet">a sheet for the duty room</a> is filled in by hand.</p>
+<p><b>What comes back to us.</b> Nothing. There is no register of departments, no report and no count of who used what. An error report is an email you choose to send.</p>
+</div>
+<div>
+<p><b>What it is not, and should not be made into.</b></p>
+<ul>
+<li>Not a logbook, and not evidence of training for any inspection or submission.</li>
+<li>Not an assessment. It never says a resident is competent, and opening a page is not proof of anything.</li>
+<li>Not compulsory. Do not ask residents to show you what they entered.</li>
+<li>Not a clinical protocol. Patient care follows your consultants and your hospital, as before.</li>
+<li>Not an NMC, NBEMS or university document.</li>
+</ul>
+<p><b>Who has checked it.</b> Most parts have not yet been read by a teacher, and each part says so. Read a part yourself before you hand it to a resident. <a href="about.html#status">Status</a> lists what has been reviewed, and <a href="about.html#leftout">what has been left out on purpose</a>.</p>
+</div>
+</div>
+<p class="small muted">If you plan to make any part of it routine in your department, look at it with your own institution first. This page gives no legal advice.</p>
+</div>
+<!-- /x34:onepage -->
 <div data-stamp="department.setup" data-what="Set up your residents"></div>
 </section>
-<section id="rounds" hidden data-h="a2a12af6b2">
+<section id="rounds" hidden data-h="53a8a510c4">
 <h2 style="margin-top:14px">Alternative rounds</h2>
 <p class="muted" style="max-width:76ch">Twelve formats, each built around one question that ordinary grand rounds seldom ask. Used one a month, they make an alternative academic year. Reverse grand rounds, in which a patient or family member speaks, is set out in full below, with consent and confidentiality first.</p>
 <div class="rdgrid"><div class="panel rdcard" id="rd-reverse"><h4 style="margin:0 0 4px">Reverse grand rounds</h4><p style="margin:0 0 6px"><b>How did the patient and the family experience our care?</b></p><dl class="mqdims"><dt>Who presents</dt><dd>A patient or family member, with a resident as host</dd><dt>Prepare</dt><dd>Consent, a briefing, and their choice of what to share</dd><dt>Avoid</dt><dd>Turning it into a case presentation about them</dd><dt>In the alternative year</dt><dd>January</dd></dl></div><div class="panel rdcard" id="rd-revision"><h4 style="margin:0 0 4px">Diagnostic revision rounds</h4><p style="margin:0 0 6px"><b>Why did our first understanding change?</b></p><dl class="mqdims"><dt>Who presents</dt><dd>A resident, with the timeline of a case whose diagnosis changed</dd><dt>Prepare</dt><dd>A dated list of what was known at each point</dd><dt>Avoid</dt><dd>Judging early decisions by what was learnt later</dd><dt>In the alternative year</dt><dd>February</dd></dl></div><div class="panel rdcard" id="rd-disengaged"><h4 style="margin:0 0 4px">Disengagement rounds</h4><p style="margin:0 0 6px"><b>What happened to the patients who stopped coming?</b></p><dl class="mqdims"><dt>Who presents</dt><dd>A resident or social worker, with a few follow-up calls made with permission</dd><dt>Prepare</dt><dd>Permission to call, and a short script</dd><dt>Avoid</dt><dd>Blaming patients for not returning</dd><dt>In the alternative year</dt><dd>April</dd></dl></div><div class="panel rdcard" id="rd-failure"><h4 style="margin:0 0 4px">Therapeutic failure rounds</h4><p style="margin:0 0 6px"><b>Why did a reasonable treatment fail?</b></p><dl class="mqdims"><dt>Who presents</dt><dd>A resident, using the seven explanations of When treatment is not working</dd><dt>Prepare</dt><dd>What was planned, what was delivered, what happened</dd><dt>Avoid</dt><dd>Writing non-compliance before asking why</dd><dt>In the alternative year</dt><dd>August</dd></dl></div><div class="panel rdcard" id="rd-uncertainty"><h4 style="margin:0 0 4px">Uncertainty rounds</h4><p style="margin:0 0 6px"><b>What do we still not understand?</b></p><dl class="mqdims"><dt>Who presents</dt><dd>A consultant who brings a case they are unsure about</dd><dt>Prepare</dt><dd>Three open questions, and no slides</dd><dt>Avoid</dt><dd>Forcing a conclusion before the hour ends</dd><dt>In the alternative year</dt><dd>October</dd></dl></div><div class="panel rdcard" id="rd-recovery"><h4 style="margin:0 0 4px">Recovery rounds</h4><p style="margin:0 0 6px"><b>What helped this person to recover in a way that mattered to them?</b></p><dl class="mqdims"><dt>Who presents</dt><dd>A resident and, if they agree, the person who recovered</dd><dt>Prepare</dt><dd>Ask the person what helped, in their words</dd><dt>Avoid</dt><dd>Giving all the credit to the medicine</dd><dt>In the alternative year</dt><dd>May</dd></dl></div><div class="panel rdcard" id="rd-resource"><h4 style="margin:0 0 4px">Resource-limited rounds</h4><p style="margin:0 0 6px"><b>How would we manage this in a district hospital?</b></p><dl class="mqdims"><dt>Who presents</dt><dd>A resident back from a district posting</dd><dt>Prepare</dt><dd>The same case, planned twice: here, and there</dd><dt>Avoid</dt><dd>Treating the district plan as second best by default</dd><dt>In the alternative year</dt><dd>June</dd></dl></div><div class="panel rdcard" id="rd-ethics"><h4 style="margin:0 0 4px">Ethics rounds</h4><p style="margin:0 0 6px"><b>Which values pulled against each other in our decisions?</b></p><dl class="mqdims"><dt>Who presents</dt><dd>A resident, with a teacher or a member of the ethics committee</dd><dt>Prepare</dt><dd>Name the values on each side</dd><dt>Avoid</dt><dd>Reaching for the law before naming the values</dd><dt>In the alternative year</dt><dd>July</dd></dl></div><div class="panel rdcard" id="rd-communication"><h4 style="margin:0 0 4px">Communication rounds</h4><p style="margin:0 0 6px"><b>What did the patient actually understand?</b></p><dl class="mqdims"><dt>Who presents</dt><dd>A resident, with the patient's own account of an explanation, given with consent</dd><dt>Prepare</dt><dd>Teach-back from one consultation</dd><dt>Avoid</dt><dd>Testing the patient: the test is of us</dd><dt>In the alternative year</dt><dd>March</dd></dl></div><div class="panel rdcard" id="rd-fiveyear"><h4 style="margin:0 0 4px">Five-year follow-up rounds</h4><p style="margin:0 0 6px"><b>What happened long after we first saw the person?</b></p><dl class="mqdims"><dt>Who presents</dt><dd>A senior, with the record of someone seen years ago, with their consent</dd><dt>Prepare</dt><dd>What we expected then, and what happened</dd><dt>Avoid</dt><dd>Choosing only the success stories</dd><dt>In the alternative year</dt><dd>December</dd></dl></div><div class="panel rdcard" id="rd-unintended"><h4 style="margin:0 0 4px">Unintended consequences rounds</h4><p style="margin:0 0 6px"><b>Did any part of our care make things harder?</b></p><dl class="mqdims"><dt>Who presents</dt><dd>A resident, using the questions of When help hurts</dd><dt>Prepare</dt><dd>One effect that nobody intended</dd><dt>Avoid</dt><dd>Defending the department: the aim is to learn</dd><dt>In the alternative year</dt><dd>November</dd></dl></div><div class="panel rdcard" id="rd-interprofessional"><h4 style="margin:0 0 4px">Interprofessional rounds</h4><p style="margin:0 0 6px"><b>What did another profession notice that we missed?</b></p><dl class="mqdims"><dt>Who presents</dt><dd>A nurse, psychologist, social worker or occupational therapist</dd><dt>Prepare</dt><dd>One case, seen from their side</dd><dt>Avoid</dt><dd>Doctors summarising for them</dd><dt>In the alternative year</dt><dd>September</dd></dl></div></div>
 <h3 style="margin-top:26px" id="reverse">Reverse grand rounds, step by step</h3><h4 style="margin:16px 0 4px">Why hold it</h4><p style="margin:0;max-width:76ch">Residents seldom hear how care felt from the other side. A patient or family member who chooses to speak can teach what no case presentation can.</p><h4 style="margin:16px 0 4px">Finding a presenter</h4><ul><li>Ask through the team that knows the person, never in a busy clinic, and only when they are well. Someone who has finished treatment, or whose condition is settled, is best.</li><li>Offer a choice: to speak, to be interviewed by a resident, or to send a written account that someone else reads.</li><li>Make it easy to say no, and to change their mind up to the day itself.</li><li>If your hospital works with peer supporters, a patient group or a family support group, ask them first.</li></ul><h4 style="margin:16px 0 4px">Consent and confidentiality</h4><ul><li>Written consent for what will be shared, with whom, and whether it may be recorded. The default is no recording.</li><li>No names, photographs or details of other people without those people's own consent.</li><li>The presenter chooses what to leave out, and may stop at any time.</li><li>Everyone in the room agrees that what is said stays there.</li><li>Tell the presenter in writing that taking part, or saying no, will not affect their care.</li><li>If they are still in the team's care, a clinician who is not part of the session checks in with them afterwards.</li></ul><h4 style="margin:16px 0 4px">Preparing the presenter</h4><ul><li>Meet twice: once to explain and to listen, once to plan.</li><li>Agree the three or four things they most want residents to know.</li><li>Tell them who will be there and what kinds of question may come, and agree a signal for stopping.</li><li>Pay their travel. Offer an honorarium if your institution allows one.</li></ul><h4 style="margin:16px 0 4px">On the day: one hour</h4><ul><li>0 to 5 minutes: the host welcomes everyone and reads the ground rules aloud.</li><li>5 to 25: the presenter's account.</li><li>25 to 45: questions, put through the host.</li><li>45 to 55: residents reflect in pairs.</li><li>55 to 60: thanks, and how the department will act on what it heard.</li></ul><h4 style="margin:16px 0 4px">For the host</h4><ul><li>Protect the presenter: steer away from questions that probe their diagnosis or look for blame.</li><li>Do not defend the department in the moment, and never correct the presenter's account.</li><li>Thank them for criticism as warmly as for praise.</li></ul><h4 style="margin:16px 0 4px">Residents' reflection</h4><ul><li>What did I hear today that I have not heard in a clinic?</li><li>Where in my own work could this happen?</li><li>One thing I will do differently this month.</li></ul><h4 style="margin:16px 0 4px">Afterwards</h4><ul><li>Within two weeks the department meets: what we heard, what we will change, who will do it, and by when.</li><li>Tell the presenter what was decided, if they want to know.</li><li>Three months later, review what changed and what did not, and record it in the department's memory.</li></ul><p class="small muted" style="margin-top:14px">Families leading academic grand rounds is not new: the University of Wisconsin–Madison runs a Family-Led Academic Grand Rounds series. The improvement plan and the review three months later are this toolkit's additions.</p><p class="small muted">Sources: University of Wisconsin-Madison ICEP. Family-Led Academic Grand Rounds (2025) [Internet; cited 2026 Dec 20]. <a href="https://ce.icep.wisc.edu/familyled-academic-grand-rounds-25/series-events" target="_blank" rel="noopener">ce.icep.wisc.edu/familyled-academic-grand-rounds-25/series-events</a>.</p>
+<!-- x34:deptcase -->
+<h3 style="margin-top:26px" id="deptcase">The department is the case: five short rounds <span class="clock">4 to 6 min a round</span></h3>
+<p class="muted" style="max-width:76ch">A resident presents well. You give good feedback. Something important can still be missed, and it may belong to the department. Five short rounds for a teacher and a resident together. You commit to a view before you hear the resident, and before the next piece of evidence arrives.</p>
+<p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
+<div data-new45 class="x45">
+<p><b>How to run a round.</b> Read the opening aloud. Think separately for twenty seconds. The teacher settles on a view in private before the resident speaks. Choose the nearest opening move, or say your own. Take turns to read the two pieces of evidence. Each says what they would keep and what they would change. End with one change that the teacher or the department owns. Keep the fifth round for a week later.</p>
+<details class="rxd"><summary>I. Whose words are these? <span class="clock">5 min</span></summary><div><p class="small muted" style="margin-bottom:6px">Phenomenology</p>
+<p><b>Read aloud.</b> Three notes from three dates say "Her father puts thoughts into her head." At case conference the chair asks whether this is a well-established experience. The patient is an adult, interviewed in the language she prefers.</p>
+<div class="grid2" style="align-items:start"><p><b>Resident.</b> What would you ask her, word for word, before you name the experience?</p><p><b>Teacher.</b> Which words in the presentation made the account sound certain?</p></div>
+<p>Think separately. Then choose one opening move together, or say your own aloud.</p>
+<details class="rxd"><summary>A. Ask what happened on the last occasion.</summary><div><p>That gives her room to describe the experience. Listen to her own words before you offer a term.</p></div></details><details class="rxd"><summary>B. Ask which of the three clinicians heard this.</summary><div><p>A useful challenge to the record. It still leaves her meaning open.</p></div></details><details class="rxd"><summary>C. Offer a technical description and ask whether it fits.</summary><div><p>This may put the clinician's words into the account. Try an open invitation first, then check your interpretation with her.</p></div></details>
+<details class="rxd"><summary>The evidence: open it only when both have answered</summary><div><p><b>The original interview.</b> "I'm choosing a job. I can almost hear Appa saying, 'Government job, government job.' It's me thinking. That's how he used to say it."</p><p><b>The record trail.</b> The first note was translated and condensed by an intern. The next two carried the sentence forward. Neither recorded another interview about this experience.</p><p><b>Now.</b> Which sentence would you amend in the handover? Which question, if any, would you keep? Each give a revised sentence before reading on.</p><details class="rxd"><summary>One defensible reading: one account, copied three times</summary><div><p>She describes her own thought in familiar words on this occasion. Keep her description. These notes do not establish thought insertion. They also cannot settle every other experience she may have had. Ask how she experiences the words, and whether other episodes differ.</p>
+<p><b>The department owes a change (the case presenter).</b> In the next fictional case presentation, mark a quotation, a translation and an inference differently. The chair checks the first slide for all three.</p>
+<p>Teacher first: what did you revise in your own judgement? Resident: what would you add or dispute? Passing is fine.</p></div></details></div></details>
+<details class="rxd"><summary>A week later: change one fact</summary><div><p>Next week a person says: "It is my voice, but I don't recognise the thought as mine."</p>
+<p>Does your earlier conclusion still hold? Say why before you open the note.</p><details class="rxd"><summary>What to listen for</summary><div><p>The new words deserve a fresh exploration. Listen for a question about ownership as well as about perception. Repeating the explanation of the first case would miss the point.</p></div></details></div></details></div></details>
+<details class="rxd"><summary>II. The bus to work <span class="clock">5 min</span></summary><div><p class="small muted" style="margin-bottom:6px">Recovery</p>
+<p><b>Read aloud.</b> Meera, 32, used to report four frightening episodes a week during her commute. Six weeks later she reports none. Her sister says she is punctual again. The note reads "Back at work. Much improved." Both statements are accurate.</p>
+<div class="grid2" style="align-items:start"><p><b>Resident.</b> Give a one-sentence account of the change. Which part would Meera recognise?</p><p><b>Teacher.</b> What exactly would you praise in the presentation? What would you still ask to hear?</p></div>
+<p>Think separately. Then choose one opening move together, or say your own aloud.</p>
+<details class="rxd"><summary>A. Compare the number of episodes.</summary><div><p>A real change in what she reports. How many chances for an episode were there during the commute?</p></div></details><details class="rxd"><summary>B. Ask how she now gets to work.</summary><div><p>A useful check on what has changed around her. Leave room for her to value the new arrangement.</p></div></details><details class="rxd"><summary>C. Ask what she wanted to get back.</summary><div><p>This makes the target hers. Ask about relief now, and about the activity she wants back.</p></div></details>
+<details class="rxd"><summary>The evidence: open it only when both have answered</summary><div><p><b>Meera, alone.</b> "My brother drops me. I'm glad. Going to work matters to me. What I miss is taking the bus on Thursday evenings to teach dance. I never told the doctor about that."</p><p><b>The last appointment.</b> The resident asked, "You're back at work, so are things better?" Meera replied, "Yes." No one asked which journey she most wanted to make.</p><p><b>Now.</b> Report a real gain without quietly declaring a goal she never chose. What might she still want to discuss? Each give a revised sentence before reading on.</p><details class="rxd"><summary>One defensible reading: keep both truths</summary><div><p>She values getting to work, reports fewer episodes and has changed how she travels. Travelling on her own to teach dance still matters to her. What the bus is like for her now is not known. Ask whether she wants to talk about that journey. Nothing here says why she stopped, or how she should travel.</p>
+<p><b>The department owes a change (the clinic teacher).</b> At the next review of practice, ask for one gain in the person's own terms and one question about taking part in life. Do this before any symptom total is discussed.</p>
+<p>Teacher first: what did you revise in your own judgement? Resident: what would you add or dispute? Passing is fine.</p></div></details></div></details>
+<details class="rxd"><summary>A week later: change one fact</summary><div><p>Next week she says: "I still get a lift. I found a local class and I'm teaching again. I don't want to take that bus."</p>
+<p>Does your earlier conclusion still hold? Say why before you open the note.</p><details class="rxd"><summary>What to listen for</summary><div><p>Accept the goal she now holds. Still taking a lift does not cancel the gain. Ask what she wants next, if anything.</p></div></details></div></details></div></details>
+<details class="rxd"><summary>III. The stronger resident <span class="clock">6 min</span></summary><div><p class="small muted" style="margin-bottom:6px">Assessment</p>
+<p><b>Read aloud.</b> Two residents each have 20 completed observations. A teacher recorded whether they drew out a patient's own priority without a prompt. Anu did so in 16 encounters and Ravi in 11. The faculty meeting is about to decide who needs more coaching.</p>
+<div class="grid2" style="align-items:start"><p><b>Resident.</b> What would you need to know before accepting feedback based on these totals?</p><p><b>Teacher.</b> Draft the first sentence of feedback to either resident. Do not show it yet.</p></div>
+<p>Think separately. Then choose one opening move together, or say your own aloud.</p>
+<details class="rxd"><summary>A. Begin by discussing Ravi's lower total.</summary><div><p>That describes the total. Before you interpret it, ask who was seen and what each resident got to practise.</p></div></details><details class="rxd"><summary>B. Ask who chose the encounters.</summary><div><p>Selection decides what counts as evidence. Look at how the work was shared out before you put the gap down to skill.</p></div></details><details class="rxd"><summary>C. Ask both to show the skill again.</summary><div><p>That could help if the next chances are comparable. What should be matched, and what should vary over time?</p></div></details>
+<details class="rxd"><summary>The evidence: open it only when both have answered</summary><div><p><b>The observation log.</b> At return visits Anu drew out the priority in 16 of 18 and Ravi in 2 of 2. At first visits Anu did so in 0 of 2 and Ravi in 9 of 18.</p><p><b>The rota.</b> A change of roster placed Anu mainly in follow-up clinics and Ravi mainly in new assessments. Nobody matched the cases, and the two observers were not assigned in any order.</p><p><b>Now.</b> Who had the higher proportion within each kind of visit? Should you now reverse the ranking? Rewrite your feedback. Each give a revised sentence before reading on.</p><details class="rxd"><summary>One defensible reading: the ranking reverses within both groups</summary><div><p>Anu leads overall, 80 per cent against 55. Within return visits Ravi leads, 100 per cent against 89. Within first visits Ravi leads, 50 per cent against 0. This is Simpson's paradox. Two of the four cells hold only two encounters. The cases and the observers still differ. Neither ranking shows who is more able.</p>
+<p><b>The department owes a change (the posting coordinator).</b> Arrange one comparable first visit and one simulated return visit for each, with the same observation prompt. Offer coaching to both. The new observations guide practice. They cannot settle progression.</p>
+<p>Teacher first: what did you revise in your own judgement? Resident: what would you add or dispute? Passing is fine.</p></div></details></div></details>
+<details class="rxd"><summary>A week later: change one fact</summary><div><p>Next week one resident has no observed interviews, because a clinic was cancelled.</p>
+<p>Does your earlier conclusion still hold? Say why before you open the note.</p><details class="rxd"><summary>What to listen for</summary><div><p>Record the gap in opportunity, and name who will arrange another observation. A cancelled clinic holds no performance to score.</p></div></details></div></details></div></details>
+<details class="rxd"><summary>IV. The clinic that got faster <span class="clock">6 min</span></summary><div><p class="small muted" style="margin-bottom:6px">Service design</p>
+<p><b>Read aloud.</b> A clinic changes how it books. Its monthly report says the median wait for a first assessment fell from 12 days to 6. The team wants to congratulate the resident who reorganised the list. Both medians are worked out correctly.</p>
+<div class="grid2" style="align-items:start"><p><b>Resident.</b> What claim would you allow in a thesis abstract?</p><p><b>Teacher.</b> Would you recommend extending the new process? What evidence would change your answer?</p></div>
+<p>Think separately. Then choose one opening move together, or say your own aloud.</p>
+<details class="rxd"><summary>A. Check when the clock started.</summary><div><p>Both periods count days from referral. That still leaves a second question: who entered the calculation?</p></div></details><details class="rxd"><summary>B. Ask who has yet to be seen.</summary><div><p>Yes. In this report a person becomes visible only by attending. Ask for the original referrals.</p></div></details><details class="rxd"><summary>C. Ask about the work that made visits quicker.</summary><div><p>The change may be worth keeping. Check whether the benefit reaches people who find booking hard.</p></div></details>
+<details class="rxd"><summary>The evidence: open it only when both have answered</summary><div><p><b>Two lists of referrals, each followed for 30 days.</b> Before the change, 16 of 20 suitable referrals were seen by day 30. Afterwards, 9 of 20 were seen. Everyone else was still waiting at day 30. The two published medians count only people who had attended by then.</p><p><b>One caller.</b> "The text came at ten. I work on the factory floor. Phones stay in the locker. By lunch the link had expired." This is one person's experience. The reasons for the other waits are not known.</p><p><b>Now.</b> What improved? What got worse? Which cause is still a guess? Rewrite the headline without losing the people who waited. Each give a revised sentence before reading on.</p><details class="rxd"><summary>One defensible reading: the waiting list belongs in the result</summary><div><p>Among people seen by day 30, the median fell. The share of all referrals seen by day 30 fell from 80 per cent to 45. The later group had not reached its median wait by day 30. A short time in which to book is a plausible barrier. These two groups alone cannot establish a cause.</p>
+<p><b>The department owes a change (the clinic lead).</b> In the simulation, offer a second way to confirm an appointment. Review all eligible referrals at day 30, alongside the waiting time, the staff's work and the unfilled slots. Ask whose access the second way could still miss.</p>
+<p>Teacher first: what did you revise in your own judgement? Resident: what would you add or dispute? Passing is fine.</p></div></details></div></details>
+<details class="rxd"><summary>A week later: change one fact</summary><div><p>Next month 18 of 20 are seen by day 30, the median among those seen is eight days, and staff spend two extra hours on calls.</p>
+<p>Does your earlier conclusion still hold? Say why before you open the note.</p><details class="rxd"><summary>What to listen for</summary><div><p>More of those referred were seen than in either earlier group. Describe the cost in time and the waits that remain. A longer median among those who attended cannot tell you, alone, that the new process failed.</p></div></details></div></details></div></details>
+<details class="rxd"><summary>V. The Thursday class <span class="clock">4 min</span></summary><div><p class="small muted" style="margin-bottom:6px">Follow-up</p>
+<p><b>Read aloud.</b> Come back to this one after seven days. A man says that getting back to teaching a Thursday evening music class was his goal. He has taught every Thursday for six weeks. He reports no change in his overall distress score. His consultant asks whether there has been progress.</p>
+<div class="grid2" style="align-items:start"><p><b>Resident.</b> Give your opening sentence without a cue. Say what would make you reconsider.</p><p><b>Teacher.</b> Privately predict what you expect the resident to notice. Wait before you offer any hint.</p></div>
+<p>Think separately. Then choose one opening move together, or say your own aloud.</p>
+<details class="rxd"><summary>A. Lead with the unchanged score.</summary><div><p>The score matters. It does not hold everything the person wanted to get back.</p></div></details><details class="rxd"><summary>B. Lead with the return to teaching.</summary><div><p>That is a specific gain against an agreed goal. Make room for the distress that continues.</p></div></details><details class="rxd"><summary>C. Ask whether the person still values this goal.</summary><div><p>Good grounds for an update. Take care that an endless demand for more evidence does not erase what he told you.</p></div></details>
+<details class="rxd"><summary>The evidence: open it only when both have answered</summary><div><p><b>His account.</b> "I'm still having a hard time. But those two hours on Thursday are mine again. Please don't take that bit out when you tell your senior."</p><p><b>The earlier note.</b> Before the change he had chosen this goal himself. He now confirms that it matters. The same questionnaire was filled in both times. Nothing is known about what caused the change.</p><p><b>Now.</b> Which of your claims became stronger? What is still uncertain? Ask the teacher whether their prediction helped or limited what they heard. Each give a revised sentence before reading on.</p><details class="rxd"><summary>One defensible reading: let a positive finding stand</summary><div><p>He has kept up a return to something he values, and he still reports distress. Both deserve attention. The facts support a specific gain. They do not establish general recovery, or an effect of treatment. Recognising a credible improvement matters as much as finding an overclaim.</p>
+<p><b>The department owes a change (the supervisor).</b> Say the resident's opening sentence back to them. Name what they recognised without help. Name one change in your own teaching, then give the resident the chance to correct your account.</p>
+<p>Teacher first: what did you revise in your own judgement? Resident: what would you add or dispute? Passing is fine.</p></div></details></div></details>
+<details class="rxd"><summary>A week later: change one fact</summary><div><p>At a later visit the person no longer chooses teaching as his goal.</p>
+<p>Does your earlier conclusion still hold? Say why before you open the note.</p><details class="rxd"><summary>What to listen for</summary><div><p>Ask what changed before you interpret the decision. A new preference can stand beside the earlier achievement.</p></div></details></div></details></div></details>
+<p><b>What these rounds are not.</b> Anyone may pass. They are for discussion: never for marks, for a decision about a patient or for judging a colleague. Use only the invented situations here. On your own, answer both questions before you open the evidence, and bring what you found to supervision.</p>
+<p><b>What would take a round out.</b> If it is found to encourage a diagnosis from one phrase, to train automatic doubt of what a patient says, to invite anyone to disclose something of their own, to humiliate someone, or to become a hidden rating of a resident. A round in which sounding sceptical is always the right answer has failed: the fifth is there because a real gain should be recognised too.</p>
+<p class="small">Residents have the same five rounds in the PG Edition: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/common.html#deptcase">The department is the case</a>. Try the third, The stronger resident, first: cover the evidence, ask two teachers to draft their feedback separately, and let the resident speak before either teacher shows theirs.</p>
+<p class="small muted">Sent as a working prototype by an outside reviewer on 31 December 2026, and set here from the reviewer's own text, lightly edited. Every person, record and number in it is invented, and the patients' words were not written with patients. The prototype's author advises that a resident, a teacher, a teacher in a smaller unit and a person with lived experience try the wording before it is relied on. None has yet.</p>
+</div>
+<!-- /x34:deptcase -->
 <div data-stamp="department.rounds" data-what="Alternative rounds"></div>
 </section>
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.36. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
-<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.39. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#licence">Licence: CC BY-NC-SA 4.0</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.36"></script>
-<script src="core.js?v=0.36"></script>
-<script src="shell.js?v=0.36"></script>
-<script src="learn.js?v=0.36"></script>
-<script src="curriculum.js?v=0.36"></script>
-<script src="clinical.js?v=0.36"></script>
-<script src="fdata1.js?v=0.36"></script>
-<script src="fdata4.js?v=0.36"></script>
-<script src="fdata5.js?v=0.36"></script>
-<script src="fdata6.js?v=0.36"></script>
-<script src="faculty.js?v=0.36"></script>
-<script src="faculty2.js?v=0.36"></script>
-<script src="faculty3.js?v=0.36"></script>
-<script src="faculty4.js?v=0.36"></script>
-<script src="faculty5.js?v=0.36"></script>
-<script src="faculty6.js?v=0.36"></script>
-<script src="sims35.js?v=0.36"></script>
-<script src="sims36.js?v=0.36"></script>
-<script src="sims37.js?v=0.36"></script>
-<script src="more38.js?v=0.36"></script>
-<script src="more41.js?v=0.36"></script>
+<script src="config.js?v=0.39"></script>
+<script src="core.js?v=0.39"></script>
+<script src="shell.js?v=0.39"></script>
+<script src="learn.js?v=0.39"></script>
+<script src="curriculum.js?v=0.39"></script>
+<script src="clinical.js?v=0.39"></script>
+<script src="fdata1.js?v=0.39"></script>
+<script src="fdata4.js?v=0.39"></script>
+<script src="fdata5.js?v=0.39"></script>
+<script src="fdata6.js?v=0.39"></script>
+<script src="faculty.js?v=0.39"></script>
+<script src="faculty2.js?v=0.39"></script>
+<script src="faculty3.js?v=0.39"></script>
+<script src="faculty4.js?v=0.39"></script>
+<script src="faculty5.js?v=0.39"></script>
+<script src="faculty6.js?v=0.39"></script>
+<script src="sims35.js?v=0.39"></script>
+<script src="sims36.js?v=0.39"></script>
+<script src="sims37.js?v=0.39"></script>
+<script src="more38.js?v=0.39"></script>
+<script src="more41.js?v=0.39"></script>
 </body>
 </html>
