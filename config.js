@@ -1,8 +1,8 @@
 /* Department Without Walls: Faculty Edition. The one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.35',
-  updated: '2026-12-30',
+  version: '0.36',
+  updated: '2026-12-31',
   /* When you change the version, change V at the top of sw.js and the ?v= on every page to match (see README). */
 
   /* The PG version, which teachers open to see what residents see. Links to its pages start with this. */

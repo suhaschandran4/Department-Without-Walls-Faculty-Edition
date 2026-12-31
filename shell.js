@@ -362,6 +362,12 @@
     /* pins39 end */
   ];
   var PINS_FA = [
+    /* pins44 begin */
+    [/\breport(ing)? (an? |the )?(error|mistake)s?\b|\bfound (an? )?(error|mistake)\b|\b(something|this) is wrong\b|\bhow (do i|to) (report|correct)\b/i, [
+      ['Corrections: what this edition stated wrongly, and how to report an error', 'about.html#corrections', 'About', '']]],
+    [/\binstall\w*\b|\bhome ?screen\b|\badd (it |this )?to (my |the )?(phone|home)\b/i, [
+      ['Keeping your work safe on a phone: add the toolkit to your Home Screen', 'about.html#phone', 'About', '']]],
+    /* pins44 end */
     /* pins43 begin */
     [/\bmother.{0,5}baby\b|\bmbu\b/i, [
       ['Nothing yet on mother and baby units. The nearest part is this facilitator guide', 'teaching.html#teach:s48', 'Nearest', '']]],
@@ -4667,3 +4673,113 @@
   ]);
 })();
 /* ---- TAIL43 end ---- */
+
+/* ---- TAIL44 begin: PG 0.44, Faculty 0.36, 31 December 2026. What was found and mended in the Child and Adolescent Psychiatry Edition was tried on these
+   two editions first (qa/repro44.py, qa/focus44.py); this block holds what came across. Nothing here is typed in by a reader, kept or sent.
+   1. Search. Words people use when something has just happened ("took tablets", "cannot wake", "sexual assault") brought up study pages by accident,
+      or nothing. They now bring up a note the search already had, word for word, and the search offers nothing beside it. No advice is written here.
+      A list of words can never be complete: the notes say that the hospital's own route comes first.
+   2. The title of the browser tab names the open part, so a bookmark, the history and the list of open tabs say which part it is.
+   3. "Copy a link": the address of the open part and nothing else (no search words, nothing typed). Beside "Save this place" where the row has room; at the foot of the page where it would add a row (a phone). ---- */
+(function () {
+  'use strict';
+  var D = window.DWW; if (!D) return;
+  var FA = /faculty/i.test((document.querySelector('.top .edition') || {}).textContent || '');
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- 1. search ---------- */
+  var TOOK = /\b(took|taken|ate|eaten|consumed|swallowed|drank|drunk|ingested)\b[^.]{0,30}\b(tablets?|pills?|capsules?|medicines?|medications?|poison|pesticide|insecticide|phenyl|acid|bleach|kerosene|rat (kill|poison)\w*)\b|\btoo many (tablets|pills|capsules)\b|\b(took|taken) an? overdose\b|\boverdosed\b|\bswallowed\b|\bpoisoned\b|\bhang(ed|ing)\b|\bhung (him|her|my|them)sel(f|ves)\b|\bjump(ed|ing)? (off|from|in front of|out of)\b|\bdrown(ed|ing)\b|\bset (him|her|my|them)sel(f|ves) on fire\b/i;
+  var NOTTOOK = /\b(not|never|n.?t|stopped|missed|forgot|forgets|refus\w+|regular\w*|daily|years?|months?)\b[^.]{0,14}\b(took|taken)\b|\b(took|taken)\b[^.]{0,30}\b(regular\w*|daily|for (years|months|\d+))\b/i;
+  var DOWN = /\b(can.?t|cannot|can not|won.?t|will not|unable to|could not|couldn.?t) (be )?(wake|waken|woken|rouse|roused)\b|\bnot waking\b|\bunresponsive\b(?! to)|\b(patient|pt|he|she|they|resident|student|man|woman|person|someone)\b[^.]{0,20}\bnot responding\b(?! to)|\bcollapsed\b|\b(not|stopped|stops) breathing\b|\b(found|is|was|lying|became|fell|gone) unconscious\b|\b(has|with|holding|carrying|pulled out?) (a |an )?(knife|blade|weapon|gun|razor)\b/i;
+  var SELF = /\bkill (myself|my self|him|her|them)(sel(f|ves))?\b|\bwants? to die\b|\bend (my|his|her|their) life\b|\bend it all\b|\bno reason to live\b|\bnothing to live for\b|\b(can.?t|cannot|can not) go on\b|\bwants? to disappear\b|\bbetter off (dead|without (me|him|her|them))\b|\b(don.?t|do not|dont|does not|doesn.?t) want to (live|be here|wake up|be alive)\b|\bwish(es)? (i|he|she|they) (was|were) dead\b|\bcut(ting)? (my|him|her|them|your)sel(f|ves)\b|\bslit\b[^.]{0,12}\bwrists?\b/i;
+  var SEX = /\brap(e|ed|es|ist)\b|\bsexual(ly)? assault(ed|s)?\b|\bmolest(ed|ation|ing|s)?\b|\bgroped?\b/i;
+  var HAR = /\bsexual(ly)? harass\w*\b/i;
+  var ODR = /\b(resident|pg|student|trainee|junior|she|he|they)\b[^.]{0,20}\boverdos/i;   /* Faculty: an overdose named with a person is about that person, not about a seminar */
+  /* each kind leads to a note the search already had: the second item is a query that the older list answers with that note */
+  var KIND = FA ? [['took', 'suicide'], ['down', 'help'], ['self', 'suicide'], ['sex', 'resident assaulted'], ['har', 'harassment']]
+                : [['took', 'help'], ['down', 'help'], ['self', 'suicide'], ['sex', 'i am not safe'], ['har', 'harassed']];
+  function kind44(q) {
+    q = String(q || '');
+    if ((TOOK.test(q) && !NOTTOOK.test(q)) || (FA && ODR.test(q))) return KIND[0];
+    if (DOWN.test(q)) return KIND[1];
+    if (SELF.test(q)) return KIND[2];
+    if (SEX.test(q)) return KIND[3];
+    if (HAR.test(q)) return KIND[4];
+    return null;
+  }
+  D.searchEvent44 = function (q) { var k = kind44(q); return k ? k[0] : ''; };
+  var help0 = D.searchHelp, run0 = D.runSearch;
+  if (typeof help0 === 'function') {
+    D.searchHelp = function (q) {
+      q = String(q || '');
+      var k = kind44(q); if (k) return help0(k[1]);
+      var h = help0(q);
+      /* "schizophrenia not responding to treatment" is about a treatment, not about a senior who does not answer the telephone */
+      if (h && /not answering/i.test(h.title || '') && /\bnot responding\b/i.test(q) && !/(senior|consultant|\bsr\b|boss|faculty|guide|registrar|nobody|no.?one|none of them|call|phone|answer|pick|reach|repl)/i.test(q)) h = null;
+      return h;
+    };
+  }
+  if (typeof run0 === 'function') D.runSearch = function (q) { return kind44(q) ? [] : run0(q); };
+  function line44(k) {
+    return '<li class="muted s44">For these words the search shows only the note above. Start there' +
+      (!FA && k[0] === 'sex' ? '. If a patient has told you of abuse, search for the word abuse' : '') + '.</li>';
+  }
+  function tidy() {
+    var q = $('sq'), r = $('sres'); if (!q || !r) return;
+    var k = kind44(q.value.trim()); if (!k) return;
+    var want = line44(k); if (r.innerHTML !== want) r.innerHTML = want;
+  }
+  document.addEventListener('input', function (e) {
+    var t = e.target; if (!t || t.id !== 'sq') return;
+    var r = $('sres'); if (!r) return;
+    if (!r._w44 && window.MutationObserver) { r._w44 = 1; new MutationObserver(tidy).observe(r, { childList: true }); }   /* the list is drawn again when the full text arrives */
+    tidy();
+  });
+
+  /* ---------- 2. the tab title names the open part ---------- */
+  var mine = '';
+  function title44() {
+    var a = document.querySelector('#tabs a[aria-current="true"]'), name = a ? (a.textContent || '').replace(/\s+/g, ' ').trim() : '';
+    var t = document.title, base = mine && t.indexOf(mine + ' | ') === 0 ? t.slice(mine.length + 3) : t;
+    if (name && base.indexOf(name) === 0) name = '';   /* a room whose first part has the room's own name */
+    try { document.title = name ? name + ' | ' + base : base; mine = name; } catch (e) {}
+  }
+  if ($('tabs')) {
+    setTimeout(title44, 80); setTimeout(title44, 700);
+    window.addEventListener('hashchange', function () { setTimeout(title44, 0); setTimeout(title44, 600); });
+  }
+
+  /* ---------- 3. copy a link to the open part ---------- */
+  function addr44() {
+    var u = String(location.href).split('#')[0].split('?')[0], m = /[?&](at=[a-z-]+|ref=\d+)(?=&|$)/.exec(location.search || ''), h = location.hash || '';
+    return u + (m ? '?' + m[1] : '') + (/^#[\w:.\-]*$/.test(h) && h.length > 1 ? h : '');
+  }
+  D.addr44 = addr44;
+  /* Beside "Save this place" where the row has room for it. Where it would start a second row under the tabs (a phone), or the page has no such row,
+     it goes to the foot of the page under "Report an error on this page", so that it never takes a line of the screen away from the part itself. */
+  var row = document.querySelector('.favrow'), footCol = document.querySelector('.foot .wrap > div:last-child');
+  if (row || footCol) {
+    var b = document.createElement('button'); b.type = 'button'; b.id = 'cpy44'; b.textContent = 'Copy a link';
+    b.setAttribute('title', 'Copies the address of the part that is open, and nothing else');
+    var holder = null, said = null;
+    var toFoot = function () {
+      if (!footCol) return;
+      if (!holder) { holder = document.createElement('div'); holder.className = 'cpy44f'; said = document.createElement('span'); said.className = 'small muted'; said.id = 'cpyMsg44'; said.setAttribute('role', 'status'); footCol.appendChild(holder); }
+      if (b.parentNode !== holder) { b.className = 'link'; holder.appendChild(b); holder.appendChild(said); }
+    };
+    var place44 = function () {
+      if (!row || row.offsetParent === null) { toFoot(); return; }
+      if (b.parentNode !== row) { b.className = 'small'; row.insertBefore(b, $('favMsg') || null); }
+      var first = row.querySelector('button');
+      if (footCol && first && first !== b && b.offsetTop > first.offsetTop + 4) toFoot();
+    };
+    place44();
+    var t44 = 0; window.addEventListener('resize', function () { clearTimeout(t44); t44 = setTimeout(place44, 150); });
+    b.addEventListener('click', function () {
+      var u = addr44(), msg = (holder && b.parentNode === holder) ? said : $('favMsg'), say = function (t) { if (msg) msg.textContent = t; else if (D.toast) D.toast(t); };
+      var old = function () { try { var ta = document.createElement('textarea'); ta.value = u; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0'; document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta); say(ok ? 'Link copied.' : 'Could not copy. The address is in the bar at the top.'); } catch (e) { say('Could not copy. The address is in the bar at the top.'); } };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { say('Link copied.'); }, old); else old();
+    });
+  }
+})();
+/* ---- TAIL44 end ---- */

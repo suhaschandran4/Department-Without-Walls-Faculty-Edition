@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.35">
+<link rel="stylesheet" href="styles.css?v=0.36">
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -69,10 +69,22 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div class="grid2" style="align-items:start">
 <div>
 <h2 id="status">Status</h2>
-<p><b>Version 0.35.</b> Review by teachers is under way and is not finished. Each section says who drafted it and whether it has been reviewed, and has a button to report an error; none is shown as reviewed until a reviewer is recorded for that part. Parts that state clinical facts, rules or law, or that speak to a resident in difficulty, are marked as first in the review queue.</p>
+<p><b>Version 0.36.</b> Review by teachers is under way and is not finished. Each section says who drafted it and whether it has been reviewed, and has a button to report an error; none is shown as reviewed until a reviewer is recorded for that part. Parts that state clinical facts, rules or law, or that speak to a resident in difficulty, are marked as first in the review queue.</p>
 <p>Department Without Walls: Faculty Edition is an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). It grew out of the Faculty room in the PG version and is kept separate so that residents and teachers each have a version written for them.</p>
 <p>One possible future, offered as an idea rather than a plan: a resident edition, a faculty edition and, later, tools for institutions, sharing reviewed content so that the same facts are never kept in two versions.</p>
-<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.35</summary><div><ul>
+<details id="changes" style="margin-top:10px" open><summary>What changed in version 0.36</summary><div><ul>
+<li>From the work on the Child and Adolescent Psychiatry Edition on 31 December 2026. Each fault found there was tried on this edition first, and what was reproduced is corrected here. This version adds no part and changes no clinical text.</li>
+<li>Keyboard focus. The ring that shows where the keyboard is was partly see-through. In the light look it measured 1.1 to 2.1 to 1 against what was behind it for 13,052 of the 13,057 buttons, links and fields on the 181 views of this edition; 3 to 1 is the least that can be relied on. It is solid now: 4.6 to 1 or more on the page, and white on the dark band at the top of a page. The same count now finds none under 3 to 1, in the light look or the dark.</li>
+<li>Fields. The edge of a text box or a list had the pale colour of a separator (1.2 to 1.5 to 1), on all 1,810 fields. It has a colour of its own, at 3.0 to 1 or more.</li>
+<li>Two kinds of toggle button looked the same pressed and not pressed. A pressed one is now filled, like the others.</li>
+<li>Search. Words for something that has just happened to a resident, such as "took tablets", "hanged", "not responding" or "sexual assault", used to bring up a seminar by accident, or nothing. They now bring up a note that the search already had, which says to use your hospital's own route first, and the search offers nothing else beside it. "Rape" no longer finds a session because the letters sit inside "therapeutic". A list of words can never be complete.</li>
+<li>The title of the browser tab names the open part, so a bookmark, the history and the list of open tabs say which part it is.</li>
+<li>"Copy a link" copies the address of the open part and nothing else. It sits beside "Save this place" where that row has room for it. On a phone it would have added a row under the tabs of every page, so there it is at the foot of the page, under "Report an error on this page".</li>
+<li>Search finds "report an error" and "install".</li>
+<li>For a reader whose device asks for more contrast, small print takes the colour of the reading text. Under a contrast theme that removes backgrounds, a pressed button and the open tab keep a line of their own. On paper, the rules of a table are darker.</li>
+<li>Looked at and left as they are: heading levels are skipped in 21 places, which a screen reader announces as a level missed; most small buttons are 36 px high, under the 44 px that suits a thumb, and none is under 24; there is no button for urgent help fixed on every page.</li>
+<li>No teacher has yet read the words that bring up the notes in search. Nothing in this version was tried on a phone in the hand, with a screen reader or on paper.</li>
+</ul></div></details><details style="margin-top:10px"><summary>What changed in version 0.35</summary><div><ul>
 <li>From two reviews of the live site at version 0.34, written on 30 December 2026, and six longer papers that the author brought. Each finding was tried again on this build before anything was changed. This version corrects what was reproduced and shortens some routes. It adds no new part.</li>
 <li>The department's self-check: the result no longer reads "2 of 12 in place" when two questions were answered and ten were not. It says how many were answered, how many are in place, partly or not in place, and how many are still unknown. The bar appears only when all twelve are answered, and the copy for a meeting says that it is one person's answers and not an inspection finding.</li>
 <li>Search: when a phrase such as "perinatal psychiatry" finds nothing, it is tried again without the word psychiatry. Seven sentences in a teacher's own words lead to a part that exists, among them "I gave feedback and now everything is awkward", "the resident knows more about this treatment than I do" and "how do I examine somebody I trained?". On mother and baby units and on psychiatry in prisons the toolkit has nothing yet, and Search says so.</li>
@@ -84,7 +96,8 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <li>Looked at and left for a teacher: the law named in the two forensic seminars; the case conference on a postpartum disorder, which opens with a choice between two diagnoses; and two prompts on older adults that the review would reword.</li>
 <li>Not built, on purpose, two days before the release: a route through perinatal psychiatry, a forensic case file, a count of the hours a residency asks for, a planner for a department's year, and an edition that a department fits to itself. The reviews describe each as work for people with the right training, or for the release after this one.</li>
 <li>No teacher has yet read the parts that are changed in this version.</li>
-</ul></div></details><details style="margin-top:10px"><summary>What changed in version 0.34</summary><div><ul>
+</ul></div></details><details id="earlier39" style="margin-top:10px"><summary>Earlier versions (34)</summary><div style="padding-left:6px">
+<details style="margin-top:10px"><summary>What changed in version 0.34</summary><div><ul>
 <li>From a release review of 29 December 2026 that listed fifty criticisms a reader might make, written on the live site at version 0.33. Each finding it marked as seen was tried again on this build before anything was changed. This version corrects what was reproduced, and adds no new part.</li>
 <li>Search: typing a home page shortcut's own words now leads first to the page that shortcut opens. "A resident needs support" opens the first conversation, "two minute card" the card, "teaching in 20 minutes" Build a session, and "a resident is calling me at night" the page for the call itself. A search about a resident who is struggling offers two doors: one about progress and one about the person. "How to use this" opens the tour. Every build types each shortcut to check.</li>
 <li>Two sides of the same room: each moment has a link of its own, and a link to the same moment in the PG Edition, so that a teacher and a resident can open one together. A link holds the page and a number, and nothing you typed.</li>
@@ -97,7 +110,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <li>Looked at and left as they are: a link into a page lands with the part in view below the bar, with some earlier text above it; Report an error says, before it is pressed, that the report is copied as well.</li>
 <li>Not done, because each needs a person: the sections that each named reviewer read; the decision whether the public copy holds back what no teacher has read; and a first trial of any part with residents.</li>
 <li>No teacher has yet read the parts that are changed in this version.</li>
-</ul></div></details><details id="earlier39" style="margin-top:10px"><summary>Earlier versions (33)</summary><div style="padding-left:6px">
+</ul></div></details>
 <details style="margin-top:10px"><summary>What changed in version 0.33</summary><div><ul>
 <li>From five notes sent by an outside reviewer on 29 December 2026. The first was a hypothetical exercise: sixty invented remarks of the kind residents, recent graduates and teachers might make in private. No one was surveyed, and its paper says so. Each of the sixty was looked for in the text of every section of both editions before anything was written. Thirty-three were already here, twenty in part, and seven were not.</li>
 <li>New, Supervision Room, Agreement: Two sides of the same room. Eleven moments you share with a resident, each from both chairs, with where it goes wrong and one sentence each of you could say. Every line is invented.</li>
@@ -516,7 +529,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="small muted">Suhas Chandran</p>
 <p class="small" id="proposed39"><b>Proposed, and not running.</b> <a href="exchange.html">Five ways colleges could help each other</a>: a network of teachers, a help clinic, a common formative paper, a shared audit and peer review.</p>
 <h2 id="cite" style="margin-top:30px">How to cite this edition</h2>
-<p>Chandran S. Department Without Walls: Faculty Edition [Internet]. Version 0.35. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/</p>
+<p>Chandran S. Department Without Walls: Faculty Edition [Internet]. Version 0.36. Bengaluru: Department of Psychiatry, St. John's Medical College, and Indian Teachers of Psychiatry; 2026 [cited <span id="citeDate">the day you opened it</span>]. Available from: https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/</p>
 <p class="small muted">Cite the version you used: the toolkit changes with each release.</p>
 <h2 id="presenting" style="margin-top:30px">Presenting it on a screen</h2>
 <p>Showing the toolkit to a group, on a projector or a video call? <a href="index.html?present=1">Show my clicks and pointer to the audience</a>: each click draws a ring and a soft spot follows the mouse, on every page, until you press Stop. Nothing is recorded.</p>
@@ -552,14 +565,14 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.35. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.36. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
 <div>Everything you enter stays on this device.<br><a href="#data">Back up your data</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.35"></script>
-<script src="core.js?v=0.35"></script>
-<script src="shell.js?v=0.35"></script>
+<script src="config.js?v=0.36"></script>
+<script src="core.js?v=0.36"></script>
+<script src="shell.js?v=0.36"></script>
 <script>
 {
   const D = window.DWW;

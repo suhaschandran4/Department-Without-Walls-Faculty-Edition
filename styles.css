@@ -1368,3 +1368,24 @@ p.now39 { margin: 2px 0 10px; }
 .x41 details.d40[data-i] { scroll-margin-top: 112px; }
 .x41 details.d40 button.link { padding-left: 0; }
 /* ---- CSS42 end ---- */
+/* ---- CSS44 begin: PG 0.44, Faculty 0.36, 31 December 2026. Colour faults found by measuring what the browser draws (qa/focus44.py,
+   qa/repro44.py); build/p44.py gives the figures before. Values were solved in OKLCH to reach 3 to 1 on every surface of each look. ---- */
+/* keyboard focus: solid. It was 40 to 53 per cent see-through, and under 3 to 1 on every light surface */
+:root{--focus:light-dark(#b4463e,#ff9488);--edge:light-dark(#878CAD,#626786)}
+:root[data-look=new]{--focus:light-dark(#3B726B,#8fd3cb);--edge:light-dark(#7C8899,#626786)}
+/* on the dark band at the top of a page the ring is white */
+.hero,.pagehead{--focus:#fff;--edge:light-dark(#878CAD,#6D7292)}
+abbr.ab:focus-visible{outline-color:var(--focus)}
+/* the edge of a field: it had the colour of a separator */
+input,select,textarea{border-color:var(--edge)}
+/* a toggle in a plain row looked the same pressed and not pressed */
+:where(.row)>button.small[aria-pressed=true]{background:var(--plan2);border-color:var(--plan2);color:var(--bg)}
+/* a reader who has asked the device for more contrast: small print takes the colour of the reading text, rules the colour of a field's edge */
+@media (prefers-contrast:more){:root,:root[data-look=new]{--muted:var(--ink);--line:var(--edge)}}
+/* forced colours (a contrast theme on Windows) take away the fill that marks a pressed button or the open tab: each gets a line */
+@media (forced-colors:active){button[aria-pressed=true],.tabs a[aria-current=true]{outline:2px solid Highlight;outline-offset:-3px}}
+/* on paper: the rules of a table had the pale colour of a separator, which a black-and-white printer barely shows */
+@media print{th,td,.x36 table.t36 th,.x36 table.t36 td{border-color:#767676}th{color:#000}}
+/* "Copy a link" at the foot of the page, where the row under the tabs has no room for it */
+.cpy44f{margin-top:6px}.cpy44f button.link{padding-left:0;min-height:24px}#cpyMsg44{margin-left:8px}
+/* ---- CSS44 end ---- */
