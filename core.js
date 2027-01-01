@@ -455,7 +455,7 @@ window.DWW = (function () {
          Where the thing is drawn by a script after the page has loaded, the address is tried once more a moment later. */
       if (names.indexOf(h) < 0) {
         try { el = raw && /^[A-Za-z][\w-]*$/.test(raw) ? document.getElementById(raw) : null; } catch (e) { el = null; }
-        sec = el && el.closest ? el.closest('section[id]') : null;
+        sec = el && el.closest ? el.closest('section[id]') : null; while (sec && names.indexOf(sec.id) < 0) sec = sec.parentElement ? sec.parentElement.closest('section[id]') : null;   /* 0.49: a part inside a tab's section opens that tab, from any tab */
         if (sec && names.indexOf(sec.id) >= 0) h = sec.id; else { if (raw && !el && !show.again) { show.again = 1; setTimeout(show, 450); } el = null; h = names.indexOf(show.last) >= 0 && raw && !show.first ? show.last : names[0]; }
       }
       show.first = 0; show.last = h;

@@ -1437,3 +1437,14 @@ input,select,textarea{border-color:var(--edge)}
   #printHost .fill47 td { height: 9mm; }
 }
 /* ---- CSS47 end ---- */
+/* ---- CSS49 begin: PG 0.49, Faculty 0.41. The sheet that holds one entry, and the line to urgent help in the search panel. ---- */
+.srnow49{margin:10px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+#needOut a[hidden],#needOut p[hidden]{display:none!important}
+@media print{
+  #printHost .rec49 h4{font-size:16pt;margin:0 0 4mm}
+  #printHost .rec49 h5{font-size:12.5pt;margin:5mm 0 2mm;break-after:avoid}
+  #printHost .rec49 p{margin:0 0 2.5mm}
+  #printHost .rec49 .p49{white-space:pre-wrap}
+  #printHost .rec49 .li49{margin-left:5mm}
+}
+/* ---- CSS49 end ---- */

@@ -37,6 +37,11 @@
       const key = 'f.' + id;
       const fields = F.fields.filter((x) => x.k);
       let L = keep === 'log' ? (D.store.get(key, null) || []) : [];
+      /* 0.49: the list is read again from the device before every write, and when another tab changes it, so that one tab cannot write over another's entry.
+         base49 is the entry as this tab opened or last saved it: a save over a version that has since changed elsewhere asks first. */
+      let base49 = null;
+      const fresh49 = () => { if (keep === 'log') { const v = D.store.get(key, null); L = Array.isArray(v) ? v : []; } return L; };
+      try { window.addEventListener('storage', (e) => { if (keep !== 'log' || (e.key !== null && String(e.key).slice(-(key.length + 1)) !== '.' + key)) return; fresh49(); try { list(); } catch (x) {} }); } catch (x) {}
       let cur = null, fict = false;   /* PG 0.31 and Faculty 0.23: a fictional example marks everything made from it until the form is cleared */
       const fid = (k) => P + (k === 'Msg' || k === 'List' ? k + 'Field' : k);   /* PG 0.30 and Faculty 0.22: a field called Msg or List keeps an id of its own */
       const field = (x) => {
@@ -145,9 +150,9 @@
           cur = null; fill(F.ex[+ex.dataset.ex].v); setFict(true); if (keep === 'draft') D.store.set(key, null);
           msg('Fictional example filled in. Everything made from it is marked as a fictional example. Clear the form to start your own.'); return;
         }
-        const o = e.target.closest('[data-lopen]'); if (o) { const r = L.find((z) => z.id === o.dataset.lopen); cur = r ? r.id : null; fill(r); setFict(r && r._ex); box.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+        const o = e.target.closest('[data-lopen]'); if (o) { fresh49(); const r = L.find((z) => z.id === o.dataset.lopen); cur = r ? r.id : null; base49 = r ? JSON.stringify(r) : null; if (!r) { list(); msg('That entry is no longer on this device: it was deleted in another tab.'); } fill(r); setFict(r && r._ex); box.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
         const dl = e.target.closest('[data-ldel]');
-        if (dl && await D.confirmBox('Delete this entry?', 'It will be removed from this device.', 'Delete')) { L = L.filter((z) => z.id !== dl.dataset.ldel); D.store.set(key, L); if (cur === dl.dataset.ldel) { cur = null; fill(null); } list(); return; }
+        if (dl && await D.confirmBox('Delete this entry?', 'It will be removed from this device.', 'Delete')) { const next49 = fresh49().filter((z) => z.id !== dl.dataset.ldel); if (D.store.set(key, next49) === false) { list(); msg('This entry was not deleted: this device refused the change. Keep this page open and try again.'); return; } L = next49; if (cur === dl.dataset.ldel) { cur = null; base49 = null; fill(null); } list(); return; }
         const a = e.target.closest('[data-act]'); if (!a) return;
         const act = a.dataset.act, r = read();
         if (fict) r._ex = 1;
@@ -156,14 +161,27 @@
           const miss = fields.find((x) => x.req && !(Array.isArray(r[x.k]) ? r[x.k].some(Boolean) : r[x.k]));
           if (miss) { msg('Add ' + miss.l.toLowerCase() + ' first.'); const m = el(miss.k); if (m && m.focus) m.focus(); return; }
           if (!guard(r)) return;
-          r.id = cur || ('e' + Date.now().toString(36)); cur = r.id;   /* r._ex travels with an entry saved from a fictional example */
-          L = L.filter((z) => z.id !== r.id).concat([r]); D.store.set(key, L); list(); msg('Saved on this device.'); D.toast('Saved on this device');
+          if (isEmpty(r)) { msg('Nothing is filled in yet, so nothing was saved.'); return; }   /* 0.49 */
+          fresh49();
+          if (cur && base49) {
+            const there49 = L.find((z) => z.id === cur);
+            if (!there49) { if (!(await D.confirmBox('This entry was deleted in another tab', 'Saving now would bring it back. Save what is on this screen as a new entry instead?', 'Save as a new entry'))) { list(); msg('Not saved. The entry stays deleted.'); return; } cur = null; }
+            else if (JSON.stringify(there49) !== base49) {
+              if (await D.confirmBox('This entry was changed in another tab', 'A different version was saved after you opened this one. Keep both: save what is on this screen as a separate entry?', 'Save as a separate entry')) cur = null;
+              else if (!(await D.confirmBox('Replace the other version?', 'What is on this screen will take the place of the version saved in the other tab.', 'Replace it'))) { list(); msg('Not saved. Both versions are as they were.'); return; }
+            }
+          }
+          r.id = cur || ('e' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36));   /* r._ex travels with an entry saved from a fictional example */
+          const next49 = L.filter((z) => z.id !== r.id).concat([r]), ok49 = D.store.set(key, next49) !== false, back49 = ok49 ? D.store.get(key, null) : null;
+          if (!(ok49 && Array.isArray(back49) && back49.some((z) => z.id === r.id))) { fresh49(); list(); msg('This entry was not saved. Keep this page open and try again.'); D.toast('Not saved: keep this page open and try again'); return; }
+          L = next49; cur = r.id; base49 = JSON.stringify(r); list();
+          { const own49 = !D.device || D.device() === 'own'; msg(own49 ? 'Saved on this device.' : 'Saved in this tab until it closes.'); D.toast(own49 ? 'Saved on this device' : 'Saved in this tab until it closes'); }
         } else if (act === 'word') { if (!guard(r)) return; D.saveFile(fn2(F.file || F.t) + (fict ? ' fictional example' : (label(r) !== F.t ? ' ' + fname(label(r)) : '')) + '.docx', D.docx(blocks(r, false))); }
         else if (act === 'blank') { D.saveFile(fn2(F.file || F.t) + ' blank.docx', D.docx(blocks({}, true))); }
         else if (act === 'copy') { if (!guard(r)) return; D.copy(asText(blocks(r, false))); }
-        else if (act === 'print') { if (!guard(r)) return; printOnly(box); }
+        else if (act === 'print') { if (!guard(r)) return; if (D.printBlocks49) D.printBlocks49(blocks(r, false), box); else printOnly(box); }   /* 0.49: the entry on the screen, with its title, and nothing else from the page */
         else if (act === 'clear') { if (await D.confirmBox('Clear this form?', 'Everything typed here will be removed.', 'Clear')) { fill(null); setFict(false); if (keep === 'draft') D.store.set(key, null); } }
-        else if (act === 'new') { cur = null; fill(null); setFict(false); }
+        else if (act === 'new') { cur = null; base49 = null; fill(null); setFict(false); }
         else if (act === 'share') {
           if (!guard(r)) return;
           D.saveFile(fn2(F.file || F.t) + (fict ? ' fictional example' : '') + ' shared.json', JSON.stringify({ app: 'dww-form', v: 1, form: id, title: F.t, saved: today, made: HERE, fictional: fict || undefined, values: r }, null, 1), 'application/json');

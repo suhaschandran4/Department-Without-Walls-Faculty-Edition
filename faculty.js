@@ -247,7 +247,10 @@
           B.push({ p: I[1] }); B.push({ p: 'Listen for: ' + I[2] }); B.push({ p: X.insertNote });
         })();
         B.push({ h: 2, t: 'Check that it worked' });
-        B.push({ p: sens ? 'Ask for three volunteers, or collect written answers with no names on them. On this subject no one is picked at random. Can the group do each of these, without notes?' : 'Pick three residents at random. Each does one of these in a minute, without notes:' }); x.o.forEach((o) => B.push({ li: o }));
+        /* 0.49: for four broad seminars the objectives cannot be heard in a minute, so the closing check is the small task written for that seminar */
+        const small49 = {"s48": "Perinatal psychiatry: keep the timeline", "s52": "Old-age psychiatry: bring the sources into the room", "s73": "Forensic psychiatry: defend one sentence", "s93": "Recent advances in child and adolescent psychiatry: test one claim"}[id];
+        if (small49) { B.push({ p: 'Close with one small task, a minute each: "' + small49 + '". The page has the task, a weak answer, two fuller ones and what to listen for: Teaching Studio, Methods, "Four broad seminars, four small tasks". New. Not yet checked by a teacher or by a specialist in this field.' }); B.push({ p: 'The objectives of the hour are wider than a minute can show. They stay as the aim, not as the check:' }); x.o.forEach((o) => B.push({ li: o })); }
+        else { B.push({ p: sens ? 'Ask for three volunteers, or collect written answers with no names on them. On this subject no one is picked at random. Can the group do each of these, without notes?' : 'Pick three residents at random. Each does one of these in a minute, without notes:' }); x.o.forEach((o) => B.push({ li: o })); }
         B.push({ h: 2, t: 'Set for next week' });
         B.push({ p: (sens ? 'Each resident writes this answer by hand in 25 minutes and marks their own with the six-line rubric in the Past Paper Atlas. On this subject, swapping scripts is by choice: "' : 'Each resident writes this answer by hand in 25 minutes, then swaps and marks it with the six-line rubric in the Past Paper Atlas: "') + x.e + '"' });
       } else if (t === 'c') {
