@@ -234,11 +234,16 @@
       const paint = () => {
         const q = ($('tlQ').value || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
         const hit = all.filter((x) => (cat === 'All' || x.cat === cat) && q.every((w) => (D.searchAlts ? D.searchAlts(w) : [w]).some((t) => (x.t + ' ' + x.d + ' ' + x.cat).toLowerCase().indexOf(t) >= 0)));   /* the same other words as the search at the top */
-        $('tlN').textContent = hit.length + (hit.length === 1 ? ' tool' : ' tools');
-        $('tlOut').innerHTML = CATS.filter((c) => hit.some((x) => x.cat === c)).map((c) => '<h3 style="margin:22px 0 8px">' + esc(c) + '</h3><div class="tgrid">' +
-          hit.filter((x) => x.cat === c).map((x) => '<a class="tcard" href="' + esc(x.url) + '"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span>' + (x.room && ROOM[x.room] && x.url.charAt(0) !== '#' ? '<small>In ' + esc(/^The /.test(ROOM[x.room]) ? ROOM[x.room].replace(/^The /, 'the ') : 'the ' + ROOM[x.room]) + '</small>' : '<small>' + (x.id && FORMS[x.id].keep === 'log' ? 'Form, saved on this device' : x.id ? 'Form' : 'Tool') + '</small>') + '</a>').join('') + '</div>').join('') ||
-          '<p class="muted">Nothing found. Try a shorter word.</p>';
+        /* 0.50: the tool whose name is what was typed comes first, once. When this list has nothing, it gives no count of zero, so that what was found elsewhere leads. */
+        const n50 = (s) => String(s || '').toLowerCase().replace(/[\u2018\u2019']/g, '').replace(/[^a-z0-9]+/g, ' ').trim(), nq50 = n50($('tlQ').value), ex50 = nq50 ? hit.find((x) => n50(x.t) === nq50) : null, rest50 = ex50 ? hit.filter((x) => x !== ex50) : hit;
+        const card50 = (x) => '<a class="tcard" href="' + esc(x.url) + '"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span>' + (x.room && ROOM[x.room] && x.url.charAt(0) !== '#' ? '<small>In ' + esc(/^The /.test(ROOM[x.room]) ? ROOM[x.room].replace(/^The /, 'the ') : 'the ' + ROOM[x.room]) + '</small>' : '<small>' + (x.id && FORMS[x.id].keep === 'log' ? 'Form, saved on this device' : x.id ? 'Form' : 'Tool') + '</small>') + '</a>';
+        $('tlN').textContent = hit.length ? hit.length + (hit.length === 1 ? ' tool' : ' tools') : '';
+        $('tlOut').innerHTML = (ex50 ? '<h3 style="margin:22px 0 8px">The tool with this name</h3><div class="tgrid" id="tlExact50">' + card50(ex50) + '</div>' : '') + CATS.filter((c) => rest50.some((x) => x.cat === c)).map((c) => '<h3 style="margin:22px 0 8px">' + esc(c) + '</h3><div class="tgrid">' +
+          rest50.filter((x) => x.cat === c).map(card50).join('') + '</div>').join('') ||
+          (q.join('').length < 2 ? '<p class="muted">Nothing found. Try a shorter word.</p>' : '');
+        if (!hit.length && cat !== 'All' && q.length) { const n50b = all.filter((x) => q.every((w) => (D.searchAlts ? D.searchAlts(w) : [w]).some((t) => (x.t + ' ' + x.d + ' ' + x.cat).toLowerCase().indexOf(t) >= 0))).length; if (n50b) $('tlOut').innerHTML = '<p id="tlAll50">Nothing in ' + esc(cat) + ' for these words. <button type="button" class="small" data-catall="1">Show the ' + n50b + (n50b === 1 ? ' match' : ' matches') + ' in all groups</button></p>'; }
       };
+      $('tlOut').addEventListener('click', (e) => { if (!e.target.closest('[data-catall]')) return; cat = 'All'; $('tlCats').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.cat === 'All')); paint(); });
       $('tlQ').addEventListener('input', paint);
       $('tlCats').addEventListener('click', (e) => { const b = e.target.closest('[data-cat]'); if (!b) return; cat = b.dataset.cat; $('tlCats').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); paint(); });
       paint();
@@ -292,7 +297,8 @@
       if (!s) return [[false, 'Paste or type one question first.']];
       if (/\b(write (a )?(short )?notes? on|write about|discuss|describe|elaborate on|comment on|what do you know about|write in detail)\b/.test(lw)) out.push([false, 'The task is vague ("write notes on", "discuss"). Say exactly what the answer must do: list, compare, justify, plan, interpret.']);
       if (kind === 'sba') {
-        if (/\b(not|except|least|false)\b/.test(lw) && /\b(NOT|EXCEPT|LEAST)\b/.test(s)) out.push([false, 'A negatively worded stem ("NOT", "EXCEPT") tests reading as much as knowledge. Rewrite it positively if you can.']);
+        const q50 = lw.split(/[.!]\s+/).filter(Boolean).pop() || lw;   /* 0.50: the sentence that asks, in capitals or not */
+      if (/\b(NOT|EXCEPT|LEAST)\b/.test(s) || /\b(except|least likely|least appropriate|incorrect|false)\b/.test(q50) || /\b(is|are|was|were|does|do|would|should|could|can|will) not\b|\bnot (a|an|one|true|correct|seen|found|used|indicated|recommended|part|associated|included)\b/.test(q50)) out.push([false, 'A negatively worded stem ("not", "except", "least") tests reading as much as knowledge. Rewrite it positively if you can.']);
         if (/\b(all of the above|none of the above)\b/.test(lw)) out.push([false, '"All of the above" or "None of the above" lets a candidate answer by elimination.']);
         if (/\b(always|never|only|all|none)\b/.test(lw)) out.push([null, 'Absolute words in options are often wrong for that reason alone, and test-wise candidates know it.']);
         if (!/\?\s*$|which of the following|what is the (most|best)|most likely|best next/.test(lw)) out.push([null, 'An SBA stem should end in a clear question, so it can be answered before the options are read.']);
@@ -301,7 +307,7 @@
       if (/\b(who first|first described|in which year|eponym|named after)\b/.test(lw)) out.push([false, 'It tests recall of names or dates, which says little about clinical practice.']);
       if (/\b(recent advances|newer drugs|latest)\b/.test(lw)) out.push([null, '"Recent advances" changes meaning from year to year. Name the advance and the time frame.']);
       const vign = /\b(\d{1,2}[- ]?(year|yr)[- ]?old|presents with|is brought|was admitted|a (man|woman|boy|girl|patient|resident))\b/.test(lw);
-      out.push(vign ? [true, 'It uses a short case, which tests application rather than recall.'] : [null, 'No case or context. If you want to test application, add a two- or three-line case.']);
+      out.push(vign ? [null, 'Case-like wording found. Check that the answer cannot be given without the case: if it can, the case is decoration and the question still tests recall.'] : [null, 'No case or context. If you want to test application, add a two- or three-line case.']);
       const long = sentences(s).filter((x) => words(x).length > 30).length;
       if (long) out.push([null, 'Some sentences are over thirty words. Shorter sentences are fairer to candidates reading in a second language.']);
       if (n > 90 && kind !== 'case') out.push([null, 'The question is long. Check that every line is needed to answer it.']);

@@ -10,6 +10,9 @@
     const reviewed = (id) => !!(D.credit && D.credit(id).r);
     const HELDNOTE = '<div class="note warn"><p><b>Held back until a teacher has checked it.</b> This part states clinical facts. It is switched off in this copy of the toolkit until a reviewer is recorded.</p></div>';
     const VERDICT = { good: 'A sound first step', mixed: 'Defensible, with care', poor: 'Likely to make things worse' };
+  /* 0.50: seven responses describe something that may be right later and leaves the urgent part undone. Each one's own commentary says so, and the heading now does too. For a teacher to confirm. */
+  const FIRST50 = { calls3: [3], examiner2: [2], cc5: [3], resident9: [2, 3], calls4: [0, 3] };
+  const verdict50 = (x, i) => ((FIRST50[x.id] || []).indexOf(i) >= 0 ? 'Not as the first step' : VERDICT[x.o[i].k]);
     const para = (t) => String(t || '').split(/\n+/).map((x) => '<p>' + esc(x) + '</p>').join('');
 
     /* ---------- scenarios: choose a response, see why ---------- */
@@ -26,7 +29,7 @@
         const x = list[n]; if (!x) return;
         view.innerHTML = '<article class="scen"><h3 style="margin-top:0">' + esc(x.t) + '</h3>' + (x.who ? '<p class="small muted" style="margin-top:0">' + esc(x.who) + '</p>' : '') +
           '<div class="sit">' + para(x.s) + '</div><p><b>' + esc(x.q || 'What would you do first?') + '</b></p>' +
-          '<div class="opts" role="group" aria-label="Possible responses">' + x.o.map((o, i) => '<button type="button" data-o="' + i + '" aria-pressed="false">' + esc(o.t) + '</button>').join('') + '</div>' +
+          '<div class="opts" role="group" aria-label="Possible responses">' + D.mix(x.o.map((o, i) => [o, i])).map(([o, i]) => '<button type="button" data-o="' + i + '" aria-pressed="false">' + esc(o.t) + '</button>').join('') + '</div>' +
           '<div class="fbx"></div>' +
           '<div class="row noprint" style="margin-top:12px"><button type="button" class="small" data-all="1">Show every response and the commentary</button>' + (n + 1 < list.length ? '<button type="button" class="small" data-next="1">Next scenario</button>' : '') + '</div>' +
           '<div class="allx" hidden></div></article>';
@@ -37,12 +40,12 @@
         if (b) {
           view.querySelectorAll('[data-o]').forEach((z) => z.setAttribute('aria-pressed', z === b));
           const o = x.o[+b.dataset.o];
-          view.querySelector('.fbx').innerHTML = '<div class="fb ' + o.k + '"><p class="verdict ' + o.k + '" style="margin:0 0 4px">' + VERDICT[o.k] + '</p>' + para(o.f) + '</div>';
+          view.querySelector('.fbx').innerHTML = '<div class="fb ' + o.k + '"><p class="verdict ' + o.k + '" style="margin:0 0 4px">' + verdict50(x, +b.dataset.o) + '</p>' + para(o.f) + '</div>';
           return;
         }
         if (e.target.closest('[data-all]')) {
           const a = view.querySelector('.allx'); a.hidden = false;
-          a.innerHTML = '<h4>Every response</h4>' + x.o.map((o) => '<div class="fb ' + o.k + '"><p style="margin:0 0 4px"><b>' + esc(o.t) + '</b></p><p class="verdict ' + o.k + '" style="margin:0 0 4px">' + VERDICT[o.k] + '</p>' + para(o.f) + '</div>').join('') +
+          a.innerHTML = '<h4>Every response</h4>' + x.o.map((o, i50) => '<div class="fb ' + o.k + '"><p style="margin:0 0 4px"><b>' + esc(o.t) + '</b></p><p class="verdict ' + o.k + '" style="margin:0 0 4px">' + verdict50(x, i50) + '</p>' + para(o.f) + '</div>').join('') +
             (x.p && x.p.length ? '<h4>Principles</h4><ul>' + x.p.map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul>' : '') +
             (x.a && x.a.length ? '<h4>Avoid</h4><ul>' + x.a.map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul>' : '') +
             (x.c ? '<h4>Commentary</h4><div class="note">' + para(x.c) + '<p class="small muted">Written by the toolkit team. Experienced teachers\' commentary will replace it after review.</p></div>' : '') +
@@ -53,6 +56,8 @@
       });
       $(uid + 'Pick').addEventListener('change', () => show(+$(uid + 'Pick').value));
       show(0);
+      const go50 = () => { const a = (location.hash || '').split(':')[1] || '', n = a ? list.findIndex((x) => x.id === a) : -1; if (n < 0) return; $(uid + 'Pick').value = String(n); show(n); setTimeout(() => { try { const r = view.getBoundingClientRect(); window.scrollTo({ top: Math.max(0, r.top + window.scrollY - 110), behavior: 'auto' }); } catch (e) {} }, 500); };
+      go50(); window.addEventListener('hashchange', go50);
     });
 
     /* ---------- calibration: rate first, then see what the case was written to test ---------- */
@@ -135,7 +140,8 @@
               '</div><p class="small muted" style="margin-bottom:0">Answers given wrongly but with confidence come back first, because a misconception taught with confidence travels furthest. See your map in <a href="#check">Your learning map</a> below.</p></div>';
             paintMap(); return;
           }
-          $('kcQ').innerHTML = '<article class="scen kq"><p class="small muted" style="margin-top:0">Question ' + (at + 1) + ' of ' + round.length + ' · ' + esc((DOM.find((d) => d[0] === q.d) || [0, ''])[1]) + '</p><p style="font-size:17px"><b>' + esc(q.q) + '</b></p>' +
+          const s50 = S()[q.id], early50 = !!(s50 && s50.due && D.parseD(s50.due) > D.today());   /* 0.50: a question brought back before its date says so */
+    $('kcQ').innerHTML = '<article class="scen kq"><p class="small muted" style="margin-top:0">Question ' + (at + 1) + ' of ' + round.length + ' · ' + esc((DOM.find((d) => d[0] === q.d) || [0, ''])[1]) + (early50 ? ' · <b id="kcEarly50">Early practice: not due until ' + esc(D.fmt(D.parseD(s50.due))) + '</b>' : '') + '</p><p style="font-size:17px"><b>' + esc(q.q) + '</b></p>' +
             '<div class="opts" role="group" aria-label="Options">' + D.mix(q.o.map((o, i) => [o, i])).map(([o, i]) => '<button type="button" data-k="' + i + '" aria-pressed="false">' + esc(o) + '</button>').join('') + '</div>' +
             '<span class="lbl" id="kcCL">How sure are you?</span><div class="conf chips" role="group" aria-labelledby="kcCL">' + CONF.map((c) => '<button type="button" data-c="' + c[0] + '" aria-pressed="false">' + c[1] + '</button>').join('') + '</div>' +
             '<div class="row"><button type="button" class="primary small" id="kcChk">Check</button></div><div id="kcFb"></div></article>';
@@ -154,11 +160,14 @@
             const q = round[at], ok = +ch.dataset.k === q.a, conf = cf.dataset.c, kk = ok + '.' + conf;
             tally[kk]++;
             const st = S(), o = st[q.id] || { n: 0 };
-            o.n++; o.c = ok; o.f = conf; o.d = D.iso(D.today()); o.due = D.iso(D.addDays(D.today(), GAP[kk])); if (!ok && conf === 'sure') o.m = (o.m || 0) + 1;
+            /* 0.50: a right answer on the same day as a wrong one, after the answer was shown, is a correction with feedback: the first answer and its review date stand */
+        const fb50 = !!st[q.id] && o.d === D.iso(D.today()) && o.c === false && ok;
+        o.n++; if (fb50) o.fb = o.d; else { o.c = ok; o.f = conf; o.d = D.iso(D.today()); o.due = D.iso(D.addDays(D.today(), GAP[kk])); if (!ok && conf === 'sure') o.m = (o.m || 0) + 1; }
             st[q.id] = o; D.store.set('kc', st);
             $('kcQ').querySelectorAll('[data-k]').forEach((z) => { z.disabled = true; if (+z.dataset.k === q.a) z.style.boxShadow = 'inset 0 0 0 2px var(--ok)'; });
+        $('kcQ').querySelectorAll('[data-c]').forEach((z) => { z.disabled = true; });   /* 0.50: how sure you were is fixed with the answer */
             $('kcChk').remove();
-            $('kcFb').innerHTML = '<div class="fb ' + (ok ? 'good' : (conf === 'sure' ? 'poor' : 'mixed')) + '"><p class="verdict ' + (ok ? 'good' : 'poor') + '" style="margin:0 0 4px">' + (ok ? 'Correct.' : 'Not this one. The answer is: ' + esc(q.o[q.a])) + '</p><p style="margin:0 0 6px">' + esc(cat(ok, conf)) + '</p>' + para(q.why) + draft +
+            $('kcFb').innerHTML = '<div class="fb ' + (ok ? 'good' : (conf === 'sure' ? 'poor' : 'mixed')) + '"><p class="verdict ' + (ok ? 'good' : 'poor') + '" style="margin:0 0 4px">' + (ok ? 'Correct.' : 'Not this one. The answer is: ' + esc(q.o[q.a])) + '</p><p style="margin:0 0 6px">' + esc(cat(ok, conf)) + '</p>' + (fb50 ? '<p class="small" id="kcFb50" style="margin:0 0 6px"><b>Corrected after seeing the answer.</b> Your first answer today stands on your map, and the question comes back on the date it set.</p>' : '') + para(q.why) + draft +
               (q.src ? '<p class="small muted" style="margin-bottom:0">Source: ' + esc(q.src) + '</p>' : '') + '</div><div class="row" style="margin-top:10px"><button type="button" class="small primary" id="kcNext">' + (at + 1 < round.length ? 'Next question' : 'Finish') + '</button></div>';
             return;
           }

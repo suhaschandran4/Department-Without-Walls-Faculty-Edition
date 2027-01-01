@@ -239,7 +239,7 @@
   L.snooze = function (id) { var s = get('signals', {}); s[id] = D.iso(D.addDays(D.today(), 14)); D.store.set('signals', s); };
   L.signalsHTML = function () {
     var s = L.signals(); if (!s.length) return '';
-    return '<div class="signals"><h3 style="margin:0 0 2px">Early signals</h3><p class="small muted" style="margin:0 0 8px">Only you see these. They are worked out on this device from what you entered, and each one shows why it appeared.</p><ul>' +
+    return '<div class="signals"><h3 style="margin:0 0 2px">Early signals</h3><p class="small muted" style="margin:0 0 8px">These are shown on this device only, to whoever opens it. They are worked out on this device from what you entered, and each one shows why it appeared.</p><ul>' +
       s.slice(0, 3).map(function (x) { return '<li><div class="st">' + esc(x.t) + '</div><div class="sw">' + esc(x.why) + '</div><div class="row" style="margin-top:6px"><a class="btn small" href="' + x.act[0] + '">' + esc(x.act[1]) + '</a><button type="button" class="small" data-snooze="' + x.id + '">Not now</button></div></li>'; }).join('') + '</ul></div>';
   };
   document.addEventListener('click', function (e) {

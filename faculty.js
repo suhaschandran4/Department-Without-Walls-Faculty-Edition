@@ -83,12 +83,14 @@
     }
     $('aList').addEventListener('click', async (e) => {
       const o = e.target.closest('[data-aopen]'); if (o) { aFill(AP.find((r) => r.id === o.dataset.aopen)); $('aRes').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-      const d = e.target.closest('[data-adel]'); if (d && await D.confirmBox('Delete this appraisal?', 'It will be removed from this device.', 'Delete')) { AP = AP.filter((r) => r.id !== d.dataset.adel); D.store.set('appraisals', AP); if (acur === d.dataset.adel) aFill(null); aList(); }
+      const d = e.target.closest('[data-adel]'); if (d && await D.confirmBox('Delete this appraisal?', 'It will be removed from this device.', 'Delete')) { const was50 = AP; AP = AP.filter((r) => r.id !== d.dataset.adel); if (!D.kept50('appraisals', AP, { near: $('aSave'), change: true })) { AP = was50; return; } if (acur === d.dataset.adel) aFill(null); aList(); }
     });
     $('aSave').addEventListener('click', () => {
       const r = aRead(); if (!r.res) { D.toast('Add the resident\'s name or roll number'); $('aRes').focus(); return; }
       if (aBadDates(r)) return;
-      acur = r.id; AP = AP.filter((x) => x.id !== r.id).concat([r]); D.store.set('appraisals', AP); aList(); D.toast('Saved on this device');
+      const was50 = AP; AP = AP.filter((x) => x.id !== r.id).concat([r]);
+      if (!D.kept50('appraisals', AP, { near: $('aSave'), retry: () => $('aSave').click(), text: () => blocksText(aBlocks(r)) })) { AP = was50; return; }   /* 0.50: not listed as saved unless it was kept */
+      acur = r.id; aList(); D.toast(D.saved50());
     });
     $('aNew').addEventListener('click', () => aFill(null));
     function aBadDates(r) { if (!(r.from && r.to && r.from > r.to)) return false; D.toast('The period ends before it starts. Correct the dates first.'); aSum(); $('aFrom').focus(); return true; }
@@ -430,10 +432,10 @@
       const sk = $('omSkill') ? $('omSkill').value.trim() : '', pr = $('omPrac') ? $('omPrac').value.trim() : '', src = $('omSrc') ? $('omSrc').value : '';
       if (!g && !c) { $('omMsg').textContent = 'Write at least one of "Done well" and "To change".'; $('omGood').focus(); return; }
       if (D.idCheck && D.idCheck([sk, g, c, n, pr].join(' '))) { $('omMsg').textContent = 'That looks like a hospital number or ID. Take it out: no patient identifiers.'; return; }
-      D.copy(['Feedback, ' + D.fmt(D.today())].concat(sk ? ['What I watched: ' + sk + (src ? ' (' + src.toLowerCase() + ')' : '')] : (src ? ['Seen through: ' + src.toLowerCase()] : []), g ? ['Done well: ' + g] : [], c ? ['To change: ' + c] : [], n ? ['Next step: ' + n] : [], pr ? ['Where to practise: ' + pr] : [], a ? ['I will look again ' + a.toLowerCase() + '.'] : []).join('\n'));
-      $('omMsg').textContent = 'Copied. Paste it into a message to the resident.';
+      Promise.resolve(D.copy(['Feedback, ' + D.fmt(D.today())].concat(sk ? ['What I watched: ' + sk + (src ? ' (' + src.toLowerCase() + ')' : '')] : (src ? ['Seen through: ' + src.toLowerCase()] : []), g ? ['Done well: ' + g] : [], c ? ['To change: ' + c] : [], n ? ['Next step: ' + n] : [], pr ? ['Where to practise: ' + pr] : [], a ? ['I will look again ' + a.toLowerCase() + '.'] : []).join('\n')))
+      .then((ok) => { $('omMsg').textContent = ok === false ? 'Not copied for you. The text is in the box on the screen: select it and copy it.' : 'Copied. Paste it into a message to the resident.'; });
     });
-    $('omClear').addEventListener('click', () => { ['omSkill', 'omGood', 'omChange', 'omNext', 'omPrac'].forEach((id) => { if ($(id)) $(id).value = ''; }); $('omMsg').textContent = 'No patient details. Nothing typed here is saved.'; $('omGood').focus(); });
+    $('omClear').addEventListener('click', () => { ['omSkill', 'omGood', 'omChange', 'omNext', 'omPrac', 'omSrc', 'omAgain'].forEach((id) => { if ($(id)) $(id).value = ''; }); $('omMsg').textContent = 'No patient details. Nothing typed here is saved.'; $('omGood').focus(); });
 
   }
   if ($('ctType')) {

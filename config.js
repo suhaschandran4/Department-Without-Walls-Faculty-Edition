@@ -1,7 +1,7 @@
 /* Department Without Walls: Faculty Edition. The one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.41',
+  version: '0.42',
   updated: '2027-01-01',
   /* When you change the version, change V at the top of sw.js and the ?v= on every page to match (see README). */
 

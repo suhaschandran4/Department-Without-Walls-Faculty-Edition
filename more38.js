@@ -20,6 +20,7 @@
     try { window.print(); } catch (e) { done(); } setTimeout(done, 60000);
   }
   function wire(box, fn) { box.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('button[data-a]') : null; if (b && box.contains(b)) fn(b.getAttribute('data-a'), +b.getAttribute('data-n'), b); }); }
+  var ord50 = {}, mix50 = function (n) { var a = [], j, k, t; for (j = 0; j < n; j++) a.push(j); for (j = n - 1; j > 0; j--) { k = Math.floor(Math.random() * (j + 1)); t = a[j]; a[j] = a[k]; a[k] = t; } return a; };   /* 0.50 */
   var btn = function (a, n, label, cls, pressed, m) { return '<button type="button" data-a="' + a + '" data-n="' + n + '"' + (m === undefined ? '' : ' data-m="' + m + '"') + (cls ? ' class="' + cls + '"' : '') + (pressed === undefined ? '' : ' aria-pressed="' + (pressed ? 'true' : 'false') + '"') + '>' + esc(label) + '</button>'; };
   var row = function () { return '<div class="row" style="margin:12px 0">' + [].slice.call(arguments).join('') + '</div>'; };
   var card = function (title, body, strong) { return '<div class="card36' + (strong ? ' b36' : '') + '">' + (title ? '<p class="tag36">' + esc(title) + '</p>' : '') + body + '</div>'; };
@@ -32,7 +33,7 @@
     var at = 0, pick = -1;
     function draw(focus) {
       var c = CASES[at], h = CASES.length > 1 ? '<div class="row" role="group" aria-label="' + esc(L.group) + '" style="margin:10px 0">' + CASES.map(function (x, i) { return btn('go', i, String(i + 1), 'small', i === at); }).join('') + '</div>' : '';
-      h += card((CASES.length > 1 ? (at + 1) + ' of ' + CASES.length + ': ' : '') + c.t, (c.pre || '') + '<p>' + esc(c.who) + '</p><p><b>' + esc(c.q || L.ask) + '</b></p><div class="opts38">' + c.o.map(function (o, i) { return btn('pick', i, o[0], 'opt38', pick < 0 ? undefined : i === pick); }).join('') + '</div>');
+      h += card((CASES.length > 1 ? (at + 1) + ' of ' + CASES.length + ': ' : '') + c.t, (c.pre || '') + '<p>' + esc(c.who) + '</p><p><b>' + esc(c.q || L.ask) + '</b></p><div class="opts38">' + (ord50[id + at] || (ord50[id + at] = mix50(c.o.length))).map(function (i) { return btn('pick', i, c.o[i][0], 'opt38', pick < 0 ? undefined : i === pick); }).join('') + '</div>');
       if (pick >= 0) {
         var k = c.o[pick][1];
         h += card(k === R ? L.r : k === T ? L.t : L.p, '<h4 tabindex="-1" style="margin:0 0 6px">' + esc(c.was) + '</h4><p>' + esc(c.why) + '</p>' + (c.o[pick][2] ? '<p><b>On your choice.</b> ' + esc(c.o[pick][2]) + '</p>' : '') +

@@ -366,7 +366,7 @@
       if (key === 'sn') o = ['sn', '', 4, c.sn, 'n']; else if (key === 'doc') o = ['doc', '', 5, 'You write the note: the time of the call, what you found or were told, what you did and when, whom you told, and what is still to be done.', 'd'];
       else o = c.opts.filter(function (x) { return x[0] === key; })[0];
       if (!o || st.used[key]) return;
-      if (st.first === null) st.first = S.clock - c.at;
+      if (st.first === null && key !== 'doc') st.first = S.clock - c.at;   /* 0.50: a note is not a response, and does not stop the wait */
       st.used[key] = 1; o[4].split('').forEach(function (k) { st.f[k] = S.clock + o[2]; });
       st.acts.push([S.clock, key === 'sn' ? 'Phoned your senior' : (key === 'doc' ? 'Wrote the note' : o[1])]);
       S.last = { t: c.t, say: o[3], bad: /x/.test(o[4]) };
@@ -380,6 +380,7 @@
         if (!st.f.s && !st.f.o && !st.f.i) L.push(c.t + ': nothing has been done yet');
         else if (c.id !== 'fam' && c.id !== 'li' && !st.f.s) L.push(c.t + ': not yet seen in person');
         if (c.id === 'li' && !st.f.o) L.push(c.t + ': the emergency and medical teams have not been warned, and the level is awaited');
+        if (c.id === 'li' && !st.f.i) L.push(c.t + ': the family has not been told to bring him to the emergency department now');   /* 0.50: warning the hospital does not close the call */
         if (c.senior && !st.f.n) L.push(c.t + ': your senior does not know');
         if (!st.f.d) L.push(c.t + ': no note written');
         if (st.f.x) L.push(c.t + ': something was done that needs putting right, with your senior');
@@ -388,7 +389,7 @@
     }
     function drawRun(move) {
       var arrived = CALLS.filter(function (c) { return S.c[c.id].in; }), na = nextAt();
-      var h = '<p class="simclock" aria-live="polite">' + hhmm(S.clock) + ' <span class="small muted" style="font-weight:400">on a fictional night. The clock moves when you act.</span></p>';
+      var h = '<p class="simclock" aria-live="polite">' + hhmm(S.clock) + ' <span class="small muted" style="font-weight:400">on a fictional night. The clock moves when you act, and an action counts from the minute you begin it.</span></p>';
       if (S.last) h += '<div class="note' + (S.last.bad ? ' warn' : '') + '" id="ndLast" tabindex="-1"><p style="margin:0"><b>' + esc(S.last.t) + '.</b> ' + esc(S.last.say) + '</p></div>';
       var fresh = S.log.filter(function (l) { return !l[2]; }); fresh.forEach(function (l) { l[2] = 1; });
       if (fresh.length) h += '<ul class="simlog" aria-live="polite">' + fresh.map(function (l) { return '<li><b>' + hhmm(l[0]) + '</b> ' + esc(l[1]) + '</li>'; }).join('') + '</ul>';
@@ -415,7 +416,7 @@
           '<h4 style="margin-top:14px">What the night left open</h4>' + (open.length ? '<ul id="ndOpen">' + open.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><p>Does your handover name each of these, with who does it and by when? An item that is not handed over is the one most likely to be lost.</p>' : '<p id="ndOpen">Nothing is open that the night could have closed. The handover still names who is unwell and what to watch.</p>') +
           '<h4 style="margin-top:14px">The night, call by call</h4><div class="scroll"><table class="stack"><thead><tr><th>Call</th><th>What you did, and when</th><th>First response</th><th>What it needed</th></tr></thead><tbody>' + CALLS.map(function (c) {
             var st = S.c[c.id], devs = c.dev.filter(function (d, i) { return st.dev[i]; });
-            return '<tr><td data-l="Call"><b>' + esc(c.t) + '</b><br><span class="small muted">' + hhmm(c.at) + '</span></td><td data-l="What you did, and when">' + (st.acts.length ? st.acts.map(function (a) { return hhmm(a[0]) + ' ' + esc(a[1]); }).join('<br>') : 'Nothing') + (devs.length ? '<br><span class="small"><b>It developed:</b> ' + devs.map(function (d) { return esc(d[2]); }).join(' ') + '</span>' : '') + (st.f.x ? '<br><span class="small"><b>To put right with your senior.</b></span>' : '') + '</td><td data-l="First response">' + (st.first === null ? 'None' : (st.first <= 0 ? 'At once' : 'After ' + st.first + ' min')) + '</td><td data-l="What it needed">' + esc(c.need) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+            return '<tr><td data-l="Call"><b>' + esc(c.t) + '</b><br><span class="small muted">' + hhmm(c.at) + '</span></td><td data-l="What you did, and when">' + (st.acts.length ? st.acts.map(function (a) { return hhmm(a[0]) + ' ' + esc(a[1]); }).join('<br>') : 'Nothing') + (devs.length ? '<br><span class="small"><b>It developed:</b> ' + devs.map(function (d) { return esc(d[2]); }).join(' ') + '</span>' : '') + (st.f.x ? '<br><span class="small"><b>To put right with your senior.</b></span>' : '') + '</td><td data-l="First response">' + (st.first === null ? (st.used.doc ? 'A note only: nothing was done for the person' : 'None') : (st.first <= 0 ? 'At once' : 'After ' + st.first + ' min')) + '</td><td data-l="What it needed">' + esc(c.need) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
           '<h4 style="margin-top:14px">Four ways to look at it</h4><ul>' +
           '<li><b>Order.</b> Your first responses went: ' + (firsts.length ? firsts.map(function (c) { return esc(c.t.split(':')[0]); }).join(', then ') : 'nowhere') + '. More than one order can be defended. What cannot: a person on lithium who is vomiting and confused, or a new confusion on a medical ward, left with no instruction while something calmer was finished.</li>' +
           '<li><b>Your senior.</b> You rang your senior on ' + CALLS.filter(function (c) { return S.c[c.id].f.n; }).length + ' of the 6 calls. Most seniors would want to hear, that night, about the lithium call, the man who cannot consent, and the shouting man before any medicine or holding.' + (CALLS.some(function (c) { return c.senior && !S.c[c.id].f.n; }) ? ' One or more of those was not phoned through.' : '') + '</li>' +
@@ -436,7 +437,10 @@
       if (a === 'start') { fresh(); S.on = true; S.clock = 5; tick(); return draw(true); }
       if (a === 'reset') { fresh(); return draw(true); }
       if (a === 'wait') { var n = nextAt(); if (n !== null) { S.clock = Math.max(S.clock, n); S.last = null; tick(); } return draw(false); }
-      if (a === 'end') { S.done = true; return draw(true); }
+      if (a === 'end') {
+        /* 0.50: ending the night early no longer skips what would still have happened: each thing left unprotected develops, and the morning shows it */
+        CALLS.forEach(function (c) { var st = S.c[c.id]; if (!st.in) return; c.dev.forEach(function (d, i) { if (!st.dev[i] && !has(st, d[1])) { st.dev[i] = c.at + d[0]; S.log.push([c.at + d[0], d[2]]); } }); });
+        S.done = true; return draw(true); }
       if (a === 'debrief') { if (S.hand && stopId('used')) return; S.end = true; return draw(true); }
       if (a === 'copy') { return D.copy('A night on duty (fictional exercise, Department Without Walls)\n\n' + CALLS.map(function (c) { var st = S.c[c.id]; return c.t + '\n' + (st.acts.length ? st.acts.map(function (x) { return '  ' + hhmm(x[0]) + ' ' + x[1]; }).join('\n') : '  Nothing') ; }).join('\n') + '\n\nLeft open:\n' + (openItems().map(function (x) { return '- ' + x; }).join('\n') || '- nothing')); }
       var p = a.split(':'), c = CALLS.filter(function (x) { return x.id === p[0]; })[0]; if (c) { act(c, p[1]); draw(true); }

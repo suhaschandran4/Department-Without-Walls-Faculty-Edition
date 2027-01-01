@@ -149,8 +149,64 @@ window.DWW = (function () {
     });
     return out;
   }
+  /* ---------- 0.50 / 0.42: a second tab never overwrites the first ----------
+     seen50[k] is the text of key k as this page last read or wrote it. At a write, if the saved text differs from it, another tab has written:
+     the page's own change (base -> mine) is applied to the saved copy (cur). Lists of entries are matched by id, or by the entry itself where it has none.
+     A list of plain values is merged place by place when all three have the same length; otherwise the page's list is written, as before.
+     An entry the page removed is not removed if the other tab changed it, and an entry the other tab removed is not put back unless the page changed it. */
+  var seen50 = {};
+  function eq50(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+  function obj50(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
+  function empty50(x) { return x === '' || x === null || x === undefined || (Array.isArray(x) && !x.length) || (obj50(x) && !Object.keys(x).length); }
+  function keys50(list) { var n = {}; return list.map(function (x) { var k = obj50(x) && (typeof x.id === 'string' || typeof x.id === 'number') ? 'i:' + x.id : 'j:' + JSON.stringify(x); n[k] = (n[k] || 0) + 1; return k + '#' + n[k]; }); }
+  function merge50(base, mine, cur) {
+    if (eq50(mine, base)) return cur;
+    if (eq50(cur, base)) return mine;
+    if (Array.isArray(mine) && Array.isArray(cur)) {
+      if (!Array.isArray(base)) base = [];
+      var recs = function (a) { return a.every(function (x) { return x !== null && typeof x === 'object'; }); };
+      if (!(recs(base) && recs(mine) && recs(cur))) {
+        if (base.length === mine.length && mine.length === cur.length) return mine.map(function (x, i) { return merge50(base[i], x, cur[i]); });
+        return mine;
+      }
+      var kb = keys50(base), km = keys50(mine), kc = keys50(cur), B = {}, M = {}, out = [], ko = [];
+      kb.forEach(function (k, i) { B[k] = base[i]; }); km.forEach(function (k, i) { M[k] = mine[i]; });
+      cur.forEach(function (x, i) {
+        var k = kc[i];
+        if (k in M) { out.push(k in B && !eq50(M[k], B[k]) ? merge50(B[k], M[k], x) : x); ko.push(k); }
+        else if (k in B) { if (!eq50(x, B[k])) { out.push(x); ko.push(k); } }   /* the page removed it; the other tab had changed it, so it stays */
+        else { out.push(x); ko.push(k); }                                        /* the other tab added it */
+      });
+      mine.forEach(function (x, i) {
+        var k = km[i]; if (ko.indexOf(k) >= 0) return;
+        if (k in B && eq50(x, B[k])) return;                                      /* the other tab removed an entry this page did not touch */
+        var at = -1, j;
+        for (j = i - 1; j >= 0 && at < 0; j--) { var p = ko.indexOf(km[j]); if (p >= 0) at = p + 1; }
+        if (at < 0) { for (j = i + 1; j < mine.length && at < 0; j++) { var q = ko.indexOf(km[j]); if (q >= 0) at = q; } }
+        if (at < 0) at = out.length;
+        out.splice(at, 0, x); ko.splice(at, 0, k);
+      });
+      return out;
+    }
+    if (obj50(mine) && obj50(cur)) {
+      if (!obj50(base)) base = {};
+      var res = {}, all = {};
+      [base, mine, cur].forEach(function (o) { Object.keys(o).forEach(function (k) { all[k] = 1; }); });
+      Object.keys(all).forEach(function (k) {
+        var b = base[k], m = mine[k], c = cur[k], v;
+        if (eq50(m, b)) v = c;                                                   /* the page did not change it */
+        else if (eq50(c, b)) v = m;                                              /* only the page changed it */
+        else if (b === undefined && empty50(m)) v = c;                           /* the page's empty starting value does not replace what another tab saved */
+        else if (m === undefined) v = c;                                         /* removed here, changed there: it stays */
+        else v = merge50(b, m, c);
+        if (v !== undefined) res[k] = v;
+      });
+      return res;
+    }
+    return mine;
+  }
   var store = {
-    get: function (k, d) { try { var v = back().getItem(PREFIX + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    get: function (k, d) { try { var v = back().getItem(PREFIX + k); if (FREEKEYS.indexOf(k) < 0) seen50[k] = v; return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
     set: function (k, v) {
       try {
         var s = back(), key = PREFIX + k;
@@ -158,12 +214,20 @@ window.DWW = (function () {
           if (holding()) { skipped(); return true; }   // not a failure of the browser: the page says why, beside the box
           if (edit && !(k in edit.prior)) edit.prior[k] = s.getItem(key);
         }
-        s.setItem(key, JSON.stringify(v)); return true;
+        var out50 = JSON.stringify(v);
+        if (FREEKEYS.indexOf(k) < 0 && (k in seen50)) {
+          var cur50 = s.getItem(key);
+          if (cur50 !== null && cur50 !== seen50[k]) { try { out50 = JSON.stringify(merge50(seen50[k] === null ? undefined : JSON.parse(seen50[k]), v, JSON.parse(cur50))); store.merged50 = (store.merged50 || 0) + 1; } catch (x) { out50 = JSON.stringify(v); } }
+        }
+        s.setItem(key, out50); if (s.getItem(key) !== out50) return false;   /* read back: a write that was not kept is not reported as kept */
+        if (FREEKEYS.indexOf(k) < 0) seen50[k] = JSON.stringify(v);
+        return true;
       } catch (e) { return false; }
     },
-    del: function (k) { try { var s = back(); if (edit && !(k in edit.prior)) edit.prior[k] = s.getItem(PREFIX + k); s.removeItem(PREFIX + k); } catch (e) {} },
+    del: function (k) { delete seen50[k]; try { var s = back(); if (edit && !(k in edit.prior)) edit.prior[k] = s.getItem(PREFIX + k); s.removeItem(PREFIX + k); } catch (e) {} },
     all: function () { var o = {}, s = back(); try { keysOf(s).forEach(function (k) { o[k.slice(PREFIX.length)] = JSON.parse(s.getItem(k)); }); } catch (e) {} return o; },
-    clear: function () { var s = back(); try { keysOf(s).forEach(function (k) { s.removeItem(k); }); } catch (e) {} },
+    clear: function () { seen50 = {}; var s = back(); try { keysOf(s).forEach(function (k) { s.removeItem(k); }); } catch (e) {} },
+    has50: function (k) { return k in seen50; },
     ok: function () { return !!(LS || SS); }
   };
 
@@ -257,6 +321,7 @@ window.DWW = (function () {
       modalEl.addEventListener('click', function (e) { if (e.target === modalEl) closeModal(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modalEl.classList.contains('open')) closeModal(); });
     }
+    if (!modalEl.classList.contains('open')) from50 = document.activeElement;   /* 0.50: where the reader was, to go back to */
     modalEl.querySelector('#mTitle').textContent = title;
     modalEl.querySelector('#mBody').innerHTML = bodyHtml;
     var act = modalEl.querySelector('#mAct'); act.innerHTML = '';
@@ -266,10 +331,17 @@ window.DWW = (function () {
       act.appendChild(b);
     });
     modalEl.classList.add('open');
-    var f = modalEl.querySelector('textarea,input,button'); if (f) f.focus();
+    /* 0.50: a panel opens at its top. A list of links used to open scrolled down to its Close button, the first thing in it that could take focus. */
+    var f = modalEl.querySelector('#mBody textarea, #mBody input, #mBody select'), t50 = modalEl.querySelector('#mTitle');
+    if (f) f.focus(); else if (t50) { t50.setAttribute('tabindex', '-1'); try { t50.focus({ preventScroll: true }); } catch (x) { t50.focus(); } }
+    var bx50 = modalEl.querySelector('.box'); if (bx50) bx50.scrollTop = 0; modalEl.scrollTop = 0;
     return modalEl;
   }
-  function closeModal() { if (modalEl) modalEl.classList.remove('open'); }
+  var from50 = null;
+  function closeModal() {
+    if (!modalEl) return; var was50 = modalEl.classList.contains('open'); modalEl.classList.remove('open');
+    if (was50 && from50) { var f = from50, ae = document.activeElement; from50 = null; try { if (f.focus && document.contains(f) && (!ae || ae === document.body || modalEl.contains(ae))) f.focus({ preventScroll: true }); } catch (e) {} }
+  }
   function confirmBox(title, text, yes) {
     return new Promise(function (res) {
       modal(title, '<p>' + esc(text) + '</p>', [{ label: 'Cancel', fn: function () { res(false); } }, { label: yes || 'Yes', primary: true, fn: function () { res(true); } }]);
@@ -282,14 +354,18 @@ window.DWW = (function () {
     var ta = document.getElementById('mText'); ta.value = text; ta.focus(); ta.select();
   }
   function copy(text) {
-    if (idStop('copied')) return Promise.resolve();
+    if (idStop('copied')) return Promise.resolve(false);
+    var fail50 = function () {
+      showText('Copy this text', text, 'Not copied for you: the browser did not allow it. Select all and copy.');
+      setTimeout(function () { [].forEach.call(document.querySelectorAll('[role=status], [aria-live]'), function (e) { if (!e.closest('.modal') && /^Copied\b/.test((e.textContent || '').trim())) e.textContent = 'Not copied for you. The text is in the box on the screen: select it and copy it.'; }); }, 0);
+      return false;
+    };
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        return navigator.clipboard.writeText(text).then(function () { toast('Copied'); }, function () { showText('Copy this text', text, 'Select all and copy.'); });
+        return navigator.clipboard.writeText(text).then(function () { toast('Copied'); return true; }, fail50);
       }
     } catch (e) {}
-    showText('Copy this text', text, 'Select all and copy.');
-    return Promise.resolve();
+    return Promise.resolve(fail50());
   }
   var inClaude = !!(window.claude && typeof window.claude.use === 'function');
   var dl = null;

@@ -59,15 +59,17 @@
       const chip = e.target.closest('[data-chip]'); if (chip) { chip.setAttribute('aria-pressed', chip.getAttribute('aria-pressed') !== 'true'); return; }
       const o = e.target.closest('[data-lopen]'); if (o) { fill(L.find((r) => r.id === o.dataset.lopen)); $(f(c.fields[0].k)).scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
       const d = e.target.closest('[data-ldel]');
-      if (d && await D.confirmBox('Delete this entry?', 'It will be removed from this device.', 'Delete')) { L = L.filter((r) => r.id !== d.dataset.ldel); D.store.set(c.key, L); if (cur === d.dataset.ldel) fill(null); list(); }
+      if (d && await D.confirmBox('Delete this entry?', 'It will be removed from this device.', 'Delete')) { const was50 = L; L = L.filter((r) => r.id !== d.dataset.ldel); if (!D.kept50(c.key, L, { near: $(f('Msg')), change: true })) { L = was50; return; } if (cur === d.dataset.ldel) fill(null); list(); }
     });
     $(f('Save')).addEventListener('click', () => {
       const r = read(), miss = c.fields.find((x) => x.req && !r[x.k]);
       if (miss) { $(f('Msg')).textContent = 'Add ' + miss.l.toLowerCase() + ' first.'; $(f(miss.k)).focus(); return; }
       const all = c.fields.filter((x) => x.t === 'area' || x.t === 'text' || !x.t).map((x) => r[x.k]).join(' ');
       if (IDS.test(all)) { $(f('Msg')).textContent = 'That looks like a hospital or ID number. Remove it: describe the case by its type, never by who the patient is.'; return; }
-      cur = r.id; L = L.filter((x) => x.id !== r.id).concat([r]); D.store.set(c.key, L); list();
-      $(f('Msg')).textContent = 'Saved on this device.'; D.toast('Saved on this device');
+      const was50 = L; L = L.filter((x) => x.id !== r.id).concat([r]);
+      if (!D.kept50(c.key, L, { near: $(f('Msg')), retry: () => $(f('Save')).click(), text: () => asText(c.blocks(r)) })) { L = was50; $(f('Msg')).textContent = ''; return; }   /* 0.50: the list and the message follow the write, not the click */
+      cur = r.id; list();
+      $(f('Msg')).textContent = D.saved50(); D.toast(D.saved50());
     });
     $(f('New')).addEventListener('click', () => fill(null));
     $(f('Copy')).addEventListener('click', () => D.copy(asText(c.blocks(read()))));
@@ -84,7 +86,7 @@
   /* ---------- the weekly supervision log ---------- */
   makeLog({
     box: 'slBox', key: 'supLog', prefix: 'sl', file: 'Supervision note', listTitle: 'Supervision log', empty: 'No supervision notes saved yet.', dateKey: 'Date',
-    note: 'Cases as types, never names or numbers. Record what you discussed and agreed, not judgements about the resident. Only you see this.',
+    note: 'Cases as types, never names or numbers. Record what you discussed and agreed, not judgements about the resident. Kept on this device only: anyone who can open this device, or a backup file made from it, can read it.',
     fields: [
       { k: 'Date', l: 'Date', t: 'date', today: true, req: true },
       { k: 'Res', l: 'Resident (initials)', req: true },
@@ -102,7 +104,7 @@
   /* ---------- the mentor's notes ---------- */
   makeLog({
     box: 'mnBox', key: 'mentorNotes', prefix: 'mn', file: 'Mentor note', listTitle: 'Mentor notes', empty: 'No mentor notes saved yet.', dateKey: 'Date',
-    note: 'Write down what you agreed. Leave out health details, family matters and complaints about colleagues: they are the resident\'s to tell, not yours to keep. Only you see this.',
+    note: 'Write down what you agreed. Leave out health details, family matters and complaints about colleagues: they are the resident\'s to tell, not yours to keep. Kept on this device only: anyone who can open this device, or a backup file made from it, can read it.',
     fields: [
       { k: 'Date', l: 'Date', t: 'date', today: true, req: true },
       { k: 'Res', l: 'Resident (initials)', req: true },
@@ -141,22 +143,28 @@
     /* The Mental Healthcare Act 2017 asks for a psychiatrist for these two (sections 89 and 97), so "alone" is not offered for them. */
     const noA = (t) => /supported admission|^Restrain a patient/.test(t);
     TASKS.forEach((t, i) => { if (noA(t)) YEARS.forEach((y, j) => { if ((S.g || {})[i + '_' + j] === 'A') delete S.g[i + '_' + j]; }); });
+    /* 0.50: "alone" chosen for a first-year resident on a task where a mistake is hard to undo is pointed out, on the screen and in the copy. The choice stays the department's. */
+    const HIGH50 = /against advice|lithium or clozapine|child or adolescent|Recommend ECT|after self-harm|certificate|police, a court or the media/;
+    const risky50 = () => TASKS.filter((t, i) => HIGH50.test(t) && (S.g || {})[i + '_0'] === 'A');
+    const warn50 = () => { const w = $('grtWarn'); if (!w) return; const r = risky50(); w.hidden = !r.length; w.innerHTML = r.length ? '<b>Check before this is agreed.</b> "A: alone, tell the consultant later" is chosen for a first-year resident for: ' + r.map(esc).join('; ') + '. This table is a discussion draft and does not authorise independent clinical practice.' : ''; };
     const draw = () => {
       $('grtBox').innerHTML = '<div class="field" style="max-width:520px"><label for="grtDept">Department and college</label><input id="grtDept" value="' + esc(S.dept || '') + '"></div>' +
         '<div class="scroll"><table class="stack grt"><thead><tr><th>Task</th>' + YEARS.map((y) => '<th>' + y + ' year</th>').join('') + '</tr></thead><tbody>' +
         TASKS.map((t, i) => '<tr><td data-l="Task">' + esc(t) + (noA(t) ? '<br><span class="small muted">A is not offered here: the Mental Healthcare Act 2017 asks for a psychiatrist (' + (/^Restrain/.test(t) ? 'section 97; seclusion is not permitted' : 'section 89: two independent examinations, one by a psychiatrist') + ').</span>' : '') + '</td>' + YEARS.map((y, j) => '<td data-l="' + y + ' year"><select data-g="' + i + '_' + j + '" aria-label="' + esc(t) + ', ' + y.toLowerCase() + ' year">' + opt(noA(t) ? CODES.filter((c) => c[0] !== 'A') : CODES, (S.g || {})[i + '_' + j] || '') + '</select></td>').join('') + '</tr>').join('') +
-        '</tbody></table></div>';
+        '</tbody></table></div><p class="note warn" id="grtWarn" role="status" hidden style="margin:10px 0 0"></p>'; warn50();
     };
     draw();
     $('grtBox').addEventListener('change', (e) => {
       if (e.target.id === 'grtDept') S.dept = e.target.value.trim();
       if (e.target.dataset.g) { if (e.target.value) S.g[e.target.dataset.g] = e.target.value; else delete S.g[e.target.dataset.g]; }
-      D.store.set('grt', S);
+      D.store.set('grt', S); warn50();
     });
     const blocks = () => {
-      const b = [{ h: 1, t: 'Graded responsibility: what residents may do' }, { p: (S.dept ? S.dept + '. ' : '') + 'Agreed on ' + D.fmt(D.today()) + '.' },
+      const b = [{ h: 1, t: 'Graded responsibility: what residents may do' }, { p: (S.dept ? S.dept + '. ' : '') + (Object.keys(S.g || {}).length ? 'Discussion draft of ' + D.fmt(D.today()) + ': ' + Object.keys(S.g).length + ' of ' + (TASKS.length * YEARS.length) + ' choices made.' : 'Nothing has been decided in this table yet.') },
+        { p: 'Discussion draft. This document does not authorise independent clinical practice. It becomes the department\'s agreement only when it is signed and dated below.' },
         { p: 'A: alone, tell the consultant later. B: discuss with a consultant before acting. C: a consultant sees the patient. The Mental Healthcare Act 2017 and the hospital\'s own rules come first.' }];
       TASKS.forEach((t, i) => b.push({ li: t + '. ' + YEARS.map((y, j) => y + ' year: ' + ((S.g || {})[i + '_' + j] || '_')).join('; ') }));
+      { const r50 = risky50(); if (r50.length) b.push({ p: 'To check before this is agreed: "A: alone" is chosen for a first-year resident for ' + r50.join('; ') + '.' }); }
       b.push({ p: 'Signed for the department: ____________________    Date: ____________' });
       return b;
     };
