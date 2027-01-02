@@ -1,10 +1,10 @@
 /* The typeface is served from this site, so that no page asks another server for anything. Barlow, SIL Open Font License. */
-@font-face{font-family:Barlow;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow400.woff2) format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow500.woff2) format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow600.woff2) format('woff2')}
-@font-face{font-family:Barlow;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow700.woff2) format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlowcondensed600.woff2) format('woff2')}
-@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlowcondensed700.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:400;font-display:swap;src:url(barlow400.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:500;font-display:swap;src:url(barlow500.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:600;font-display:swap;src:url(barlow600.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-style:normal;font-weight:700;font-display:swap;src:url(barlow700.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(barlowcondensed600.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(barlowcondensed700.woff2) format('woff2')}
 /* VOICE   everyday working tool for residents; calm, exact, a little warm
    IDEA    an architect's plan of a psychiatry department drawn without walls: dashed rooms, door swings, a title block
    PICTURE home: the department plan, each room a tool; tool pages: their working thing drawn large (timeline, route, calendar, chart)
@@ -1052,12 +1052,12 @@ details.ctd{border-top:1px solid var(--line);padding:8px 0;max-width:86ch}
 @media print{.mqbtns,.ocyears,#stNext,#ctRandom,.twrev{display:none}}
 
 /* ---- added in PG 0.30 and Faculty 0.22 ---- */
-@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/sourceserif600.woff2) format('woff2')}
-@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/sourceserif700.woff2) format('woff2')}
-@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter400.woff2) format('woff2')}
-@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter500.woff2) format('woff2')}
-@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter600.woff2) format('woff2')}
-@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter700.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:600;font-display:swap;src:url(sourceserif600.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:700;font-display:swap;src:url(sourceserif700.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(inter400.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(inter500.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(inter600.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(inter700.woff2) format('woff2')}
 /* Room and tool pages: the palette and fonts chosen on 20 December 2026. The home page keeps the first look. Red is kept for warnings. */
 :root[data-look=new]{--bg:light-dark(#F5F3EE,#0f1130);--panel:light-dark(#ffffff,#15183d);--soft:light-dark(#EFEBE1,#151845);--line:light-dark(#E2DCCD,#2d3062);--ink:light-dark(#273142,#eceefb);--muted:light-dark(#535C6B,#aeb2cf);--plan:light-dark(#164B48,#0c2f2d);--plan2:light-dark(#3B726B,#8fd3cb);--gold:light-dark(#CBB78D,#e3cf80);--accent:light-dark(#164B48,#8fd3cb);--accentInk:light-dark(#ffffff,#0c2f2d);--focus:light-dark(#3B726B80,#8fd3cb88);--warn:light-dark(#7a6000,#e8c35a);--ok:light-dark(#176b43,#53c88f)}
 :root[data-look=new] body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
@@ -1476,3 +1476,202 @@ html[data-size] .initbar .lg+.lg,html[data-space] .initbar .lg+.lg{margin-right:
 .srent50{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
 @media print{.nosave50,.srnow50,.other50{display:none!important}}
 /* ---- CSS50 end ---- */
+/* ---- CSS51 begin: My notebook, End session, and a page whose scripts did not arrive (PG 0.51, Faculty 0.43, CAP 0.21) ---- */
+.nb51btn{flex:none;min-height:36px;padding:0 12px;border-radius:18px;border:1.5px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.nb51btn:hover{background:var(--panel)}
+.nb51btn[aria-expanded=true]{background:var(--panel);text-decoration:underline}
+.nb51{margin:22px 0 0;border:1px solid var(--line);padding:2px 14px;max-width:78ch;clear:both}
+.nb51>summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var(--muted);padding:10px 0;min-height:28px;list-style-position:inside}
+.nb51[open]>summary{color:var(--ink)}
+.nb51has{font-weight:400}
+.nb51in{padding:4px 0 6px}
+.nb51 label,.nb51drawer label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+.nb51 textarea,.nb51drawer textarea{display:block;width:100%;max-width:70ch;min-height:84px;font-size:16px;line-height:1.5;resize:vertical;box-sizing:border-box}
+.nb51 textarea:focus,.nb51drawer textarea:focus,.nb51drawer input:focus,.nb51drawer select:focus{outline:3px solid var(--focus,#1a5fb4);outline-offset:1px}
+.nb51line{font-size:13.5px;color:var(--muted);margin:0 0 6px;max-width:70ch}
+.nb51stat{font-size:14px;margin:6px 0 0;min-height:1.4em}
+.nb51stat[data-state=ok]::before{content:"\2713\00a0"}
+.nb51stat[data-state=bad]{font-weight:700;border-left:4px solid currentColor;padding-left:8px}
+.nb51stat[data-state=bad]::before{content:"! "}
+.nb51stat[data-state=temp]::before,.nb51stat[data-state=wait]::before{content:"\2026\00a0"}
+.nb51acts{margin:6px 0 0}
+.nb51other{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0 0 8px;background:var(--soft)}
+.nb51pre{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px}
+.nb51row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.nb51row button,.nb51acts button,.nb51drawer button{min-height:40px;padding:6px 12px;font-size:14px;cursor:pointer}
+.nb51marks{margin-top:14px;border-top:1px dotted var(--line);padding-top:8px}
+.nb51mh{font-weight:600;font-size:14px;margin:0}
+.nb51marks ul{list-style:none;margin:8px 0 0;padding:0}
+.nb51marks li{border-left:4px double var(--line);padding:2px 0 8px 10px;margin:0 0 10px}
+.nb51q{display:block;font-style:italic;margin:2px 0}
+.nb51lost{display:block;font-size:14px;margin:2px 0}
+mark.nb51m{background:transparent;color:inherit;text-decoration:underline;text-decoration-style:double;text-decoration-thickness:1px;text-underline-offset:3px;box-shadow:inset 0 -0.55em 0 rgba(208,112,105,.28)}
+.nb51p{border-left:4px double var(--gold,#b08d3c);padding-left:10px}
+.nb51pick [data-nb51pick]{outline:2px dashed var(--line);outline-offset:3px;cursor:pointer;border-radius:4px}
+.nb51pick [data-nb51pick]:focus,.nb51pick [data-nb51pick]:hover{outline:3px solid var(--focus,#1a5fb4)}
+.nb51drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,94vw);z-index:60;background:var(--bg,#fff);color:var(--ink);border-left:1px solid var(--line);box-shadow:-8px 0 28px rgba(0,0,0,.18);display:flex;flex-direction:column}
+.nb51drawer[hidden]{display:none}
+.nb51head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);flex:none}
+.nb51head h2{margin:0;font-size:19px}
+.nb51head h2:focus{outline:none}
+.nb51body{overflow:auto;padding:10px 14px calc(28px + var(--nb51c,0px));scroll-padding:10px 0 calc(14px + var(--nb51c,0px));-webkit-overflow-scrolling:touch}
+.nb51body h3{font-size:16px;margin:20px 0 6px}
+.nb51body h4{font-size:15px;margin:14px 0 4px}
+.nb51scope{font-weight:600;margin:0 0 2px;font-size:14px}
+.nb51find{display:grid;gap:2px;margin:0 0 8px}
+.nb51find input,.nb51find select{font-size:16px;max-width:100%}
+.nb51list{list-style:none;margin:0;padding:0}
+.nb51list li{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:0 0 8px;background:var(--panel)}
+.nb51meta{display:block;font-size:13px;color:var(--muted)}
+.nb51first{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px}
+.nb51all,.nb51clear{margin:16px 0 0;border-top:1px dashed var(--line);padding-top:6px}
+.nb51all>summary,.nb51clear>summary{cursor:pointer;font-weight:600;padding:8px 0}
+.nb51chk{display:inline-flex;gap:8px;align-items:center;font-weight:600}
+.nb51chk input{width:22px;height:22px}
+.nb51prev{border:1px solid var(--line);border-radius:8px;padding:10px 12px;max-height:38vh;overflow:auto;background:#fff;color:#000;font-size:14px}
+.nb51prev:focus{outline:3px solid var(--focus,#1a5fb4)}
+.nb51pnote{border:2px solid #000;padding:8px 12px;margin:14px 0 0}
+.nb51ptext{white-space:pre-wrap;overflow-wrap:anywhere}
+.nb51pfoot{font-size:12px;margin-top:14px;border-top:1px solid #999;padding-top:6px}
+#nb51print{display:none}
+#end51 button{font:inherit}
+.bare51note{display:none;border-left:5px solid var(--warn,#a33);background:var(--soft,#f6f1ea);padding:12px 16px;margin:12px auto;max-width:80ch;border-radius:0 8px 8px 0}
+.bare51 .bare51note{display:block}
+.bare51 main section[hidden]{display:block!important}
+.bare51 .tabs{flex-wrap:wrap}
+.bare51 .homefab{display:none}
+.start51{padding-top:28px}
+.doors51{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));max-width:900px}
+.doors51 .door{padding:18px 18px}
+.doors51 .door small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.try51{display:block;text-align:left;font-size:14.5px;margin:6px 2px 0}
+@media(max-width:600px){.start51{padding-top:10px}.start51 h1{font-size:24px}.start51 .lead2{font-size:15px!important;margin-bottom:12px!important}.doors51{gap:10px}.doors51 .door{padding:11px 14px}.doors51 .door b{font-size:19px;margin-bottom:2px}.doors51 .door span{font-size:14px}}
+@media(max-width:760px){
+.nb51btn{position:fixed;right:10px;bottom:var(--nb51b,12px);z-index:44;min-height:40px;padding:0 14px;background:var(--bg,#fff);box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.nb51btn[aria-expanded=true]{background:var(--bg,#fff)}
+}
+@media(max-width:600px){
+.nb51drawer{top:auto;left:0;right:0;bottom:0;width:auto;height:min(82vh,82dvh);border-left:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0;box-shadow:0 -8px 28px rgba(0,0,0,.2)}
+.nb51btn{font-size:13px;padding:0 10px}
+}
+@media print{
+.nb51,.nb51drawer,.nb51btn,#end51{display:none!important}
+mark.nb51m{background:transparent!important;box-shadow:none!important;text-decoration:none!important;color:inherit!important}
+.nb51p{border-left:0!important;padding-left:0!important}
+html.nb51printing body>*:not(#nb51print){display:none!important}
+html.nb51printing #nb51print{display:block!important}
+html.nb51printing #nb51print section{display:block!important}
+/* the browser's own Print leaves out what was typed or chosen in the boxes of a page: a tool's Print button prints a filled sheet */
+html:not(.asked51) main textarea,html:not(.asked51) main input,html:not(.asked51) main select,html:not(.asked51) main output{visibility:hidden!important}
+html:not(.asked51) body:has(main textarea,main input,main select) main::before{content:"What was typed or chosen in the boxes on this page is left out of this print. To print a filled sheet, use the Print button of the tool itself.";display:block;font-size:12px;border:1px solid #999;padding:6px 8px;margin:0 0 10px}
+}
+/* ---- CSS51 end ---- */
+/* ---- CSS52 sheets begin: the teaching sheets (PG 0.52, Faculty 0.44, CAP 0.22) ---- */
+.sheets52 #tabs,.sheets52 .allsec,.sheets52 .onpage{display:none!important}
+.sh52{max-width:860px}
+.sh52k{margin:0 0 2px;font-size:14.5px;font-weight:600;color:var(--muted)}
+.sh52 h2{margin:0 0 6px}
+.sh52role{margin:8px 0 12px;padding:8px 12px;border:1.5px solid var(--ink);border-radius:8px;font-weight:600;max-width:72ch}
+.sheet52{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0 0;color:var(--ink)}
+.sheet52 p{margin:0}
+.open52{font-size:1.14em;line-height:1.45;max-width:66ch}
+.rows52{margin:14px 0 0}
+.row52{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:2px 20px;border-top:1px solid var(--line);padding:11px 0}
+.row52 h3{margin:0;font-size:16px;line-height:1.35}
+.row52 h3 small{display:block;font-size:13.5px;font-weight:600;color:var(--muted);letter-spacing:0}
+.row52 p{max-width:68ch}
+.edge52{margin:4px 0 0!important;border-top:3px double var(--ink);padding:11px 0 0;font-weight:600;max-width:74ch}
+.fill52{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px 18px}
+.fill52 span{display:block;font-size:14.5px;border-bottom:1.5px solid currentColor;min-height:46px;padding:0 0 2px}
+.strip52{border-top:1.5px dashed var(--ink);padding:12px 0;margin:12px 0 0}
+.strip52 h3{margin:0 0 4px;font-size:16.5px}
+.strip52 ol{margin:0;padding-left:20px}
+.strip52 li{margin:0 0 4px}
+.strip52 .bound52{font-size:14px;margin:6px 0 0;font-weight:600}
+.head52,.pfoot52{display:none}
+.acts52{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:14px 0 0}
+.acts52 button{min-height:44px}
+.src52{margin:14px 0 0;font-size:14.5px;color:var(--muted);max-width:76ch}
+.src52 a,.back52 a{overflow-wrap:anywhere}
+.back52{margin:6px 0 0;font-size:15px}
+.idx52 .plain52{margin:26px 0 0;max-width:860px}
+.back52 a{display:inline-block;padding:8px 0}
+.sh52 .secnav{display:block;margin:20px 0 0;padding:8px 0 0}
+.sh52 .secnav a{display:inline;border:0;border-radius:0;background:none;padding:8px 0;font-weight:600;text-decoration:underline}
+.idx52 h3{margin:24px 0 2px}
+.idx52 .gl52{margin:0 0 6px;color:var(--muted);max-width:74ch}
+.idx52 ul{list-style:none;margin:0;padding:0;max-width:860px}
+.idx52 li{border-top:1px solid var(--line);display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:0 12px;align-items:baseline;padding:4px 0}
+.idx52 li b{font-weight:600;color:var(--muted);font-size:14px}
+.idx52 li a{padding:7px 0;display:block}
+.idx52 li span{font-size:14px;color:var(--muted);white-space:nowrap}
+.idx52 .try52{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0 0;max-width:980px}
+.idx52 .try52 li{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--panel)}
+.idx52 .try52 li b{display:block;font-size:16px;color:var(--ink);margin:0 0 2px}
+.idx52 .try52 li a{display:inline;padding:6px 0}
+.in52{border:1px solid var(--line);border-left:5px solid var(--gold,#b08d3c);border-radius:0 10px 10px 0;background:var(--panel);margin:22px 0 0;padding:4px 14px 4px 30px;max-width:820px;color:var(--ink)}
+.in52>summary{cursor:pointer;font-weight:650;padding:10px 0;min-height:44px;box-sizing:border-box}
+.in52>p{margin:0 0 6px;max-width:72ch}
+.in52 ul{list-style:none;margin:6px 0 10px;padding:0}
+.in52 li{border-top:1px solid var(--line)}
+.in52 li a{display:block;padding:9px 0}
+.in52 li a b{font-weight:600;margin-right:6px}
+.say52{margin:8px 0 12px;max-width:72ch}
+@media(max-width:640px){.sheets52 .jump34{display:none}.row52{grid-template-columns:minmax(0,1fr)}.sheet52{padding:14px}.idx52 li{grid-template-columns:2.8em minmax(0,1fr)}.idx52 li span{grid-column:2}}
+/* one sheet at a time, whatever happens to the scripts: the sheet that was asked for, or the list, and never one role's sheet under the other's */
+.sheets52 section.sh52[hidden]:not(:target){display:none!important}
+html:not(.up52) .sheets52 section.sh52:target{display:block!important}
+@media print{
+.in52,.acts52,.back52,.src52,.idx52 .noprint{display:none!important}
+.sh52only *{visibility:hidden}
+html.one52 body>*:not(.sh52keep){display:none!important}
+html.one52 .sh52keep,html.one52 .sh52keep *{visibility:visible}
+html.one52 .sh52gone{display:none!important}
+html.one52 body main::before{content:none!important;display:none!important}
+html.one52 body{padding:0!important;margin:0!important;background:#fff!important}
+html.one52 main{margin:0!important;padding:0!important;max-width:none!important;width:auto!important}
+html.one52 .sh52{max-width:none}
+html.one52 .sheet52{border:0;padding:0;margin:0;background:#fff;color:#000;font-size:11.6pt;line-height:1.42}
+html.one52 .head52{display:block;font-size:9.5pt;margin:0 0 8pt!important;border-bottom:1pt solid #000;padding:0 0 4pt}
+html.one52 .head52 b{display:block;font-size:19pt;line-height:1.2;margin:2pt 0 0}
+html.one52 .pfoot52{display:block;font-size:9pt;margin:10pt 0 0!important;border-top:.75pt solid #000;padding:4pt 0 0}
+html.one52 .open52{font-size:13pt}
+html.one52 .row52{border-color:#777;break-inside:avoid;grid-template-columns:42mm minmax(0,1fr);padding:7pt 0}
+html.one52 .row52 h3{font-size:11.5pt}
+html.one52 .row52 h3 small{font-size:9.5pt;color:#000}
+html.one52 .row52 p,html.one52 .open52,html.one52 .edge52{max-width:none}
+html.one52 .fill52{grid-template-columns:repeat(3,minmax(0,1fr));gap:4mm 5mm}
+html.one52 .fill52 span{min-height:17mm;font-size:9.5pt;color:#000}
+html.one52 .strip52{break-inside:avoid;padding:9mm 0;border-color:#000}
+html.one52 .strip52 h3{font-size:13pt}
+}
+/* ---- CSS52 sheets end ---- */
+/* ---- CSS52 cards begin: a note on one card, two versions of one entry, and small repairs ---- */
+.nb52cards{margin-top:14px;border-top:1px dotted var(--line);padding-top:6px}
+.nb52cards select{display:block;width:100%;max-width:70ch;font-size:16px;min-height:44px;box-sizing:border-box}
+.held52{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:72;width:min(560px,calc(100vw - 24px));box-sizing:border-box;margin:0;padding:10px 14px;border:2px solid var(--ink);border-radius:10px;background:var(--panel);color:var(--ink);box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:15px}
+.held52 button{min-height:40px;margin:6px 8px 0 0}
+.two52{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:10px 0 0}
+.two52>div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+.two52 h3{margin:0 0 6px;font-size:16px}
+.two52 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:0;max-height:38vh;overflow:auto}
+@media print{.held52{display:none!important}}
+/* ---- CSS52 cards end ---- */
+/* ---- CSS52 state begin ---- */
+.fixed52{border-width:2px}
+.old52{margin-top:14px}
+.old52>summary{cursor:pointer;font-weight:650;padding:10px 0}
+/* ---- CSS52 state end ---- */
+.clsaddr52{font-size:13px;line-height:1.35;margin:2px 0 0;max-width:30ch;overflow-wrap:anywhere}
+@media print{main table thead{display:table-header-group}main table tr{break-inside:avoid;page-break-inside:avoid}#pcode52{display:block!important;margin-top:3mm;font-size:8.5pt;color:#000}}
+
+/* held back by name: not shown and not printed */
+.hold52>*:not(.hold52n):not(h1):not(h2):not(.nb51){display:none!important}
+.hold52x{display:none!important}
+.fb52{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 12px;min-width:0}
+.fb52 legend{font-weight:650;padding:0 6px}
+@media print{.card52,.fb52{display:none!important}}
+.none52{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.none52 button{min-height:44px}
+.me52{display:inline-block;margin-left:6px}
+/* ---- CSS52 end ---- */

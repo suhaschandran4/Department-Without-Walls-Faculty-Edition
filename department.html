@@ -13,7 +13,9 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.42">
+<link rel="stylesheet" href="styles.css?v=0.44">
+<noscript><style>main section[hidden]{display:block!important}.tabs{flex-wrap:wrap}.homefab,.botbar,.devbar{display:none}.bare51note{display:block!important}</style></noscript>
+<script>/* 0.51: if the scripts of this page do not arrive, its text is shown as it stands */(function(){var h=document.documentElement,d=0;function b(){if(d||window.DWW_UP)return;d=1;h.className+=' bare51'}addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&/(^|\/)(config|core|shell)\.js/.test(t.getAttribute('src')||''))b()},true);addEventListener('load',function(){setTimeout(b,400)})})();</script>
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -59,6 +61,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <nav class="nav" aria-label="Rooms"><a href="tools.html">Tools</a><a href="teaching.html">Teaching</a><a href="supervision.html">Supervision</a><a href="assessment.html">Assessment</a><a href="mentoring.html">Mentoring</a><a href="department.html" aria-current="page">Department</a><a href="learning.html">Learning</a><a href="about.html">About</a></nav>
 </div></header>
 <main class="wrap">
+<div class="bare51note" role="note"><p><b>The tools on this page have not loaded.</b> Its text can still be read, every part one after another. Urgent? Call now. If there is no answer, use your unit's next contact or its emergency route. Nothing on this site has to be read or filled in first.</p></div>
 <div class="pagehead">
 <div class="doorplate"><i></i>The department</div>
 <h1>Department Builder</h1>
@@ -68,16 +71,16 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 
 <nav class="tabs" id="tabs" aria-label="Department Builder sections"><a href="#programme">The year's programme</a><a href="#rounds">Alternative rounds</a><a href="#induction">Induction</a><a href="#setup">Set up your residents</a><a href="#resources">Few resources</a><a href="#workload">Workload</a><a href="#duty">Duty roster check</a><a href="#lost">Lost teaching</a><a href="#memory">Memory</a><a href="#evidence">Evidence folder</a><a href="#meetings">Meetings</a><a href="#consensus">When teachers disagree</a><a href="#improve">Improvements</a><a href="#upward">Feedback from residents</a><a href="#ai">AI</a><a href="#check">Self-check</a></nav>
 
-<section id="programme" data-h="019d2e8e8a">
+<section id="programme" data-h="26c003cff1">
 <h2>An academic programme for the year</h2>
 <p class="lead2">Enter your teachers, residents and the time you have. You get a year's plan: what happens every week, what each month adds, when the reviews and mock examinations fall, and a rough idea of the teaching load. Then make a dated roster with names.</p>
 <div id="apBox"></div>
 <div class="note" style="margin-top:12px"><p><b>Programmes differ.</b> MD, DNB after MBBS, DNB after a diploma and diploma courses have different lengths, curricula, logbooks and assessments, and universities differ too. Take each requirement from your regulator's or university's current documents, note their date, and add them to the plan. Nothing here assumes one programme.</p></div>
 <h3 style="margin-top:30px">A dated roster with names</h3>
-<p class="muted" style="max-width:76ch">Type your residents' names once and get a dated roster for the term, with a presenter and a chair for every session. The names stay on this device.</p>
+<p class="muted" style="max-width:76ch">Type your residents' names once and get a dated roster for the term, with a presenter and a chair for every session. The names are kept only in this browser.</p>
 <div class="grid2" style="align-items:start">
 <div class="panel">
-<div class="field"><label for="roNames">Residents, one name on each line<span class="hint">Put seniors first if they should present first.</span></label><textarea id="roNames" style="min-height:140px"></textarea></div>
+<div class="field"><label for="roNames">Residents, one name on each line<span class="hint">Initials or codes are enough. Put seniors first if they should present first.</span></label><textarea id="roNames" style="min-height:140px"></textarea></div>
 <div class="field"><label for="roTeach">Teachers who chair, one on each line<span class="hint">Optional. If you leave it empty, residents chair in turn.</span></label><textarea id="roTeach" style="min-height:70px"></textarea></div>
 <div class="fields">
 <div class="field"><label for="roStart">First session</label><input type="date" id="roStart"></div>
@@ -232,11 +235,11 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="department.resources" data-what="Teaching with few resources"></div>
 </section>
 
-<section id="workload" hidden data-h="d55c93b62f">
+<section id="workload" hidden data-h="3fbd3c4d65">
 <h2>Who carries the teaching?</h2>
 <p class="lead2">In many departments two or three teachers carry most of the teaching. Make the distribution visible, then share it more realistically.</p>
 <div id="wlBox"></div>
-<div class="note" style="margin-top:14px"><p>Hours are not the same as value or difficulty: one thesis in trouble can take more than ten seminars. Use this to start a conversation about protected time, seniority and clinical load, not to judge anyone. It stays on this device.</p></div>
+<div class="note" style="margin-top:14px"><p>Hours are not the same as value or difficulty: one thesis in trouble can take more than ten seminars. Use this to start a conversation about protected time, seniority and clinical load, not to judge anyone. It is kept only in this browser.</p></div>
 <!-- x34:borrowed -->
 <h3 style="margin-top:26px" id="borrowed">The resident everybody borrows <span class="clock">12 min</span></h3>
 <p class="muted" style="max-width:76ch">A rota can give every resident the same clinics on paper while one of them covers the ward each time. For a chief resident, a supervisor and a programme lead.</p>
@@ -276,7 +279,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="department.workload" data-what="Who carries the teaching?"></div>
 </section>
 
-<section id="duty" hidden data-h="4d87e27a58">
+<section id="duty" hidden data-h="58198b98c0">
 <h2>Duty roster check</h2>
 <p class="lead2">Are nights, weekends and days off shared fairly? Five minutes with last month's roster.</p>
 <p style="max-width:76ch">Enter one month of duties for each resident, by initials or a code. The page shows how nights, weekends and weekly days off are spread, and what stands out. It looks at the roster and says nothing about any resident. Nothing typed here is kept.</p>
@@ -285,6 +288,10 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div id="dutyRows"></div>
 <div class="row" style="margin-top:12px"><button type="button" id="dutyAdd">Add a resident</button><button type="button" class="primary" id="dutyGo">Check the roster</button><button type="button" id="dutyEx">Fill a fictional example</button><button type="button" id="dutyClear">Clear</button></div>
 <div id="dutyOut" aria-live="polite" style="margin-top:8px"></div>
+<h3 style="margin-top:24px" id="roster52">Before the roster goes up</h3>
+<p class="small fict">New. Not yet checked by a teacher.</p>
+<p style="max-width:76ch">These counts cannot see the following. Go down the roster once, shift by shift.</p>
+<ul><li>Is anyone on duty on a day of leave that has been sanctioned?</li><li>What is waiting on the morning after each night: rest, or a clinic?</li><li>Who supervises each shift, and have they agreed?</li><li>Is a shift uncovered? Write "not covered" on it and take it to whoever decides. Do not put in a name to make the sheet look finished.</li><li>Who approved this roster, and on what date?</li></ul>
 <h3 style="margin-top:24px">Then what</h3><ul><li>Show the numbers to the residents and ask what they do not show.</li><li>If first-years carry most of the nights, ask whether that is teaching or convenience.</li><li>A weekly day off that is always lost by the same person is a roster problem, not a personal one.</li><li>Change one thing next month and check again.</li></ul><p class="small muted">Sources: National Medical Commission. Post-Graduate Medical Education Regulations, 2023, and the NMC answers to frequent questions, 2024; Report of the National Task Force on Mental Health and Well-being of Medical Students. New Delhi: National Medical Commission; 2024.</p>
 <div data-stamp="department.duty" data-what="Duty roster check"></div>
 </section>
@@ -389,7 +396,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="department.consensus" data-what="When teachers disagree"></div>
 </section>
 
-<section id="improve" hidden data-h="b8fc8a960e">
+<section id="improve" hidden data-h="169e81b5f5">
 <h2>Small improvements</h2>
 <p class="lead2">Choose one educational problem, measure it, try a small change, and see what happens. Then keep it, change it or stop it.</p>
 <div class="grid2" style="align-items:start"><div class="panel"><h3 style="margin-top:0">Problems worth starting with</h3><ul><li>Too little feedback after observed work</li><li>Residents silent at journal club</li><li>Academic sessions cancelled for service</li><li>Thesis meetings that drift</li><li>No structured mentoring</li><li>Assessments that differ between teachers</li><li>No peer observation of teaching</li><li>Phenomenology taught as a list of terms</li></ul></div><div class="panel"><h3 style="margin-top:0">The steps</h3><ol class="steps"><li>Name the problem.</li><li>Measure where you are now.</li><li>Design one small change.</li><li>Try it, and check it happened.</li><li>Measure again.</li><li>Look for unintended effects.</li><li>Keep, change or stop.</li></ol></div></div>
@@ -454,7 +461,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="department.improve" data-what="Small improvements"></div>
 </section>
 
-<section id="upward" hidden data-h="771a1308cb">
+<section id="upward" hidden data-h="cf4acd8f34">
 <h2>Feedback from residents</h2>
 <p class="lead2">How to ask residents about their training so that they can answer honestly, and how to show them what changed.</p>
 <p>Residents depend on their teachers for marks, references and signatures. A form handed out by the head of department and collected by a consultant will not be answered honestly. The arrangements matter more than the questions.</p>
@@ -500,9 +507,9 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="department.ai" data-what="Artificial intelligence: agreeing what is acceptable"></div>
 </section>
 
-<section id="check" hidden data-h="db60fc1cd0">
+<section id="check" hidden data-h="66608cd6ac">
 <h2>Department self-check</h2>
-<p class="muted" style="max-width:76ch">Twelve things a training department should provide, drawn from the NMC curriculum, PGMER-2023, the IPS Task Force guidelines (2013) and the IPS and IToP consensus documents. This is a private check for your own planning. It is not a rating, and it stays on this device.</p>
+<p class="muted" style="max-width:76ch">Twelve things a training department should provide, drawn from the NMC curriculum, PGMER-2023, the IPS Task Force guidelines (2013) and the IPS and IToP consensus documents. This is a private check for your own planning. It is not a rating, and it is kept only in this browser.</p>
 <div class="grid2" style="align-items:start">
 <div class="panel" id="dcQs"></div>
 <div id="dcOut"></div>
@@ -685,31 +692,32 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.42. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
-<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#licence">Licence: CC BY-NC-SA 4.0</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.44. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div>What you enter is kept only in this browser, and only on a device you have set as your own.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#licence">Licence: CC BY-NC-SA 4.0</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://suhaschandran4.github.io/Department-Without-Walls-CAP-Edition./" target="_blank" rel="noopener">The CAP Edition</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.42"></script>
-<script src="core.js?v=0.42"></script>
-<script src="shell.js?v=0.42"></script>
-<script src="learn.js?v=0.42"></script>
-<script src="curriculum.js?v=0.42"></script>
-<script src="clinical.js?v=0.42"></script>
-<script src="fdata1.js?v=0.42"></script>
-<script src="fdata4.js?v=0.42"></script>
-<script src="fdata5.js?v=0.42"></script>
-<script src="fdata6.js?v=0.42"></script>
-<script src="faculty.js?v=0.42"></script>
-<script src="faculty2.js?v=0.42"></script>
-<script src="faculty3.js?v=0.42"></script>
-<script src="faculty4.js?v=0.42"></script>
-<script src="faculty5.js?v=0.42"></script>
-<script src="faculty6.js?v=0.42"></script>
-<script src="sims35.js?v=0.42"></script>
-<script src="sims36.js?v=0.42"></script>
-<script src="sims37.js?v=0.42"></script>
-<script src="more38.js?v=0.42"></script>
-<script src="more41.js?v=0.42"></script>
+<script src="config.js?v=0.44"></script>
+<script src="core.js?v=0.44"></script>
+<script src="shell.js?v=0.44"></script>
+<script src="learn.js?v=0.44"></script>
+<script src="curriculum.js?v=0.44"></script>
+<script src="clinical.js?v=0.44"></script>
+<script src="fdata1.js?v=0.44"></script>
+<script src="fdata4.js?v=0.44"></script>
+<script src="fdata5.js?v=0.44"></script>
+<script src="fdata6.js?v=0.44"></script>
+<script src="faculty.js?v=0.44"></script>
+<script src="faculty2.js?v=0.44"></script>
+<script src="faculty3.js?v=0.44"></script>
+<script src="faculty4.js?v=0.44"></script>
+<script src="faculty5.js?v=0.44"></script>
+<script src="faculty6.js?v=0.44"></script>
+<script src="sims35.js?v=0.44"></script>
+<script src="sims36.js?v=0.44"></script>
+<script src="sims37.js?v=0.44"></script>
+<script src="more38.js?v=0.44"></script>
+<script src="more41.js?v=0.44"></script>
+<script src="notebook.js?v=0.44"></script>
 </body>
 </html>

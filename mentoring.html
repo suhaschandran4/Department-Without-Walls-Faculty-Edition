@@ -13,7 +13,9 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.42">
+<link rel="stylesheet" href="styles.css?v=0.44">
+<noscript><style>main section[hidden]{display:block!important}.tabs{flex-wrap:wrap}.homefab,.botbar,.devbar{display:none}.bare51note{display:block!important}</style></noscript>
+<script>/* 0.51: if the scripts of this page do not arrive, its text is shown as it stands */(function(){var h=document.documentElement,d=0;function b(){if(d||window.DWW_UP)return;d=1;h.className+=' bare51'}addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&/(^|\/)(config|core|shell)\.js/.test(t.getAttribute('src')||''))b()},true);addEventListener('load',function(){setTimeout(b,400)})})();</script>
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -59,6 +61,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <nav class="nav" aria-label="Rooms"><a href="tools.html">Tools</a><a href="teaching.html">Teaching</a><a href="supervision.html">Supervision</a><a href="assessment.html">Assessment</a><a href="mentoring.html" aria-current="page">Mentoring</a><a href="department.html">Department</a><a href="learning.html">Learning</a><a href="about.html">About</a></nav>
 </div></header>
 <main class="wrap">
+<div class="bare51note" role="note"><p><b>The tools on this page have not loaded.</b> Its text can still be read, every part one after another. Urgent? Call now. If there is no answer, use your unit's next contact or its emergency route. Nothing on this site has to be read or filled in first.</p></div>
 <div class="pagehead">
 <div class="doorplate"><i></i>Residents and fellows</div>
 <h1>Mentoring Room</h1>
@@ -68,7 +71,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 
 <nav class="tabs" id="tabs" aria-label="Mentoring Room sections"><a href="#start">Starting well</a><a href="#plan">Three years</a><a href="#match">Matching</a><a href="#scenarios">Conversations</a><a href="#notes">Notes</a><a href="#letter">Reference letters</a><a href="#groups">Groups and peers</a><a href="#coach">Coaching</a><a href="#boundaries">Boundaries</a></nav>
 
-<section id="start" data-h="e53242fc7d">
+<section id="start" data-h="89fd52dcd4">
 <h2>Starting mentoring well</h2>
 <p class="muted" style="max-width:76ch">The <a href="https://indianteachersofpsychiatry.com/wp-content/uploads/2026/04/IPS-IToP-Consensus-on-Faculty-mentorship-for-PGs.pdf" target="_blank" rel="noopener">IPS and IToP consensus</a> (2026) says when mentoring should start, how long a pair should stay together and that the time should be protected. It leaves the content of the meetings to you. What follows is this toolkit's suggestion, not part of the consensus.</p>
 <div class="grid2" style="align-items:start">
@@ -82,6 +85,8 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </ul></div>
 <div class="panel"><h3 style="margin-top:0">Boundaries</h3><ul>
 <li>A mentor is not the resident's assessor. Say so at the first meeting.</li>
+<li id="kind52">Say what each meeting is before it begins: coaching, support or a formal review. If it turns into another kind on the way, stop and say that too.</li>
+<li id="noproof52">Do not ask for screenshots, pins, exports or notes from this toolkit as proof of effort. They are the resident's own, and they show nothing about how anyone works.</li>
 <li>What is said stays between you, unless someone's safety is at risk. Say that too.</li>
 <li>You are not the resident's doctor. If there is a health problem, help them reach care outside the reporting line.</li>
 <li>If the pairing is not working, either of you may ask the coordinator for a change, without giving a reason. More in <a href="#boundaries">Boundaries</a>.</li>
@@ -182,10 +187,11 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="mentoring.scenarios" data-what="Conversations to practise"></div>
 </section>
 
-<section id="notes" hidden data-h="4e364082b6">
+<section id="notes" hidden data-h="22cbcf2e7f">
 <h2>Mentor's notes</h2>
 <p class="lead2">A short private note after each meeting helps you follow up on what you agreed. Keep it on your own device, and keep it short.</p>
 <div class="rule"><b>What goes in, and what stays out.</b> Write what you agreed: who does what, by when. Leave out health details, family matters and complaints about colleagues; they are the resident's to tell. Never pass these notes to anyone who assesses the resident. If someone's safety is at risk, act first and write afterwards: see <a href="safe.html#distress">A resident in distress</a>.</div>
+<p id="who52" style="max-width:76ch;margin:12px 0 0"><b>Who can read this.</b> You, anyone else who can open this device or this browser, and anyone you send the file to. Tell the resident that before they begin, and tell them the limit: if someone may come to serious harm, you will have to take it further, and you will say so first.</p>
 <div id="mnBox" style="margin-top:14px"></div>
 <!-- x34:twohats -->
 <h3 style="margin-top:26px" id="twohats">When the mentor later examines <span class="clock">2 min</span></h3>
@@ -198,6 +204,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <li><b>Send one entry to one person.</b> The page can put every saved note into one Word file. It now asks before it does, because a file of every note is easy to forward and hard to take back.</li>
 <li><b>Before an examination, step aside if you can.</b> Tell the convener that you have mentored this candidate, and let them decide. If the department is too small for that, a second examiner marks alone first.</li>
 <li><b>Never open your mentoring notes to prepare an examination, a report or a reference.</b></li>
+<li id="three52"><b>If you are mentor, examiner and head in one, say so first.</b> Before the resident tells you anything, give them the name of someone who is none of the three, and who can hear a concern about you.</li>
 </ul>
 <p class="small muted">This toolkit cannot promise confidentiality on your behalf, and it holds no rule of your university about examiners. Follow your university's rule where it has one. From an outside review of 31 December 2026, reworded.</p>
 </div>
@@ -270,21 +277,22 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.42. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
-<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#licence">Licence: CC BY-NC-SA 4.0</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.44. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div>What you enter is kept only in this browser, and only on a device you have set as your own.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#licence">Licence: CC BY-NC-SA 4.0</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://suhaschandran4.github.io/Department-Without-Walls-CAP-Edition./" target="_blank" rel="noopener">The CAP Edition</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.42"></script>
-<script src="core.js?v=0.42"></script>
-<script src="shell.js?v=0.42"></script>
-<script src="fdata1.js?v=0.42"></script>
-<script src="fdata2.js?v=0.42"></script>
-<script src="fdata6.js?v=0.42"></script>
-<script src="faculty.js?v=0.42"></script>
-<script src="faculty2.js?v=0.42"></script>
-<script src="faculty3.js?v=0.42"></script>
-<script src="faculty4.js?v=0.42"></script>
-<script src="faculty5.js?v=0.42"></script>
+<script src="config.js?v=0.44"></script>
+<script src="core.js?v=0.44"></script>
+<script src="shell.js?v=0.44"></script>
+<script src="fdata1.js?v=0.44"></script>
+<script src="fdata2.js?v=0.44"></script>
+<script src="fdata6.js?v=0.44"></script>
+<script src="faculty.js?v=0.44"></script>
+<script src="faculty2.js?v=0.44"></script>
+<script src="faculty3.js?v=0.44"></script>
+<script src="faculty4.js?v=0.44"></script>
+<script src="faculty5.js?v=0.44"></script>
+<script src="notebook.js?v=0.44"></script>
 </body>
 </html>

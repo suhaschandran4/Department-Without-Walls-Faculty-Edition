@@ -13,7 +13,9 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.42">
+<link rel="stylesheet" href="styles.css?v=0.44">
+<noscript><style>main section[hidden]{display:block!important}.tabs{flex-wrap:wrap}.homefab,.botbar,.devbar{display:none}.bare51note{display:block!important}</style></noscript>
+<script>/* 0.51: if the scripts of this page do not arrive, its text is shown as it stands */(function(){var h=document.documentElement,d=0;function b(){if(d||window.DWW_UP)return;d=1;h.className+=' bare51'}addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&/(^|\/)(config|core|shell)\.js/.test(t.getAttribute('src')||''))b()},true);addEventListener('load',function(){setTimeout(b,400)})})();</script>
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -59,6 +61,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <nav class="nav" aria-label="Rooms"><a href="tools.html">Tools</a><a href="teaching.html">Teaching</a><a href="supervision.html" aria-current="page">Supervision</a><a href="assessment.html">Assessment</a><a href="mentoring.html">Mentoring</a><a href="department.html">Department</a><a href="learning.html">Learning</a><a href="about.html">About</a></nav>
 </div></header>
 <main class="wrap">
+<div class="bare51note" role="note"><p><b>The tools on this page have not loaded.</b> Its text can still be read, every part one after another. Urgent? Call now. If there is no answer, use your unit's next contact or its emergency route. Nothing on this site has to be read or filled in first.</p></div>
 <div class="pagehead">
 <div class="doorplate"><i></i>Clinical teaching</div>
 <h1>Supervision Room</h1>
@@ -68,7 +71,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 
 <nav class="tabs" id="tabs" aria-label="Supervision Room sections"><a href="#agreement">Agreement</a><a href="#matrix">Supervision by task</a><a href="#log">Day to day</a><a href="#calls">Night calls</a><a href="#chat">WhatsApp group</a><a href="#handover">Handover</a><a href="#district">District posting</a><a href="#passport">The passport</a></nav>
 
-<section id="agreement" data-h="9747066d0b">
+<section id="agreement" data-h="86073f24c8">
 <h2>Start each posting with an agreement</h2>
 <p class="lead2">Ten minutes at the start of a posting saves weeks of confusion: what the resident wants to learn, what they may do, when to call, how feedback will happen and what goes into the formal record.</p>
 <div data-form="supagree"></div>
@@ -86,6 +89,9 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <p class="small fict">Fictional, and written for teaching. Not yet checked by a teacher.</p>
 <div id="twoBox41"></div>
 <!-- /x34:twosides -->
+<!-- x52:door -->
+<details class="in52 noprint" data-in52="agreement"><summary>One question for supervision, tried once</summary><p>For the week the meeting is cancelled, and for the plan that came back as a plain "yes". An actual safety concern does not wait for supervision: it needs action now, including any report that the law requires.</p><p class="small"><b>Fictional practice only, and no assessment record.</b> A live concern ends the exercise: seek help now.</p><ul><li><a href="sheets.html#t5"><b>T5</b>Take one question to supervision <span class="small muted">5 min</span></a></li></ul></details>
+<!-- /x52:door -->
 <div data-stamp="supervision.agreement" data-what="Supervision agreement"></div>
 </section>
 
@@ -135,16 +141,17 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="supervision.log" data-what="Supervising day to day"></div>
 </section>
 
-<section id="calls" hidden data-h="638113d123">
+<section id="calls" hidden data-h="2cf6a39a81">
 <h2>When a resident calls you</h2>
 <p class="lead2">Residents are taught to call with a short structured summary: who the patient is, what is happening now, the background, what they think, and what they need from you. Whether they call at all depends on how the last call went.</p>
 <div class="grid2" style="align-items:start">
 <div class="panel" data-land50><h3 style="margin-top:0">On the call</h3>
 <ol class="steps">
-<li>Answer, or call back within minutes.</li>
-<li>Let the resident finish before you ask questions.</li>
-<li>Ask: "What do you think is happening, and what would you like to do?"</li>
+<li>Answer, or call back within minutes. A message you have read is not yet a case you have taken: ring, and say "I have it."</li>
+<li>Let the resident finish before you ask questions. Residents practise this opening: "I'm calling from ... about ... . The reason I need your help now is ... . I need you to ... ."</li>
+<li>Answer the request first. If you did not hear one, ask: "What do you need from me now?" Then: "What do you think is happening, and what would you like to do?"</li>
 <li>Decide together what happens now, and who does it. Say it back in one sentence.</li>
+<li>If you are away from the hospital or cannot come, say so in the same call. Say who will see the patient, and stay on the line until that person has answered.</li>
 <li>Say when you want to hear again, and what should make them call sooner.</li>
 <li>End with thanks. Never make a resident regret a call.</li>
 </ol></div>
@@ -158,13 +165,16 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <li>a patient may be medically unwell, for example confused, febrile or newly rigid after a change of medicines;</li>
 <li>the police, a court or the media are involved;</li>
 <li>a patient or family is very angry, or wants to leave against advice.</li>
-</ul></div>
+</ul>
+<p style="margin-bottom:0" id="nocons52"><b>No consultant on the campus at night?</b> Then agree beforehand who sees the patient instead, and how that person is reached. Ring the number once in daylight, and write both in the agreement below.</p></div>
 </div>
+<div class="panel" style="margin-top:14px" id="missed52"><h3 style="margin-top:0">A call you missed</h3>
+<p style="margin-bottom:0">It is open until you know who has it. Ring back even if a later message says that it is settled, and ask two things: who has the patient now, and what was decided. A message sent, a message seen and a case accepted are three different events. To rehearse, sit back to back with a resident: they make the call, and you put the phone down after their second sentence. Then play the other ending, where a second person answers.</p></div>
 <div class="panel" style="margin-top:14px"><h3 style="margin-top:0">The next day</h3>
 <p style="margin-bottom:0">Spend five minutes on any call that was hard: what went well, what the resident would do differently, and anything the department should change. If a patient came to harm, see <a href="safe.html#errors">Learning from a clinical error</a>. If the resident is shaken, see <a href="safe.html#distress">A resident in distress</a>.</p></div>
 <p class="small muted" style="margin-top:12px">What residents learn about calling: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/practice.html#calls">Calls to a senior</a>, in the PG version.</p>
 <h3 style="margin-top:28px">The night-call agreement</h3>
-<p class="muted" style="max-width:75ch">Agree it before the first night. Keep phone numbers on the duty-room list, not in this form.</p><div data-form="callagree"></div>
+<p class="muted" style="max-width:75ch">Agree it before the first night. Keep phone numbers on the duty-room list, not in this form. It is a plan for the nights it names. It is not a permission to work alone, and it ends when those nights do.</p><div data-form="callagree"></div>
 <h3 style="margin-top:28px">Practise: four calls</h3>
 <p class="muted" style="max-width:75ch">Fictional calls, with responses that help and responses that do not. They are about how a supervisor responds, not a substitute for your hospital's emergency protocols.</p>
 <div data-scen="calls"></div>
@@ -258,25 +268,26 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.42. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
-<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#licence">Licence: CC BY-NC-SA 4.0</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.44. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div>What you enter is kept only in this browser, and only on a device you have set as your own.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#licence">Licence: CC BY-NC-SA 4.0</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://suhaschandran4.github.io/Department-Without-Walls-CAP-Edition./" target="_blank" rel="noopener">The CAP Edition</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.42"></script>
-<script src="core.js?v=0.42"></script>
-<script src="shell.js?v=0.42"></script>
-<script src="fdata1.js?v=0.42"></script>
-<script src="fdata2.js?v=0.42"></script>
-<script src="fdata4.js?v=0.42"></script>
-<script src="fdata6.js?v=0.42"></script>
-<script src="faculty.js?v=0.42"></script>
-<script src="faculty2.js?v=0.42"></script>
-<script src="faculty3.js?v=0.42"></script>
-<script src="faculty4.js?v=0.42"></script>
-<script src="faculty5.js?v=0.42"></script>
-<script src="faculty6.js?v=0.42"></script>
-<script src="sims35.js?v=0.42"></script>
-<script src="more41.js?v=0.42"></script>
+<script src="config.js?v=0.44"></script>
+<script src="core.js?v=0.44"></script>
+<script src="shell.js?v=0.44"></script>
+<script src="fdata1.js?v=0.44"></script>
+<script src="fdata2.js?v=0.44"></script>
+<script src="fdata4.js?v=0.44"></script>
+<script src="fdata6.js?v=0.44"></script>
+<script src="faculty.js?v=0.44"></script>
+<script src="faculty2.js?v=0.44"></script>
+<script src="faculty3.js?v=0.44"></script>
+<script src="faculty4.js?v=0.44"></script>
+<script src="faculty5.js?v=0.44"></script>
+<script src="faculty6.js?v=0.44"></script>
+<script src="sims35.js?v=0.44"></script>
+<script src="more41.js?v=0.44"></script>
+<script src="notebook.js?v=0.44"></script>
 </body>
 </html>

@@ -1,0 +1,5 @@
+{
+ "about": "Corrections to a part that somebody may still have open in an older version. Each has: id (page.html#part), fixed (the version that holds the corrected text), on (the date), say (what was wrong and what is right, in one or two sentences). Empty means none. hold: addresses to hold back at once in every copy that has a connection, for example labs.html#rx. The place then says that it is held back, and the search no longer offers it.",
+ "items": [],
+ "hold": []
+}

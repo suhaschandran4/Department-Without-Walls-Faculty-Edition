@@ -122,7 +122,7 @@
         const spread = (L) => { const by = {}, order = []; L.forEach((q) => { if (!by[q.d]) { by[q.d] = []; order.push(q.d); } by[q.d].push(q); }); const out = []; for (let i = 0; out.length < L.length; i++) order.forEach((d) => { if (by[d][i]) out.push(by[d][i]); }); return out; };
         const pick = () => {
           const doms = Array.from($('kcDom').querySelectorAll('[aria-pressed=true]')).map((b) => b.dataset.d), st = S(), t = D.today(), mode = $('kcMode').value;
-          let pool = ITEMS.filter((q) => doms.indexOf(q.d) >= 0);
+          let pool = ITEMS.filter((q) => doms.indexOf(q.d) >= 0 && !(D.heldName && D.heldName(q.id)));   /* 0.52 */
           const due = (q) => st[q.id] && D.parseD(st[q.id].due) <= t;
           if (mode === 'new') pool = pool.filter((q) => !st[q.id]);
           else if (mode === 'mis') pool.sort((p, q) => ((st[q.id] && !st[q.id].c && st[q.id].f === 'sure') ? 1 : 0) - ((st[p.id] && !st[p.id].c && st[p.id].f === 'sure') ? 1 : 0));

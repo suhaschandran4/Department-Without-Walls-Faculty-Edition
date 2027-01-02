@@ -64,7 +64,7 @@
         (F.lead ? '<p style="margin-top:0">' + esc(F.lead) + '</p>' : '') +
         (exBtns ? '<div class="row noprint" style="margin-bottom:10px">' + exBtns + '</div><p class="fict" id="' + P + 'Fict" hidden>Fictional example. It is not kept, and everything made from it says so. Clear the form to start your own.</p>' : '') +
         '<div class="fgrid">' + F.fields.map(field).join('') + '</div>' +
-        '<p class="small muted" style="margin:8px 0">' + esc(F.note || (keep === 'none' ? 'Nothing you type here is kept after you leave the page. Use initials, never patient details.' : keep === 'draft' ? 'Your draft is kept on this device only. Use initials, never patient details.' : 'Saved entries stay on this device only. Use initials, never patient details.')) + '</p>' +
+        '<p class="small muted" style="margin:8px 0">' + esc(F.note || (keep === 'none' ? 'Nothing you type here is kept after you leave the page. Use initials, never patient details.' : keep === 'draft' ? 'Your draft is kept on this device only. Use initials, never patient details.' : 'Saved entries are kept only in this browser. Use initials, never patient details.')) + '</p>' +
         '<p class="small" role="status" id="' + P + 'Msg" style="min-height:1.3em;margin:0 0 8px"></p>' +
         '<div class="row noprint">' + (keep === 'log' ? '<button type="button" class="primary" data-act="save">Save on this device</button>' : '') +
         '<button type="button"' + (keep === 'log' ? '' : ' class="primary"') + ' data-act="word">Download Word file</button><button type="button" data-act="copy">Copy</button>' +

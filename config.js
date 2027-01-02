@@ -1,8 +1,8 @@
 /* Department Without Walls: Faculty Edition. The one file to edit between releases.
    Nothing in this file is sent anywhere. */
 window.DWW_CONFIG = {
-  version: '0.42',
-  updated: '2027-01-01',
+  version: '0.44',
+  updated: '2027-01-02',
   /* When you change the version, change V at the top of sw.js and the ?v= on every page to match (see README). */
 
   /* The PG version, which teachers open to see what residents see. Links to its pages start with this. */
@@ -22,6 +22,12 @@ window.DWW_CONFIG = {
   /* Hold back parts that state clinical facts until a reviewer is recorded for each (see about.html#withhold).
      Keep false while reviewers are reading. Held parts: learning.check, learning.unlearn, learning.bridge, learning.challenge, lab.misconceptions, lab.fiveways, lab.topics, exams.calibrate. */
   withhold: false,
+
+  /* Hold back single parts, or a piece of a part, whatever else is set. Write the address as the site does: 'assessment.html#observe' (a part). One question of
+     the knowledge check goes by its name: 'phen1'. What is held is not
+     shown, not printed and not offered by the search, and its place says so. On a day when something has to go at once, put the address into "hold" in
+     corrections.json instead: that file is asked for on every visit with a connection, so it also reaches a device that has an older copy. */
+  hold: [],
   clinic: { next: '', time: '', link: '', contact: '' },
 
   /* Who drafted and who reviewed each part.
@@ -29,10 +35,12 @@ window.DWW_CONFIG = {
      Keys: a section as page.tab, such as 'supervision.calls' or 'learning.check', or a page, such as 'page.supervision.html'.
      Every section shows its key on its review stamp's error report.
      Example:
-     'supervision.calls': { a: 'Dr A. Author, College', r: 'Dr R. Reviewer, College', d: '2027-01-15' } */
+     'supervision.calls': { a: 'Dr A. Author, College', r: 'Dr R. Reviewer, College', d: '2027-01-15', h: '1a2b3c4d5e' }
+     h is the fingerprint of the words that were read: copy it from the review register. If the part is reworded afterwards, the check
+     comes off by itself, and the part says that an earlier wording was read, by whom and when. Without h the check stands whatever is changed later. */
   team: "Toolkit team, Department of Psychiatry, St. John's Medical College",
   /* One line shown on the home page to someone who used an earlier version. Rewrite it at each release. */
-  news: 'What a page says about saving your work now follows what this device is set to. New: Four voices in five minutes, Morning report in six minutes and What our residents brought back.',
+  news: 'Teaching sheets are new: one invented exchange to read aloud, one comment, one second try. A note can now belong to one card. Two tabs on one entry no longer write over each other.',
   /* Facts that go out of date, shown on the About page. d is the day each was last checked against its source (YYYY-MM-DD); leave it empty if it has not been checked since it was written. */
   facts: [
     {"t": "The awards of the Indian Psychiatric Society: who may enter, what is sent, and the zonal awards", "where": "Teacher's Academy: IPS awards", "src": "Indian Psychiatric Society, Awards page and notices; the ANCIPS 2027 website; the awards pages of the five zonal branches", "d": "2026-12-13", "how": "Read through a web reader on that day and reworded. The national page was read twice. Zonal rules were read for the South, North and Central zones; for the East and West zones the names alone. State branches were not read. Nothing was checked with the Society."},

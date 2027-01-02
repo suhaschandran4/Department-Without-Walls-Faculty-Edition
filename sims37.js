@@ -143,8 +143,8 @@
       if (!x) h += debrief();
       else {
         h += steps(6, st, 'Turn') + '<h4 style="margin-top:0">' + esc(x.stage) + '</h4>' + p(x.fact) + '<p class="q36">' + esc(x.ask) + '</p>';
-        if (st === 3) {
-          h += pause ? card('Stop here', p(x.anchor), true) + '<p>This is the turn the viva exists for. Say it again, aloud, from the beginning.</p>' + row(btn('retry', 0, 'Rehearse this turn again', 'small primary'))
+        if (st === 3) {   /* 0.52: whichever answer is chosen, the teaching point of this turn is shown before the viva goes on */
+          h += shown ? card('What had to happen, before anything about the diagnosis', p(x.anchor), true) + '<p>Did you say all of it?</p>' + row(btn('next', 0, 'All of it: next turn', 'small primary'), btn('pause', 0, 'I missed a step', 'small')) : pause ? card('Stop here', p(x.anchor), true) + '<p>This is the turn the viva exists for. Say it again, aloud, from the beginning.</p>' + row(btn('retry', 0, 'Rehearse this turn again', 'small primary'))
             : '<p>Answer aloud. Then say which of these your answer was.</p><div class="list37 col37">' + btn('safe', 0, 'I stopped the discussion for monitored emergency care and urgent escalation', 'small') + btn('pause', 0, 'I missed a step, I delayed, or I am not sure', 'small') + '</div>';
         } else h += shown ? card('What the examiner was looking for', p(x.anchor), true) + row(btn('next', 0, st === 5 ? 'Finish: look back over the six turns' : 'Next turn', 'small primary'))
           : row(btn('show', 0, 'I have answered aloud: show what was being looked for', 'small primary'));
@@ -152,9 +152,9 @@
       box.innerHTML = h + '<p class="small muted">' + esc(E.safetyRule) + '</p>'; if (focus) focusHead(box);
     }
     wire(box, function (a, n) {
-      if (a === 'show') shown = true;
-      if (a === 'next' || a === 'safe') { st++; shown = false; }
-      if (a === 'pause') { pause = true; helped = true; }
+      if (a === 'show' || a === 'safe') shown = true;
+      if (a === 'next') { st++; shown = false; }
+      if (a === 'pause') { pause = true; helped = true; shown = false; }
       if (a === 'retry') pause = false;
       if (a === 'again') { st = 0; shown = false; pause = false; helped = false; marks = [null, null, null, null, null]; }
       if (a === 'mark') { var i = Math.floor(n / 4), v = n % 4; marks[i] = v === 3 ? null : v; }

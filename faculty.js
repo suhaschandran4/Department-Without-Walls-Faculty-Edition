@@ -427,15 +427,28 @@
   }
   if ($('omCopy')) {
     /* ====================== one-minute feedback note ====================== */
+    /* 0.44: when too little was seen, the card offers no place for a strength or a fault */
+    const NONE52 = 'I did not observe enough', less52 = () => {
+      const no = $('omSrc').value === NONE52; document.querySelectorAll('[data-om="judge"]').forEach((x) => { x.hidden = no; });
+      $('omNextL').textContent = no ? 'What to watch next time' : 'The next step'; if (no) $('omMsg').textContent = 'The note will say that you did not see enough, and ask what to watch next time. It says nothing about how the resident did.';
+    };
+    $('omSrc').addEventListener('change', less52);
     $('omCopy').addEventListener('click', () => {
-      const g = $('omGood').value.trim(), c = $('omChange').value.trim(), n = $('omNext').value.trim(), a = $('omAgain').value;
+      if ($('omSrc').value === NONE52) {
+        const w = $('omSkill').value.trim(), nx = $('omNext').value.trim();
+        if (D.idCheck && D.idCheck(w + ' ' + nx)) { $('omMsg').textContent = 'That looks like a hospital number or ID. Take it out: no patient identifiers.'; return; }
+        Promise.resolve(D.copy(['Feedback, ' + D.fmt(D.today()), 'I did not observe enough to comment' + (w ? ' on this: ' + w : '') + '.', 'Shall we rehearse it, or agree what I should watch next time?'].concat(nx ? ['To watch next time: ' + nx] : [], $('omAgain').value ? ['I will look again ' + $('omAgain').value.toLowerCase() + '.'] : []).join('\n')))
+        .then((ok) => { $('omMsg').textContent = ok === false ? 'Not copied for you. The text is in the box on the screen: select it and copy it.' : 'Copied. Paste it into a message to the resident.'; });
+        return;
+      }
+      const g = $('omGood').value.trim(), c = $('omChange').value.trim(), n = $('omNext').value.trim(), a = $('omAgain').value, by = $('omBy') ? $('omBy').value : '';
       const sk = $('omSkill') ? $('omSkill').value.trim() : '', pr = $('omPrac') ? $('omPrac').value.trim() : '', src = $('omSrc') ? $('omSrc').value : '';
       if (!g && !c) { $('omMsg').textContent = 'Write at least one of "Done well" and "To change".'; $('omGood').focus(); return; }
       if (D.idCheck && D.idCheck([sk, g, c, n, pr].join(' '))) { $('omMsg').textContent = 'That looks like a hospital number or ID. Take it out: no patient identifiers.'; return; }
-      Promise.resolve(D.copy(['Feedback, ' + D.fmt(D.today())].concat(sk ? ['What I watched: ' + sk + (src ? ' (' + src.toLowerCase() + ')' : '')] : (src ? ['Seen through: ' + src.toLowerCase()] : []), g ? ['Done well: ' + g] : [], c ? ['To change: ' + c] : [], n ? ['Next step: ' + n] : [], pr ? ['Where to practise: ' + pr] : [], a ? ['I will look again ' + a.toLowerCase() + '.'] : []).join('\n')))
+      Promise.resolve(D.copy(['Feedback, ' + D.fmt(D.today())].concat(sk ? [(src === 'Case discussion' ? 'From your account, not seen by me: ' : 'What I watched: ') + sk + (src ? ' (' + src.toLowerCase() + ')' : '')] : (src ? ['Seen through: ' + src.toLowerCase()] : []), g ? ['Done well: ' + g] : [], c ? ['To change: ' + c] : [], n ? ['Next step' + (by === 'suggest' ? ' I suggest' : by === 'agreed' ? ' we agreed' : '') + ': ' + n] : [], pr ? ['Where to practise: ' + pr] : [], a ? ['I will look again ' + a.toLowerCase() + '.'] : []).join('\n')))
       .then((ok) => { $('omMsg').textContent = ok === false ? 'Not copied for you. The text is in the box on the screen: select it and copy it.' : 'Copied. Paste it into a message to the resident.'; });
     });
-    $('omClear').addEventListener('click', () => { ['omSkill', 'omGood', 'omChange', 'omNext', 'omPrac', 'omSrc', 'omAgain'].forEach((id) => { if ($(id)) $(id).value = ''; }); $('omMsg').textContent = 'No patient details. Nothing typed here is saved.'; $('omGood').focus(); });
+    $('omClear').addEventListener('click', () => { ['omSkill', 'omGood', 'omChange', 'omNext', 'omPrac', 'omSrc', 'omAgain', 'omBy'].forEach((id) => { if ($(id)) $(id).value = ''; }); less52(); $('omMsg').textContent = 'No patient details. Nothing typed here is saved.'; $('omGood').focus(); });
 
   }
   if ($('ctType')) {

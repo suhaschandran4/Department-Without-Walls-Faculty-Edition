@@ -201,7 +201,7 @@
     function count(A) { var k = 0, key; for (key in A) if (A.hasOwnProperty(key) && A[key]) k++; return k; }
     function draw() {
       var A = D.store.get('last100', null) || {};
-      box.innerHTML = card('', '<p>The list above looks six months ahead and a hundred days past the result. This one is for the last hundred days inside the department: the things that are easy here and hard anywhere else.</p><p class="small muted" style="margin-bottom:0">Your ticks stay on this device. Nothing else is typed, and no teacher sees the list unless you show it.</p>', true) +
+      box.innerHTML = card('', '<p>The list above looks six months ahead and a hundred days past the result. This one is for the last hundred days inside the department: the things that are easy here and hard anywhere else.</p><p class="small muted" style="margin-bottom:0">Your ticks are kept only in this browser. Nothing else is typed, and no teacher sees the list unless you show it.</p>', true) +
         '<div class="grid2" style="align-items:start">' + G.map(function (g, k) {
           return '<div class="panel"><h4 style="margin:0 0 4px">' + esc(g[0]) + '</h4>' + (g[1] ? '<p class="small muted" style="margin:0 0 6px">' + esc(g[1]) + '</p>' : '') + '<ul class="ticks">' + g[2].map(function (x, i) {
             var id = k + '_' + i; return '<li class="' + (A[id] ? 'done' : '') + '"><input type="checkbox" id="l1_' + id + '" data-l1="' + id + '"' + (A[id] ? ' checked' : '') + '><label for="l1_' + id + '" style="font-weight:400;margin:0"><span>' + esc(x) + '</span></label></li>';

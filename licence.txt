@@ -1,4 +1,4 @@
-Department Without Walls, Faculty Edition, version 0.42
+Department Without Walls, Faculty Edition, version 0.44
 https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/
 
 Copyright (c) 2026 Dr Suhas Chandran; the Department of Psychiatry, St. John's Medical College, Bengaluru; and the Indian Teachers of Psychiatry (IToP).
@@ -13,7 +13,7 @@ Not covered by this licence: the name Department Without Walls; the logos of St.
 (SIL Open Font License 1.1); qrcode-generator by Kazuhiko Arase in qr.js (MIT licence); the SCOWL word list by Kevin Atkinson inside shell.js
 (its own notice is in that file); and every paper, guideline, rating scale and website that the toolkit cites or links to.
 
-How to credit: Department Without Walls, Faculty Edition, version 0.42. Dr Suhas Chandran; Department of Psychiatry, St. John's Medical College, Bengaluru; Indian Teachers of Psychiatry (IToP). https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/ Licensed under CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/
+How to credit: Department Without Walls, Faculty Edition, version 0.44. Dr Suhas Chandran; Department of Psychiatry, St. John's Medical College, Bengaluru; Indian Teachers of Psychiatry (IToP). https://suhaschandran4.github.io/Department-Without-Walls-Faculty-Edition/ Licensed under CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/
 
 For any other use, write to suhas.c@stjohns.in.
 

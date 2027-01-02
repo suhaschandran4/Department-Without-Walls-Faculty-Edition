@@ -92,7 +92,7 @@
   function footMode() {
     if (!footCol) return;
     var first = footCol.firstChild, m = D.device();
-    if (first && first.nodeType === 3) first.textContent = m === 'own' ? 'Everything you enter stays on this device.' : (m === 'shared' ? 'Shared device: nothing you enter is kept after you close this tab.' : 'Nothing you enter is kept until you say this is your own device.');
+    if (first && first.nodeType === 3) first.textContent = m === 'own' ? 'What you enter is kept in this browser. Anyone who can open this browser can read it.' : (m === 'shared' ? 'Shared device: what you enter is held in this tab only, not kept on the device.' : 'Nothing you enter is kept until you say this is your own device.');
   }
   footMode();
   if (D.onDevice) D.onDevice(function () { footMode(); var bar = document.querySelector('.devbar'); if (bar && D.device() !== '') { bar.remove(); document.body.classList.remove('hasdev'); } });
@@ -106,7 +106,7 @@
     var v = b.getAttribute('data-dev');
     if (v === 'own' && !D.setDevice('own')) { D.toast('This browser will not keep data. Use the backup file instead.'); return; }
     if (v === 'shared') D.setDevice('shared');
-    D.toast(v === 'own' ? 'Your work will be kept on this device' : 'Nothing will be kept after you close this tab');
+    D.toast(v === 'own' ? 'Your work will be kept on this device' : 'What you type stays in this tab only. End session, at the foot of the page, removes it.');
     var bar = document.querySelector('.devbar'); if (bar) bar.remove(); document.body.classList.remove('hasdev'); footMode();
   });
 
@@ -518,6 +518,7 @@
     var toks = (kept.length ? kept : words).map(alts); if (!toks.length || !INDEX) return [];
     var out = [], need = near && toks.length > 1 ? toks.length - 1 : toks.length;   /* 0.34: asked for the nearest, one word of a sentence may be missing */
     INDEX.forEach(function (e) {
+      if (D.heldName && D.heldName(e[1])) return;
       var title = e[0].toLowerCase(), all = ' ' + title + ' ' + (e[3] || '').toLowerCase();
       if (toks.filter(function (al) { return al.some(function (t) { return all.indexOf(t) >= 0; }); }).length < need) return;
       var sc = toks.reduce(function (a, al) { var best = 0; al.forEach(function (t) { var i = title.indexOf(t.trim()); best = Math.max(best, i === 0 ? 4 : i > 0 ? 2 : 0); }); return a + best; }, 0) + (e[2] === 'Tool' ? 1 : 0);
@@ -532,7 +533,7 @@
      The rules are strict on purpose, so that a correctly spelt word is left alone: five letters or more; the same first letter; one slip (two in a word of eleven letters or more); the whole word, not the start of one; and never a word on the list below.
      The list holds real words that sit that close to a search word: words from the toolkit's own text, and words from the commonest English words. The second group was picked out with the help of SCOWL (Spell Checker Oriented Word Lists), sizes 10 and 20. Its notice, which stays with this list:
      Copyright 2000-2016 by Kevin Atkinson. Permission to use, copy, modify, distribute and sell these word lists, the associated scripts, the output created from the scripts, and its documentation for any purpose is hereby granted without fee, provided that the above copyright notice appears in all copies and that both that copyright notice and this permission notice appear in supporting documentation. Kevin Atkinson makes no representations about the suitability of this array for any purpose. It is provided "as is" without express or implied warranty. */
-  var REAL_WORDS = 'abide abuser addition additions adopted aiims along amuse apple arena assets audio aware baked bashed basis beard bfound biased binding bitter black bland blink bloody blush bones booth bores boring bought bread brien brush built butter cabled cakes caller calmed carrier carter caste castes casts casulty cater cease ceases celebrating celebration cells chain chaining chains chances chapter charged charges chari charm charmed chars chase chases chatted cheat cheek choir chuck chucked chucking chucks clarification clash clashes clause clauses clean clocks clone closer closet clues coarse coast coding coincidence committed competed compilation compliant compression concert conservation consolation contend contest contracts convictions copes coping correlation costa county covert crass crises crisps crops curry curse dalys dares daring decade decades decode decodes defends delicious designating devise dined distract dived drags drama dried drifts dropt drown drums dubey dusty eighth eighty eraser eternal evens exclamation experts exploration exploratory factory fairy falling falls farmer farther fatness faulty feeds feels fender fever fform filing filmv fines finger firms fiver flame flapped flood flour folded follows formed formication forth forum foster fraud friction fried froom fully funded garbling generic genre giant giles glowing goody gopal grace grady grave grind groping guess halts handy hanging hangover hates heading heart heating heats helper herring holes homer ideal ideals impatient inane indeed indent injections integration intend intention intersection intersections intervening inverted invested isaac jains joined joint joints kings lager laser latter layer leaned leaning leans lending lesions lessens libel lifts liking lining listed litter livest loading locking locks loner loses loved lover loves loving loyal lunch madrs magic maino maker masses master masters mayor meant median meditation merry messed messes messing metal mined misled moaning mockx modal modes moher monkey morality mouth movie mutter mutters neher nodes noone norman noses noting novice paces packed paint palace papen papez parks parsed parsons party passer paste pasted patil paused peace pearson pills plainer plane planes plant planted planting plants plate plates plays plots plugs police porters posing postend powder precious prems prevented preventing pride prime prince printer prite prize processor processors professions projected projection promoted promoting prone prosecution prospective quite quota rabid racing ranging ranting raped raping rater raving readh realm reddy refute relaxed relief remove render rending repent replay replied resets resort resorted resorting resorts restriction reword reworded rewording rises rolls roots routing routs ruining ruler rulers safer sales scalp scare scared scares scaring scope scream seats sects seeing seeks seeming seems selfw semen sensor serves settling sevenq sexes shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shell shirt shoot shopping shops shore shout shown simple sings sites sitting sixes skips skull slave slices smart smell snaps sneaks snris spare spares spell spelt spend spent spill spite spout srent stack stair stakes stale stalked stare stared stares staring stark starred starring stars startled startling starved starving stating stays steam steep stick stock stole stopw stored storm strand stranger streak struck stuffing suite swamp swamps sweep sweet swore tacking tacks taken taker takers tales tanks tapes tasting taxes teased telles testes thank thanking theme thick thinks thirsty thorough threat threw tiger tiles tiring trail trailed trailing trails transaction traut tread treaty triad tribal trick tried turned tying unable unavoidable undid unfit unite unsaid users vague valve valves verses voter waist wanting wasting whale white whole withheld woken woods worded world worlds worms worse worthy wright writer';
+  var REAL_WORDS = 'abide abuser addition additions adopted aiims along amuse apple arena assets audio aware baked bashed basis beard bfound biased binding bitter black bland blink bloody blush bones booth bores boring bought bread brien brush built butter cabled cakes calder calmed calmer cardt carrier carter caste castes casts casulty cater cclear ccopy cease ceases celebrating celebration cells chain chaining chains chances chapter charged charges chari charm charmed chars chase chases chatted cheat cheek choir chuck chucked chucking chucks clarification clash clashes clause clauses clean clearc clearq clocks clone closer closet clues cname coarse coast coding coincidence committed competed compilation compliant compression concert conservation consolation contend contest contracts convictions copes coping copyc copyq correlation costa county covert crass crises crisps crops curry curse cwhat dalys dares daring decade decades decode decodes delicious designating devise dined distract dived drags drama dried drifts dripped dropt drown drums dubey dusty eighth eighty eraser eternal evens exclamation experts exploration exploratory faces factory fairy falling falls farmer farther fatness faulty feeds feels fender fever fform filing filmv finger firms fiver flame flapped flood flour folded follows formed formication forth forum foster fraud friction fried froom fully funded garbling generic genre giant giles glowing goody gopal grace grady grave grind groping guess halts handy hanging hangover hates heading heart heating heats helper herring holes homer ideal ideals impatient inane indeed indent injections integration intend intention intersection intersections intervening inverted invested isaac jains joint joints kings lager laser latter layer leaned leaning leans lending lesions lessens libel lifts likes liking lining listed litter livest loading locking locks loner loses loved lover loves loving loyal lunch madrs magic maino maker masses master masters mayor meant median meditation merry messed messes messing metal mined misled moaning mockx modal modes moher monkey morality mouth movie mutter mutters neher nodes noone norman noses noting notwork novice paces packed packing pains paint palace panss papen papez parks parsed parsons party passer paste pasted patil paused peace pearson pills plainer plane planes plant planted planting plants plate plates plots plugs police porters posing postend powder precious prems prevented preventing pride prime prince printer prite prize processor processors professions projected projection promoted promoting prone prosecution prospective quite quota rabid racing ranging ranting raped raping rater raving readh realm reddy refute relaxed relief remove render rending repent replay replied resets resort resorted resorting resorts restriction reword reworded rewording rises rolls roots routing routs ruining ruler rulers safer sales scalp scare scared scares scaring schema scope scream seats sects seeing seeks seeming seems selfw semen sensing sensor serves settling sevenq sexes shade shades shake shakes shaking shall shame shames shaming shaped shaping sharp sharpe sheep sheer shell shirt shoot shopping shops shore shout shown simple sings sites sitting sixes skips skull slave slices smart smell snaps sneaks snris spare spares spell spelt spend spending spent spill spite spout srent stack stair stakes stale stalked stare stared stares staring stark starred starring stars startled startling starved starving stating stays steam steep stick stock stole stopw stored storm strand stranger streak struck stuffing suite swamp swamps sweep sweet swore tacking tacks taken taker takers tales tanks tapes tasting taxes teased telles testes thank thanking theme thick thinks thirsty thorough threat threw tiger tiles tiring trail trailed trailing trails transaction traut tread treaty triad tribal trick tried turned tying unable unavoidable undid unfit unite unsaid unset users vague valve valves verses voter waist wanting wasting whale white whole withheld woken woods worded world worlds worms worse worthy wright writer';
   var VOCAB = null, VOCAB_OF = null, HAY = null, REAL = null;
   function vocab() {
     if (VOCAB && VOCAB_OF === INDEX) return VOCAB;
@@ -586,11 +587,13 @@
     var show = function () {
       var v = q.value.trim(); if (!v) { r.innerHTML = '<li class="muted">A task, a topic or a tool. For example: appraisal, roster, mentor, catatonia.</li>'; return; }
       var hits = D.withLead45 ? D.withLead45(v, runSearch(v)) : runSearch(v), used = '', ft = D.ftFind ? D.ftFind(v) : [];
+      if (D.heldName) { hits = hits.filter(function (e) { return !D.heldName(e[1]); }); ft = ft.filter(function (x) { return !D.heldName(x.bare || x.url); }); }
       if (!hits.length && !ft.length) { used = respell(v); hits = used ? runSearch(used) : []; if (!hits.length) used = ''; else if (D.ftFind) ft = D.ftFind(used); }
-      r.innerHTML = (hits.length || ft.length) ? (used ? '<li class="muted sfix">No match for <b>' + D.esc(v) + '</b>. Showing <b>' + D.esc(used) + '</b> instead.</li>' : '') + hits.map(function (e) { return '<li><a href="' + e[1] + '"><span>' + D.esc(e[0]) + '</span><small>' + D.esc(e[2]) + '</small></a></li>'; }).join('') + (D.ftList ? D.ftList(ft, hits) : '') : '<li class="muted">Nothing found. Try a shorter word.</li>';
+      r.innerHTML = (hits.length || ft.length) ? (used ? '<li class="muted sfix">No match for <b>' + D.esc(v) + '</b>. Showing <b>' + D.esc(used) + '</b> instead.</li>' : '') + hits.map(function (e) { return '<li><a href="' + e[1] + '"><span>' + D.esc(e[0]) + '</span><small>' + D.esc(e[2]) + '</small></a></li>'; }).join('') + (D.ftList ? D.ftList(ft, hits) : '') : '<li class="muted">Nothing found for <b>' + D.esc(v) + '</b>. Try a shorter word, or begin near one of these.</li><li><a data-near52 href="assessment.html#observe"><span>Give feedback</span></a></li><li><a data-near52 href="teaching.html#time"><span>Teach in the time you have</span></a></li><li><a data-near52 href="teaching.html#build"><span>Plan a session</span></a></li><li><a data-near52 href="research.html"><span>Guide a thesis</span></a></li><li><a data-near52 href="department.html"><span>Organise the department</span></a></li><li class="none52"><button type="button" data-clr52>Clear the search</button> <a data-near52 href="tools.html">All the tools</a></li>';
     };
     q.addEventListener('input', show);
-    q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var a = r.querySelector('a'); if (a) location.href = a.getAttribute('href'); } });
+    q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var a = r.querySelector('a:not([data-near52])'); if (a) location.href = a.getAttribute('href'); } });
+    r.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-clr52]')) { q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); q.focus(); } });   /* 0.52 */
     r.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a) { D.closeModal(); var h = a.getAttribute('href'); if (h.split('#')[0] === here) { setTimeout(function () { location.href = h; if (h.indexOf('#') < 0) location.reload(); }, 0); } } });
     loadData().then(function (X) { buildIndex(X); show(); });
     if (D.ftLoad) D.ftLoad().then(function () { if (document.getElementById('sq') === q) show(); });
@@ -656,7 +659,15 @@
   if (el && L && typeof L.u === 'string' && /^[a-z0-9]+\.html(#[\w:.\-]*)?$/i.test(L.u) && D.parseD(L.d) && D.days(D.parseD(L.d), D.today()) <= 30) {
     el.innerHTML = 'Continue where you left off: <a href="' + D.esc(L.u) + '">' + D.esc(L.t || 'the last page you opened') + '</a> <button type="button" class="link" id="resumeX">Forget this</button>';
     el.hidden = false;
-    document.getElementById('resumeX').addEventListener('click', function () { delete UI.last; D.store.set('ui', UI); el.hidden = true; });
+    document.getElementById('resumeX').addEventListener('click', function () {
+      /* 0.51: "Forget this" forgets the place: off this line, off Recent, and the date it was read is removed. It used to leave the last two. */
+      var base51 = String(L.u).split(':')[0];
+      delete UI.last; if (Array.isArray(UI.recent)) UI.recent = UI.recent.filter(function (x) { return !x || String(x.u).split(':')[0] !== base51; });
+      D.store.set('ui', UI);
+      try { var R51 = D.store.get('readh', {}); if (R51 && R51[base51]) { delete R51[base51]; D.store.set('readh', R51); } } catch (e51) {}
+      el.hidden = true; var rp51 = document.getElementById('recent'); if (rp51) [].forEach.call(rp51.querySelectorAll('a'), function (a) { if (String(a.getAttribute('href')).split(':')[0] === base51) a.parentNode.removeChild(a); });
+      D.toast('Forgotten: off this line, off Recent, and the date you read it is removed. Pins are not touched.');
+    });
   }
 
   /* iPhone and iPad: Safari can clear what a site has saved after seven days without a visit, unless the site is on the Home Screen.
@@ -782,13 +793,13 @@
     var setFO = function (on) {
       document.documentElement.classList.toggle('fo', !!on);
       [].forEach.call(document.querySelectorAll('[data-fo]'), function (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-      [].forEach.call(document.querySelectorAll('[data-fot]'), function (t) { t.textContent = on ? 'The explanation is hidden on every page that has a form. Press again to show it.' : 'Hides the explanation and leaves the form.'; });
+      [].forEach.call(document.querySelectorAll('[data-fot]'), function (t) { t.textContent = on ? 'The explanation is hidden on this page. Press again to show it.' : 'Hides the explanation and leaves the form.'; });
     };
     document.addEventListener('click', function (e) {
       var b = e.target.closest('[data-fo]'); if (!b) return;
-      UI.formonly = !UI.formonly; D.store.set('ui', UI); setFO(UI.formonly);
+      var F52 = UI.formpages || {}; F52[file] = F52[file] ? 0 : 1; UI.formpages = F52; D.store.set('ui', UI); setFO(F52[file]);   /* 0.52: for this page alone */
     });
-    setFO(!!UI.formonly);
+    setFO(!!(UI.formpages || {})[file]);
   }
   /* ================= 0.20 and 0.12: getting around, and five small tools ================= */
   var HTML = document.documentElement;
@@ -886,10 +897,10 @@
     var h2 = null; [].forEach.call(s.children, function (c) { if (!h2 && c.tagName === 'H2') h2 = c; if (c.className === 'toolline small') h2 = false; });
     if (!h2) return;
     var count = function (t) { return ((t || '').match(/\S+/g) || []).length; };
-    var words = count(s.innerText), holders = [].slice.call(s.querySelectorAll('[data-form]'));
+    var words = count(s.innerText) - count((s.querySelector('details.nb51 > summary') || {}).innerText), holders = [].slice.call(s.querySelectorAll('[data-form]'));
     holders.forEach(function (f) { words -= count(f.innerText); });
     var forms = holders.map(function (f) { return (window.DWWF_FORMS || {})[f.getAttribute('data-form')]; }).filter(Boolean);
-    var mins = Math.max(1, Math.round(Math.max(0, words) / 180)), tools = s.querySelector('textarea, select, input:not([type]), input[type=text], input[type=number], input[type=date], input[type=search]');
+    var mins = Math.max(1, Math.round(Math.max(0, words) / 180)), tools = [].some.call(s.querySelectorAll('textarea, select, input:not([type]), input[type=text], input[type=number], input[type=date], input[type=search]'), function (x) { return !x.closest('.nb51'); });   /* 0.51: the reader's own notes are not one of the part's tools */
     var t = 'About ' + mins + (mins === 1 ? ' minute' : ' minutes') + ' to read' + (tools ? ', not counting the time to use its tools.' : '.');   /* 0.30: reading time is not the time a tool takes */
     if (forms.length) {
       var kept = forms.filter(function (f) { return f.keep && f.keep !== 'none'; }).length, one = forms.length === 1;
@@ -903,10 +914,14 @@
 
   /* Home page: recent places, what is new, and an Install button where the browser offers one. */
   if (el) {
-    var rec = (Array.isArray(UI.recent) ? UI.recent : []).filter(okPlace).slice(1, 6);
+    var rec = (Array.isArray(UI.recent) ? UI.recent : []).filter(okPlace).filter(function (x) { return !UI.last || String(x.u).split(':')[0] !== String(UI.last.u).split(':')[0]; }).slice(0, 5);   /* 0.51: the place on the line above is left out by name, not by being first: after "Forget this" the first place is another one */
     if (rec.length) {
       var rp = document.createElement('p'); rp.className = 'resume recentp'; rp.id = 'recent';
-      rp.innerHTML = '<b>Recent</b>' + rec.map(function (x) { return '<a href="' + D.esc(x.u) + '">' + D.esc(x.t || x.u) + '</a>'; }).join('');
+      rp.innerHTML = '<b>Recent</b>' + rec.map(function (x) { return '<a href="' + D.esc(x.u) + '">' + D.esc(x.t || x.u) + '</a>'; }).join(''); rp.innerHTML += ' <button type="button" class="link" id="recentX">Clear recent places</button>';
+      rp.querySelector('#recentX').addEventListener('click', function () {   /* 0.51: one press clears the places and the dates of what was read, and says what it leaves */
+        delete UI.last; delete UI.recent; D.store.set('ui', UI); try { D.store.set('readh', {}); } catch (e51) {}
+        rp.parentNode.removeChild(rp); if (el) el.hidden = true; D.toast('Recent places and the dates of what you read are cleared. Pins and your work are not touched.');
+      });
       var after = document.getElementById('myshelf') || el; after.parentNode.insertBefore(rp, after.nextSibling);
     }
     var news = function () {
@@ -917,7 +932,7 @@
     };
     if (VER) { if (!UI.ver) { if (UI.last) news(); else { UI.ver = VER; D.store.set('ui', UI); } } else if (UI.ver !== VER) news(); }
     var ip = document.createElement('p'); ip.className = 'resume'; ip.id = 'installP'; ip.hidden = true;
-    ip.innerHTML = '<button type="button" class="link" id="instBtn" style="margin-left:0">Install this toolkit on this device</button> <span class="small">It then opens like an app, and works without a connection.</span>';
+    ip.innerHTML = '<button type="button" class="link" id="instBtn" style="margin-left:0">Install this toolkit on this device</button> <span class="small">This edition then opens like an app, and works without a connection. Each edition is saved on its own, when you open it.</span>';
     el.parentNode.insertBefore(ip, el.nextSibling);
     var inst = null;
     window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); inst = e; ip.hidden = false; });
@@ -996,7 +1011,7 @@
     var p = place(false), bar = document.createElement('div'); bar.className = 'clsbar'; bar.id = 'clsBar';
     bar.innerHTML = '<span class="clst"><b>Department Without Walls</b> ' + D.esc(p.t) + '</span>' + ((window.DWW_CONFIG || {}).draft !== false ? '<span class="clsd">Draft for review</span>' : '') + '<span class="clsbtns"><button type="button" id="clsQrT" aria-pressed="true">Hide the QR code</button><button type="button" id="clsExit">Leave classroom view</button></span>';
     document.body.insertBefore(bar, document.body.firstChild);
-    var q = document.createElement('div'); q.className = 'clsqr'; q.id = 'clsQr'; q.innerHTML = '<div id="clsQrPic"></div><p>Open this on your phone</p>';
+    var q = document.createElement('div'); q.className = 'clsqr'; q.id = 'clsQr'; q.innerHTML = '<div id="clsQrPic"></div><p>Open this on your phone</p><p class="clsaddr52">' + D.esc((PUB + p.u).replace(/^https?:\/\//, '')) + '</p>';
     document.body.appendChild(q);
     HTML.classList.add('classroom');
     var draw = function () { try { var c = window.qrcode(0, 'M'); c.addData(PUB + p.u); c.make(); document.getElementById('clsQrPic').innerHTML = c.createSvgTag({ cellSize: 4, margin: 2, scalable: true }).replace('<svg ', '<svg role="img" aria-label="QR code for this section" '); } catch (e) {} };
@@ -1852,13 +1867,13 @@
      Nothing is fetched until it is asked for; it does not start by itself when the device asks for less motion;
      closing the box stops it and lets go of the file. The text alternative says everything the film shows. ---- */
   (function () {
-    var SAYS = ['A resident\u2019s week: When is my thesis due? Whom do I call at 2 am? How do I present a long case in twenty minutes?',
+    var SAYS = ['A resident\u2019s week: When is my thesis due? How do I write a discharge summary? How do I present a long case in twenty minutes?',
       'And a teacher\u2019s: How do I give feedback that changes something? How do I guide a first thesis?',
-      'Department Without Walls. Free, for every college: a toolkit for psychiatry residents and their teachers in India, for MD, DNB and DPM.',
-      'For residents: My 36 Months, Seminar in a Box, Thesis Navigator, Case Studio, Practice toolkit, Skills Lab, Posting guides and the Past Paper Atlas.',
-      'For teachers: Teaching Studio, Supervision Room, Assessment Lab, Examiner\u2019s Room, Mentoring Room, Research Guides\u2019 Desk, Safe Learning and the Tools desk.',
-      'No login. Nothing you type leaves your phone. It does not rank you. Teachers are still checking the content, and every section says whether it has been checked.',
-      'Free for every psychiatry department, with a QR code for the start page and the logos of St. John\u2019s Medical College and the Indian Teachers of Psychiatry: an initiative of the Department of Psychiatry, St. John\u2019s Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP).'];
+      'In the child psychiatry OPD: \u201cHe is better,\u201d says his mother. \u201cHe is better,\u201d says his teacher. Who has asked him?',
+      'Department Without Walls. Free, for every college: three toolkits for psychiatry training in India, for residents, for teachers, and for child and adolescent psychiatry (CAP).',
+      'For residents: My 36 Months, Thesis Navigator, Case Studio and the Practice toolkit. For teachers: Teaching Studio, Assessment Lab, Research Guides\u2019 Desk and Safe Learning.',
+      'No login. Each edition works offline once you have opened it. It does not rank you. Most sections have not yet been checked by a teacher, and each one says so.',
+      'Free for every psychiatry department: three editions at one address, with a QR code for the start page and the logos of St. John\u2019s Medical College and the Indian Teachers of Psychiatry: an initiative of the Department of Psychiatry, St. John\u2019s Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP).'];
     var watching = null, after = null;
     function stop() {
       if (!watching) return;
@@ -2140,14 +2155,14 @@
   /* ================= 6. Short how-to films =================
      About twenty seconds each, silent, filmed from the toolkit itself with made-up entries. A link sits in the part of the page each one shows, and the tour offers them.
      HOWON: the films this copy of the site has, with their length in seconds; the build fills it in (build/p26.py). */
-  var HOWON = {"backup": 16, "form": 20};
+  var HOWON = {"backup": 16, "form": 22};
   var HOW = {
     dates: { label: 'Watch how to set your dates', title: 'Set your dates in My 36 Months', src: 'howdates.mp4', poster: 'howdates.jpg', says: [
       'My 36 Months opens with an invented example plan. Press Make it mine to put in your own details.',
       'Enter the date you joined residency. The film uses 1 August 2026.',
       'Choose your course: MD Psychiatry or DNB Psychiatry.',
       'Add the synopsis, thesis and examination dates your department office gives you, where they differ from the usual ones.',
-      'Press Save my details. The plan for your whole course appears, with every deadline and the posting for each month. It stays on this device.'] },
+      'Press Save my details. The plan for your whole course appears, with every deadline and the posting for each month. It is kept only in this browser.'] },
     genogram: { label: 'Watch how to draw a genogram', title: 'Draw a genogram in Case Studio', src: 'howgeno.mp4', poster: 'howgeno.jpg', says: [
       'Open Case Studio and choose Genogram: three generations on one page.',
       'Start from the made-up example, or from a blank page.',
@@ -2162,9 +2177,10 @@
       'Save a new backup once a month, and before you change phones.'] },
     form: { label: 'Watch how to fill the two-minute card', title: 'Give feedback with the two-minute card', src: 'howform.mp4', poster: 'howform.jpg', says: [
       'On the home page, start from what you need to do: I need to give feedback on what I just saw.',
-      'In the two-minute card, say what you watched and how you saw it.',
-      'Write one thing done well and one thing to change, each from what you saw.',
-      'Agree the next step and when you will look again.',
+      'In the two-minute card, say what you watched and how you saw it. If you did not see enough, there is a choice for that, and the card then asks for no strength and no fault.',
+      'Write one thing done well and one other way to do it, each from what you saw.',
+      'Write a next step, and say who decided it: a suggestion is not an agreement until the resident has answered.',
+      'Choose when you will look again only if you have arranged it.',
       'Press Copy to send, and paste it into a message to the resident. Nothing typed here is saved, and the card asks for no patient or resident names.'] }
   };
   var how = (D.film && D.film.how) || {};
@@ -3129,7 +3145,7 @@
   D.fitOpen = function () {
     var S = get(FIT.key, null) || {}, a = S.a || {};
     if (!FA && !a.course) { var P = D.getProfile && D.getProfile(); if (P && P.course) a.course = { md: 'MD Psychiatry', dnb: 'DNB after MBBS', dnb2: 'DNB after a diploma', dpm: 'DPM' }[P.course]; }
-    var body = '<p class="small muted" style="margin-top:0">Two minutes. It never asks for the name of your college and never rates it. ' + (own() ? 'The answers stay on this device, and you can change them at any time.' : 'On a shared device nothing is kept after you close the page.') + '</p>' +
+    var body = '<p class="small muted" style="margin-top:0">Two minutes. It never asks for the name of your college and never rates it. ' + (own() ? 'The answers are kept only in this browser, and you can change them at any time.' : 'On a shared device nothing is kept after you close the page.') + '</p>' +
       FIT.q.map(function (q) {
         return '<fieldset class="fitq"><legend>' + esc(q[1]) + '</legend><ul class="napick">' + q[3].map(function (o, i) {
           var on = q[2] === 'c' ? (a[q[0]] || []).indexOf(o) >= 0 : a[q[0]] === o, id = 'fq_' + q[0] + i;
@@ -3785,6 +3801,8 @@
     /* the room's own section links (All sections, the tabs) stay in full view above the section, or the Save this place row at least */
     var pad = function () {
       var h = t.offsetHeight, a = document.getElementById('allSec'); if (!a || !a.offsetHeight) a = document.getElementById('tabs');
+      var in52 = ''; try { in52 = decodeURIComponent((location.hash || '').slice(1)).split(':')[0]; } catch (e) {} in52 = in52 && document.getElementById(in52);
+      if (in52 && in52.tagName !== 'SECTION' && in52.closest('main')) return h + 12;   /* 0.52: an address inside a part lands on the thing itself, just under the bar. It used to stop short by the height of the list of parts, with whatever came before it on the screen */
       if (!a || !a.offsetHeight) return h + 72;
       var id = ''; try { id = decodeURIComponent((location.hash || '').slice(1)).split(':')[0]; } catch (e) {} var sec = id && document.getElementById(id);
       if (!(sec && sec.tagName === 'SECTION' && !sec.hidden)) sec = [].filter.call(document.querySelectorAll('main section[id]'), function (x) { return !x.hidden && (a.compareDocumentPosition(x) & 4); })[0];
@@ -4138,7 +4156,7 @@
     var q = e.target; if (!q || q.id !== 'sq') return; row();
     var r = document.getElementById('sres'), v = q.value.trim(); if (!r || !v || !D.runSearchNear) return;
     if (r.querySelector('.snear')) return;
-    var first = r.firstElementChild, none = /Nothing found/.test(r.textContent) && !r.querySelector('a'), textOnly = !!first && /\bsft\b/.test(first.className) && /^Mentioned in the text/.test(first.textContent);
+    var first = r.firstElementChild, none = /Nothing found/.test(r.textContent) && !r.querySelector('a:not([data-near52])'), textOnly = !!first && /\bsft\b/.test(first.className) && /^Mentioned in the text/.test(first.textContent);
     if (!none && !textOnly) return;   /* a tool or a topic was found by name: nothing to add */
     var hits = D.runSearchNear(v); if (!hits.length) return;
     var h = '<li class="muted sfix snear">No tool or topic has all of those words. These are the nearest.</li>' + hits.map(function (x) { return '<li><a href="' + x[1] + '"><span>' + esc(x[0]) + '</span><small>' + esc(x[2]) + '</small></a></li>'; }).join('');
@@ -4377,7 +4395,7 @@
     var n = $('clsNote'); if (n) n.remove();
     hidePrivate();   /* a form drawn while Classroom view was on is covered too */
     /* the plain screen is needed only if leaving would put a form on the screen; one in a tab that is not showing is simply released */
-    if (!hid.some(function (b) { var sec = b.closest('section'); return (!sec || !sec.hidden) && !b.closest('[hidden]'); })) { hid.forEach(function (b) { b.classList.remove('cls-priv'); }); hid = []; return; }
+    if (!hid.some(function (b) { var sec = b.closest('section'); return (!sec || !sec.hidden) && !b.closest('[hidden]') && !(b.classList.contains('nb51') && !b.open); })) { hid.forEach(function (b) { b.classList.remove('cls-priv'); }); hid = []; return; }
     if ($('clsCover')) return;
     var c = document.createElement('div'); c.id = 'clsCover'; c.className = 'clscover'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-modal', 'true'); c.setAttribute('aria-labelledby', 'clsCoverT');
     c.innerHTML = '<p id="clsCoverT" style="font-size:1.2em"><b>Classroom view has ended.</b></p><p style="max-width:44ch">This page has forms on it. If your screen is still being shared or projected, stop sharing first.</p><button type="button" class="primary" id="clsShow">Show my page</button>';
@@ -5369,6 +5387,7 @@
         var d = help1('patient collapsed');
         return { title: 'Is someone unconscious now?', text: 'If so, use your hospital\u2019s emergency route now. This toolkit does not provide care or a helpline. If you are reading about the unconscious patient as a topic, the results are below.', links: d ? d.links : [], amb: 1 };
       }
+      if (FA && /\b(threaten|harass|abus|assault|bull(y|i)|hit|hurt|touch|stalk|follow)\w*\b.{0,12}\b(me|us)\b/i.test(q) && !/\b(seminar|kit|lecture|case|topic|reading)\b/i.test(q)) return { title: 'If you are not safe now', text: 'Go to a place with other people and use your hospital\u2019s security or emergency route. Tell a person you trust today. If the person concerned is senior to you, tell someone who does not report to them. This toolkit does not provide care or a helpline.', links: [['safe.html#after', 'After a serious incident: care first, then the report'], ['commons.html#wellbeing', 'Help for you, the teacher']] };
       if (!h && FA && ME_UNSAFE.test(q)) return { title: 'If you are not safe now', text: 'Go to a place with other people and use your hospital\u2019s security or emergency route. Tell a person you trust today. This toolkit does not provide care or a helpline.', links: [['safe.html#after', 'After a serious incident: care first, then the report']] };
       return h;
     };
@@ -5424,7 +5443,7 @@
     if (e.key !== 'Enter') return; var t = e.target; if (!t || t.id !== 'sq') return;
     var res = $('sres'), note = res && res.parentNode.querySelector('.srhelp');
     if (!note && !(D.searchHelp && D.searchHelp(t.value))) {   /* no note: Enter does what a tap on the first result does */
-      var a1 = res && res.querySelector('a[href]'); if (a1) { e.preventDefault(); e.stopImmediatePropagation(); a1.click(); }
+      var a1 = res && res.querySelector('a[href]:not([data-near52])'); if (res && res.querySelector('[data-clr52]')) { e.preventDefault(); e.stopImmediatePropagation(); return; } if (a1) { e.preventDefault(); e.stopImmediatePropagation(); a1.click(); }
       return;
     }
     e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation();
@@ -5591,9 +5610,11 @@
     var modal0 = D.modal, close0 = D.closeModal, cur = 0, timer = 0, going = '';
     var el = function () { return document.querySelector('.modal.open'); };
     var mine = function () { try { return !!(cur && history.state && history.state.dwwPanel === cur); } catch (e) { return false; } };
-    function leave() { if (timer) { clearTimeout(timer); timer = 0; } if (mine()) { cur = 0; try { history.back(); } catch (e) {} } else cur = 0; }
+    var from52 = null;   /* 0.52: the button that opened the panel; taking the panel's entry away can take the keyboard with it, so it is given back */
+    function home52() { var a = document.activeElement; if (from52 && !el() && (!a || a === document.body) && from52.isConnected && from52.getClientRects().length) { try { from52.focus({ preventScroll: true }); } catch (e) {} } }
+    function leave() { if (timer) { clearTimeout(timer); timer = 0; } if (mine()) { cur = 0; try { history.back(); } catch (e) {} setTimeout(home52, 60); setTimeout(home52, 260); } else cur = 0; }
     D.modal = function (title) {
-      var was = !!el(), r = modal0.apply(this, arguments);
+      var was = !!el(); if (!was) from52 = document.activeElement; var r = modal0.apply(this, arguments);
       if (NAV[title]) {
         if (timer) { clearTimeout(timer); timer = 0; }
         if (!mine()) { cur = Date.now(); try { history.pushState({ dwwPanel: cur }, ''); } catch (e) { cur = 0; } }
@@ -5705,6 +5726,7 @@
     if (!l) return null;
     var p = document.createElement('p'); p.className = 'small srnow50';
     p.innerHTML = '<b>Is someone in danger now?</b> A search cannot tell. Use your hospital\u2019s emergency route first. <a href="' + esc(l[0]) + '">' + esc(l[1]) + '</a>';
+    if (FA) p.innerHTML += ' <span class="me52"><b>For yourself:</b> <a href="commons.html#wellbeing">help for you, the teacher</a></span>';   /* 0.44: the person typing may be the one who needs help */
     return p;
   }
   function nowTop() {
@@ -5772,3 +5794,26 @@
   D.tpCounts = function (x) { return D.tpValid(x) && (!x.act || x.act === 'Delivered therapy') && D.tpNamed(x.sup); };
 })();
 /* ---- TAIL50 end ---- */
+/* ---- TAIL51 begin: the page says that its scripts arrived (PG 0.51, Faculty 0.43) ---- */
+window.DWW_UP = 1;
+/* ---- TAIL51 end ---- */
+/* ---- INDEX52 begin: the teaching sheets in the search ---- */
+(function () { var D = window.DWW; if (!D || !D.EXTRA_INDEX) return; [].push.apply(D.EXTRA_INDEX, [["Teaching sheets: one exchange, one comment, one second try", "sheets.html#all", "Sheet", "teaching sheets five minutes to teach short teaching exercise pairs role play aloud fictional exchange printable no slides"], ["Give one comment they can try", "sheets.html#f1", "Sheet", "give feedback observation what did you hear say what you heard comment on an exchange"], ["When there is too little to say", "sheets.html#f2", "Sheet", "didn't observe did not observe missed that part joined late partial observation i only saw the end"], ["Three lines to say aloud", "sheets.html#f3", "Sheet", "three lines to say aloud feedback strips cut out"], ["Debrief in five minutes", "sheets.html#d1", "Sheet", "debrief after the role play what did you notice five minute debrief"], ["When the debrief goes off course", "sheets.html#d2", "Sheet", "debrief real concern after rehearsal upset stop the exercise"], ["Build a two-person rehearsal", "sheets.html#r0", "Sheet", "role play rules in pairs how to run a pair exercise anyone may pass"], ["\"Better\" at school, sheet A for the learner", "sheets.html#r1a", "Sheet", "pair exercise learner sheet"], ["The person translating says \"fine\", sheet A for the learner", "sheets.html#r2a", "Sheet", "interpreter working with an interpreter role play language"], ["\"Just send the report\", sheet A for the learner", "sheets.html#r3a", "Sheet", "school caller school rings school asks for the report phone call from school"], ["Before anyone relies on a local route", "sheets.html#s0", "Sheet", "local route unverified check a service before sending a family"], ["A useful question for a school", "sheets.html#s1", "Sheet", "school asks for a report school caller identity"], ["A paediatric referral without a clear question", "sheets.html#s2", "Sheet", "ward paediatric referral who accepted the request"], ["Keep the speaker in the conversation", "sheets.html#s3", "Sheet", "interpreter teach back interpreter briefing language"], ["Will this referral actually reach anyone?", "sheets.html#s4", "Sheet", "deic district early intervention centre rbsk referral"], ["Explain what a helpline can offer", "sheets.html#s5", "Sheet", "tele manas helpline 14416 number national helpline"], ["\"They never came back\", stage 1 for the learner", "sheets.html#c1a", "Sheet", "did not return missed visits missed two visits dropped out did not come back why did they stop coming culture"], ["I have five minutes to teach", "sheets.html#t1", "Sheet", "i have five minutes to teach five minutes one question teach a junior intern handover refuses"], ["Teach in the corridor", "sheets.html#t2", "Sheet", "one minute preceptor microskills learner choice commitment five minutes to teach"], ["Let the junior finish teaching", "sheets.html#t3", "Sheet", "show one line model a sentence demonstrate"], ["Teach the question the child can change", "sheets.html#t4", "Sheet", "teach in the opd busy clinic between patients two minutes"], ["Take one question to supervision", "sheets.html#t5", "Sheet", "supervision cancelled cancelled again no supervisor available unanswered call senior not picking up supervision question"], ["When the observation is disputed", "sheets.html#g1", "Sheet", "facilitator guide feedback"], ["Debrief without making someone defend themselves", "sheets.html#g2", "Sheet", "facilitator guide debrief"], ["Run the same scene twice", "sheets.html#g3", "Sheet", "facilitator guide pairs role play"], ["The referral everyone thought was accepted", "sheets.html#g4", "Sheet", "facilitator guide handover services"], ["Change the explanation when the facts change", "sheets.html#g5", "Sheet", "facilitator guide interpreter culture two visits"], ["Teach without taking over", "sheets.html#g6", "Sheet", "facilitator guide five minutes to teach"], ["Talks to teach from: school refusal, anxiety, ADHD and autism, anorexia (CAP Edition)", "teaching.html#shelf", "Page", "talk talks lecture cme presentation slides ready made child psychiatry school refusal anxiety anorexia"]]); })();
+/* a part that a teacher has read says so in its review line; its other lines then no longer say that nobody has. Nothing happens while no review is entered */
+(function () {
+  var D = window.DWW, C = D && D.CFG && D.CFG.credits; if (!C || !Object.keys(C).some(function (k) { return C[k] && C[k].r; })) return;
+  function read52() {
+    [].forEach.call(document.querySelectorAll('main section'), function (s) {
+      var A = [].slice.call(s.querySelectorAll('.stamp')); if (!A.length || !A.every(function (x) { return x.querySelector('.rv'); })) return;
+      [].forEach.call(s.querySelectorAll('.fict, .rvline'), function (p) {
+        var w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, null), n, hit = 0;
+        while ((n = w.nextNode())) { var t = n.nodeValue.replace(/\s*(?:New\.\s*)?Not yet checked by a (?:second )?teacher\.?/g, ''); if (t !== n.nodeValue) { n.nodeValue = t; hit = 1; } }
+        if (hit && !p.textContent.trim()) p.hidden = true;
+      });
+    });
+  }
+  function go() { setTimeout(read52, 250); setTimeout(read52, 1300); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  window.addEventListener('hashchange', go);
+})();
+/* ---- INDEX52 end ---- */

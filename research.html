@@ -13,7 +13,9 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var L=localStorage,S=sessionStorage,s=L.getItem('dwwf.device')?L:S,u=JSON.parse(s.getItem('dwwf.ui')||'{}'),h=document.documentElement;if(u.theme&&u.theme!=='auto')h.setAttribute('data-theme',u.theme);if(u.size)h.setAttribute('data-size',u.size);if(u.space)h.setAttribute('data-space',u.space);if(u.seen&&!/(\/|index\.html)$/.test(location.pathname))h.setAttribute('data-slim','1')}catch(e){}</script>
-<link rel="stylesheet" href="styles.css?v=0.42">
+<link rel="stylesheet" href="styles.css?v=0.44">
+<noscript><style>main section[hidden]{display:block!important}.tabs{flex-wrap:wrap}.homefab,.botbar,.devbar{display:none}.bare51note{display:block!important}</style></noscript>
+<script>/* 0.51: if the scripts of this page do not arrive, its text is shown as it stands */(function(){var h=document.documentElement,d=0;function b(){if(d||window.DWW_UP)return;d=1;h.className+=' bare51'}addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&/(^|\/)(config|core|shell)\.js/.test(t.getAttribute('src')||''))b()},true);addEventListener('load',function(){setTimeout(b,400)})})();</script>
 <style>
 .refs{padding-left:22px;overflow-wrap:anywhere}
 .refs li{margin-bottom:8px;font-size:15.5px}
@@ -59,6 +61,7 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <nav class="nav" aria-label="Rooms"><a href="tools.html">Tools</a><a href="teaching.html">Teaching</a><a href="supervision.html">Supervision</a><a href="assessment.html">Assessment</a><a href="mentoring.html">Mentoring</a><a href="department.html">Department</a><a href="learning.html">Learning</a><a href="about.html">About</a></nav>
 </div></header>
 <main class="wrap">
+<div class="bare51note" role="note"><p><b>The tools on this page have not loaded.</b> Its text can still be read, every part one after another. Urgent? Call now. If there is no answer, use your unit's next contact or its emergency route. Nothing on this site has to be read or filled in first.</p></div>
 <div class="pagehead">
 <div class="doorplate"><i></i>Residents and fellows</div>
 <h1>Research Guides' Desk</h1>
@@ -179,9 +182,13 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 <div data-stamp="research.meeting" data-what="Thesis meetings"></div>
 </section>
 
-<section id="trouble" hidden data-h="fffcea4f34">
+<section id="trouble" hidden data-h="d0b6b8cad2">
 <h2>Ten problems, worked through</h2>
 <p class="lead2">Fictional situations that happen in real theses. For each, the responses distinguish what supervision can solve, what needs a protocol change and ethics approval, and what needs a specialist.</p>
+<div class="note" id="slow52" style="max-width:80ch"><b>Slow is not wrong.</b> A thesis that is behind its numbers is a planning problem: look for what stands in the way, and change the plan through your committees. Invented data, missing consent or enrolment before approval is another matter, and it goes to your institution's own process. Do not handle the first as though it were the second.</div>
+<div class="panel" id="pair52" style="margin:14px 0"><h3 style="margin-top:0">When you meet about the numbers</h3>
+<ul style="margin-bottom:8px"><li><b>The resident brings</b> five counts, with their date: approached, eligible, consented, retained, usable.</li><li><b>You bring</b> the approved protocol and the date of submission.</li><li><b>Decide one thing:</b> remove a barrier, or ask the ethics committee for an amendment. A statistician can say what a smaller number would still answer.</li><li><b>Write down</b> the next step, who does it, and by when.</li></ul>
+<p class="small muted" style="margin-bottom:0">Residents read the same five counts and the same next step: <a class="pg" target="_blank" rel="noopener" href="https://suhaschandran4.github.io/Department-without-walls/thesis.html#stuck">Troubleshooting</a>, in the PG version. New. Not yet checked by a teacher.</p></div>
 <div data-scen="thesis"></div>
 <div data-stamp="research.trouble" data-what="Ten problems, worked through"></div>
 </section>
@@ -226,23 +233,24 @@ addEventListener('load',function(){if(!M.length)return;var m=document.querySelec
 </main>
 
 <footer class="foot"><div class="wrap">
-<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.42. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
-<div>Everything you enter stays on this device.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#licence">Licence: CC BY-NC-SA 4.0</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
+<div class="fi"><span class="logos"><img src="stjohns.png" alt="" width="44" height="44"><img src="itop.png" alt="" width="44" height="44"></span><p><b>Department Without Walls: Faculty Edition</b>. Practical tools for those who teach, supervise, mentor and assess the next generation of psychiatrists. For teachers of MD, DNB and DPM psychiatry residents, an initiative of the Department of Psychiatry, St. John's Medical College, Bengaluru, and the Indian Teachers of Psychiatry (IToP). Version 0.44. Check every rule against current NMC, NBEMS and university notices. It is not an NMC, NBEMS or university document. Where it differs from your department or university, follow them; the law and binding regulations come first.</p></div>
+<div>What you enter is kept only in this browser, and only on a device you have set as your own.<br><a href="about.html#data">Back up your data</a><br><a href="about.html#licence">Licence: CC BY-NC-SA 4.0</a><br><a href="index.html#rules">Ground rules</a><br><a href="index.html">Home</a><br><a href="tools.html">All tools</a><br><a href="https://suhaschandran4.github.io/Department-without-walls/" target="_blank" rel="noopener">The PG version</a><br><a href="https://suhaschandran4.github.io/Department-Without-Walls-CAP-Edition./" target="_blank" rel="noopener">The CAP Edition</a><br><a href="https://indianteachersofpsychiatry.com/" target="_blank" rel="noopener">IToP website</a></div>
 </div></footer>
 <a class="homefab" href="index.html" aria-label="Back to the home page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Home</a>
 
-<script src="config.js?v=0.42"></script>
-<script src="core.js?v=0.42"></script>
-<script src="shell.js?v=0.42"></script>
-<script src="fdata1.js?v=0.42"></script>
-<script src="fdata2.js?v=0.42"></script>
-<script src="fdata4.js?v=0.42"></script>
-<script src="fdata5.js?v=0.42"></script>
-<script src="faculty.js?v=0.42"></script>
-<script src="faculty2.js?v=0.42"></script>
-<script src="faculty3.js?v=0.42"></script>
-<script src="faculty4.js?v=0.42"></script>
-<script src="faculty5.js?v=0.42"></script>
-<script src="more41.js?v=0.42"></script>
+<script src="config.js?v=0.44"></script>
+<script src="core.js?v=0.44"></script>
+<script src="shell.js?v=0.44"></script>
+<script src="fdata1.js?v=0.44"></script>
+<script src="fdata2.js?v=0.44"></script>
+<script src="fdata4.js?v=0.44"></script>
+<script src="fdata5.js?v=0.44"></script>
+<script src="faculty.js?v=0.44"></script>
+<script src="faculty2.js?v=0.44"></script>
+<script src="faculty3.js?v=0.44"></script>
+<script src="faculty4.js?v=0.44"></script>
+<script src="faculty5.js?v=0.44"></script>
+<script src="more41.js?v=0.44"></script>
+<script src="notebook.js?v=0.44"></script>
 </body>
 </html>
